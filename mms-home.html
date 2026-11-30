@@ -1624,6 +1624,61 @@ td.pv-num.neg{color:var(--act-fg)}
 .pp-form.tm-f4{grid-template-columns:repeat(4,minmax(0,1fr))}
 [id^="view-tm-"] .mod-h>div:first-child{flex:1 1 0;min-width:0}
 .pp-form.tm-f4 .tm-s3{grid-column:span 3}
+/* Travel module pages (reuse .mtv, .hlp-kpis, .mt-empty, .mt-note, .pp-form, .pp-seg, .pp-chk, .tm-pg, .hr-ban) */
+.trv-new{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:10px;align-items:start}
+#view-tv-on .mt-g3{align-items:stretch}
+.trv-main{display:flex;flex-direction:column;gap:10px;min-width:0}
+.trv-n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:999px;background:var(--pale);color:var(--accent-ink);font-size:12px;font-weight:700}
+#view-tv-new .fld em.trv-rq{font-style:normal;color:var(--act-fg);font-size:11px;font-weight:600;margin-left:4px}
+#view-tv-new .fld em.trv-op{font-style:normal;color:var(--faint);font-size:11px;font-weight:600;margin-left:4px}
+#view-tv-new .fld>span{color:var(--ink);font-weight:600}
+.trv-seg{width:max-content;max-width:100%}
+.trv-seg button{flex:none}
+.trv-opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.trv-opt{position:relative;display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--border);border-radius:12px;cursor:pointer}
+.trv-opt.on{border-color:var(--icon-blue);background:var(--pale)}
+.trv-opt input{position:absolute;top:12px;right:12px;appearance:none;-webkit-appearance:none;width:18px;height:18px;margin:0;border:1.5px solid #cbd5e1;border-radius:5px;background:#fff center/12px no-repeat;cursor:pointer}
+.trv-opt input:checked{border-color:var(--icon-blue);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.trv-opt .i{width:18px;height:18px;color:var(--icon-blue);margin-bottom:4px}
+.trv-opt b{font-size:13px;font-weight:600;color:var(--ink)}
+.trv-opt small{font-size:12px;color:var(--muted)}
+.trv-blk{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.trv-blk[hidden]{display:none}
+.trv-bh{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.trv-rows{display:flex;flex-direction:column;gap:6px;align-self:stretch}
+.trv-row{display:grid;gap:8px;padding:8px;border-radius:10px;background:var(--surface-2)}
+.trv-row.r4{grid-template-columns:1fr 1fr 160px 2fr}
+.trv-row.r3{grid-template-columns:1fr 160px 3fr}
+.trv-row.r1{grid-template-columns:1fr}
+.trv-row input,.trv-any textarea{height:36px;min-width:0;padding:0 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);font:500 13px var(--font);color:var(--ink)}
+.trv-any{display:flex;flex-direction:column;gap:6px;font-size:12px}
+.trv-any textarea{height:auto;padding:8px 10px;resize:vertical}
+[id^="view-tv-"] .btn-ghost.sm{height:28px;padding:0 10px;font-size:11.5px}
+.trv-sum{position:sticky;top:76px;gap:10px}
+.trv-sh{margin:0;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.trv-dl{display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px 10px;margin:0;font-size:12.5px}
+.trv-dl dt{color:var(--muted);font-weight:500}
+.trv-dl dd{margin:0;color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+.trv-dl dd.na{color:var(--faint)}
+.trv-chain{padding:10px 12px;border-radius:10px;background:var(--surface-2)}
+.trv-chain small{font-size:11.5px;font-weight:500;color:var(--muted)}
+.trv-chain ol{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:500;color:var(--ink)}
+.trv-chain li{display:flex;align-items:center;gap:8px}
+.trv-chain li::before{content:"";width:7px;height:7px;border-radius:999px;background:var(--border)}
+.trv-chain li.on::before{background:var(--accent)}
+.trv-sum .btn-solid,.trv-sum .btn-ghost{justify-content:center;height:36px;gap:6px}
+.trv-sum .mt-note{text-align:center}
+.trv-q.tbl-wrap{max-height:620px}
+.trv-q td{vertical-align:top}
+.trv-st{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.trv-bkw{min-width:400px}
+.trv-it.pp-chk{height:auto;align-items:flex-start;gap:8px;padding:2px 0;font-size:12.5px;line-height:1.4}
+.trv-it.pp-chk input{flex:none;margin-top:1px;background-color:#fff}
+.trv-it b{font-weight:600}
+.trv-it i{font-style:normal;font-weight:600}
+.trv-it.done{color:var(--good-fg)}
+.trv-it.done span{text-decoration:line-through}
+.trv-it.done i{text-decoration:none;display:inline-block}
 .chip.band-top{color:var(--top-fg);background:var(--top-bg)}
 .okr-panel{gap:16px}
 .okr-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -1910,7 +1965,18 @@ td .mono-nm{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12
         <a href="#tm-req" data-fv="tm-req">Requests</a>
         <a href="#tm-hire" data-fv="tm-hire">Hiring</a>
       </div>
-      <a href="#"><svg class="i"><use href="#plane"/></svg>Travel</a>
+      <a href="#tv-overview" class="parent" data-view="travel" aria-expanded="false"><svg class="i"><use href="#plane"/></svg>Travel<svg class="i caret"><use href="#chev"/></svg></a>
+      <div class="subnav" id="travel-sub" aria-label="Travel sections" hidden>
+        <a href="#tv-overview" data-fv="tv-overview">Overview</a>
+        <a href="#tv-my" data-trvreq="1" class="has-dd">Requests<svg class="i dd"><use href="#chevd"/></svg></a>
+        <div class="sub2" id="trvreq-sub" hidden>
+          <a href="#tv-my" data-fv="tv-my">My requests</a>
+          <a href="#tv-on" data-fv="tv-on">On travel</a>
+          <a href="#tv-hist" data-fv="tv-hist">History</a>
+          <a href="#tv-new" data-fv="tv-new">New</a>
+        </div>
+        <a href="#tv-admin" data-fv="tv-admin">Admin</a>
+      </div>
       <a href="#"><svg class="i"><use href="#task"/></svg>Tasks &amp; Projects</a>
       <a href="#"><svg class="i"><use href="#play"/></svg>OKR</a>
       <div class="lbl">REVENUE &amp; SALES</div>
@@ -4455,6 +4521,175 @@ HR Team
       </section>
     </main>
 
+    <main class="content view mtv" id="view-tv-overview" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Travel <span>/</span> Overview</div><h1>Travel</h1><p class="mt-note">Your own travel requests and ones waiting for your approval</p></div>
+        <div class="hlp-ctl"><a class="btn-solid" href="#tv-new"><svg class="i ic-s"><use href="#plus"/></svg>New travel request</a></div>
+      </section>
+      <div class="hlp-kpis card mt-k4">
+        <div><small>Active requests</small><b class="num" data-tvk="active">0</b></div>
+        <div><small>Awaiting approval</small><b class="num" data-tvk="await">0</b></div>
+        <div><small>With booking desk</small><b class="num">0</b></div>
+        <div><small>Trips this year</small><b class="num">0</b></div>
+      </div>
+      <div class="mt-g2">
+        <section class="card panel" aria-labelledby="tvo-req-h">
+          <div class="mod-h"><h3 id="tvo-req-h"><svg class="i"><use href="#tasklist"/></svg>Requests</h3></div>
+          <div class="tm-pg">
+            <a href="#tv-my"><span><b>My requests</b><small>Your own travel requests and ones waiting for your approval</small></span><svg class="i"><use href="#chev"/></svg></a>
+            <a href="#tv-on"><span><b>On travel</b><small>Your own travel: on travel now, upcoming trips and recently returned</small></span><svg class="i"><use href="#chev"/></svg></a>
+            <a href="#tv-hist"><span><b>History</b><small>Your own travel: trips whose departure falls in the selected period</small></span><svg class="i"><use href="#chev"/></svg></a>
+            <a href="#tv-new"><span><b>New</b><small>Raise a travel request with dates, cities and stays, sent to the right approver</small></span><svg class="i"><use href="#chev"/></svg></a>
+          </div>
+        </section>
+        <section class="card panel" aria-labelledby="tvo-adm-h">
+          <div class="mod-h"><h3 id="tvo-adm-h"><svg class="i"><use href="#plane"/></svg>Booking queue</h3><a class="link" href="#tv-admin">Admin<svg class="i ic-s"><use href="#chev"/></svg></a></div>
+          <div class="hlp-kpis mt-k4">
+            <div><small>In queue</small><b class="num" data-tvq="all">28</b></div>
+            <div><small>Legacy</small><b class="num" data-tvq="legacy">9</b></div>
+            <div><small>In progress</small><b class="num hr-w" data-tvq="prog">7</b></div>
+            <div><small>All arranged</small><b class="num ok" data-tvq="done">12</b></div>
+          </div>
+          <p class="mt-note">Counts worked out from the Booking queue list; the live app shows the list only.</p>
+        </section>
+      </div>
+      <p class="hr-ban"><svg class="i"><use href="#info"/></svg><span>Pipeline: L1 = reporting manager, then L2 = department head, then the booking desk (only when arrangements are requested).</span></p>
+    </main>
+
+    <main class="content view mtv" id="view-tv-my" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Travel <span>/</span> Requests <span>/</span> My requests</div><h1>My requests</h1><p class="mt-note">Your own travel requests and ones waiting for your approval</p></div>
+        <div class="hlp-ctl"><a class="btn-solid" href="#tv-new"><svg class="i ic-s"><use href="#plus"/></svg>New travel request</a></div>
+      </section>
+      <div class="hlp-kpis card mt-k4">
+        <div><small>Active requests</small><b class="num" data-tvk="active">0</b></div>
+        <div><small>Awaiting approval</small><b class="num" data-tvk="await">0</b></div>
+        <div><small>With booking desk</small><b class="num">0</b></div>
+        <div><small>Trips this year</small><b class="num">0</b></div>
+      </div>
+      <section class="card panel" aria-labelledby="tvm-h">
+        <div class="mod-h"><div><h3 id="tvm-h"><svg class="i"><use href="#plane"/></svg>My travel requests</h3><p>Newest first · older trips live in History</p></div></div>
+        <div class="tbl-wrap" id="tvm-tw" hidden><table class="compact"><thead><tr><th>Department</th><th>Destination</th><th>Dates</th><th>Transport</th><th class="r">Budget</th><th>Admin tasks</th><th>Status</th></tr></thead><tbody id="tvm-body"></tbody></table></div>
+        <p class="mt-note" id="tvm-cols" hidden>Columns follow the "This request" summary on the New form; the live list was empty for this account.</p>
+        <div class="mt-empty" id="tvm-empty">No travel requests yet. <a class="link" href="#tv-new">Raise your first<svg class="i ic-s"><use href="#arrow"/></svg></a></div>
+      </section>
+      <p class="hr-ban"><svg class="i"><use href="#info"/></svg><span>Pipeline: L1 = reporting manager, then L2 = department head, then the booking desk (only when arrangements are requested).</span></p>
+    </main>
+
+    <main class="content view mtv" id="view-tv-on" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Travel <span>/</span> Requests <span>/</span> On travel</div><h1>On travel</h1><p class="mt-note">Your own travel</p></div>
+      </section>
+      <div class="hlp-kpis card mt-k4">
+        <div><small>On travel now</small><b class="num">0</b></div>
+        <div><small>Departing soon</small><b class="num">0</b></div>
+        <div><small>Returned this week</small><b class="num">0</b></div>
+        <div><small>Awaiting approval</small><b class="num" data-tvk="await">0</b></div>
+      </div>
+      <div class="mt-g3">
+        <section class="card panel" aria-labelledby="tvn-now-h"><div class="mod-h"><h3 id="tvn-now-h"><svg class="i"><use href="#plane"/></svg>On travel now <span class="chip na nodot">0</span></h3></div><div class="mt-empty">Nobody is travelling right now.</div></section>
+        <section class="card panel" aria-labelledby="tvn-up-h"><div class="mod-h"><h3 id="tvn-up-h"><svg class="i"><use href="#cal"/></svg>Upcoming trips <span class="chip na nodot">0</span></h3></div><div class="mt-empty">No upcoming trips.</div></section>
+        <section class="card panel" aria-labelledby="tvn-ret-h"><div class="mod-h"><div><h3 id="tvn-ret-h"><svg class="i"><use href="#calcheck"/></svg>Recently returned</h3><p>Last 7 days</p></div></div><div class="mt-empty">No one returned in the last 7 days.</div></section>
+      </div>
+    </main>
+
+    <main class="content view mtv" id="view-tv-hist" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Travel <span>/</span> Requests <span>/</span> History</div><h1>History</h1><p class="mt-note">Your own travel · trips whose departure falls in the selected period</p></div>
+        <form class="hlp-ctl" id="tvh-f" novalidate>
+          <label class="fld"><span>Period</span><select id="tvh-per"><option value="3">Last 3 months</option><option value="6" selected>Last 6 months</option><option value="12">Last 12 months</option></select></label>
+          <label class="fld"><span>Status</span><select id="tvh-st"><option>All statuses</option><option>Approved</option><option>Pending</option><option>Rejected</option><option>Cancelled</option></select></label>
+          <button class="btn-ghost" type="button" id="tvh-x"><svg class="i ic-s"><use href="#down"/></svg>Export Excel</button>
+        </form>
+      </section>
+      <div class="hlp-kpis card mt-k4">
+        <div><small id="tvh-tl">Trips · last 6 months</small><b class="num">0</b></div>
+        <div><small>Travel spend (est.)</small><b class="num">-</b></div>
+        <div><small>People travelled</small><b class="num">0</b></div>
+        <div><small>Most visited</small><b class="num">-</b></div>
+      </div>
+      <section class="card panel" aria-labelledby="tvh-h">
+        <div class="mod-h"><h3 id="tvh-h"><svg class="i"><use href="#clock"/></svg>Past trips <span class="chip na nodot">0 shown</span></h3></div>
+        <div class="mt-empty" id="tvh-empty">No trips in this period.</div>
+      </section>
+    </main>
+
+    <main class="content view mtv" id="view-tv-new" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Travel <span>/</span> Requests <span>/</span> New</div><h1>New travel request</h1><p class="mt-note">Raise a travel request with dates, cities and stays, sent to the right approver</p></div>
+      </section>
+      <form class="trv-new" id="tvn-f" novalidate>
+        <div class="trv-main">
+          <section class="card panel" aria-labelledby="tvn-1-h">
+            <div class="mod-h"><h3 id="tvn-1-h"><span class="trv-n">1</span>The trip</h3><span class="muted">All required unless marked optional</span></div>
+            <div class="pp-form two">
+              <label class="fld"><span>Department <em class="trv-rq">Required</em></span><select id="tvn-dept"><option>Admin</option><option>Business Controller</option><option>Business Development</option><option>Corporate F&amp;B</option><option>Engineering</option><option>Finance</option><option>Human Resources</option><option>IT</option><option>Internal Audit</option><option>Legal &amp; Compilance</option><option>Management</option><option>Marketing</option><option>Operations</option><option>Revenue</option><option>Sales - B2B</option><option>Sales - B2C</option><option>Transformation</option></select></label>
+              <label class="fld"><span>Destination city <em class="trv-rq">Required</em></span><input id="tvn-dest" type="text" placeholder="Delhi"><small>The main destination. Add each leg below if you are stopping on the way.</small></label>
+              <label class="fld"><span>Departure <em class="trv-rq">Required</em></span><input id="tvn-dep" type="date"></label>
+              <label class="fld"><span>Return <em class="trv-op">Optional</em></span><input id="tvn-ret" type="date"></label>
+              <div class="fld span3"><span>Mode of transport</span><div class="pp-seg trv-seg" id="tvn-mode"><button type="button" class="on">Flight</button><button type="button">Train</button><button type="button">Car</button><button type="button">Bus</button><button type="button">Flight + Train</button><button type="button">Other</button></div></div>
+              <label class="fld"><span>Estimated budget <em class="trv-op">Optional</em></span><input id="tvn-bud" type="number" min="0" step="1" placeholder="25000"><small>Rough is fine - it sets your approver's expectation, it is not a cap.</small></label>
+              <label class="fld"><span>Purpose <em class="trv-rq">Required</em></span><textarea id="tvn-purp" rows="2" placeholder="One or two lines - your HOD reads this first."></textarea></label>
+            </div>
+          </section>
+          <section class="card panel" aria-labelledby="tvn-2-h">
+            <div class="mod-h"><h3 id="tvn-2-h"><span class="trv-n">2</span>What should Admin book?</h3><span class="muted">Skip it all if you are self-arranging</span></div>
+            <div class="trv-opts">
+              <label class="trv-opt"><input type="checkbox" data-tvo="tick"><svg class="i"><use href="#plane"/></svg><b>Tickets</b><small>One per leg</small></label>
+              <label class="trv-opt"><input type="checkbox" data-tvo="stay"><svg class="i"><use href="#home"/></svg><b>Stay</b><small>One per city</small></label>
+              <label class="trv-opt"><input type="checkbox" data-tvo="cab"><svg class="i"><use href="#fuel"/></svg><b>Cab</b><small>Pickup or day-hire</small></label>
+              <label class="trv-opt"><input type="checkbox" data-tvo="meal"><svg class="i"><use href="#cart"/></svg><b>Meals / other</b><small>Non-property only</small></label>
+            </div>
+            <div class="trv-blk" data-tvb="tick" hidden><small class="trv-bh">Tickets</small>
+              <div class="trv-rows"><div class="trv-row r4"><input type="text" placeholder="From"><input type="text" placeholder="To"><input type="date"><input type="text" placeholder="Preference (optional)"></div></div>
+              <button class="btn-ghost sm" type="button" data-tvadd><svg class="i ic-s"><use href="#plus"/></svg>Add another leg</button></div>
+            <div class="trv-blk" data-tvb="stay" hidden><small class="trv-bh">Stays</small>
+              <div class="trv-rows"><div class="trv-row r4"><input type="text" placeholder="City"><input type="date"><input type="date"><input type="text" placeholder="Preference"></div></div>
+              <button class="btn-ghost sm" type="button" data-tvadd><svg class="i ic-s"><use href="#plus"/></svg>Add another city</button></div>
+            <div class="trv-blk" data-tvb="cab" hidden><small class="trv-bh">Cabs</small>
+              <div class="trv-rows"><div class="trv-row r3"><input type="text" placeholder="City / leg"><input type="date"><input type="text" placeholder="e.g. pickup at Jammu airport, 11 AM"></div></div>
+              <button class="btn-ghost sm" type="button" data-tvadd><svg class="i ic-s"><use href="#plus"/></svg>Add another cab</button></div>
+            <div class="trv-blk" data-tvb="meal" hidden><small class="trv-bh">Meals / other</small>
+              <div class="trv-rows"><div class="trv-row r1"><input type="text" placeholder="Describe what you need"></div></div>
+              <p class="mt-note">Meals at Moustache properties are already covered - ask only for non-property cities or anything else.</p></div>
+            <label class="fld trv-any"><span>Anything else for the approvers or Admin? <em class="trv-op">Optional</em></span><textarea id="tvn-note" rows="2" placeholder="Meeting times, preferred airlines, dietary requirements..."></textarea></label>
+          </section>
+        </div>
+        <aside class="card panel trv-sum" aria-labelledby="tvn-s-h">
+          <h3 class="trv-sh" id="tvn-s-h">This request</h3>
+          <dl class="trv-dl">
+            <dt>Department</dt><dd id="tvs-dept">Admin</dd>
+            <dt>Destination</dt><dd id="tvs-dest" class="na">Not set</dd>
+            <dt>Dates</dt><dd id="tvs-dates" class="na">Not set</dd>
+            <dt>Transport</dt><dd id="tvs-mode">Flight</dd>
+            <dt>Budget</dt><dd id="tvs-bud" class="na">Not set</dd>
+            <dt>Admin tasks</dt><dd id="tvs-tasks">None - self-arranged</dd>
+          </dl>
+          <div class="trv-chain"><small>Approval chain</small>
+            <ol><li class="on">Your reporting manager</li><li>Department head</li><li id="tvs-last">Done - nothing to book</li></ol></div>
+          <button class="btn-solid" type="submit">Submit request<svg class="i ic-s"><use href="#arrow"/></svg></button>
+          <button class="btn-ghost" type="button" id="tvn-cancel">Cancel</button>
+          <p class="mt-note">One request per trip - once sent, this form cannot be submitted again.</p>
+        </aside>
+      </form>
+    </main>
+
+    <main class="content view mtv" id="view-tv-admin" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Travel <span>/</span> Admin</div><h1>Booking queue</h1></div>
+      </section>
+      <div class="hlp-kpis card mt-k4">
+        <div><small>In queue</small><b class="num" data-tvq="all">28</b></div>
+        <div><small>Legacy requests</small><b class="num" data-tvq="legacy">9</b></div>
+        <div><small>In progress</small><b class="num hr-w" data-tvq="prog">7</b></div>
+        <div><small>All arranged</small><b class="num ok" data-tvq="done">12</b></div>
+      </div>
+      <section class="card panel" aria-labelledby="tva-h">
+        <div class="mod-h"><h3 id="tva-h"><svg class="i"><use href="#plane"/></svg>Requests <span class="chip na nodot" data-tvq="all">28</span></h3><p class="mt-note">Summary tiles and the table layout are worked out from the live card list; the live page has the list only.</p></div>
+        <div class="tbl-wrap trv-q"><table class="compact"><thead><tr><th>Employee · request</th><th>Trip</th><th>Status</th><th>Bookings</th><th>Progress</th><th></th></tr></thead><tbody id="tva-body"></tbody></table></div>
+      </section>
+    </main>
+
 
 
 
@@ -6168,6 +6403,137 @@ Udaipur Verandah~W~0~:0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0~0~0
     f.closest('.tm-up').querySelector('small').textContent = f.files.length ? f.files[0].name : 'No file chosen'; }));
 })();
 
+/* ---------- Travel module pages (read from the live app, 30 Nov 2026; names replaced by Employee N, nothing is saved) ---------- */
+(() => {
+  const say = m => { let t = $('#toast'); if(!t){ t = document.createElement('div'); t.id='toast'; t.className='toast'; t.setAttribute('role','status'); document.body.appendChild(t); }
+    t.innerHTML = `<span>${esc(m)}</span>`; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => t.hidden = true, 3500); };
+  const inr = n => '₹' + Number(n).toLocaleString('en-IN');
+
+  /* Booking queue (live /travel/admin, 28 cards, all "Departed"). Row: employee, department, request, late, destination, dates, mode, budget, items (null = legacy request).
+     Item: [what, detail, done, word shown after it] */
+  const Q = [
+    ['Employee 43','Business Development','TR-202607-102','0d','Shimla','2026-07-07 - 2026-07-21','Train',35000,null],
+    ['Employee 44','Transformation','TR-202607-105','-1d','Udaipur','2026-07-09 - 2026-07-15','Other',5000,null],
+    ['Employee 43','Business Development','TR-202607-106','1d','Jammu (Katra)','2026-07-11 - 2026-07-15','Train',35000,null],
+    ['Employee 45','Marketing','TR-202607-107','0d','Mandsaur','2026-07-11 - 2026-07-18','Other',0,null],
+    ['Employee 46','Business Development','TR-202607-104','3d','Ahmedabad','2026-07-13','Train',25000,null],
+    ['Employee 47','Operations','TR-202610-111','-8d','Goa','2026-09-28 - 2026-10-05','Bus',600,null],
+    ['Employee 48','Business Controller','TR-202610-104','6d','Goa','2026-10-09','Flight',null,[
+      ['Cab','Goa Airport to Goa Property (Moustache Luxuria Goa) · 2026-10-09 · "Prick up time depends upon the flight booked and the arrival time at the Airport."',0,''],
+      ['Ticket','Jaipur → Goa · 2026-10-09 · "Please See a morning flight, I need reach there before 12:00 PM."',1,'Done']]],
+    ['Employee 49','Marketing','TR-202610-115','2d','Haridwar','2026-10-12 - 2026-10-16','Train',0,[
+      ['Ticket','Jaipur → Haridwar · 2026-10-11',0,''],['Ticket','Haridwar → Rishikesh · 2026-10-13',0,''],['Ticket','Rishikesh → Jaipur · 2026-10-15',0,''],
+      ['Property stay','Rishikesh Select · 2026-10-13 - 2026-10-15 · meals at property',0,'']]],
+    ['Employee 50','Marketing','TR-202610-114','3d','haridwar','2026-10-13 - 2026-10-17','Train',0,[
+      ['Property stay','Rishikesh Select · 2026-10-14 - 2026-10-16 · meals at property',0,''],['Ticket','Jaipur → Haridwar · 2026-10-12',0,''],['Ticket','Haridwar → Rishikesh · 2026-10-14',0,'']]],
+    ['Employee 51','Operations','TR-202610-119','0d','Rishikesh','2026-10-14 - 2026-10-18',null,null,null],
+    ['Employee 52','Revenue','TR-202610-120','1d','Gurgaon','2026-10-15 - 2026-10-15',null,null,null],
+    ['Employee 53','Operations','TR-202610-121','1d','Mussoorie','2026-10-20 - 2026-10-23','Other',3000,[
+      ['Property stay','Mussoorie Select · 2026-10-20 - 2026-10-23 · meals at property',0,'']]],
+    ['Employee 54','Business Development','TR-202610-125','2d','GOA','2026-10-26 - 2026-11-02','Flight',null,[
+      ['Ticket','pune → goa · 2026-10-26',0,''],['Ticket','goa → pune · 2026-11-02',0,''],
+      ['Property stay','Goa Luxuria · 2026-10-26 - 2026-10-29 · meals at property',0,''],['Property stay','Goa Luxuria · 2026-10-29 - 2026-11-02 · meals at property',0,''],
+      ['Cab','Goa · 2026-10-26 · "Airport to property"',0,''],['Cab','Goa · 2026-11-02 · "Property to Airport"',0,'']]],
+    ['Employee 48','Business Controller','TR-202610-127','4d','Jaipur','2026-11-01 - 2026-11-01','Flight',12000,[['Ticket','Goa → Jaipur · 2026-11-01',0,'']]],
+    ['Employee 55','Admin','TR-202611-105','5d','Rishikesh / Gokarna','2026-11-17 - 2026-11-30',null,null,null],
+    ['Employee 43','Business Development','TR-202611-108','2d','Udaipur','2026-11-23 - 2026-11-30','Car',15000,[
+      ['Property stay','Udaipur Select Haridasji · 2026-11-23 - 2026-11-30 · meals at property',0,'']]],
+    ['Employee 46','Business Development','TR-202607-108','1d','Ahmedabad','2026-07-15','Train',25000,[
+      ['Ticket','Jaipur → Ahmedabad · 2026-07-15 · "Train No.: 12958 - Swarna Jayanti Rajdhani Express Departure: 23:55"',1,'Done'],
+      ['External hotel','Ahmedabad · 2026-07-16 - 2026-07-18 · "Mango Hotels Tune"',1,'Done']]],
+    ['Employee 56','Operations','TR-202607-119','1d','Gokarna','2026-07-25 - 2026-07-25','Car',5500,[
+      ['Other','"meals .."',1,''],['Cab','Goa to Gokarna · 2026-07-25 · "self drive .."',1,'']]],
+    ['Employee 43','Business Development','TR-202608-103','1d','Delhi & Rishikesh','2026-08-04 - 2026-08-07','Train',12000,[
+      ['Property stay','Rishikesh Riverside · 2026-08-04 - 2026-08-06 · meals at property',1,'All arranged']]],
+    ['Employee 43','Business Development','TR-202607-118',null,'Goa','2026-08-14 - 2026-08-26','Flight',45000,[['Ticket','14/08/2026 → 26/08/2026 · 2026-07-23',1,'Done']]],
+    ['Employee 57','Transformation','TR-202608-119','3d','Goa','2026-08-30 - 2026-08-30','Flight',15000,[['Ticket','Delhi → Goa',1,'Booked']]],
+    ['Employee 58','Sales - B2B','TR-202609-111','1d','Ahmedabad','2026-09-09 - 2026-09-13','Bus',15000,[
+      ['Ticket','Ahmedabad → Jaipur · 2026-09-13',1,'Booked'],['External hotel','Ahmedabad · 2026-09-10 - 2026-09-13 · "No Moustache property - external hotel"',1,'Booked']]],
+    ['Employee 59','Operations','TR-202609-110','2d','Ahmedabad','2026-09-10 - 2026-09-12','Train',8000,[
+      ['Ticket','Falna → Sabarmati · 2026-09-10 · "12461 Vande Bharat Exp. And return Same Vandebhrat Train Sabarmati to Falna."',1,'Booked'],['Other','"Saty and Meal"',1,'Booked']]],
+    ['Employee 59','Operations','TR-202609-109',null,'Jaipur -','2026-09-16 - 2026-09-23','Car',12000,[
+      ['Other','"1.On the way Ranakpur to jaipur."',1,'done'],['Property stay','Head Office · 2026-09-17 - 2026-09-19 · meals at property',1,'Done']]],
+    ['Employee 58','Sales - B2B','TR-202609-123','3d','Jodhpur','2026-09-19 - 2026-09-23','Train',6000,[['Ticket','Jodhpur → Jaipur · 2026-09-23 · "Bus or Train"',1,'Done']]],
+    ['Employee 60','Sales - B2B','TR-202609-136','1d','Udaipur','2026-09-29 - 2026-10-03','Train',6000,[
+      ['Ticket','Udaipur → Jaipur · 2026-10-03',1,'Done'],['Property stay','Udaipur Select Haridasji · 2026-09-29 - 2026-10-03 · meals at property',1,'Done'],['Ticket','Jaipur → Udaipur · 2026-09-29',1,'Done']]],
+    ['Employee 61','Sales - B2B','TR-202609-135','1d','Udaipur','2026-09-29 - 2026-10-03','Train',6000,[
+      ['Ticket','Jaipur → Udaipur · 2026-09-29',1,'Done'],['Property stay','Udaipur Hostel · 2026-09-29 - 2026-10-03 · meals at property',1,'Done'],['Ticket','Udaipur → Jaipur · 2026-10-03',1,'Done']]],
+    ['Employee 48','Business Controller','TR-202610-105','1d','Jaipur','2026-10-04','Bus',null,[['Cab','Bus From Nainital to Jaipur · 2026-10-04',1,'Done']]]
+  ];
+
+  const prog = items => { const d = items.filter(i => i[2]).length;
+    return d === items.length ? '<span class="chip good">All arranged</span>' : `<span class="chip watch">${d} of ${items.length} done</span>`; };
+  const item = (it, r, k) => `<label class="pp-chk trv-it${it[2] ? ' done' : ''}"><input type="checkbox" data-r="${r}" data-k="${k}"${it[2] ? ' checked' : ''}><span><b>${esc(it[0])}</b> - ${esc(it[1])}<i>${it[3] ? ' - ' + esc(it[3]) : ''}</i></span></label>`;
+  const body = $('#tva-body');
+  body.innerHTML = Q.map((q, r) => `<tr>
+    <td><span class="nm">${esc(q[0])}</span><br><span class="muted">${esc(q[1])} · ${q[2]}</span></td>
+    <td><span class="nm">${esc(q[4])}</span><br><span class="num">${q[5]}</span><br><span class="muted">${q[6] ? esc(q[6]) : '-'}${q[7] !== null ? ' · <span class="num">' + inr(q[7]) + '</span>' : ''}</span></td>
+    <td><div class="trv-st"><span class="chip blue nodot">Departed</span>${q[3] ? `<span class="chip act">Late (${q[3]})</span>` : ''}</div></td>
+    <td class="wrap trv-bk"><div class="trv-bkw">${q[8] ? q[8].map((it, k) => item(it, r, k)).join('') : '<span class="muted">Legacy request - open it to tick flight / hotel / cab.</span>'}</div></td>
+    <td data-p="${r}">${q[8] ? prog(q[8]) : '<span class="muted">-</span>'}</td>
+    <td><button class="btn-ghost sm" type="button" data-nd="request detail page">Open<svg class="i ic-s"><use href="#arrow"/></svg></button></td></tr>`).join('');
+
+  const counts = () => { const c = {all: Q.length, legacy: 0, prog: 0, done: 0};
+    Q.forEach(q => { if(!q[8]) c.legacy++; else if(q[8].every(i => i[2])) c.done++; else c.prog++; });
+    document.querySelectorAll('[data-tvq]').forEach(b => b.textContent = c[b.dataset.tvq]); };
+  body.addEventListener('change', e => { const c = e.target.closest('input[data-r]'); if(!c) return;
+    const it = Q[c.dataset.r][8][c.dataset.k]; it[2] = c.checked ? 1 : 0; it[3] = c.checked ? (it[3] || 'Done') : '';
+    c.closest('label').outerHTML = item(it, c.dataset.r, c.dataset.k);
+    body.querySelector(`[data-p="${c.dataset.r}"]`).innerHTML = prog(Q[c.dataset.r][8]); counts();
+    say(it[2] ? `${it[0]} marked done for ${Q[c.dataset.r][2]}.` : `${it[0]} reopened for ${Q[c.dataset.r][2]}.`); });
+  counts();
+
+  /* Buttons for pages that do not exist in this mockup */
+  document.querySelectorAll('[id^="view-tv-"]').forEach(v => v.addEventListener('click', e => {
+    const b = e.target.closest('[data-nd]'); if(!b) return; e.preventDefault(); say(`The ${b.dataset.nd} has not been designed yet.`); }));
+
+  /* History: period label, filters, export */
+  const per = $('#tvh-per');
+  per.addEventListener('change', () => { $('#tvh-tl').textContent = 'Trips · last ' + per.value + ' months'; });
+  $('#tvh-f').addEventListener('submit', e => e.preventDefault());
+  $('#tvh-x').addEventListener('click', () => say('No trips in this period.'));
+
+  /* New travel request: live summary, optional booking blocks, mock submit */
+  const f = $('#tvn-f'), mode = $('#tvn-mode');
+  const val = id => $('#' + id).value.trim();
+  const setDD = (id, v) => { const d = $('#' + id); d.textContent = v || 'Not set'; d.classList.toggle('na', !v); };
+  const NAMES = {tick:'Tickets', stay:'Stay', cab:'Cab', meal:'Meals / other'};
+  const tasks = () => [...f.querySelectorAll('[data-tvo]:checked')].map(c => NAMES[c.dataset.tvo]);
+  const sync = () => {
+    $('#tvs-dept').textContent = val('tvn-dept');
+    setDD('tvs-dest', val('tvn-dest'));
+    setDD('tvs-dates', val('tvn-dep') ? val('tvn-dep') + (val('tvn-ret') ? ' - ' + val('tvn-ret') : '') : '');
+    $('#tvs-mode').textContent = mode.querySelector('.on').textContent;
+    setDD('tvs-bud', val('tvn-bud') ? inr(val('tvn-bud')) : '');
+    const t = tasks(); $('#tvs-tasks').textContent = t.length ? t.join(', ') : 'None - self-arranged';
+    $('#tvs-last').textContent = t.length ? 'Booking desk' : 'Done - nothing to book';
+  };
+  f.addEventListener('input', sync); f.addEventListener('change', e => {
+    const o = e.target.closest('[data-tvo]');
+    if(o){ f.querySelector(`[data-tvb="${o.dataset.tvo}"]`).hidden = !o.checked; o.closest('.trv-opt').classList.toggle('on', o.checked); }
+    sync(); });
+  mode.addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return;
+    mode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); sync(); });
+  f.addEventListener('click', e => { const a = e.target.closest('[data-tvadd]'); if(!a) return;
+    const rows = a.previousElementSibling, row = rows.firstElementChild.cloneNode(true);
+    row.querySelectorAll('input').forEach(i => i.value = ''); rows.appendChild(row); row.querySelector('input').focus(); });
+  const reset = () => { f.reset(); mode.querySelectorAll('button').forEach((x, i) => x.classList.toggle('on', i === 0));
+    f.querySelectorAll('[data-tvb]').forEach(b => { b.hidden = true; const rows = b.querySelector('.trv-rows'); while(rows.children.length > 1) rows.lastElementChild.remove(); });
+    f.querySelectorAll('.trv-opt').forEach(o => o.classList.remove('on')); sync(); };
+  $('#tvn-cancel').addEventListener('click', () => { reset(); location.hash = 'tv-my'; });
+
+  let active = 0;
+  f.addEventListener('submit', e => { e.preventDefault();
+    const miss = [['tvn-dest','Destination city'],['tvn-dep','Departure'],['tvn-purp','Purpose']].filter(([id]) => !val(id));
+    if(miss.length){ say('Required: ' + miss.map(m => m[1]).join(', ') + '.'); $('#' + miss[0][0]).focus(); return; }
+    const t = tasks();
+    $('#tvm-body').insertAdjacentHTML('afterbegin', `<tr><td>${esc(val('tvn-dept'))}</td><td>${esc(val('tvn-dest'))}</td><td class="num">${esc($('#tvs-dates').textContent)}</td><td>${esc($('#tvs-mode').textContent)}</td><td class="r num">${val('tvn-bud') ? inr(val('tvn-bud')) : '-'}</td><td>${esc(t.length ? t.join(', ') : 'None - self-arranged')}</td><td><span class="chip watch">Awaiting L1</span></td></tr>`);
+    $('#tvm-tw').hidden = false; $('#tvm-cols').hidden = false; $('#tvm-empty').hidden = true;
+    active++; document.querySelectorAll('[data-tvk]').forEach(b => b.textContent = active);
+    reset(); location.hash = 'tv-my'; say('Travel request sent to your reporting manager (mock only, nothing is saved).'); });
+  sync();
+})();
+
 /* ---------- Founder area tabs ---------- */
 document.querySelectorAll('[data-ftab]').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('[data-ftab]').forEach(x => x.setAttribute('aria-selected', x===b));
@@ -6183,13 +6549,14 @@ const MVIEWS = {'mp-leave':'view-mp-leave', 'mp-holidays':'view-mp-holidays', 'm
 const TVIEWS = {'mt-overview':'view-mt-overview', 'mt-requests':'view-mt-requests', 'mt-hlp':'view-mt-hlp', 'mt-hlp-read':'view-mt-hlp-read', 'mt-hlp-budget':'view-mt-hlp-budget', 'mt-prev':'view-mt-prev', 'mt-spend':'view-mt-spend'};
 const HVIEWS = {'hr-overview':'view-hr-overview', 'hr-people':'view-hr-people', 'hr-hiring':'view-hr-hiring', 'hr-exits':'view-hr-exits', 'hr-att':'view-hr-att', 'hr-att-q':'view-hr-att-q', 'hr-att-leave':'view-hr-att-leave', 'hr-payroll':'view-hr-payroll', 'hr-assets':'view-hr-assets', 'hr-analytics':'view-hr-analytics', 'hr-an-head':'view-hr-an-head', 'hr-an-perf':'view-hr-an-perf', 'hr-settings':'view-hr-settings', 'hr-set-time':'view-hr-set-time', 'hr-set-pay':'view-hr-set-pay'};
 const TMVIEWS = {'tm-overview':'view-tm-overview', 'tm-my':'view-tm-my', 'tm-att':'view-tm-att', 'tm-req':'view-tm-req', 'tm-hire':'view-tm-hire'};
-const SECTIONS = [['founder','founder-sub',FVIEWS], ['dash','dash-sub',DVIEWS], ['portal','mp-sub',MVIEWS], ['maint','mt-sub',TVIEWS], ['hr','hr-sub',HVIEWS], ['team','team-sub',TMVIEWS]];
+const TRVVIEWS = {'tv-overview':'view-tv-overview', 'tv-my':'view-tv-my', 'tv-on':'view-tv-on', 'tv-hist':'view-tv-hist', 'tv-new':'view-tv-new', 'tv-admin':'view-tv-admin'};
+const SECTIONS = [['founder','founder-sub',FVIEWS], ['dash','dash-sub',DVIEWS], ['portal','mp-sub',MVIEWS], ['maint','mt-sub',TVIEWS], ['hr','hr-sub',HVIEWS], ['team','team-sub',TMVIEWS], ['travel','travel-sub',TRVVIEWS]];
 const SUBS = [['pg-sub','[data-pg]',h => h==='perf'||h==='goals'], ['ap-sub','[data-apr]',h => h.startsWith('ap-')],
   ['ctl-sub','[data-ctl]',h => h==='audit-log'||h==='typography'], ['bld-sub','[data-bld]',h => h==='db-feeds'||h==='db-feedbuilder'],
-  ['att-sub','[data-attgrp]',h => ['mp-att','mp-leave','mp-holidays','mp-shifts','mp-reg'].includes(h)], ['pay-sub','[data-paygrp]',h => h==='mp-pay'||h==='mp-tds'], ['prof-sub','[data-prof]',h => ['mp-profile','mp-idcard','mp-password','mp-policy','mp-docs','mp-goals'].includes(h)], ['hlp-sub','[data-hlpgrp]',h => h.startsWith('mt-hlp')], ['hratt-sub','[data-hratt]',h => h.startsWith('hr-att')], ['hran-sub','[data-hran]',h => h==='hr-analytics'||h.startsWith('hr-an-')], ['hrset-sub','[data-hrset]',h => h==='hr-settings'||h.startsWith('hr-set-')]];
+  ['att-sub','[data-attgrp]',h => ['mp-att','mp-leave','mp-holidays','mp-shifts','mp-reg'].includes(h)], ['pay-sub','[data-paygrp]',h => h==='mp-pay'||h==='mp-tds'], ['prof-sub','[data-prof]',h => ['mp-profile','mp-idcard','mp-password','mp-policy','mp-docs','mp-goals'].includes(h)], ['hlp-sub','[data-hlpgrp]',h => h.startsWith('mt-hlp')], ['hratt-sub','[data-hratt]',h => h.startsWith('hr-att')], ['hran-sub','[data-hran]',h => h==='hr-analytics'||h.startsWith('hr-an-')], ['hrset-sub','[data-hrset]',h => h==='hr-settings'||h.startsWith('hr-set-')], ['trvreq-sub','[data-trvreq]',h => ['tv-my','tv-on','tv-hist','tv-new'].includes(h)]];
 function route(){
   const h = location.hash.slice(1);
-  const all = Object.assign({}, FVIEWS, DVIEWS, MVIEWS, TVIEWS, HVIEWS, TMVIEWS), inSec = !!all[h];
+  const all = Object.assign({}, FVIEWS, DVIEWS, MVIEWS, TVIEWS, HVIEWS, TMVIEWS, TRVVIEWS), inSec = !!all[h];
   $('#view-home').hidden = inSec;
   Object.entries(all).forEach(([k,id]) => $('#'+id).hidden = k !== h);
   SECTIONS.forEach(([v,sub,map]) => { const on = !!map[h]; $('#'+sub).hidden = !on;
@@ -6199,7 +6566,7 @@ function route(){
   const hl = $('.nav a[data-view="home"]');
   hl.classList.toggle('on', !inSec);
   if(!inSec){ hl.setAttribute('aria-current','page'); show(h); } else hl.removeAttribute('aria-current');
-  document.title = Object.assign({}, {...{founder:'MMS Founder Overview', perf:'MMS Performance Analytics', goals:'MMS Goal Window', ezee:'MMS eZee Data', 'audit-log':'MMS Audit Log', typography:'MMS Typography', 'ap-all':'MMS All Approvals', 'ap-salary':'MMS Salary Approval', 'ap-incentive':'MMS Incentive Approval', 'ap-expense':'MMS Expense Approval'}, 'db-overview':'MMS Dashboard Builder', 'db-mine':'MMS My Dashboards', 'db-feeds':'MMS Feeds', 'db-feedbuilder':'MMS Feed Builder', 'db-depts':'MMS Department Homes'}, {'mp-overview':'MMS My Portal', 'mp-profile':'MMS My Profile', 'mp-idcard':'MMS ID card', 'mp-password':'MMS Change password', 'mp-policy':'MMS HR policy', 'mp-docs':'MMS Documents', 'mp-goals':'MMS My Goal', 'mp-pay':'MMS Salary Slips', 'mp-tds':'MMS TDS Declaration', 'mp-att':'MMS My Attendance', 'mp-leave':'MMS Leave Statement', 'mp-holidays':'MMS Holidays', 'mp-shifts':'MMS My Shifts', 'mp-reg':'MMS Regularization', 'mp-exp':'MMS Expenses & travel', 'mp-assets':'MMS Assets & IT', 'mp-ref':'MMS Referrals & exit', 'mt-overview':'MMS Maintenance', 'mt-requests':'MMS Maintenance Requests', 'mt-hlp':'MMS HLP Dashboard', 'mt-hlp-read':'MMS HLP Daily Readings', 'mt-hlp-budget':'MMS HLP Budget', 'mt-prev':'MMS Preventive & compliance', 'mt-spend':'MMS Spend & stock', 'hr-overview':'MMS HR Overview', 'hr-people':'MMS HR People', 'hr-hiring':'MMS HR Hiring & onboarding', 'hr-exits':'MMS HR Exits & F&F', 'hr-att':'MMS HR Attendance', 'hr-att-q':'MMS HR Attendance approvals', 'hr-att-leave':'MMS HR Leave & rules', 'hr-payroll':'MMS HR Payroll', 'hr-assets':'MMS HR Assets', 'hr-analytics':'MMS HR Workforce & attrition', 'hr-an-head':'MMS HR Headcount', 'hr-an-perf':'MMS HR Performance & reports', 'hr-settings':'MMS HR Settings', 'hr-set-time':'MMS HR Holidays, shifts & leave', 'hr-set-pay':'MMS HR Pay & letters', 'tm-overview':'MMS Team Overview', 'tm-my':'MMS Team My team', 'tm-att':'MMS Team Attendance', 'tm-req':'MMS Team Requests', 'tm-hire':'MMS Team Hiring'})[h] || 'MMS Home Redesign';
+  document.title = Object.assign({}, {...{founder:'MMS Founder Overview', perf:'MMS Performance Analytics', goals:'MMS Goal Window', ezee:'MMS eZee Data', 'audit-log':'MMS Audit Log', typography:'MMS Typography', 'ap-all':'MMS All Approvals', 'ap-salary':'MMS Salary Approval', 'ap-incentive':'MMS Incentive Approval', 'ap-expense':'MMS Expense Approval'}, 'db-overview':'MMS Dashboard Builder', 'db-mine':'MMS My Dashboards', 'db-feeds':'MMS Feeds', 'db-feedbuilder':'MMS Feed Builder', 'db-depts':'MMS Department Homes'}, {'mp-overview':'MMS My Portal', 'mp-profile':'MMS My Profile', 'mp-idcard':'MMS ID card', 'mp-password':'MMS Change password', 'mp-policy':'MMS HR policy', 'mp-docs':'MMS Documents', 'mp-goals':'MMS My Goal', 'mp-pay':'MMS Salary Slips', 'mp-tds':'MMS TDS Declaration', 'mp-att':'MMS My Attendance', 'mp-leave':'MMS Leave Statement', 'mp-holidays':'MMS Holidays', 'mp-shifts':'MMS My Shifts', 'mp-reg':'MMS Regularization', 'mp-exp':'MMS Expenses & travel', 'mp-assets':'MMS Assets & IT', 'mp-ref':'MMS Referrals & exit', 'mt-overview':'MMS Maintenance', 'mt-requests':'MMS Maintenance Requests', 'mt-hlp':'MMS HLP Dashboard', 'mt-hlp-read':'MMS HLP Daily Readings', 'mt-hlp-budget':'MMS HLP Budget', 'mt-prev':'MMS Preventive & compliance', 'mt-spend':'MMS Spend & stock', 'hr-overview':'MMS HR Overview', 'hr-people':'MMS HR People', 'hr-hiring':'MMS HR Hiring & onboarding', 'hr-exits':'MMS HR Exits & F&F', 'hr-att':'MMS HR Attendance', 'hr-att-q':'MMS HR Attendance approvals', 'hr-att-leave':'MMS HR Leave & rules', 'hr-payroll':'MMS HR Payroll', 'hr-assets':'MMS HR Assets', 'hr-analytics':'MMS HR Workforce & attrition', 'hr-an-head':'MMS HR Headcount', 'hr-an-perf':'MMS HR Performance & reports', 'hr-settings':'MMS HR Settings', 'hr-set-time':'MMS HR Holidays, shifts & leave', 'hr-set-pay':'MMS HR Pay & letters', 'tm-overview':'MMS Team Overview', 'tm-my':'MMS Team My team', 'tm-att':'MMS Team Attendance', 'tm-req':'MMS Team Requests', 'tm-hire':'MMS Team Hiring', 'tv-overview':'MMS Travel Overview', 'tv-my':'MMS Travel My requests', 'tv-on':'MMS Travel On travel', 'tv-hist':'MMS Travel History', 'tv-new':'MMS Travel New request', 'tv-admin':'MMS Travel Booking queue'})[h] || 'MMS Home Redesign';
   window.scrollTo(0,0);
 }
 /* ---------- Theme toggle ---------- */

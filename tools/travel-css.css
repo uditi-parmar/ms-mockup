@@ -1,0 +1,55 @@
+/* Travel module pages (reuse .mtv, .hlp-kpis, .mt-empty, .mt-note, .pp-form, .pp-seg, .pp-chk, .tm-pg, .hr-ban) */
+.trv-new{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:10px;align-items:start}
+#view-tv-on .mt-g3{align-items:stretch}
+.trv-main{display:flex;flex-direction:column;gap:10px;min-width:0}
+.trv-n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:999px;background:var(--pale);color:var(--accent-ink);font-size:12px;font-weight:700}
+#view-tv-new .fld em.trv-rq{font-style:normal;color:var(--act-fg);font-size:11px;font-weight:600;margin-left:4px}
+#view-tv-new .fld em.trv-op{font-style:normal;color:var(--faint);font-size:11px;font-weight:600;margin-left:4px}
+#view-tv-new .fld>span{color:var(--ink);font-weight:600}
+.trv-seg{width:max-content;max-width:100%}
+.trv-seg button{flex:none}
+.trv-opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.trv-opt{position:relative;display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--border);border-radius:12px;cursor:pointer}
+.trv-opt.on{border-color:var(--icon-blue);background:var(--pale)}
+.trv-opt input{position:absolute;top:12px;right:12px;appearance:none;-webkit-appearance:none;width:18px;height:18px;margin:0;border:1.5px solid #cbd5e1;border-radius:5px;background:#fff center/12px no-repeat;cursor:pointer}
+.trv-opt input:checked{border-color:var(--icon-blue);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.trv-opt .i{width:18px;height:18px;color:var(--icon-blue);margin-bottom:4px}
+.trv-opt b{font-size:13px;font-weight:600;color:var(--ink)}
+.trv-opt small{font-size:12px;color:var(--muted)}
+.trv-blk{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.trv-blk[hidden]{display:none}
+.trv-bh{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.trv-rows{display:flex;flex-direction:column;gap:6px;align-self:stretch}
+.trv-row{display:grid;gap:8px;padding:8px;border-radius:10px;background:var(--surface-2)}
+.trv-row.r4{grid-template-columns:1fr 1fr 160px 2fr}
+.trv-row.r3{grid-template-columns:1fr 160px 3fr}
+.trv-row.r1{grid-template-columns:1fr}
+.trv-row input,.trv-any textarea{height:36px;min-width:0;padding:0 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);font:500 13px var(--font);color:var(--ink)}
+.trv-any{display:flex;flex-direction:column;gap:6px;font-size:12px}
+.trv-any textarea{height:auto;padding:8px 10px;resize:vertical}
+[id^="view-tv-"] .btn-ghost.sm{height:28px;padding:0 10px;font-size:11.5px}
+.trv-sum{position:sticky;top:76px;gap:10px}
+.trv-sh{margin:0;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.trv-dl{display:grid;grid-template-columns:88px minmax(0,1fr);gap:8px 10px;margin:0;font-size:12.5px}
+.trv-dl dt{color:var(--muted);font-weight:500}
+.trv-dl dd{margin:0;color:var(--ink);font-weight:600;overflow-wrap:anywhere}
+.trv-dl dd.na{color:var(--faint)}
+.trv-chain{padding:10px 12px;border-radius:10px;background:var(--surface-2)}
+.trv-chain small{font-size:11.5px;font-weight:500;color:var(--muted)}
+.trv-chain ol{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:500;color:var(--ink)}
+.trv-chain li{display:flex;align-items:center;gap:8px}
+.trv-chain li::before{content:"";width:7px;height:7px;border-radius:999px;background:var(--border)}
+.trv-chain li.on::before{background:var(--accent)}
+.trv-sum .btn-solid,.trv-sum .btn-ghost{justify-content:center;height:36px;gap:6px}
+.trv-sum .mt-note{text-align:center}
+.trv-q.tbl-wrap{max-height:620px}
+.trv-q td{vertical-align:top}
+.trv-st{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.trv-bkw{min-width:400px}
+.trv-it.pp-chk{height:auto;align-items:flex-start;gap:8px;padding:2px 0;font-size:12.5px;line-height:1.4}
+.trv-it.pp-chk input{flex:none;margin-top:1px;background-color:#fff}
+.trv-it b{font-weight:600}
+.trv-it i{font-style:normal;font-weight:600}
+.trv-it.done{color:var(--good-fg)}
+.trv-it.done span{text-decoration:line-through}
+.trv-it.done i{text-decoration:none;display:inline-block}
