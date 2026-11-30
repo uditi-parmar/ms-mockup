@@ -1,0 +1,275 @@
+    <main class="content view mtv" id="view-tk-overview" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Tasks &amp; Projects <span>/</span> Overview</div><h1>Tasks &amp; Projects</h1><p class="mt-note">Tickets for every department, IT support and projects</p></div>
+        <div class="hlp-ctl"><a class="btn-ghost" href="#tk-proj"><svg class="i ic-s"><use href="#brief"/></svg>Projects</a><a class="btn-ghost" href="#tk-its"><svg class="i ic-s"><use href="#zap"/></svg>IT Support</a><a class="btn-solid" href="#tk-new"><svg class="i ic-s"><use href="#plus"/></svg>New ticket</a></div>
+      </section>
+      <div class="hlp-kpis card tk-scope">
+        <a href="#tk-my"><small>Assigned to me</small><b class="num" data-tko="my">0</b></a>
+        <a href="#tk-raised"><small>Raised by me</small><b class="num" data-tko="raised">0</b></a>
+        <a href="#tk-itq"><small>IT</small><b class="num" data-tko="itq">6</b></a>
+        <a href="#tk-prop"><small>My property</small><b class="num" data-tko="prop">78</b></a>
+        <a href="#tk-all"><small>All</small><b class="num" data-tko="all">475</b></a>
+      </div>
+      <div class="mt-g21 tk-ov">
+        <section class="card panel" aria-labelledby="tko-q-h">
+          <div class="mod-h"><div><h3 id="tko-q-h"><svg class="i"><use href="#tasklist"/></svg>Tickets by view</h3><p>Open tickets in each view, as the live tiles show them</p></div></div>
+          <div class="tbl-wrap"><table class="compact"><thead><tr><th>View</th><th class="r">Overdue</th><th class="r">Due today</th><th class="r">Open &amp; active</th><th class="r">Completed</th><th></th></tr></thead><tbody id="tko-body"></tbody></table></div>
+        </section>
+        <section class="card panel" aria-labelledby="tko-pg-h">
+          <div class="mod-h"><h3 id="tko-pg-h"><svg class="i"><use href="#file"/></svg>Tickets</h3></div>
+          <div class="tm-pg">
+            <a href="#tk-my"><span><b>My tickets</b><small>The earlier tickets page: your tickets and those assigned to you, by stage</small></span><svg class="i"><use href="#chev"/></svg></a>
+            <a href="#tk-new"><span><b>New</b><small>Raise a ticket for a department with an assignee, property, priority and due date</small></span><svg class="i"><use href="#chev"/></svg></a>
+            <a href="#tk-its"><span><b>IT Support</b><small>Raise an IT support ticket by choosing the kind of issue and describing the problem</small></span><svg class="i"><use href="#chev"/></svg></a>
+            <a href="#tk-proj"><span><b>Projects</b><small>My projects: only projects I'm part of</small></span><svg class="i"><use href="#chev"/></svg></a>
+          </div>
+        </section>
+      </div>
+      <p class="hr-ban"><svg class="i"><use href="#info"/></svg><span>Priority: urgent, high, normal, low. A photo icon means photo evidence is attached. Click a row in any list to open the ticket.</span></p>
+      <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Restructured: on the live app Overview opens the same ticket list as My tickets; here it is a summary of the live counts with links.</p>
+    </main>
+
+    <main class="content view mtv" id="view-tk-my" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Tasks &amp; Projects <span>/</span> Tickets <span>/</span> My tickets</div><h1>My tickets</h1><p class="mt-note">Assigned to me · the earlier tickets page: your tickets and those assigned to you, by stage</p></div>
+        <div class="hlp-ctl"><a class="btn-ghost" href="#tk-proj"><svg class="i ic-s"><use href="#brief"/></svg>Projects</a><a class="btn-ghost" href="#tk-its"><svg class="i ic-s"><use href="#zap"/></svg>IT Support</a><a class="btn-solid" href="#tk-new"><svg class="i ic-s"><use href="#plus"/></svg>New ticket</a></div>
+      </section>
+      <div class="hlp-kpis card mt-k4">
+        <div><small>Overdue</small><b class="num bad" data-tkk="my-late">0</b></div>
+        <div><small>Due today</small><b class="num hr-w" data-tkk="my-today">0</b></div>
+        <div><small>Open &amp; active</small><b class="num" data-tkk="my-open">0</b></div>
+        <div><small>Completed</small><b class="num ok" data-tkk="my-done">0</b></div>
+      </div>
+      <section class="card panel" aria-labelledby="tkmy-h">
+        <div class="mod-h"><h3 id="tkmy-h"><svg class="i"><use href="#tasklist"/></svg>Tickets <span class="chip na nodot" data-tkn="my">0</span></h3>
+          <form class="hlp-ctl tk-f" data-tkf="my" novalidate>
+            <label class="fld grow"><input type="search" aria-label="Search tickets" data-f="q" placeholder="Search by title / code / description..."></label>
+            <label class="fld"><select aria-label="Property" data-f="prop"><option value="">All properties</option></select></label>
+            <label class="fld"><select aria-label="Department" data-f="dept"><option value="">All departments</option></select></label>
+            <label class="fld"><select aria-label="Status" data-f="st"><option value="act">Active (open)</option><option>Open</option><option>In Progress</option><option>In Review</option><option>Done</option><option>Cancelled</option><option value="">All statuses</option></select></label>
+            <label class="fld"><select aria-label="Sort" data-f="sort"><option value="urg">Sort: urgency</option><option value="due">Sort: due date</option><option value="prop">Sort: property</option><option value="new">Sort: newest</option></select></label>
+          </form></div>
+        <div class="tbl-wrap tk-tw" data-tkw="my" hidden><table class="compact tk-t"><thead><tr><th>Priority</th><th>Ticket</th><th>Property</th><th>Department</th><th>Raised by</th><th>Assignee</th><th>Due</th><th>Status</th></tr></thead><tbody data-tkb="my"></tbody></table></div>
+        <div class="mt-empty pp-big" data-tke="my"><svg class="i"><use href="#check"/></svg><b>All clear!</b><span>There are no tickets in this view right now.</span><a class="btn-solid" href="#tk-new"><svg class="i ic-s"><use href="#plus"/></svg>Raise a ticket</a></div>
+        <p class="mt-note tk-leg"><span class="chip act nodot">Urgent</span><span class="chip watch nodot">High</span><span class="chip blue nodot">Normal</span><span class="chip na nodot">Low</span> <svg class="i ic-s"><use href="#image"/></svg> = photo evidence attached. Click a row to open the ticket.</p>
+      </section>
+      <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Restructured: the live page is a card list grouped by urgency with scope tabs (Assigned to me, Raised by me, IT, My property, All) on the page; here the tabs are sidebar items and the list is a table with group rows.</p>
+    </main>
+
+    <main class="content view mtv" id="view-tk-raised" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Tasks &amp; Projects <span>/</span> Tickets <span>/</span> Raised by me</div><h1>Raised by me</h1><p class="mt-note">Tickets you raised, for any department</p></div>
+        <div class="hlp-ctl"><a class="btn-ghost" href="#tk-proj"><svg class="i ic-s"><use href="#brief"/></svg>Projects</a><a class="btn-ghost" href="#tk-its"><svg class="i ic-s"><use href="#zap"/></svg>IT Support</a><a class="btn-solid" href="#tk-new"><svg class="i ic-s"><use href="#plus"/></svg>New ticket</a></div>
+      </section>
+      <div class="hlp-kpis card mt-k4">
+        <div><small>Overdue</small><b class="num bad" data-tkk="raised-late">0</b></div>
+        <div><small>Due today</small><b class="num hr-w" data-tkk="raised-today">0</b></div>
+        <div><small>Open &amp; active</small><b class="num" data-tkk="raised-open">0</b></div>
+        <div><small>Completed</small><b class="num ok" data-tkk="raised-done">0</b></div>
+      </div>
+      <section class="card panel" aria-labelledby="tkraised-h">
+        <div class="mod-h"><h3 id="tkraised-h"><svg class="i"><use href="#tasklist"/></svg>Tickets <span class="chip na nodot" data-tkn="raised">0</span></h3>
+          <form class="hlp-ctl tk-f" data-tkf="raised" novalidate>
+            <label class="fld grow"><input type="search" aria-label="Search tickets" data-f="q" placeholder="Search by title / code / description..."></label>
+            <label class="fld"><select aria-label="Property" data-f="prop"><option value="">All properties</option></select></label>
+            <label class="fld"><select aria-label="Department" data-f="dept"><option value="">All departments</option></select></label>
+            <label class="fld"><select aria-label="Status" data-f="st"><option value="act">Active (open)</option><option>Open</option><option>In Progress</option><option>In Review</option><option>Done</option><option>Cancelled</option><option value="">All statuses</option></select></label>
+            <label class="fld"><select aria-label="Sort" data-f="sort"><option value="urg">Sort: urgency</option><option value="due">Sort: due date</option><option value="prop">Sort: property</option><option value="new">Sort: newest</option></select></label>
+          </form></div>
+        <div class="tbl-wrap tk-tw" data-tkw="raised" hidden><table class="compact tk-t"><thead><tr><th>Priority</th><th>Ticket</th><th>Property</th><th>Department</th><th>Raised by</th><th>Assignee</th><th>Due</th><th>Status</th></tr></thead><tbody data-tkb="raised"></tbody></table></div>
+        <div class="mt-empty pp-big" data-tke="raised"><svg class="i"><use href="#check"/></svg><b>All clear!</b><span>There are no tickets in this view right now.</span><a class="btn-solid" href="#tk-new"><svg class="i ic-s"><use href="#plus"/></svg>Raise a ticket</a></div>
+        <p class="mt-note tk-leg"><span class="chip act nodot">Urgent</span><span class="chip watch nodot">High</span><span class="chip blue nodot">Normal</span><span class="chip na nodot">Low</span> <svg class="i ic-s"><use href="#image"/></svg> = photo evidence attached. Click a row to open the ticket.</p>
+      </section>
+      <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Restructured: the live page is a card list grouped by urgency with scope tabs (Assigned to me, Raised by me, IT, My property, All) on the page; here the tabs are sidebar items and the list is a table with group rows.</p>
+    </main>
+
+    <main class="content view mtv" id="view-tk-itq" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Tasks &amp; Projects <span>/</span> Tickets <span>/</span> IT</div><h1>IT tickets</h1><p class="mt-note">Tickets for your department (IT)</p></div>
+        <div class="hlp-ctl"><a class="btn-ghost" href="#tk-proj"><svg class="i ic-s"><use href="#brief"/></svg>Projects</a><a class="btn-ghost" href="#tk-its"><svg class="i ic-s"><use href="#zap"/></svg>IT Support</a><a class="btn-solid" href="#tk-new"><svg class="i ic-s"><use href="#plus"/></svg>New ticket</a></div>
+      </section>
+      <div class="hlp-kpis card mt-k4">
+        <div><small>Overdue</small><b class="num bad" data-tkk="itq-late">0</b></div>
+        <div><small>Due today</small><b class="num hr-w" data-tkk="itq-today">0</b></div>
+        <div><small>Open &amp; active</small><b class="num" data-tkk="itq-open">0</b></div>
+        <div><small>Completed</small><b class="num ok" data-tkk="itq-done">0</b></div>
+      </div>
+      <section class="card panel" aria-labelledby="tkitq-h">
+        <div class="mod-h"><h3 id="tkitq-h"><svg class="i"><use href="#tasklist"/></svg>Tickets <span class="chip na nodot" data-tkn="itq">0</span></h3>
+          <form class="hlp-ctl tk-f" data-tkf="itq" novalidate>
+            <label class="fld grow"><input type="search" aria-label="Search tickets" data-f="q" placeholder="Search by title / code / description..."></label>
+            <label class="fld"><select aria-label="Property" data-f="prop"><option value="">All properties</option></select></label>
+            <label class="fld"><select aria-label="Department" data-f="dept"><option value="">All departments</option></select></label>
+            <label class="fld"><select aria-label="Status" data-f="st"><option value="act">Active (open)</option><option>Open</option><option>In Progress</option><option>In Review</option><option>Done</option><option>Cancelled</option><option value="">All statuses</option></select></label>
+            <label class="fld"><select aria-label="Sort" data-f="sort"><option value="urg">Sort: urgency</option><option value="due">Sort: due date</option><option value="prop">Sort: property</option><option value="new">Sort: newest</option></select></label>
+          </form></div>
+        <div class="tbl-wrap tk-tw" data-tkw="itq" hidden><table class="compact tk-t"><thead><tr><th>Priority</th><th>Ticket</th><th>Property</th><th>Department</th><th>Raised by</th><th>Assignee</th><th>Due</th><th>Status</th></tr></thead><tbody data-tkb="itq"></tbody></table></div>
+        <div class="mt-empty pp-big" data-tke="itq"><svg class="i"><use href="#check"/></svg><b>All clear!</b><span>There are no tickets in this view right now.</span><a class="btn-solid" href="#tk-new"><svg class="i ic-s"><use href="#plus"/></svg>Raise a ticket</a></div>
+        <p class="mt-note tk-leg"><span class="chip act nodot">Urgent</span><span class="chip watch nodot">High</span><span class="chip blue nodot">Normal</span><span class="chip na nodot">Low</span> <svg class="i ic-s"><use href="#image"/></svg> = photo evidence attached. Click a row to open the ticket.</p>
+      </section>
+      <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Restructured: the live page is a card list grouped by urgency with scope tabs (Assigned to me, Raised by me, IT, My property, All) on the page; here the tabs are sidebar items and the list is a table with group rows.</p>
+    </main>
+
+    <main class="content view mtv" id="view-tk-prop" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Tasks &amp; Projects <span>/</span> Tickets <span>/</span> My property</div><h1>My property</h1><p class="mt-note">Open tickets at your property (Head Office)</p></div>
+        <div class="hlp-ctl"><a class="btn-ghost" href="#tk-proj"><svg class="i ic-s"><use href="#brief"/></svg>Projects</a><a class="btn-ghost" href="#tk-its"><svg class="i ic-s"><use href="#zap"/></svg>IT Support</a><a class="btn-solid" href="#tk-new"><svg class="i ic-s"><use href="#plus"/></svg>New ticket</a></div>
+      </section>
+      <div class="hlp-kpis card mt-k4">
+        <div><small>Overdue</small><b class="num bad" data-tkk="prop-late">0</b></div>
+        <div><small>Due today</small><b class="num hr-w" data-tkk="prop-today">0</b></div>
+        <div><small>Open &amp; active</small><b class="num" data-tkk="prop-open">0</b></div>
+        <div><small>Completed</small><b class="num ok" data-tkk="prop-done">0</b></div>
+      </div>
+      <section class="card panel" aria-labelledby="tkprop-h">
+        <div class="mod-h"><h3 id="tkprop-h"><svg class="i"><use href="#tasklist"/></svg>Tickets <span class="chip na nodot" data-tkn="prop">0</span></h3>
+          <form class="hlp-ctl tk-f" data-tkf="prop" novalidate>
+            <label class="fld grow"><input type="search" aria-label="Search tickets" data-f="q" placeholder="Search by title / code / description..."></label>
+            <label class="fld"><select aria-label="Property" data-f="prop"><option value="">All properties</option></select></label>
+            <label class="fld"><select aria-label="Department" data-f="dept"><option value="">All departments</option></select></label>
+            <label class="fld"><select aria-label="Status" data-f="st"><option value="act">Active (open)</option><option>Open</option><option>In Progress</option><option>In Review</option><option>Done</option><option>Cancelled</option><option value="">All statuses</option></select></label>
+            <label class="fld"><select aria-label="Sort" data-f="sort"><option value="urg">Sort: urgency</option><option value="due">Sort: due date</option><option value="prop">Sort: property</option><option value="new">Sort: newest</option></select></label>
+          </form></div>
+        <div class="tbl-wrap tk-tw" data-tkw="prop" hidden><table class="compact tk-t"><thead><tr><th>Priority</th><th>Ticket</th><th>Property</th><th>Department</th><th>Raised by</th><th>Assignee</th><th>Due</th><th>Status</th></tr></thead><tbody data-tkb="prop"></tbody></table></div>
+        <div class="mt-empty pp-big" data-tke="prop"><svg class="i"><use href="#check"/></svg><b>All clear!</b><span>There are no tickets in this view right now.</span><a class="btn-solid" href="#tk-new"><svg class="i ic-s"><use href="#plus"/></svg>Raise a ticket</a></div>
+        <p class="mt-note tk-leg"><span class="chip act nodot">Urgent</span><span class="chip watch nodot">High</span><span class="chip blue nodot">Normal</span><span class="chip na nodot">Low</span> <svg class="i ic-s"><use href="#image"/></svg> = photo evidence attached. Click a row to open the ticket.</p>
+      </section>
+      <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Restructured: the live page is a card list grouped by urgency with scope tabs (Assigned to me, Raised by me, IT, My property, All) on the page; here the tabs are sidebar items and the list is a table with group rows.</p>
+    </main>
+
+    <main class="content view mtv" id="view-tk-all" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Tasks &amp; Projects <span>/</span> Tickets <span>/</span> All</div><h1>All tickets</h1><p class="mt-note">Every open ticket across properties and departments</p></div>
+        <div class="hlp-ctl"><a class="btn-ghost" href="#tk-proj"><svg class="i ic-s"><use href="#brief"/></svg>Projects</a><a class="btn-ghost" href="#tk-its"><svg class="i ic-s"><use href="#zap"/></svg>IT Support</a><a class="btn-solid" href="#tk-new"><svg class="i ic-s"><use href="#plus"/></svg>New ticket</a></div>
+      </section>
+      <div class="hlp-kpis card mt-k4">
+        <div><small>Overdue</small><b class="num bad" data-tkk="all-late">0</b></div>
+        <div><small>Due today</small><b class="num hr-w" data-tkk="all-today">0</b></div>
+        <div><small>Open &amp; active</small><b class="num" data-tkk="all-open">0</b></div>
+        <div><small>Completed</small><b class="num ok" data-tkk="all-done">0</b></div>
+      </div>
+      <section class="card panel" aria-labelledby="tkall-h">
+        <div class="mod-h"><h3 id="tkall-h"><svg class="i"><use href="#tasklist"/></svg>Tickets <span class="chip na nodot" data-tkn="all">0</span></h3>
+          <form class="hlp-ctl tk-f" data-tkf="all" novalidate>
+            <label class="fld grow"><input type="search" aria-label="Search tickets" data-f="q" placeholder="Search by title / code / description..."></label>
+            <label class="fld"><select aria-label="Property" data-f="prop"><option value="">All properties</option></select></label>
+            <label class="fld"><select aria-label="Department" data-f="dept"><option value="">All departments</option></select></label>
+            <label class="fld"><select aria-label="Status" data-f="st"><option value="act">Active (open)</option><option>Open</option><option>In Progress</option><option>In Review</option><option>Done</option><option>Cancelled</option><option value="">All statuses</option></select></label>
+            <label class="fld"><select aria-label="Sort" data-f="sort"><option value="urg">Sort: urgency</option><option value="due">Sort: due date</option><option value="prop">Sort: property</option><option value="new">Sort: newest</option></select></label>
+          </form></div>
+        <div class="tbl-wrap tk-tw" data-tkw="all" hidden><table class="compact tk-t"><thead><tr><th>Priority</th><th>Ticket</th><th>Property</th><th>Department</th><th>Raised by</th><th>Assignee</th><th>Due</th><th>Status</th></tr></thead><tbody data-tkb="all"></tbody></table></div>
+        <div class="mt-empty pp-big" data-tke="all"><svg class="i"><use href="#check"/></svg><b>All clear!</b><span>There are no tickets in this view right now.</span><a class="btn-solid" href="#tk-new"><svg class="i ic-s"><use href="#plus"/></svg>Raise a ticket</a></div>
+        <p class="mt-note tk-leg"><span class="chip act nodot">Urgent</span><span class="chip watch nodot">High</span><span class="chip blue nodot">Normal</span><span class="chip na nodot">Low</span> <svg class="i ic-s"><use href="#image"/></svg> = photo evidence attached. Click a row to open the ticket. <b class="tk-part" data-tkpart>Showing the rows copied from the live list; the other HLP nudge rows follow the same pattern and were not copied.</b></p>
+      </section>
+      <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Restructured: the live page is a card list grouped by urgency with scope tabs (Assigned to me, Raised by me, IT, My property, All) on the page; here the tabs are sidebar items and the list is a table with group rows.</p>
+    </main>
+
+    <main class="content view mtv" id="view-tk-new" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Tasks &amp; Projects <span>/</span> Tickets <span>/</span> New</div><h1>New ticket</h1><p class="mt-note">Raise a ticket for a department with an assignee, property, priority and due date</p></div>
+      </section>
+      <form class="tk-new" id="tkn-f" novalidate>
+        <section class="card panel" aria-labelledby="tkn-1-h">
+          <div class="mod-h"><h3 id="tkn-1-h"><svg class="i"><use href="#file"/></svg>Ticket</h3><span class="muted">* required</span></div>
+          <div class="pp-form">
+            <label class="fld span3"><span>Title *</span><input id="tkn-title" type="text" placeholder="e.g. &quot;Replace failing AC compressors - A wing&quot;"></label>
+            <label class="fld span3"><span>Core objective *</span><textarea id="tkn-obj" rows="2" placeholder="What outcome does this task exist to achieve?"></textarea><small>Objective and at least one completion criterion are required - that's what makes closure meaningful.</small></label>
+            <label class="fld span3"><span>Description</span><textarea id="tkn-desc" rows="2" placeholder="Extra context: steps, expected outcome, anything that helps the actioners."></textarea></label>
+            <label class="fld"><span>Property *</span><select id="tkn-prop" data-tkprops="Delhi Cowork"></select><small>Head Office - you can route this to any property.</small></label>
+            <label class="fld"><span>Department *</span><select id="tkn-dept"><option>Admin</option><option>Business Controller</option><option>Business Development</option><option>Corporate F&amp;B</option><option>Engineering</option><option>Finance</option><option>HR</option><option>Human Resources</option><option>IT</option><option>Internal Audit</option><option>Management</option><option>Marketing</option><option>Operations</option><option>Revenue</option><option>Sales - B2B</option><option>Sales - B2C</option><option>Transformation</option></select></label>
+            <label class="fld"><span>Sub-department</span><select id="tkn-sub"><option>- select -</option><option>PA to the Director</option></select></label>
+            <label class="fld"><span>Priority</span><select id="tkn-pri"><option>Low</option><option selected>Normal</option><option>High</option><option>Urgent</option></select></label>
+            <label class="fld"><span>Category (optional)</span><input id="tkn-cat" type="text" placeholder="AC, Linen, Light, ..."></label>
+            <label class="fld"><span>Due date</span><input id="tkn-due" type="date"></label>
+            <label class="fld"><span>Due time</span><input id="tkn-time" type="time" disabled><small id="tkn-th">Pick a due date first.</small></label>
+            <label class="fld"><span>Repeat</span><select id="tkn-rep"><option>One-off</option><option>Weekly</option><option>Monthly</option><option>Quarterly</option></select></label>
+            <label class="fld"><span>Assign to a specific person (optional)</span><input id="tkn-asg" type="text" placeholder="Code, name, email or city"></label>
+          </div>
+        </section>
+        <div class="mt-g2 tk-g2">
+          <section class="card panel" aria-labelledby="tkn-2-h">
+            <div class="mod-h"><div><h3 id="tkn-2-h"><svg class="i"><use href="#check"/></svg>Completion criteria * <span class="chip na nodot" id="tkn-cn">0</span></h3><p>What "done" means. The task cannot be closed until every box is ticked. At least one is required.</p></div></div>
+            <div class="tk-add"><input id="tkn-crit" type="text" placeholder="e.g. All 12 rooms tested for 4 hours"><button class="btn-ghost" type="button" id="tkn-crit-add"><svg class="i ic-s"><use href="#plus"/></svg>Add</button></div>
+            <ul class="tk-items" id="tkn-crits"></ul>
+          </section>
+          <section class="card panel" aria-labelledby="tkn-3-h">
+            <div class="mod-h"><div><h3 id="tkn-3-h"><svg class="i"><use href="#play"/></svg>Stages <span class="muted">optional - can be added later</span></h3><p>Parallel stages, each with an owner. Add more, set dates and gates from the task page.</p></div></div>
+            <div class="tk-add"><input id="tkn-stage" type="text" placeholder="Stage name"><label class="fld"><select id="tkn-sown" aria-label="Stage owner"><option>Owner...</option><option>You</option></select></label><button class="btn-ghost" type="button" id="tkn-stage-add"><svg class="i ic-s"><use href="#plus"/></svg>Add stage</button></div>
+            <ul class="tk-items" id="tkn-stages"></ul>
+          </section>
+          <section class="card panel" aria-labelledby="tkn-4-h">
+            <div class="mod-h"><div><h3 id="tkn-4-h"><svg class="i"><use href="#users"/></svg>People &amp; roles</h3><p>You are the Owner. Add Actioners (work the task) and Observers (read-only). Everyone listed sees the task in their own list.</p></div></div>
+            <ul class="tk-items" id="tkn-people"><li><span>You</span><span class="chip blue nodot">Owner (you)</span></li></ul>
+            <div class="tk-add"><input id="tkn-person" type="text" placeholder="Search person by name or email..."><label class="fld"><select id="tkn-role" aria-label="Role"><option>Actioner</option><option>Observer</option></select></label><button class="btn-ghost" type="button" id="tkn-person-add"><svg class="i ic-s"><use href="#plus"/></svg>Add person</button></div>
+          </section>
+          <section class="card panel" aria-labelledby="tkn-5-h">
+            <div class="mod-h"><div><h3 id="tkn-5-h"><svg class="i"><use href="#image"/></svg>Photos of the issue <span class="muted">optional</span></h3><p>Helps the assignee diagnose without coming to look.</p></div></div>
+            <div class="hlp-ctl"><button class="btn-ghost" type="button" data-tknd="Camera"><svg class="i ic-s"><use href="#image"/></svg>Take / pick photo</button><button class="btn-ghost" type="button" data-tknd="Gallery"><svg class="i ic-s"><use href="#grid"/></svg>Choose from gallery</button></div>
+            <p class="mt-note">Photos upload after the ticket is created. Don't lose your tab while submitting.</p>
+          </section>
+        </div>
+        <div class="tk-act"><button class="btn-ghost" type="button" id="tkn-cancel">Cancel</button><button class="btn-solid" type="submit">Create task<svg class="i ic-s"><use href="#arrow"/></svg></button></div>
+      </form>
+      <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Restructured: the live form is one long column; here the criteria, stages, people and photos sit in a two-column grid. Department list taken from the live department filter.</p>
+    </main>
+
+    <main class="content view mtv" id="view-tk-its" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Tasks &amp; Projects <span>/</span> Tickets <span>/</span> IT Support</div><h1>IT Support Complaint Form</h1><p class="mt-note">Raise an IT support ticket by choosing the kind of issue and describing the problem</p></div>
+      </section>
+      <form class="tk-its" id="tki-f" novalidate>
+        <section class="card panel" aria-labelledby="tki-1-h">
+          <div class="mod-h"><h3 id="tki-1-h"><svg class="i"><use href="#user"/></svg>Employee details</h3><span class="muted">* required</span></div>
+          <div class="pp-form">
+            <label class="fld"><span>Employee name *</span><input id="tki-name" type="text" placeholder="Your full name"></label>
+            <label class="fld"><span>Asset ID (if applicable)</span><input id="tki-asset" type="text" placeholder="e.g. IHPL/IT/CO/CS58"></label>
+            <label class="fld"><span>Mobile number *</span><input id="tki-mob" type="tel" inputmode="numeric" placeholder="10-digit mobile number"></label>
+            <label class="fld"><span>Email address *</span><input id="tki-mail" type="email" placeholder="Work email"></label>
+            <label class="fld"><span>Department *</span><select id="tki-dept"><option value="">Select...</option><option>Admin</option><option>Business Controller</option><option>Business Development</option><option>Corporate F&amp;B</option><option>Engineering</option><option>Finance</option><option>Human Resources</option><option>Internal Audit</option><option selected>IT</option><option>Legal &amp; Compilance</option><option>Management</option><option>Marketing</option><option>Operations</option><option>Revenue</option><option>Sales - B2B</option><option>Sales - B2C</option><option>Transformation</option></select></label>
+            <label class="fld"><span>Location *</span><select id="tki-loc" data-tkprops="Bhimtal Select"></select></label>
+          </div>
+        </section>
+        <section class="card panel" aria-labelledby="tki-2-h">
+          <div class="mod-h"><h3 id="tki-2-h"><svg class="i"><use href="#zap"/></svg>Issue details</h3></div>
+          <div class="pp-form">
+            <label class="fld"><span>Issue category *</span><select id="tki-cat"><option value="">- Select issue category -</option><option>System Issue (Laptop/Desktop)</option><option>Display Issue</option><option>Keyboard/Mouse Issue</option><option>Power/Battery Issue</option><option>Storage/RAM Issue</option><option>Printer/Scanner Issue</option><option>CCTV / Surveillance</option><option>Biometric Issue</option><option>Phone / Extension</option><option>Internet Issue</option><option>Wi-Fi/Network Issue</option><option>VPN Issue</option><option>Email Issue</option><option>Password Reset</option><option>Account Access Issue</option><option>Software Installation/Update</option><option>Software/Application Issue</option><option>MS Office Issue</option><option>PMS Issue</option><option>File/Folder Access Issue</option><option>Server Access Issue</option><option>Security/Antivirus Issue</option><option>Backup/Recovery Issue</option><option>Configuration/Setup Request</option><option>Hardware Request</option><option>Software/Access Request</option><option>System Relocation</option><option>Workstation Relocation</option><option>Other IT Issue</option></select></label>
+            <label class="fld"><span>Date of issue *</span><input id="tki-date" type="date"></label>
+            <label class="fld"><span>Time of issue *</span><input id="tki-time" type="time"></label>
+            <label class="fld span3"><span>Issue description *</span><textarea id="tki-desc" rows="3" placeholder="Describe the problem clearly..."></textarea></label>
+          </div>
+        </section>
+        <div class="mt-g2 tk-g2">
+          <section class="card panel" aria-labelledby="tki-3-h">
+            <div class="mod-h"><h3 id="tki-3-h"><svg class="i"><use href="#shield"/></svg>Priority &amp; assignment</h3></div>
+            <div class="pp-form two">
+              <label class="fld"><span>Priority</span><select id="tki-pri"><option>Low</option><option selected>Normal</option><option>High</option><option>Urgent</option></select></label>
+              <label class="fld"><span>Assigned to</span><input id="tki-to" type="text" value="Employee 62" readonly></label>
+            </div>
+          </section>
+          <section class="card panel" aria-labelledby="tki-4-h">
+            <div class="mod-h"><h3 id="tki-4-h"><svg class="i"><use href="#clip"/></svg>Attachments <span class="muted">optional</span></h3></div>
+            <div class="hlp-ctl"><button class="btn-ghost" type="button" id="tki-att"><svg class="i ic-s"><use href="#clip"/></svg>Add screenshots or documents</button><span class="muted" id="tki-attn">Images or documents (PDF, Word, Excel, CSV, TXT) · up to 15 MB each.</span></div>
+            <label class="fld"><span>Additional remarks</span><input id="tki-rem" type="text" placeholder="Any other info for the IT team..."></label>
+          </section>
+        </div>
+        <div class="tk-act"><button class="btn-ghost" type="button" id="tki-clear">Clear</button><button class="btn-solid" type="submit">Submit ticket<svg class="i ic-s"><use href="#arrow"/></svg></button></div>
+      </form>
+    </main>
+
+    <main class="content view mtv" id="view-tk-proj" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Tasks &amp; Projects <span>/</span> Projects</div><h1>Projects</h1><p class="mt-note">My projects: only projects I'm part of</p></div>
+        <div class="hlp-ctl"><button class="btn-solid" type="button" id="tkp-new"><svg class="i ic-s"><use href="#plus"/></svg>New project</button></div>
+      </section>
+      <div class="tk-pj">
+        <section class="card panel" aria-labelledby="tkp-h">
+          <div class="mod-h"><div><h3 id="tkp-h"><svg class="i"><use href="#brief"/></svg>My projects <span class="chip na nodot">0</span></h3><p>Only projects I'm part of</p></div></div>
+          <div class="tk-pills" id="tkp-st" role="group" aria-label="Project status"><button type="button" class="on">All</button><button type="button">Open</button><button type="button">In Progress</button><button type="button">Pending sign-off</button><button type="button">Blocked</button><button type="button">Done</button><button type="button">Archived</button></div>
+          <div class="mt-empty" id="tkp-empty">No projects match this filter.</div>
+        </section>
+        <section class="card panel" aria-labelledby="tkp-d-h">
+          <div class="mt-empty pp-big"><svg class="i"><use href="#brief"/></svg><b id="tkp-d-h">Nothing selected</b><span>Pick a project on the left.</span></div>
+        </section>
+      </div>
+      <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>The New project form was not opened on the live app (it is a plain button that may create a project straight away), so it is not designed here.</p>
+    </main>

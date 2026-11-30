@@ -1,0 +1,61 @@
+/* Tasks & Projects module pages (reuse .mtv, .hlp-kpis, .mt-empty, .mt-note, .pp-form, .pp-chk, .tm-pg, .hr-ban) */
+.tk-scope a{display:flex;flex-direction:column;gap:2px;padding:10px 14px;color:inherit;text-decoration:none;border-radius:16px}
+.tk-scope a+a{border-left:1px solid var(--border);border-radius:0}
+.tk-scope a:hover{background:var(--surface-2)}
+.tk-ov{align-items:start}
+.tk-ov .tbl-wrap td .btn-ghost{height:26px;padding:0 10px;font-size:11.5px;text-decoration:none}
+.mtv .tk-f{flex-wrap:nowrap;flex:1;justify-content:flex-end}
+.mtv .tk-f .fld select{min-width:0;width:170px}
+.mtv .tk-f .fld.grow{min-width:260px;flex:1}
+.mtv .tk-f .fld.grow input{min-width:0}
+[id^="view-tk-"] .mod-h:has(.tk-f){flex-wrap:nowrap;align-items:center}
+[id^="view-tk-"] .mod-h:has(.tk-f) h3{white-space:nowrap}
+.tk-tw.tbl-wrap{max-height:600px}
+.tk-tw[hidden]{display:none}
+.tk-t td{vertical-align:top}
+.tk-t tbody tr[data-i]{cursor:pointer}
+.tk-t tbody tr[data-i]:hover td{background:var(--surface-2)}
+.tk-t td.tk-tt{white-space:normal;min-width:300px;max-width:460px}
+.tk-t td.tk-tt b{display:block;font-size:13px;font-weight:600;color:var(--ink);line-height:1.35}
+.tk-t td.tk-tt small{display:block;margin-top:2px;font-size:11.5px;font-weight:500;color:var(--muted)}
+.tk-t td.tk-tt code{font-size:11px;margin-right:6px}
+.tk-t td.tk-tt .i{width:12px;height:12px;vertical-align:-1px;color:var(--icon-blue)}
+.tk-t td.tk-w{white-space:normal;min-width:110px;max-width:170px}
+.tk-t td.tk-w:nth-child(5){white-space:nowrap;max-width:none}
+.tk-t tr.tk-grp td{background:var(--surface-2);font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:7px;padding-bottom:7px;cursor:default}
+.tk-t tr.tk-grp td em{font-style:normal;text-transform:none;letter-spacing:0;font-weight:500}
+.tk-t .tk-late{color:var(--act-fg);font-weight:600}
+.tk-t .tk-today{color:var(--watch-fg);font-weight:600}
+.tk-t .tk-none{color:var(--muted)}
+.mt-empty.pp-big .btn-solid{margin-top:8px;text-decoration:none;gap:6px}
+.mt-empty.pp-big[hidden]{display:none}
+.tk-leg{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.tk-leg .i{width:13px;height:13px;color:var(--icon-blue)}
+.tk-leg .tk-part{font-weight:600;color:var(--watch-fg)}
+.tk-flag{display:flex;align-items:center;gap:6px;color:var(--watch-fg)}
+.tk-flag .i{flex:none}
+.tk-new,.tk-its{display:flex;flex-direction:column;gap:10px}
+.tk-g2{align-items:stretch}
+.tk-add{display:flex;gap:8px}
+.tk-add input,.tk-add select{height:36px;min-width:0;padding:0 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);font:500 13px var(--font);color:var(--ink)}
+.tk-add input{flex:1}
+.tk-add select{width:130px;padding-right:32px;background-position:right 10px center}
+.tk-add .fld{flex:none}
+.tk-add .btn-ghost{height:36px;flex:none}
+.tk-items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.tk-items:empty{display:none}
+.tk-items li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:6px 10px;border-radius:10px;background:var(--surface-2);font-size:13px;color:var(--ink)}
+.tk-items li .pp-chk{height:auto}
+.tk-items li button{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;color:var(--muted)}
+.tk-items li button:hover{background:var(--surface);color:var(--act-fg)}
+.tk-items li button .i{width:13px;height:13px}
+.tk-act{display:flex;justify-content:flex-end;gap:8px}
+.tk-act .btn-solid,.tk-act .btn-ghost{height:36px;gap:6px}
+#view-tk-new .fld>span,#view-tk-its .fld>span{color:var(--ink);font-weight:600}
+#view-tk-new .fld input:disabled{background:var(--surface-2);color:var(--faint)}
+.tk-its .pp-form textarea,.tk-new .pp-form textarea{min-height:0}
+.tk-pj{display:grid;grid-template-columns:360px minmax(0,1fr);gap:10px;align-items:stretch}
+.tk-pj .mt-empty.pp-big{flex:1;justify-content:center;border:0}
+.tk-pills{display:flex;flex-wrap:wrap;gap:6px}
+.tk-pills button{height:28px;padding:0 12px;border:1px solid var(--border);border-radius:999px;font-size:12px;font-weight:600;color:var(--muted)}
+.tk-pills button.on{background:var(--accent);border-color:var(--accent);color:#fff}
