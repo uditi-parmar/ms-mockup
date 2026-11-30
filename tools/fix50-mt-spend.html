@@ -1,0 +1,74 @@
+<main class="content view mtv" id="view-mt-spend" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Maintenance <span>/</span> Spend &amp; stock <span>/</span> Spend vs Budget</div><h1>Spend vs Budget</h1><p class="mt-note">Month-by-month view - maintenance approvals and electricity consumed against budget.</p></div>
+        <form class="hlp-ctl" id="mts-f" novalidate><label class="fld"><span>Property</span><select id="mts-prop"><option>Gokarna Luxuria</option></select></label><label class="fld"><span>FY (start year)</span><select id="mts-fy"><option>FY 26-27</option></select></label><button class="btn-ghost" type="submit">Apply</button></form>
+      </section>
+      <div class="mt-g2">
+        <section class="card panel" aria-labelledby="mts-mb-h">
+          <div class="mod-h"><h3 id="mts-mb-h">Maintenance - budget vs approved spend</h3></div>
+          <div class="tbl-wrap"><table class="compact"><thead><tr><th>Month</th><th class="r">Budget</th><th class="r">Approved</th><th class="r">% used</th><th>Status</th></tr></thead><tbody id="mts-mb"></tbody><tfoot><tr><td>FY total</td><td class="r num">₹1.40 L</td><td class="r na">-</td><td class="r num">0%</td><td></td></tr></tfoot></table></div>
+        </section>
+        <section class="card panel" aria-labelledby="mts-el-h">
+          <div class="mod-h"><h3 id="mts-el-h">Electricity - budget vs consumed <span class="muted">HLP x ₹9.00/kWh</span></h3><span class="hlp-ctl"><a class="link" href="#mt-hlp-read">HLP history <svg class="i"><use href="#arrow"/></svg></a><button class="btn-ghost mt-hlpnew" type="button"><svg class="i ic-s"><use href="#plus"/></svg>HLP entry</button></span></div>
+          <div class="tbl-wrap"><table class="compact"><thead><tr><th>Month</th><th class="r">Budget</th><th class="r">kWh used</th><th class="r">Cost</th><th class="r">% used</th><th>Status</th></tr></thead><tbody id="mts-el"></tbody><tfoot><tr><td>FY total</td><td class="r num">₹17.33 L</td><td class="r num">1,10,91,639</td><td class="r num">₹9.98 Cr</td><td class="r num bad">5,760%</td><td></td></tr></tfoot></table></div>
+        </section>
+      </div>
+    </main>
+    <main class="content view mtv" id="view-mt-spend-full" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Maintenance <span>/</span> Spend &amp; stock <span>/</span> Spend vs Budget: full page</div><h1>Spend vs Budget</h1><p class="mt-note">The earlier page: month-by-month maintenance approvals and electricity consumed against budget.</p></div>
+        <form class="hlp-ctl" id="mtsf-f" novalidate><label class="fld"><span>Property</span><select><option>Gokarna Luxuria</option></select></label><label class="fld"><span>FY (start year)</span><select><option>FY 26-27</option></select></label><button class="btn-ghost" type="submit">Apply</button></form>
+      </section>
+      <section class="card panel" aria-labelledby="mtsf-mb-h">
+        <div class="mod-h"><h3 id="mtsf-mb-h">Maintenance - budget vs approved spend</h3></div>
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Month</th><th class="r">Budget</th><th class="r">Approved</th><th class="r">% used</th><th>Status</th></tr></thead><tbody id="mtsf-mb"></tbody><tfoot><tr><td>FY total</td><td class="r num">₹1.40 L</td><td class="r na">-</td><td class="r num">0%</td><td></td></tr></tfoot></table></div>
+      </section>
+      <section class="card panel" aria-labelledby="mtsf-el-h">
+        <div class="mod-h"><h3 id="mtsf-el-h">Electricity - budget vs consumed <span class="muted">HLP x ₹9.00/kWh</span></h3><span class="hlp-ctl"><a class="link" href="#mt-hlp-read">HLP history <svg class="i"><use href="#arrow"/></svg></a><button class="btn-ghost mt-hlpnew" type="button"><svg class="i ic-s"><use href="#plus"/></svg>HLP entry</button></span></div>
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Month</th><th class="r">Budget</th><th class="r">kWh used</th><th class="r">Cost</th><th class="r">% used</th><th>Status</th></tr></thead><tbody id="mtsf-el"></tbody><tfoot><tr><td>FY total</td><td class="r num">₹17.33 L</td><td class="r num">1,10,91,639</td><td class="r num">₹9.98 Cr</td><td class="r num bad">5,760%</td><td></td></tr></tfoot></table></div>
+      </section>
+    </main>
+    <main class="content view mtv" id="view-mt-inv" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Maintenance <span>/</span> Spend &amp; stock <span>/</span> Inventory</div><h1>Inventory</h1><p class="mt-note">Engineering stock per property: openings, purchases, uses and closing balance. 01 Nov 2026 - 30 Nov 2026</p></div>
+        <div class="hlp-ctl"><label class="fld"><span>Property</span><select><option>Gokarna Luxuria</option></select></label><button class="btn-ghost mt-exp" type="button" data-x="Reorder CSV"><svg class="i ic-s"><use href="#down"/></svg>Reorder CSV</button><button class="btn-solid mt-nf" type="button" data-f="tracked item"><svg class="i ic-s"><use href="#plus"/></svg>Track item</button></div>
+      </section>
+      <section class="card panel" aria-labelledby="mts-inv-h">
+        <div class="mod-h"><h3 id="mts-inv-h"><svg class="i"><use href="#cart"/></svg>Inventory</h3></div>
+        <div class="hlp-kpis mt-k3"><div><small>Reorder</small><b class="num bad">0</b></div><div><small>Slow / non</small><b class="num bad">0</b></div><div><small>Items</small><b class="num">0</b></div></div>
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Item</th><th>Location</th><th class="r">Opening</th><th class="r">Purchases</th><th class="r">Uses</th><th class="r">Closing</th><th>Status</th><th>Last movement</th><th>Actions</th></tr></thead>
+          <tbody><tr><td colspan="9"><div class="mt-empty">No inventory items tracked for this property yet.</div></td></tr></tbody></table></div>
+      </section>
+      <section class="card panel" aria-labelledby="mts-reg-h">
+        <div class="mod-h"><div><h3 id="mts-reg-h">Stock register movements</h3><p>Purchases, adjustments, openings and ticket-linked uses.</p></div></div>
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Date</th><th>Type</th><th>Item</th><th class="r">Qty</th><th>Ticket / bill</th><th>Note</th></tr></thead>
+          <tbody><tr><td colspan="6"><div class="mt-empty">No stock register entries yet.</div></td></tr></tbody></table></div>
+      </section>
+    </main>
+    <main class="content view mtv" id="view-mt-reports" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Maintenance <span>/</span> Spend &amp; stock <span>/</span> Reports</div><h1>Reports</h1><p class="mt-note">Monthly maintenance summary, per-ticket cost, items to reorder and slow movers.</p></div>
+        <div class="hlp-ctl"><label class="fld"><span>Property</span><select><option>Gokarna Luxuria</option></select></label><label class="fld"><span>Month</span><select><option>November 2026</option></select></label></div>
+      </section>
+      <section class="card panel" aria-labelledby="mts-sum-h">
+        <div class="mod-h"><h3 id="mts-sum-h">Summary - November 2026</h3><span class="muted">1 ticket</span></div>
+        <div class="hlp-kpis"><div><small>Tickets in month</small><b class="num">1</b></div><div><small>Estimated cost</small><b class="num">₹0</b></div><div><small>Approved cost</small><b class="num">₹0</b></div><div><small>Actual cost</small><b class="num">₹0</b></div><div><small>Inventory consumed</small><b class="num">₹0</b></div></div>
+      </section>
+      <section class="card panel" aria-labelledby="mts-ptc-h">
+        <div class="mod-h"><h3 id="mts-ptc-h">Per-ticket cost</h3></div>
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Ticket</th><th>Property</th><th>Title</th><th>Status</th><th>Assignee</th><th class="r">Estimated</th><th class="r">Approved</th><th class="r">Actual</th><th class="r">Inv ₹</th><th class="r">Total spent</th></tr></thead>
+          <tbody><tr><td class="num">MNT-2611-001</td><td>Gokarna Luxuria</td><td class="wrap">The Master file is not Accessible need to check and Resolve this issue.</td><td><span class="chip watch">Pending GM review</span></td><td class="na">-</td><td class="r na">-</td><td class="r na">-</td><td class="r na">-</td><td class="r na">-</td><td class="r na">-</td></tr></tbody></table></div>
+      </section>
+      <div class="mt-g2">
+        <section class="card panel" aria-labelledby="mts-ro-h">
+          <div class="mod-h"><h3 id="mts-ro-h">Reorder needed</h3><span class="muted">0 items at or under reorder level</span></div>
+          <div class="tbl-wrap"><table class="compact"><thead><tr><th>Property</th><th>Item</th><th>Location</th><th class="r">Closing</th><th class="r">Reorder at</th></tr></thead>
+            <tbody><tr><td colspan="5"><div class="mt-empty">Everything is above its reorder level.</div></td></tr></tbody></table></div>
+        </section>
+        <section class="card panel" aria-labelledby="mts-sl-h">
+          <div class="mod-h"><h3 id="mts-sl-h">Slow / non-moving items</h3><span class="muted">0 items</span></div>
+          <div class="tbl-wrap"><table class="compact"><thead><tr><th>Property</th><th>Item</th><th>Last used</th><th class="r">Threshold (days)</th></tr></thead>
+            <tbody><tr><td colspan="4"><div class="mt-empty">No slow movers detected.</div></td></tr></tbody></table></div>
+        </section>
+      </div>
+    </main>

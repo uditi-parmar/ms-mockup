@@ -1989,6 +1989,42 @@ td.pv-num.neg{color:var(--act-fg)}
 .hr2-sd .hu-ic{width:30px;height:30px}
 .hr2-sd .hu-ic .i{width:15px;height:15px}
 .hr2-seg button{white-space:nowrap}
+/* fix50: split pages + every table fits its card at 1600px (wrap text, shorter cells, tighter padding) */
+#mt-sub .sub2 a,#mp-sub .sub2 a,#team-sub .sub2 a{height:auto;min-height:28px;padding:5px 8px;line-height:1.3;white-space:normal}
+a.btn-solid{text-decoration:none}
+/* Maintenance overview: renewals item names wrap */
+#mto-ren td{white-space:normal}
+#mto-ren td:first-child,#mto-ren td:nth-child(4){white-space:nowrap}
+/* Maintenance requests: 13 columns */
+#view-mt-requests th,#view-mt-requests td{padding-left:7px;padding-right:7px;white-space:normal}
+#view-mt-requests th:first-child,#view-mt-requests td:first-child{padding-left:12px}
+#view-mt-requests td.num,#view-mt-requests td:nth-child(7),#view-mt-requests td:nth-child(8),#view-mt-requests td:nth-child(9){white-space:nowrap}
+#view-mt-requests td.wrap{min-width:180px}
+#view-mt-reports td{white-space:normal}
+#view-mt-reports td.num,#view-mt-reports td.r{white-space:nowrap}
+#view-mt-reports td.wrap{min-width:220px}
+/* HLP budget: 12 month cells + one two-line total cell */
+.mt-bud th,.mt-bud td{padding:6px 4px}
+.mt-bud th{white-space:normal}
+.mt-bud td.pr{min-width:0;width:84px;padding-left:12px}
+.mt-bud input{width:40px;padding:0 4px}
+.mt-bud .btn-ghost{padding:0 8px}
+/* Revenue: wide report grids (room type, channel variance, month-wise) */
+#view-rv-monthly .rvm-tw th,#view-rv-monthly .rvm-tw td,#view-rv-qtr .rvm-tw th,#view-rv-qtr .rvm-tw td,
+#view-rv-year .rvm-tw th,#view-rv-year .rvm-tw td,#view-rv-varch .rvm-tw th,#view-rv-varch .rvm-tw td{padding:7px 5px;font-size:11.5px}
+#view-rv-monthly .rvm-tw th,#view-rv-qtr .rvm-tw th,#view-rv-year .rvm-tw th,#view-rv-varch .rvm-tw th{white-space:normal;font-size:9.5px;letter-spacing:.04em}
+#view-rv-monthly .rvm-tw th:first-child,#view-rv-monthly .rvm-tw td:first-child,#view-rv-qtr .rvm-tw th:first-child,#view-rv-qtr .rvm-tw td:first-child,
+#view-rv-year .rvm-tw th:first-child,#view-rv-year .rvm-tw td:first-child,#view-rv-varch .rvm-tw th:first-child,#view-rv-varch .rvm-tw td:first-child{padding-left:10px}
+#view-rv-monthly .rvm-tw tbody td:first-child,#view-rv-qtr .rvm-tw tbody td:first-child,#view-rv-year .rvm-tw tbody td:first-child,#view-rv-varch .rvm-tw tbody td:first-child{min-width:110px}
+#view-rv-monthly .rvm-tw td:nth-child(2),#view-rv-qtr .rvm-tw td:nth-child(2),#view-rv-year .rvm-tw td:nth-child(2){white-space:normal}
+/* Revenue month view: 12 month input cells */
+#view-rv-pr-month .rvm-grid th,#view-rv-pr-month .rvm-grid td{padding-left:4px;padding-right:4px}
+#view-rv-pr-month .rvm-grid input{width:64px;padding:0 5px}
+#view-rv-pr-month .rvm-grid tbody td:first-child{min-width:140px}
+/* Revenue uploads: long property lists and file names wrap */
+#view-rv-budget .rvm-tw td,#view-rv-actuals .rvm-tw td{white-space:normal}
+#view-rv-budget .rvm-tw tbody td:first-child,#view-rv-actuals .rvm-tw tbody td:first-child{min-width:0}
+#view-rv-budget .rvm-tw td.r,#view-rv-actuals .rvm-tw td.r,#view-rv-budget .rvm-tw td .chip,#view-rv-actuals .rvm-tw td .chip{white-space:nowrap}
 .chip.band-top{color:var(--top-fg);background:var(--top-bg)}
 .okr-panel{gap:16px}
 .okr-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -2236,9 +2272,22 @@ td .mono-nm{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12
           <a href="#mp-shifts" data-fv="mp-shifts">My shifts</a>
           <a href="#mp-reg" data-fv="mp-reg">Regularization</a>
         </div>
-        <a href="#mp-exp" data-fv="mp-exp" class="has-dd">Expenses &amp; travel<svg class="i dd"><use href="#chevd"/></svg></a>
-        <a href="#mp-assets" data-fv="mp-assets" class="has-dd">Assets &amp; IT<svg class="i dd"><use href="#chevd"/></svg></a>
-        <a href="#mp-ref" data-fv="mp-ref" class="has-dd">Referrals &amp; exit<svg class="i dd"><use href="#chevd"/></svg></a>
+        <a href="#mp-exp" data-mpexp="1" class="has-dd">Expenses &amp; travel<svg class="i dd"><use href="#chevd"/></svg></a>
+        <div class="sub2" id="mpexp-sub" hidden>
+          <a href="#mp-exp" data-fv="mp-exp">Expense claims</a>
+          <a href="#tv-new">New travel request</a>
+          <a href="#mp-trlimit" data-fv="mp-trlimit">Department travel limit</a>
+        </div>
+        <a href="#mp-assets" data-mpast="1" class="has-dd">Assets &amp; IT<svg class="i dd"><use href="#chevd"/></svg></a>
+        <div class="sub2" id="mpast-sub" hidden>
+          <a href="#mp-assets" data-fv="mp-assets">My assets</a>
+          <a href="#mp-itreq" data-fv="mp-itreq">IT requests</a>
+        </div>
+        <a href="#mp-ref" data-mpref="1" class="has-dd">Referrals &amp; exit<svg class="i dd"><use href="#chevd"/></svg></a>
+        <div class="sub2" id="mpref-sub" hidden>
+          <a href="#mp-ref" data-fv="mp-ref">Referrals</a>
+          <a href="#mp-resign" data-fv="mp-resign">Resign</a>
+        </div>
       </div>
       <a href="#hr-overview" class="parent" data-view="hr" aria-expanded="false"><svg class="i"><use href="#users"/></svg>HR<svg class="i caret"><use href="#chev"/></svg></a>
       <div class="subnav" id="hr-sub" aria-label="HR sections" hidden>
@@ -2312,10 +2361,32 @@ td .mono-nm{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12
       <a href="#tm-overview" class="parent" data-view="team" aria-expanded="false"><svg class="i"><use href="#brief"/></svg>Team<svg class="i caret"><use href="#chev"/></svg></a>
       <div class="subnav" id="team-sub" aria-label="Team sections" hidden>
         <a href="#tm-overview" data-fv="tm-overview">Overview</a>
-        <a href="#tm-my" data-fv="tm-my">My team</a>
-        <a href="#tm-att" data-fv="tm-att">Attendance</a>
-        <a href="#tm-req" data-fv="tm-req">Requests</a>
-        <a href="#tm-hire" data-fv="tm-hire">Hiring</a>
+        <a href="#tm-my" data-tmmy="1" class="has-dd">My team<svg class="i dd"><use href="#chevd"/></svg></a>
+        <div class="sub2" id="tmmy-sub" hidden>
+          <a href="#tm-my" data-fv="tm-my">Direct Reports</a>
+          <a href="#tm-tree" data-fv="tm-tree">Reporting Tree</a>
+          <a href="#tm-org" data-fv="tm-org">Org Tree</a>
+          <a href="#tm-an" data-fv="tm-an">Team Analytics</a>
+        </div>
+        <a href="#tm-att" data-tmatt="1" class="has-dd">Attendance<svg class="i dd"><use href="#chevd"/></svg></a>
+        <div class="sub2" id="tmatt-sub" hidden>
+          <a href="#tm-att" data-fv="tm-att">Team Attendance</a>
+          <a href="#tm-leaves" data-fv="tm-leaves">Team Leaves</a>
+          <a href="#tm-punch" data-fv="tm-punch">Punch Approvals</a>
+          <a href="#tm-reg" data-fv="tm-reg">Regularization</a>
+        </div>
+        <a href="#tm-req" data-tmreq="1" class="has-dd">Requests<svg class="i dd"><use href="#chevd"/></svg></a>
+        <div class="sub2" id="tmreq-sub" hidden>
+          <a href="#tm-req" data-fv="tm-req">My approvals</a>
+          <a href="#tm-exit" data-fv="tm-exit">Employee Exit</a>
+          <a href="#tm-payadj" data-fv="tm-payadj">Payroll Adjustments</a>
+          <a href="#tm-itacc" data-fv="tm-itacc">IT Access</a>
+        </div>
+        <a href="#tm-hire" data-tmhir="1" class="has-dd">Hiring<svg class="i dd"><use href="#chevd"/></svg></a>
+        <div class="sub2" id="tmhir-sub" hidden>
+          <a href="#tm-hire" data-fv="tm-hire">Hiring</a>
+          <a href="#tm-addemp" data-fv="tm-addemp">Add New Employee</a>
+        </div>
       </div>
       <a href="#tv-overview" class="parent" data-view="travel" aria-expanded="false"><svg class="i"><use href="#plane"/></svg>Travel<svg class="i caret"><use href="#chev"/></svg></a>
       <div class="subnav" id="travel-sub" aria-label="Travel sections" hidden>
@@ -2413,15 +2484,31 @@ td .mono-nm{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12
       <a href="#mt-overview" class="parent" data-view="maint" aria-expanded="false"><svg class="i"><use href="#wrench"/></svg>Maintenance<svg class="i caret"><use href="#chev"/></svg></a>
       <div class="subnav" id="mt-sub" aria-label="Maintenance sections" hidden>
         <a href="#mt-overview" data-fv="mt-overview">Overview</a>
-        <a href="#mt-requests" data-fv="mt-requests">Requests</a>
+        <a href="#mt-requests" data-mtreq="1" class="has-dd">Requests<svg class="i dd"><use href="#chevd"/></svg></a>
+        <div class="sub2" id="mtreq-sub" hidden>
+          <a href="#mt-requests" data-fv="mt-requests">Requests</a>
+          <a href="#mt-approvals" data-fv="mt-approvals">Approvals</a>
+          <a href="#mt-myreq" data-fv="mt-myreq">My Requests</a>
+        </div>
         <a href="#mt-hlp-read" data-hlpgrp="1" class="has-dd">Utilities (HLP)<svg class="i dd"><use href="#chevd"/></svg></a>
         <div class="sub2" id="hlp-sub" hidden>
           <a href="#mt-hlp" data-fv="mt-hlp">Dashboard</a>
           <a href="#mt-hlp-read" data-fv="mt-hlp-read">Daily readings</a>
           <a href="#mt-hlp-budget" data-fv="mt-hlp-budget">Budget</a>
         </div>
-        <a href="#mt-prev" data-fv="mt-prev">Preventive &amp; compliance</a>
-        <a href="#mt-spend" data-fv="mt-spend">Spend &amp; stock</a>
+        <a href="#mt-amcs" data-mtprv="1" class="has-dd">Preventive &amp; compliance<svg class="i dd"><use href="#chevd"/></svg></a>
+        <div class="sub2" id="mtprv-sub" hidden>
+          <a href="#mt-amcs" data-fv="mt-amcs">AMCs</a>
+          <a href="#mt-lic" data-fv="mt-lic">Statutory licences</a>
+          <a href="#mt-prev" data-fv="mt-prev">Preventive</a>
+        </div>
+        <a href="#mt-spend" data-mtspd="1" class="has-dd">Spend &amp; stock<svg class="i dd"><use href="#chevd"/></svg></a>
+        <div class="sub2" id="mtspd-sub" hidden>
+          <a href="#mt-spend" data-fv="mt-spend">Spend vs Budget</a>
+          <a href="#mt-spend-full" data-fv="mt-spend-full">Spend vs Budget: full page</a>
+          <a href="#mt-inv" data-fv="mt-inv">Inventory</a>
+          <a href="#mt-reports" data-fv="mt-reports">Reports</a>
+        </div>
       </div>
       <a href="#"><svg class="i"><use href="#handover"/></svg>Property Handover</a>
       <a href="#"><svg class="i"><use href="#audit"/></svg>Audit</a>
@@ -3681,9 +3768,14 @@ td .mono-nm{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12
     </main>
 
     <main class="content view mtv" id="view-mp-exp" hidden>
-      <section class="f-head"><div><div class="crumb">My Portal <span>/</span> Expenses &amp; travel</div><h1>Expenses &amp; travel</h1></div></section>
+      <section class="f-head"><div><div class="crumb">My Portal <span>/</span> Expenses &amp; travel <span>/</span> Expense Claims</div><h1>Expense claims</h1></div></section>
       <section class="card panel"><div class="mod-h"><h3>My expenses</h3><button class="btn-solid" type="button" id="ex-new"><svg class="i ic-s"><use href="#plus"/></svg>New claim</button></div>
         <div class="mt-empty">No claims yet. Click New claim to start one.</div></section>
+    </main>
+    <main class="content view mtv" id="view-mp-trlimit" hidden>
+      <section class="f-head">
+        <div><div class="crumb">My Portal <span>/</span> Expenses &amp; travel <span>/</span> Department Travel Limit</div><h1>Travel request</h1><p class="mt-note">Raise a travel request for any trip. Tickets, hotels and cabs are booked by the Admin team once approved.</p></div>
+      </section>
       <div class="pp-g12">
         <section class="card panel"><div class="mod-h"><h3>IT - travel expense limit</h3></div>
           <b class="pp-lim num">₹5,000</b><p class="mt-note">At or below this, your department head approves. Above it, the Founder approves.</p><p class="mt-note">Set by your department head</p></section>
@@ -3705,30 +3797,38 @@ td .mono-nm{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12
         <div class="mt-empty" id="tr-empty">No travel requests yet.</div></section>
     </main>
     <main class="content view mtv" id="view-mp-assets" hidden>
-      <section class="f-head"><div><div class="crumb">My Portal <span>/</span> Assets &amp; IT</div><h1>Assets &amp; IT</h1></div>
+      <section class="f-head"><div><div class="crumb">My Portal <span>/</span> Assets &amp; IT <span>/</span> My Assets</div><h1>My assets &amp; access</h1><p class="mt-note">Everything currently issued to you - hardware, software licences, IT access and uniforms. To return or query an item, contact IT/HR.</p></div>
         <button class="btn-ghost" type="button" id="as-print"><svg class="i ic-s"><use href="#file"/></svg>Print acknowledgement</button></section>
       <section class="card panel"><div class="mod-h"><h3>Hardware <span class="muted">2</span></h3></div>
         <div class="tbl-wrap"><table class="compact"><thead><tr><th>Asset</th><th>Tag</th><th>Type</th><th>Status</th><th>Acknowledged</th></tr></thead><tbody>
           <tr><td><span class="nm">Apple A2518</span></td><td class="num">IHPL-CH-90</td><td>Power Adapter / Charger</td><td><span class="chip good">Issued</span></td><td>25 Nov 2026</td></tr>
           <tr><td><span class="nm">Apple MacBook Pro 2020 A2251</span></td><td class="num">IHPL-LAP-39</td><td>Business Laptop</td><td><span class="chip good">Issued</span></td><td>25 Nov 2026</td></tr>
         </tbody></table></div></section>
+    </main>
+    <main class="content view mtv" id="view-mp-itreq" hidden>
+      <section class="f-head">
+        <div><div class="crumb">My Portal <span>/</span> Assets &amp; IT <span>/</span> IT Requests</div><h1>My IT approvals</h1><p class="mt-note">Requests routed to you for approval or provisioning. Configure who handles each access type in IT Access Categories.</p></div>
+      </section>
       <div class="pp-g2">
         <section class="card panel"><div class="mod-h"><h3>IT requests - pending your approval <span class="muted">0</span></h3></div><div class="mt-empty">No requests waiting for your approval.</div></section>
         <section class="card panel"><div class="mod-h"><div><h3>Pending your provisioning <span class="muted">0</span></h3><p>Approved requests waiting for you to actually create the access. Marking provisioned will record the grant on the employee's profile.</p></div></div><div class="mt-empty">Nothing to provision right now.</div></section>
       </div>
     </main>
     <main class="content view mtv" id="view-mp-ref" hidden>
-      <section class="f-head"><div><div class="crumb">My Portal <span>/</span> Referrals &amp; exit</div><h1>Referrals &amp; exit</h1></div></section>
-      <div class="pp-g2">
+      <section class="f-head"><div><div class="crumb">My Portal <span>/</span> Referrals &amp; exit <span>/</span> Referrals</div><h1>Refer a friend</h1></div></section>
         <section class="card panel"><div class="mod-h"><div><h3>Refer a friend</h3><p>Know someone right for Moustache? Refer them - if they join and complete probation, you get a ₹2,000 referral bonus in your salary.</p></div><button class="btn-solid" type="button" id="rf-new">Submit referral</button></div>
           <div class="mod-h"><h3>My referrals</h3></div><div class="mt-empty">No referrals yet - your first one could be a ₹2,000 bonus.</div></section>
+    </main>
+    <main class="content view mtv" id="view-mp-resign" hidden>
+      <section class="f-head">
+        <div><div class="crumb">My Portal <span>/</span> Referrals &amp; exit <span>/</span> Resign</div><h1>Resign</h1></div>
+      </section>
         <section class="card panel"><div class="mod-h"><div><h3>Submit resignation</h3><p>Uditi Parmar - Associate - Head Office. DOJ: 2026-11-23 - Manager: Devanshu Ojha</p></div></div>
           <form class="pp-form two" id="rs-f" novalidate>
             <label class="fld"><span>Proposed last working day</span><input type="date" id="rs-date"><small>If left blank, HR will agree a date with you separately.</small></label>
             <label class="fld"><span>Reason (optional)</span><textarea id="rs-reason" rows="2"></textarea></label>
             <div class="span3 pp-act"><button class="btn-solid pp-danger" type="submit">Submit resignation</button></div>
           </form></section>
-      </div>
     </main>
     <main class="content view mtv" id="view-mt-overview" hidden>
       <section class="f-head">
@@ -3743,7 +3843,7 @@ td .mono-nm{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12
       </div>
       <div class="mt-g2">
         <section class="card panel" aria-labelledby="mto-st-h">
-          <div class="mod-h"><h3 id="mto-st-h">Maintenance stock value</h3><a class="link" href="#mt-spend">Open inventory <svg class="i"><use href="#arrow"/></svg></a></div>
+          <div class="mod-h"><h3 id="mto-st-h">Maintenance stock value</h3><a class="link" href="#mt-inv">Open inventory <svg class="i"><use href="#arrow"/></svg></a></div>
           <div class="tbl-wrap"><table class="compact"><thead><tr><th>Property</th><th class="r">Stock value<small>avg cost</small></th></tr></thead><tbody id="mto-stock"></tbody><tfoot><tr><td>Total</td><td class="r num">₹4,830</td></tr></tfoot></table></div>
         </section>
         <section class="card panel" aria-labelledby="mto-hlp-h">
@@ -3778,6 +3878,28 @@ td .mono-nm{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12
           <span class="mt-note">Single day overrides the From - To range.</span>
         </form>
         <div class="tbl-wrap"><table class="compact"><thead><tr><th>Code</th><th>Property</th><th>Title</th><th>Where</th><th>Category</th><th>Urgency</th><th>Requested</th><th>Due</th><th>Deadline</th><th class="r">Est. cost</th><th class="r">Approved</th><th>Status</th><th>Raised by</th></tr></thead><tbody id="mtr-body"></tbody></table></div>
+      </section>
+    </main>
+    <main class="content view mtv" id="view-mt-approvals" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Maintenance <span>/</span> Requests <span>/</span> Approvals</div><h1>Approvals</h1><p class="mt-note">Maintenance requests waiting on your review or sign-off.</p></div>
+      </section>
+      <section class="card panel" aria-labelledby="mta-q-h">
+        <div class="mod-h"><div><h3 id="mta-q-h"><svg class="i"><use href="#check"/></svg>Engineer queue <span class="chip blue nodot">Engineer · 0</span></h3><p>New requests waiting for the engineer review. · 0 pending</p></div></div>
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Code</th><th>Property</th><th>Title</th><th>Category</th><th>Urgency</th><th class="r">Estimate</th><th>Raised by</th><th>Waiting</th></tr></thead>
+          <tbody><tr><td colspan="8"><div class="mt-empty">Nothing waiting in this queue.</div></td></tr></tbody></table></div>
+      </section>
+    </main>
+    <main class="content view mtv" id="view-mt-myreq" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Maintenance <span>/</span> Requests <span>/</span> My Requests</div><h1>My Requests</h1><p class="mt-note">0 raised by you · 0 still open</p></div>
+        <div class="hlp-ctl"><button class="btn-solid mt-newreq" type="button"><svg class="i ic-s"><use href="#plus"/></svg>Maintenance request</button></div>
+      </section>
+      <section class="card panel" aria-labelledby="mtm-h">
+        <div class="mod-h"><h3 id="mtm-h"><svg class="i"><use href="#tasklist"/></svg>Requests you raised</h3></div>
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Code</th><th>Title</th><th>Property</th><th>Category</th><th>Raised</th><th>Due</th><th>Status</th></tr></thead>
+          <tbody><tr><td colspan="7"><div class="mt-empty">You have not raised any maintenance requests yet. Click Maintenance request to log one.</div></td></tr></tbody></table></div>
+        <p class="mt-note">Tap any request to see its full timeline. When a request reaches <b>Please confirm it's fixed</b>, open it and confirm (or reopen) it to close the loop.</p>
       </section>
     </main>
 
@@ -3844,21 +3966,43 @@ td .mono-nm{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12
       </section>
     </main>
 
+    <main class="content view mtv" id="view-mt-amcs" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Maintenance <span>/</span> Preventive &amp; compliance <span>/</span> AMCs</div><h1>Property AMCs</h1><p class="mt-note">Track each property's Annual Maintenance Contracts - vendor, contract value, end date, renewal follow-up and every supporting document. Manage the master list of AMC types on Maintenance Settings.</p></div>
+        <div class="hlp-ctl"><label class="fld"><span>Property</span><select><option>Gokarna Luxuria</option></select></label><button class="btn-solid mt-nf" type="button" data-f="AMC"><svg class="i ic-s"><use href="#plus"/></svg>New AMC</button></div>
+      </section>
+      <section class="card panel" aria-labelledby="mtp-amc-h">
+        <div class="mod-h"><h3 id="mtp-amc-h"><svg class="i"><use href="#file"/></svg>AMCs</h3></div>
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>AMC</th><th>Vendor</th><th>Contact</th><th>End date</th><th>Status</th><th class="r">Value</th><th>Docs</th><th>Notes</th><th>Actions</th></tr></thead>
+          <tbody><tr><td colspan="9"><div class="mt-empty">No AMCs recorded for this property yet.</div></td></tr></tbody></table></div>
+      </section>
+    </main>
+    <main class="content view mtv" id="view-mt-lic" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Maintenance <span>/</span> Preventive &amp; compliance <span>/</span> Statutory licences</div><h1>Property licences</h1><p class="mt-note">Track each property's regulatory licences, validity and renewal follow-up. Manage the master list of types on Maintenance Settings.</p></div>
+        <div class="hlp-ctl"><label class="fld"><span>Property</span><select><option>Gokarna Luxuria</option></select></label><button class="btn-solid mt-nf" type="button" data-f="license"><svg class="i ic-s"><use href="#plus"/></svg>New license</button></div>
+      </section>
+      <section class="card panel" aria-labelledby="mtp-lic-h">
+        <div class="mod-h"><h3 id="mtp-lic-h"><svg class="i"><use href="#shield"/></svg>Licences</h3></div>
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>License</th><th>Number</th><th>Authority</th><th>Valid till</th><th>Status</th><th>Doc</th><th>Notes</th><th>Actions</th></tr></thead>
+          <tbody><tr><td colspan="8"><div class="mt-empty">No licenses recorded for this property yet.</div></td></tr></tbody></table></div>
+      </section>
+    </main>
     <main class="content view mtv" id="view-mt-prev" hidden>
       <section class="f-head">
-        <div><div class="crumb">Maintenance <span>/</span> Preventive &amp; compliance</div><h1>Preventive &amp; compliance</h1></div>
-        <div class="hlp-ctl"><label class="fld"><span>Property</span><select id="mtp-prop"><option>Gokarna Luxuria</option></select></label></div>
+        <div><div class="crumb">Maintenance <span>/</span> Preventive &amp; compliance <span>/</span> Preventive</div><h1>Preventive maintenance</h1><p class="mt-note">Track each property's recurring service items - DG set, HVAC, water tanks, lifts. Set the interval, mark the last serviced date, and the next due date is computed automatically. Manage the master list of asset types on Maintenance Settings.</p></div>
+        <div class="hlp-ctl"><label class="fld"><span>Property</span><select id="mtp-prop"><option>Gokarna Luxuria</option></select></label><button class="btn-solid mt-nf" type="button" data-f="asset"><svg class="i ic-s"><use href="#plus"/></svg>New asset</button></div>
       </section>
-      <div class="mt-g3">
-        <section class="card panel" aria-labelledby="mtp-pm-h"><div class="mod-h"><h3 id="mtp-pm-h"><svg class="i"><use href="#wrench"/></svg>Preventive maintenance</h3><button class="btn-solid mt-nf" type="button" data-f="asset"><svg class="i ic-s"><use href="#plus"/></svg>New asset</button></div><div class="mt-empty">No assets tracked for this property yet.</div></section>
-        <section class="card panel" aria-labelledby="mtp-amc-h"><div class="mod-h"><h3 id="mtp-amc-h"><svg class="i"><use href="#file"/></svg>Property AMCs</h3><button class="btn-solid mt-nf" type="button" data-f="AMC"><svg class="i ic-s"><use href="#plus"/></svg>New AMC</button></div><div class="mt-empty">No AMCs recorded for this property yet.</div></section>
-        <section class="card panel" aria-labelledby="mtp-lic-h"><div class="mod-h"><h3 id="mtp-lic-h"><svg class="i"><use href="#shield"/></svg>Statutory licences</h3><button class="btn-solid mt-nf" type="button" data-f="license"><svg class="i ic-s"><use href="#plus"/></svg>New license</button></div><div class="mt-empty">No licenses recorded for this property yet.</div></section>
-      </div>
+      <section class="card panel" aria-labelledby="mtp-pm-h">
+        <div class="mod-h"><h3 id="mtp-pm-h"><svg class="i"><use href="#wrench"/></svg>Assets</h3></div>
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Asset</th><th>Location</th><th>Interval</th><th>Last serviced</th><th>Next due</th><th>Status</th><th>Doc</th><th>Actions</th></tr></thead>
+          <tbody><tr><td colspan="8"><div class="mt-empty">No assets tracked for this property yet.</div></td></tr></tbody></table></div>
+      </section>
     </main>
 
     <main class="content view mtv" id="view-mt-spend" hidden>
       <section class="f-head">
-        <div><div class="crumb">Maintenance <span>/</span> Spend &amp; stock</div><h1>Spend &amp; stock</h1></div>
+        <div><div class="crumb">Maintenance <span>/</span> Spend &amp; stock <span>/</span> Spend vs Budget</div><h1>Spend vs Budget</h1><p class="mt-note">Month-by-month view - maintenance approvals and electricity consumed against budget.</p></div>
         <form class="hlp-ctl" id="mts-f" novalidate><label class="fld"><span>Property</span><select id="mts-prop"><option>Gokarna Luxuria</option></select></label><label class="fld"><span>FY (start year)</span><select id="mts-fy"><option>FY 26-27</option></select></label><button class="btn-ghost" type="submit">Apply</button></form>
       </section>
       <div class="mt-g2">
@@ -3871,28 +4015,62 @@ td .mono-nm{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12
           <div class="tbl-wrap"><table class="compact"><thead><tr><th>Month</th><th class="r">Budget</th><th class="r">kWh used</th><th class="r">Cost</th><th class="r">% used</th><th>Status</th></tr></thead><tbody id="mts-el"></tbody><tfoot><tr><td>FY total</td><td class="r num">₹17.33 L</td><td class="r num">1,10,91,639</td><td class="r num">₹9.98 Cr</td><td class="r num bad">5,760%</td><td></td></tr></tfoot></table></div>
         </section>
       </div>
+    </main>
+    <main class="content view mtv" id="view-mt-spend-full" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Maintenance <span>/</span> Spend &amp; stock <span>/</span> Spend vs Budget: full page</div><h1>Spend vs Budget</h1><p class="mt-note">The earlier page: month-by-month maintenance approvals and electricity consumed against budget.</p></div>
+        <form class="hlp-ctl" id="mtsf-f" novalidate><label class="fld"><span>Property</span><select><option>Gokarna Luxuria</option></select></label><label class="fld"><span>FY (start year)</span><select><option>FY 26-27</option></select></label><button class="btn-ghost" type="submit">Apply</button></form>
+      </section>
+      <section class="card panel" aria-labelledby="mtsf-mb-h">
+        <div class="mod-h"><h3 id="mtsf-mb-h">Maintenance - budget vs approved spend</h3></div>
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Month</th><th class="r">Budget</th><th class="r">Approved</th><th class="r">% used</th><th>Status</th></tr></thead><tbody id="mtsf-mb"></tbody><tfoot><tr><td>FY total</td><td class="r num">₹1.40 L</td><td class="r na">-</td><td class="r num">0%</td><td></td></tr></tfoot></table></div>
+      </section>
+      <section class="card panel" aria-labelledby="mtsf-el-h">
+        <div class="mod-h"><h3 id="mtsf-el-h">Electricity - budget vs consumed <span class="muted">HLP x ₹9.00/kWh</span></h3><span class="hlp-ctl"><a class="link" href="#mt-hlp-read">HLP history <svg class="i"><use href="#arrow"/></svg></a><button class="btn-ghost mt-hlpnew" type="button"><svg class="i ic-s"><use href="#plus"/></svg>HLP entry</button></span></div>
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Month</th><th class="r">Budget</th><th class="r">kWh used</th><th class="r">Cost</th><th class="r">% used</th><th>Status</th></tr></thead><tbody id="mtsf-el"></tbody><tfoot><tr><td>FY total</td><td class="r num">₹17.33 L</td><td class="r num">1,10,91,639</td><td class="r num">₹9.98 Cr</td><td class="r num bad">5,760%</td><td></td></tr></tfoot></table></div>
+      </section>
+    </main>
+    <main class="content view mtv" id="view-mt-inv" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Maintenance <span>/</span> Spend &amp; stock <span>/</span> Inventory</div><h1>Inventory</h1><p class="mt-note">Engineering stock per property: openings, purchases, uses and closing balance. 01 Nov 2026 - 30 Nov 2026</p></div>
+        <div class="hlp-ctl"><label class="fld"><span>Property</span><select><option>Gokarna Luxuria</option></select></label><button class="btn-ghost mt-exp" type="button" data-x="Reorder CSV"><svg class="i ic-s"><use href="#down"/></svg>Reorder CSV</button><button class="btn-solid mt-nf" type="button" data-f="tracked item"><svg class="i ic-s"><use href="#plus"/></svg>Track item</button></div>
+      </section>
+      <section class="card panel" aria-labelledby="mts-inv-h">
+        <div class="mod-h"><h3 id="mts-inv-h"><svg class="i"><use href="#cart"/></svg>Inventory</h3></div>
+        <div class="hlp-kpis mt-k3"><div><small>Reorder</small><b class="num bad">0</b></div><div><small>Slow / non</small><b class="num bad">0</b></div><div><small>Items</small><b class="num">0</b></div></div>
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Item</th><th>Location</th><th class="r">Opening</th><th class="r">Purchases</th><th class="r">Uses</th><th class="r">Closing</th><th>Status</th><th>Last movement</th><th>Actions</th></tr></thead>
+          <tbody><tr><td colspan="9"><div class="mt-empty">No inventory items tracked for this property yet.</div></td></tr></tbody></table></div>
+      </section>
+      <section class="card panel" aria-labelledby="mts-reg-h">
+        <div class="mod-h"><div><h3 id="mts-reg-h">Stock register movements</h3><p>Purchases, adjustments, openings and ticket-linked uses.</p></div></div>
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Date</th><th>Type</th><th>Item</th><th class="r">Qty</th><th>Ticket / bill</th><th>Note</th></tr></thead>
+          <tbody><tr><td colspan="6"><div class="mt-empty">No stock register entries yet.</div></td></tr></tbody></table></div>
+      </section>
+    </main>
+    <main class="content view mtv" id="view-mt-reports" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Maintenance <span>/</span> Spend &amp; stock <span>/</span> Reports</div><h1>Reports</h1><p class="mt-note">Monthly maintenance summary, per-ticket cost, items to reorder and slow movers.</p></div>
+        <div class="hlp-ctl"><label class="fld"><span>Property</span><select><option>Gokarna Luxuria</option></select></label><label class="fld"><span>Month</span><select><option>November 2026</option></select></label></div>
+      </section>
       <section class="card panel" aria-labelledby="mts-sum-h">
         <div class="mod-h"><h3 id="mts-sum-h">Summary - November 2026</h3><span class="muted">1 ticket</span></div>
         <div class="hlp-kpis"><div><small>Tickets in month</small><b class="num">1</b></div><div><small>Estimated cost</small><b class="num">₹0</b></div><div><small>Approved cost</small><b class="num">₹0</b></div><div><small>Actual cost</small><b class="num">₹0</b></div><div><small>Inventory consumed</small><b class="num">₹0</b></div></div>
+      </section>
+      <section class="card panel" aria-labelledby="mts-ptc-h">
+        <div class="mod-h"><h3 id="mts-ptc-h">Per-ticket cost</h3></div>
         <div class="tbl-wrap"><table class="compact"><thead><tr><th>Ticket</th><th>Property</th><th>Title</th><th>Status</th><th>Assignee</th><th class="r">Estimated</th><th class="r">Approved</th><th class="r">Actual</th><th class="r">Inv ₹</th><th class="r">Total spent</th></tr></thead>
           <tbody><tr><td class="num">MNT-2611-001</td><td>Gokarna Luxuria</td><td class="wrap">The Master file is not Accessible need to check and Resolve this issue.</td><td><span class="chip watch">Pending GM review</span></td><td class="na">-</td><td class="r na">-</td><td class="r na">-</td><td class="r na">-</td><td class="r na">-</td><td class="r na">-</td></tr></tbody></table></div>
       </section>
-      <div class="mt-g3">
-        <section class="card panel" aria-labelledby="mts-inv-h">
-          <div class="mod-h"><h3 id="mts-inv-h"><svg class="i"><use href="#cart"/></svg>Inventory</h3><span class="hlp-ctl"><button class="btn-ghost mt-exp" type="button" data-x="Reorder CSV"><svg class="i ic-s"><use href="#down"/></svg>Reorder CSV</button><button class="btn-solid mt-nf" type="button" data-f="tracked item"><svg class="i ic-s"><use href="#plus"/></svg>Track item</button></span></div>
-          <div class="hlp-kpis mt-k3"><div><small>Reorder</small><b class="num bad">0</b></div><div><small>Slow / non</small><b class="num bad">0</b></div><div><small>Items</small><b class="num">0</b></div></div>
-          <p class="mt-note">01 Nov 2026 - 30 Nov 2026</p>
-          <div class="mt-empty">No inventory items tracked for this property yet.</div>
-          <div class="mod-h"><div><h3>Stock register movements</h3><p>Purchases, adjustments, openings and ticket-linked uses.</p></div></div>
-          <div class="mt-empty">No stock register entries yet.</div>
-        </section>
+      <div class="mt-g2">
         <section class="card panel" aria-labelledby="mts-ro-h">
           <div class="mod-h"><h3 id="mts-ro-h">Reorder needed</h3><span class="muted">0 items at or under reorder level</span></div>
-          <div class="mt-empty">Everything is above its reorder level.</div>
+          <div class="tbl-wrap"><table class="compact"><thead><tr><th>Property</th><th>Item</th><th>Location</th><th class="r">Closing</th><th class="r">Reorder at</th></tr></thead>
+            <tbody><tr><td colspan="5"><div class="mt-empty">Everything is above its reorder level.</div></td></tr></tbody></table></div>
         </section>
         <section class="card panel" aria-labelledby="mts-sl-h">
           <div class="mod-h"><h3 id="mts-sl-h">Slow / non-moving items</h3><span class="muted">0 items</span></div>
-          <div class="mt-empty">No slow movers detected.</div>
+          <div class="tbl-wrap"><table class="compact"><thead><tr><th>Property</th><th>Item</th><th>Last used</th><th class="r">Threshold (days)</th></tr></thead>
+            <tbody><tr><td colspan="4"><div class="mt-empty">No slow movers detected.</div></td></tr></tbody></table></div>
         </section>
       </div>
     </main>
@@ -4906,34 +5084,34 @@ HR Team
           <div class="mod-h"><h3 id="tmo-my-h"><svg class="i"><use href="#users"/></svg>My team</h3></div>
           <div class="tm-pg">
             <a href="#tm-my"><span><b>Direct Reports</b><small>Your direct reports with designation, contact details, property and joining date</small></span><svg class="i"><use href="#chev"/></svg></a>
-            <a href="#tm-my"><span><b>Reporting Tree</b><small>The full reporting chain under you, level by level, expandable</small></span><svg class="i"><use href="#chev"/></svg></a>
-            <a href="#tm-my"><span><b>Org Tree</b><small>Every manager's team at a glance: key figures, items needing attention and the team tree</small></span><svg class="i"><use href="#chev"/></svg></a>
-            <a href="#tm-my"><span><b>Team Analytics</b><small>Goal results for the year: achieved, missed and pending, month by month, by team and property</small></span><svg class="i"><use href="#chev"/></svg></a>
+            <a href="#tm-tree"><span><b>Reporting Tree</b><small>The full reporting chain under you, level by level, expandable</small></span><svg class="i"><use href="#chev"/></svg></a>
+            <a href="#tm-org"><span><b>Org Tree</b><small>Every manager's team at a glance: key figures, items needing attention and the team tree</small></span><svg class="i"><use href="#chev"/></svg></a>
+            <a href="#tm-an"><span><b>Team Analytics</b><small>Goal results for the year: achieved, missed and pending, month by month, by team and property</small></span><svg class="i"><use href="#chev"/></svg></a>
           </div>
         </section>
         <section class="card panel" aria-labelledby="tmo-att-h">
           <div class="mod-h"><h3 id="tmo-att-h"><svg class="i"><use href="#calcheck"/></svg>Attendance</h3></div>
           <div class="tm-pg">
             <a href="#tm-att"><span><b>Team Attendance</b><small>Daily, weekly and monthly attendance for your team, or your whole property if you run one</small></span><svg class="i"><use href="#chev"/></svg></a>
-            <a href="#tm-att"><span><b>Team Leaves</b><small>All your team's leave requests at any stage, with their balance, and approve the pending ones</small></span><svg class="i"><use href="#chev"/></svg></a>
-            <a href="#tm-att"><span><b>Punch Approvals</b><small>Your team's flagged punches waiting for your approval or rejection</small></span><svg class="i"><use href="#chev"/></svg></a>
-            <a href="#tm-att"><span><b>Regularization</b><small>Your team's requests to correct missed or wrong punches, for you to approve or reject</small></span><svg class="i"><use href="#chev"/></svg></a>
+            <a href="#tm-leaves"><span><b>Team Leaves</b><small>All your team's leave requests at any stage, with their balance, and approve the pending ones</small></span><svg class="i"><use href="#chev"/></svg></a>
+            <a href="#tm-punch"><span><b>Punch Approvals</b><small>Your team's flagged punches waiting for your approval or rejection</small></span><svg class="i"><use href="#chev"/></svg></a>
+            <a href="#tm-reg"><span><b>Regularization</b><small>Your team's requests to correct missed or wrong punches, for you to approve or reject</small></span><svg class="i"><use href="#chev"/></svg></a>
           </div>
         </section>
         <section class="card panel" aria-labelledby="tmo-req-h">
           <div class="mod-h"><h3 id="tmo-req-h"><svg class="i"><use href="#tasklist"/></svg>Requests</h3></div>
           <div class="tm-pg">
             <a href="#tm-req"><span><b>My approvals</b><small>Everything waiting for your own decision, such as leave, punches and payroll, with approve and reject</small></span><svg class="i"><use href="#chev"/></svg></a>
-            <a href="#tm-req"><span><b>Employee Exit</b><small>Start an exit for someone in your team, with last working day and reason</small></span><svg class="i"><use href="#chev"/></svg></a>
-            <a href="#tm-req"><span><b>Payroll Adjustments</b><small>Request incentives, advances or deductions for your team and track their status</small></span><svg class="i"><use href="#chev"/></svg></a>
-            <a href="#tm-req"><span><b>IT Access</b><small>Request and track IT equipment and software access for people in your team</small></span><svg class="i"><use href="#chev"/></svg></a>
+            <a href="#tm-exit"><span><b>Employee Exit</b><small>Start an exit for someone in your team, with last working day and reason</small></span><svg class="i"><use href="#chev"/></svg></a>
+            <a href="#tm-payadj"><span><b>Payroll Adjustments</b><small>Request incentives, advances or deductions for your team and track their status</small></span><svg class="i"><use href="#chev"/></svg></a>
+            <a href="#tm-itacc"><span><b>IT Access</b><small>Request and track IT equipment and software access for people in your team</small></span><svg class="i"><use href="#chev"/></svg></a>
           </div>
         </section>
         <section class="card panel" aria-labelledby="tmo-hi-h">
           <div class="mod-h"><h3 id="tmo-hi-h"><svg class="i"><use href="#user"/></svg>Hiring</h3></div>
           <div class="tm-pg">
             <a href="#tm-hire"><span><b>Hiring</b><small>Raise a new position, onboard a direct hire, and track your hiring requests and approvals</small></span><svg class="i"><use href="#chev"/></svg></a>
-            <a href="#tm-hire" data-tmgo="tmh-ob-h"><span><b>Add New Employee</b><small>Opens hiring on the new-onboarding form, to add a direct hire against an open position</small></span><svg class="i"><use href="#chev"/></svg></a>
+            <a href="#tm-addemp"><span><b>Add New Employee</b><small>Opens hiring on the new-onboarding form, to add a direct hire against an open position</small></span><svg class="i"><use href="#chev"/></svg></a>
           </div>
         </section>
       </div>
@@ -4941,12 +5119,17 @@ HR Team
 
     <main class="content view mtv" id="view-tm-my" hidden>
       <section class="f-head">
-        <div><div class="crumb">Team <span>/</span> My team</div><h1>My team</h1><p class="mt-note">0 people under Uditi Parmar · 0 direct</p></div>
+        <div><div class="crumb">Team <span>/</span> My team <span>/</span> Direct Reports</div><h1>Direct reports</h1></div>
       </section>
       <section class="card panel" aria-labelledby="tmm-dr-h">
         <div class="mod-h"><div><h3 id="tmm-dr-h"><svg class="i"><use href="#users"/></svg>Direct reports</h3><p>Your direct reports with designation, contact details, property and joining date</p></div></div>
         <div class="mt-empty">No active employees report to Uditi Parmar right now.</div>
         <p class="mt-note">If someone should be here, check that their profile's manager field points to Uditi Parmar on the <a class="link" href="#hr-emp">HR Employee page</a>.</p>
+      </section>
+    </main>
+    <main class="content view mtv" id="view-tm-tree" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Team <span>/</span> My team <span>/</span> Reporting Tree</div><h1>Reporting tree</h1></div>
       </section>
       <section class="card panel" aria-labelledby="tmm-rt-h">
         <div class="mod-h"><div><h3 id="tmm-rt-h"><svg class="i"><use href="#table2"/></svg>Reporting tree</h3><p>The full reporting chain under you, level by level, expandable</p></div>
@@ -4954,6 +5137,11 @@ HR Team
         <div class="tbl-wrap"><table class="compact"><thead><tr><th>Name</th><th>Employee ID</th><th>Designation</th></tr></thead>
           <tbody><tr><td colspan="3"><div class="mt-empty">No active employees report to Uditi Parmar.</div></td></tr></tbody></table></div>
         <p class="mt-note">0 people under Uditi Parmar · 0 direct</p>
+      </section>
+    </main>
+    <main class="content view mtv" id="view-tm-org" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Team <span>/</span> My team <span>/</span> Org Tree</div><h1>Org tree</h1></div>
       </section>
       <section class="card panel" aria-labelledby="tmm-ot-h">
         <div class="mod-h"><div><h3 id="tmm-ot-h"><svg class="i"><use href="#people3"/></svg>Org tree <span class="chip blue nodot">0 Direct Reports</span></h3><p>Every manager's team at a glance: key figures, items needing attention and the team tree</p></div>
@@ -4967,6 +5155,11 @@ HR Team
           </div>
           <div class="hr-sub tm-pick"><div class="mt-empty" id="tmm-pick">Select a team member to view their performance.</div></div>
         </div>
+      </section>
+    </main>
+    <main class="content view mtv" id="view-tm-an" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Team <span>/</span> My team <span>/</span> Team Analytics</div><h1>Team analytics</h1></div>
       </section>
       <section class="card panel" aria-labelledby="tmm-an-h">
         <div class="mod-h"><div><h3 id="tmm-an-h"><svg class="i"><use href="#chart"/></svg>Team analytics <span class="muted">FY2627</span></h3><p>Goal results for the year: achieved, missed and pending, month by month, by team and property</p></div></div>
@@ -4988,19 +5181,34 @@ HR Team
 
     <main class="content view mtv" id="view-tm-att" hidden>
       <section class="f-head">
-        <div><div class="crumb">Team <span>/</span> Attendance</div><h1>Attendance approvals</h1></div>
+        <div><div class="crumb">Team <span>/</span> Attendance <span>/</span> Team Attendance</div><h1>Team attendance</h1></div>
       </section>
       <section class="card panel" aria-labelledby="tma-at-h">
         <div class="mod-h"><div><h3 id="tma-at-h"><svg class="i"><use href="#cal"/></svg>Team attendance</h3><p>Daily, weekly and monthly attendance for your team, or your whole property if you run one</p></div></div>
         <div class="mt-empty">No team members found - you have no direct reports, and you're not set as a property head.</div>
       </section>
+    </main>
+    <main class="content view mtv" id="view-tm-leaves" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Team <span>/</span> Attendance <span>/</span> Team Leaves</div><h1>Team leaves</h1></div>
+      </section>
       <section class="card panel" aria-labelledby="tma-lv-h">
         <div class="mod-h"><div><h3 id="tma-lv-h"><svg class="i"><use href="#calcheck"/></svg>Team leaves</h3><p>Every leave request from your team - pending, approved, rejected and past. Approve or reject the ones awaiting you.</p></div></div>
         <div class="mt-empty">No team members report to you yet, so there are no team leaves to show.</div>
       </section>
+    </main>
+    <main class="content view mtv" id="view-tm-punch" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Team <span>/</span> Attendance <span>/</span> Punch Approvals</div><h1>Punch approvals</h1></div>
+      </section>
       <section class="card panel" aria-labelledby="tma-pu-h">
         <div class="mod-h"><div><h3 id="tma-pu-h"><svg class="i"><use href="#clock"/></svg>Punch approvals <span class="chip blue nodot">Beta</span></h3><p>View-only for HR. Punches captured outside the property geofence are approved by the employee's reporting manager - HR does not action them here.</p></div></div>
         <div class="mt-empty">No punches awaiting approval</div>
+      </section>
+    </main>
+    <main class="content view mtv" id="view-tm-reg" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Team <span>/</span> Attendance <span>/</span> Regularization</div><h1>Regularization approvals</h1></div>
       </section>
       <section class="card panel" aria-labelledby="tma-rg-h">
         <div class="mod-h"><div><h3 id="tma-rg-h"><svg class="i"><use href="#pen"/></svg>Regularization approvals <span class="muted">0 pending</span></h3><p>Review missed-punch regularization requests from your direct reports. Approving creates the IN/OUT punches and counts them in attendance.</p></div>
@@ -5011,12 +5219,17 @@ HR Team
 
     <main class="content view mtv" id="view-tm-req" hidden>
       <section class="f-head">
-        <div><div class="crumb">Team <span>/</span> Requests</div><h1>Team requests &amp; approvals</h1><p class="mt-note">Submitting as Uditi Parmar.</p></div>
+        <div><div class="crumb">Team <span>/</span> Requests <span>/</span> My approvals</div><h1>My approvals</h1></div>
       </section>
       <section class="card panel" aria-labelledby="tmr-ap-h">
         <div class="mod-h"><div><h3 id="tmr-ap-h"><svg class="i"><use href="#check"/></svg>My approvals <span class="muted">Nothing is waiting on you</span></h3><p>Everything waiting for your own decision, such as leave, punches and payroll, with approve and reject</p></div>
           <button class="btn-ghost" type="button" data-nd="Discussions panel"><svg class="i ic-s"><use href="#bell"/></svg>Discussions</button></div>
         <div class="mt-empty">Nothing pending. New requests routed to you will show here.</div>
+      </section>
+    </main>
+    <main class="content view mtv" id="view-tm-exit" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Team <span>/</span> Requests <span>/</span> Employee Exit</div><h1>Employee exit</h1><p class="mt-note">Submitting as You.</p></div>
       </section>
       <section class="card panel" aria-labelledby="tmr-ex-h">
         <div class="mod-h"><div><h3 id="tmr-ex-h"><svg class="i"><use href="#user"/></svg>Notify HR - employee leaving</h3><p>When someone on your team is leaving, send the details here. HR will action the offboarding from their side.</p></div></div>
@@ -5030,10 +5243,20 @@ HR Team
         </form>
         <div class="hr-sub"><div class="mod-h"><h3>My recent exit notifications <span class="muted">(0)</span></h3></div><div class="mt-empty">No notifications yet.</div></div>
       </section>
+    </main>
+    <main class="content view mtv" id="view-tm-payadj" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Team <span>/</span> Requests <span>/</span> Payroll Adjustments</div><h1>Payroll adjustments</h1></div>
+      </section>
       <section class="card panel" aria-labelledby="tmr-pa-h">
         <div class="mod-h"><div><h3 id="tmr-pa-h"><svg class="i"><use href="#pay"/></svg>Payroll adjustment requests</h3><p>Raise an addition (bonus, incentive, reimbursement) or deduction (fine, recovery) for someone in your reporting chain. HR reviews and approves. Approved rows are applied automatically when payroll is run for the month.</p></div>
           <button class="btn-solid" type="button" data-nd="Payroll adjustment request form"><svg class="i ic-s"><use href="#plus"/></svg>Raise request</button></div>
         <div class="hr-sub"><div class="mod-h"><h3>Open requests <span class="muted">(0)</span></h3></div><div class="mt-empty">Nothing open.</div></div>
+      </section>
+    </main>
+    <main class="content view mtv" id="view-tm-itacc" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Team <span>/</span> Requests <span>/</span> IT Access</div><h1>IT access</h1></div>
       </section>
       <section class="card panel" aria-labelledby="tmr-it-h">
         <div class="mod-h"><div><h3 id="tmr-it-h"><svg class="i"><use href="#zap"/></svg>IT access requests</h3><p>Raise an IT access request for anyone in your reporting chain. It will route to the configured approver, then to the IT person who provisions it.</p></div>
@@ -5044,8 +5267,8 @@ HR Team
 
     <main class="content view mtv" id="view-tm-hire" hidden>
       <section class="f-head">
-        <div><div class="crumb">Team <span>/</span> Hiring</div><h1>Hiring</h1><p class="mt-note">Raise a new position, onboard a direct hire, and track your hiring requests and approvals.</p></div>
-        <div class="hlp-ctl"><button class="btn-solid" type="button" data-tmgo="tmh-ob-h"><svg class="i ic-s"><use href="#plus"/></svg>Add new employee</button></div>
+        <div><div class="crumb">Team <span>/</span> Hiring <span>/</span> Hiring</div><h1>Hiring</h1><p class="mt-note">Raise a new position, onboard a direct hire, and track your hiring requests and approvals.</p></div>
+        <div class="hlp-ctl"><a class="btn-solid" href="#tm-addemp"><svg class="i ic-s"><use href="#plus"/></svg>Add new employee</a></div>
       </section>
       <section class="card panel" aria-labelledby="tmh-np-h">
         <div class="mod-h"><div><h3 id="tmh-np-h"><svg class="i"><use href="#brief"/></svg>New position request</h3><p>For a new role in any department within your purview. Approval climbs every level of your manager chain up to a Founder.</p></div></div>
@@ -5062,6 +5285,22 @@ HR Team
           <div class="fld span3"><span>Attach JD file (optional)</span><div class="tm-up"><label class="btn-ghost sm">Choose file<input type="file" class="tm-file" hidden></label><small>No file chosen</small></div></div>
           <div class="pp-act span3"><button class="btn-solid" type="submit">Submit for approval</button></div>
         </form>
+      </section>
+      <section class="card panel" aria-labelledby="tmh-my-h">
+        <div class="mod-h"><h3 id="tmh-my-h"><svg class="i"><use href="#tasklist"/></svg>My requests</h3></div>
+        <div class="mt-g2">
+          <div class="hr-sub"><div class="mod-h"><h3>Position requests</h3></div><div class="mt-empty">None yet.</div></div>
+          <div class="hr-sub"><div class="mod-h"><h3>Onboarding requests</h3></div><div class="mt-empty">None yet.</div></div>
+        </div>
+      </section>
+      <section class="card panel" aria-labelledby="tmh-ap-h">
+        <div class="mod-h"><h3 id="tmh-ap-h"><svg class="i"><use href="#check"/></svg>Approvals</h3></div>
+        <div class="mt-empty">Nothing awaiting your approval.</div>
+      </section>
+    </main>
+    <main class="content view mtv" id="view-tm-addemp" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Team <span>/</span> Hiring <span>/</span> Add New Employee</div><h1>Add new employee</h1><p class="mt-note">Hiring, opened on the new-onboarding form: add a direct hire against an open position.</p></div>
       </section>
       <section class="card panel" aria-labelledby="tmh-ob-h">
         <div class="mod-h"><div><h3 id="tmh-ob-h"><svg class="i"><use href="#user"/></svg>New employee onboarding</h3><p>Add a direct hire against an open position.</p></div></div>
@@ -5101,17 +5340,6 @@ HR Team
           <div class="fld span3"><span>Uniform</span><label class="pp-chk tm-chk"><input type="checkbox">Uniform required - tick if this role is issued a stitched uniform. Measurements are taken now and go to the tailor.</label></div>
           <div class="pp-act span3"><button class="btn-solid" type="submit">Submit to HR Ops</button></div>
         </form>
-      </section>
-      <section class="card panel" aria-labelledby="tmh-my-h">
-        <div class="mod-h"><h3 id="tmh-my-h"><svg class="i"><use href="#tasklist"/></svg>My requests</h3></div>
-        <div class="mt-g2">
-          <div class="hr-sub"><div class="mod-h"><h3>Position requests</h3></div><div class="mt-empty">None yet.</div></div>
-          <div class="hr-sub"><div class="mod-h"><h3>Onboarding requests</h3></div><div class="mt-empty">None yet.</div></div>
-        </div>
-      </section>
-      <section class="card panel" aria-labelledby="tmh-ap-h">
-        <div class="mod-h"><h3 id="tmh-ap-h"><svg class="i"><use href="#check"/></svg>Approvals</h3></div>
-        <div class="mt-empty">Nothing awaiting your approval.</div>
       </section>
     </main>
 
@@ -9443,6 +9671,25 @@ Gokarna Luxuria|12:30:43 pm|1.3 s|13`);
   });
 })();
 
+/* ---------- fix50: split Maintenance / My Portal / Team pages, fit tables ---------- */
+(() => {
+  const say = m => { let t = $('#toast'); if(!t){ t = document.createElement('div'); t.id='toast'; t.className='toast'; t.setAttribute('role','status'); document.body.appendChild(t); }
+    t.innerHTML = `<span>${esc(m)}</span>`; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => t.hidden = true, 3500); };
+  /* Spend vs Budget: full page shows the same month tables as Spend vs Budget */
+  const cp = (a, b) => { const x = $(a), y = $(b); if(x && y) y.innerHTML = x.innerHTML; };
+  cp('#mts-mb', '#mtsf-mb'); cp('#mts-el', '#mtsf-el');
+  const f = $('#mtsf-f'); if(f) f.addEventListener('submit', e => { e.preventDefault(); say('Showing Gokarna Luxuria, FY 26-27.'); });
+  /* HLP budget: Total units and Total ₹ share one two-line cell so all 12 months fit without sideways scroll */
+  const bud = document.querySelector('#view-mt-hlp-budget table.mt-bud');
+  if(bud){
+    bud.querySelectorAll('tr').forEach(tr => { const c = tr.cells, n = c.length; if(n < 3) return;
+      const u = c[n-3], r = c[n-2];
+      if(tr.parentElement.tagName === 'THEAD') u.innerHTML = 'Total<small>units · ₹</small>';
+      else u.innerHTML = `<span class="cell"><span>${u.textContent}</span><small>${r.textContent}</small></span>`;
+      r.remove(); });
+  }
+})();
+
 /* ---------- Founder area tabs ---------- */
 document.querySelectorAll('[data-ftab]').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('[data-ftab]').forEach(x => x.setAttribute('aria-selected', x===b));
@@ -9454,10 +9701,10 @@ document.querySelectorAll('[data-ftab]').forEach(b => b.addEventListener('click'
 /* ---------- Page routing (sidebar) ---------- */
 const FVIEWS = {founder:'view-founder', perf:'view-perf', goals:'view-goals', ezee:'view-ezee', 'audit-log':'view-audit-log', typography:'view-typography', 'ap-all':'view-ap-all', 'ap-salary':'view-ap-salary', 'ap-incentive':'view-ap-incentive', 'ap-expense':'view-ap-expense'};
 const DVIEWS = {'db-overview':'view-db-overview', 'db-mine':'view-db-mine', 'db-feeds':'view-db-feeds', 'db-feedbuilder':'view-db-feedbuilder', 'db-depts':'view-db-depts'};
-const MVIEWS = {'mp-leave':'view-mp-leave', 'mp-holidays':'view-mp-holidays', 'mp-shifts':'view-mp-shifts', 'mp-reg':'view-mp-reg', 'mp-tds':'view-mp-tds', 'mp-overview':'view-mp-overview', 'mp-profile':'view-mp-profile', 'mp-idcard':'view-mp-idcard', 'mp-password':'view-mp-password', 'mp-policy':'view-mp-policy', 'mp-docs':'view-mp-docs', 'mp-goals':'view-mp-goals', 'mp-pay':'view-mp-pay', 'mp-att':'view-mp-att', 'mp-exp':'view-mp-exp', 'mp-assets':'view-mp-assets', 'mp-ref':'view-mp-ref'};
-const TVIEWS = {'mt-overview':'view-mt-overview', 'mt-requests':'view-mt-requests', 'mt-hlp':'view-mt-hlp', 'mt-hlp-read':'view-mt-hlp-read', 'mt-hlp-budget':'view-mt-hlp-budget', 'mt-prev':'view-mt-prev', 'mt-spend':'view-mt-spend'};
+const MVIEWS = {'mp-leave':'view-mp-leave', 'mp-holidays':'view-mp-holidays', 'mp-shifts':'view-mp-shifts', 'mp-reg':'view-mp-reg', 'mp-tds':'view-mp-tds', 'mp-overview':'view-mp-overview', 'mp-profile':'view-mp-profile', 'mp-idcard':'view-mp-idcard', 'mp-password':'view-mp-password', 'mp-policy':'view-mp-policy', 'mp-docs':'view-mp-docs', 'mp-goals':'view-mp-goals', 'mp-pay':'view-mp-pay', 'mp-att':'view-mp-att', 'mp-exp':'view-mp-exp', 'mp-trlimit':'view-mp-trlimit', 'mp-assets':'view-mp-assets', 'mp-itreq':'view-mp-itreq', 'mp-ref':'view-mp-ref', 'mp-resign':'view-mp-resign'};
+const TVIEWS = {'mt-overview':'view-mt-overview', 'mt-requests':'view-mt-requests', 'mt-approvals':'view-mt-approvals', 'mt-myreq':'view-mt-myreq', 'mt-hlp':'view-mt-hlp', 'mt-hlp-read':'view-mt-hlp-read', 'mt-hlp-budget':'view-mt-hlp-budget', 'mt-prev':'view-mt-prev', 'mt-amcs':'view-mt-amcs', 'mt-lic':'view-mt-lic', 'mt-spend':'view-mt-spend', 'mt-spend-full':'view-mt-spend-full', 'mt-inv':'view-mt-inv', 'mt-reports':'view-mt-reports'};
 const HVIEWS = {'hr-overview':'view-hr-overview', 'hr-emp':'view-hr-emp', 'hr-pos':'view-hr-pos', 'hr-onb':'view-hr-onb', 'hr-forms':'view-hr-forms', 'hr-openreq':'view-hr-openreq', 'hr-openpos':'view-hr-openpos', 'hr-recruit':'view-hr-recruit', 'hr-letters':'view-hr-letters', 'hr-resig':'view-hr-resig', 'hr-exits':'view-hr-exits', 'hr-exitrep':'view-hr-exitrep', 'hr-att':'view-hr-att', 'hr-punch':'view-hr-punch', 'hr-punchap':'view-hr-punchap', 'hr-leave':'view-hr-leave', 'hr-compoff':'view-hr-compoff', 'hr-reg':'view-hr-reg', 'hr-lbal':'view-hr-lbal', 'hr-ledger':'view-hr-ledger', 'hr-rules':'view-hr-rules', 'hr-matt':'view-hr-matt', 'hr-tds':'view-hr-tds', 'hr-tds-classic':'view-hr-tds-classic', 'hr-assets':'view-hr-assets', 'hr-itreq':'view-hr-itreq', 'hr-wf':'view-hr-wf', 'hr-wf-classic':'view-hr-wf-classic', 'hr-head':'view-hr-head', 'hr-perf':'view-hr-perf', 'hr-gaps':'view-hr-gaps', 'hr-reports':'view-hr-reports', 'hr-settings':'view-hr-settings', 'hr-import':'view-hr-import', 'hr-fix':'view-hr-fix', 'hr-hol':'view-hr-hol', 'hr-shifts':'view-hr-shifts', 'hr-lf':'view-hr-lf', 'hr-salc':'view-hr-salc', 'hr-doct':'view-hr-doct', 'hr-uniform':'view-hr-uniform', 'hr-lochr':'view-hr-lochr'};
-const TMVIEWS = {'tm-overview':'view-tm-overview', 'tm-my':'view-tm-my', 'tm-att':'view-tm-att', 'tm-req':'view-tm-req', 'tm-hire':'view-tm-hire'};
+const TMVIEWS = {'tm-overview':'view-tm-overview', 'tm-my':'view-tm-my', 'tm-tree':'view-tm-tree', 'tm-org':'view-tm-org', 'tm-an':'view-tm-an', 'tm-att':'view-tm-att', 'tm-leaves':'view-tm-leaves', 'tm-punch':'view-tm-punch', 'tm-reg':'view-tm-reg', 'tm-req':'view-tm-req', 'tm-exit':'view-tm-exit', 'tm-payadj':'view-tm-payadj', 'tm-itacc':'view-tm-itacc', 'tm-hire':'view-tm-hire', 'tm-addemp':'view-tm-addemp'};
 const TRVVIEWS = {'tv-overview':'view-tv-overview', 'tv-my':'view-tv-my', 'tv-on':'view-tv-on', 'tv-hist':'view-tv-hist', 'tv-new':'view-tv-new', 'tv-admin':'view-tv-admin'};
 const TKVIEWS = {'tk-overview':'view-tk-overview', 'tk-my':'view-tk-my', 'tk-raised':'view-tk-raised', 'tk-itq':'view-tk-itq', 'tk-prop':'view-tk-prop', 'tk-all':'view-tk-all', 'tk-new':'view-tk-new', 'tk-its':'view-tk-its', 'tk-proj':'view-tk-proj'};
 const OKVIEWS = {'ok-overview':'view-ok-overview', 'ok-team':'view-ok-team', 'ok-corp':'view-ok-corp', 'ok-loc':'view-ok-loc', 'ok-ws':'view-ok-ws'};
@@ -9465,7 +9712,7 @@ const RVVIEWS = {'rv-overview':'view-rv-overview', 'rv-portfolio':'view-rv-portf
 const SECTIONS = [['founder','founder-sub',FVIEWS], ['dash','dash-sub',DVIEWS], ['portal','mp-sub',MVIEWS], ['maint','mt-sub',TVIEWS], ['hr','hr-sub',HVIEWS], ['team','team-sub',TMVIEWS], ['travel','travel-sub',TRVVIEWS], ['tasks','tasks-sub',TKVIEWS], ['okr','okr-sub',OKVIEWS], ['revenue','revenue-sub',RVVIEWS]];
 const SUBS = [['pg-sub','[data-pg]',h => h==='perf'||h==='goals'], ['ap-sub','[data-apr]',h => h.startsWith('ap-')],
   ['ctl-sub','[data-ctl]',h => h==='audit-log'||h==='typography'], ['bld-sub','[data-bld]',h => h==='db-feeds'||h==='db-feedbuilder'],
-  ['att-sub','[data-attgrp]',h => ['mp-att','mp-leave','mp-holidays','mp-shifts','mp-reg'].includes(h)], ['pay-sub','[data-paygrp]',h => h==='mp-pay'||h==='mp-tds'], ['prof-sub','[data-prof]',h => ['mp-profile','mp-idcard','mp-password','mp-policy','mp-docs','mp-goals'].includes(h)], ['hlp-sub','[data-hlpgrp]',h => h.startsWith('mt-hlp')], ['hrppl-sub','[data-hrppl]',h => ['hr-emp','hr-pos'].includes(h)], ['hrhir-sub','[data-hrhir]',h => ['hr-onb','hr-forms','hr-openreq','hr-openpos','hr-recruit','hr-letters'].includes(h)], ['hrexi-sub','[data-hrexi]',h => ['hr-resig','hr-exits','hr-exitrep'].includes(h)], ['hratt-sub','[data-hratt]',h => ['hr-att','hr-punch','hr-punchap','hr-leave','hr-compoff','hr-reg','hr-lbal','hr-ledger','hr-rules','hr-matt'].includes(h)], ['hrpay-sub','[data-hrpay]',h => ['hr-tds','hr-tds-classic'].includes(h)], ['hrast-sub','[data-hrast]',h => ['hr-assets','hr-itreq'].includes(h)], ['hran-sub','[data-hran]',h => ['hr-wf','hr-wf-classic','hr-head','hr-perf','hr-gaps','hr-reports'].includes(h)], ['hrset-sub','[data-hrset]',h => ['hr-settings','hr-import','hr-fix','hr-hol','hr-shifts','hr-lf','hr-salc','hr-doct'].includes(h)], ['trvreq-sub','[data-trvreq]',h => ['tv-my','tv-on','tv-hist','tv-new'].includes(h)], ['tktk-sub','[data-tktk]',h => ['tk-my','tk-raised','tk-itq','tk-prop','tk-all','tk-new','tk-its'].includes(h)], ['rvrep-sub','[data-rvrep]',h => ['rv-portfolio','rv-gmv','rv-mtd','rv-monthly','rv-qtr','rv-year','rv-chcomp','rv-varch'].includes(h)], ['rvcon-sub','[data-rvcon]',h => ['rv-contrib','rv-extra','rv-comp','rv-compset'].includes(h)], ['rvpri-sub','[data-rvpri]',h => ['rv-unsold','rv-pricing','rv-pr-month','rv-pr-comp','rv-pr-ready','rv-pr-log','rv-fpricing','rv-shopper'].includes(h)], ['rvfnb-sub','[data-rvfnb]',h => ['rv-fnb','rv-units','rv-fnbbud','rv-items','rv-rest'].includes(h)], ['rvset-sub','[data-rvset]',h => ['rv-budget','rv-actuals','rv-sync','rv-team','rv-auditlog','rv-settings'].includes(h)]];
+  ['att-sub','[data-attgrp]',h => ['mp-att','mp-leave','mp-holidays','mp-shifts','mp-reg'].includes(h)], ['pay-sub','[data-paygrp]',h => h==='mp-pay'||h==='mp-tds'], ['prof-sub','[data-prof]',h => ['mp-profile','mp-idcard','mp-password','mp-policy','mp-docs','mp-goals'].includes(h)], ['hlp-sub','[data-hlpgrp]',h => h.startsWith('mt-hlp')], ['mtreq-sub','[data-mtreq]',h => ['mt-requests','mt-approvals','mt-myreq'].includes(h)], ['mtprv-sub','[data-mtprv]',h => ['mt-amcs','mt-lic','mt-prev'].includes(h)], ['mtspd-sub','[data-mtspd]',h => ['mt-spend','mt-spend-full','mt-inv','mt-reports'].includes(h)], ['mpexp-sub','[data-mpexp]',h => ['mp-exp','mp-trlimit'].includes(h)], ['mpast-sub','[data-mpast]',h => ['mp-assets','mp-itreq'].includes(h)], ['mpref-sub','[data-mpref]',h => ['mp-ref','mp-resign'].includes(h)], ['tmmy-sub','[data-tmmy]',h => ['tm-my','tm-tree','tm-org','tm-an'].includes(h)], ['tmatt-sub','[data-tmatt]',h => ['tm-att','tm-leaves','tm-punch','tm-reg'].includes(h)], ['tmreq-sub','[data-tmreq]',h => ['tm-req','tm-exit','tm-payadj','tm-itacc'].includes(h)], ['tmhir-sub','[data-tmhir]',h => ['tm-hire','tm-addemp'].includes(h)], ['hrppl-sub','[data-hrppl]',h => ['hr-emp','hr-pos'].includes(h)], ['hrhir-sub','[data-hrhir]',h => ['hr-onb','hr-forms','hr-openreq','hr-openpos','hr-recruit','hr-letters'].includes(h)], ['hrexi-sub','[data-hrexi]',h => ['hr-resig','hr-exits','hr-exitrep'].includes(h)], ['hratt-sub','[data-hratt]',h => ['hr-att','hr-punch','hr-punchap','hr-leave','hr-compoff','hr-reg','hr-lbal','hr-ledger','hr-rules','hr-matt'].includes(h)], ['hrpay-sub','[data-hrpay]',h => ['hr-tds','hr-tds-classic'].includes(h)], ['hrast-sub','[data-hrast]',h => ['hr-assets','hr-itreq'].includes(h)], ['hran-sub','[data-hran]',h => ['hr-wf','hr-wf-classic','hr-head','hr-perf','hr-gaps','hr-reports'].includes(h)], ['hrset-sub','[data-hrset]',h => ['hr-settings','hr-import','hr-fix','hr-hol','hr-shifts','hr-lf','hr-salc','hr-doct'].includes(h)], ['trvreq-sub','[data-trvreq]',h => ['tv-my','tv-on','tv-hist','tv-new'].includes(h)], ['tktk-sub','[data-tktk]',h => ['tk-my','tk-raised','tk-itq','tk-prop','tk-all','tk-new','tk-its'].includes(h)], ['rvrep-sub','[data-rvrep]',h => ['rv-portfolio','rv-gmv','rv-mtd','rv-monthly','rv-qtr','rv-year','rv-chcomp','rv-varch'].includes(h)], ['rvcon-sub','[data-rvcon]',h => ['rv-contrib','rv-extra','rv-comp','rv-compset'].includes(h)], ['rvpri-sub','[data-rvpri]',h => ['rv-unsold','rv-pricing','rv-pr-month','rv-pr-comp','rv-pr-ready','rv-pr-log','rv-fpricing','rv-shopper'].includes(h)], ['rvfnb-sub','[data-rvfnb]',h => ['rv-fnb','rv-units','rv-fnbbud','rv-items','rv-rest'].includes(h)], ['rvset-sub','[data-rvset]',h => ['rv-budget','rv-actuals','rv-sync','rv-team','rv-auditlog','rv-settings'].includes(h)]];
 function route(){
   const h = location.hash.slice(1);
   const all = Object.assign({}, FVIEWS, DVIEWS, MVIEWS, TVIEWS, HVIEWS, TMVIEWS, TRVVIEWS, TKVIEWS, OKVIEWS, RVVIEWS), inSec = !!all[h];
@@ -9478,7 +9725,7 @@ function route(){
   const hl = $('.nav a[data-view="home"]');
   hl.classList.toggle('on', !inSec);
   if(!inSec){ hl.setAttribute('aria-current','page'); show(h); } else hl.removeAttribute('aria-current');
-  document.title = Object.assign({}, {...{founder:'MMS Founder Overview', perf:'MMS Performance Analytics', goals:'MMS Goal Window', ezee:'MMS eZee Data', 'audit-log':'MMS Audit Log', typography:'MMS Typography', 'ap-all':'MMS All Approvals', 'ap-salary':'MMS Salary Approval', 'ap-incentive':'MMS Incentive Approval', 'ap-expense':'MMS Expense Approval'}, 'db-overview':'MMS Dashboard Builder', 'db-mine':'MMS My Dashboards', 'db-feeds':'MMS Feeds', 'db-feedbuilder':'MMS Feed Builder', 'db-depts':'MMS Department Homes'}, {'mp-overview':'MMS My Portal', 'mp-profile':'MMS My Profile', 'mp-idcard':'MMS ID card', 'mp-password':'MMS Change password', 'mp-policy':'MMS HR policy', 'mp-docs':'MMS Documents', 'mp-goals':'MMS My Goal', 'mp-pay':'MMS Salary Slips', 'mp-tds':'MMS TDS Declaration', 'mp-att':'MMS My Attendance', 'mp-leave':'MMS Leave Statement', 'mp-holidays':'MMS Holidays', 'mp-shifts':'MMS My Shifts', 'mp-reg':'MMS Regularization', 'mp-exp':'MMS Expenses & travel', 'mp-assets':'MMS Assets & IT', 'mp-ref':'MMS Referrals & exit', 'mt-overview':'MMS Maintenance', 'mt-requests':'MMS Maintenance Requests', 'mt-hlp':'MMS HLP Dashboard', 'mt-hlp-read':'MMS HLP Daily Readings', 'mt-hlp-budget':'MMS HLP Budget', 'mt-prev':'MMS Preventive & compliance', 'mt-spend':'MMS Spend & stock', 'hr-overview':'MMS HR Overview', 'hr-emp':'MMS HR Employees', 'hr-pos':'MMS HR Positions', 'hr-onb':'MMS HR Onboarding Request', 'hr-forms':'MMS HR Forms Received', 'hr-openreq':'MMS HR Opening requests', 'hr-openpos':'MMS HR Open Positions', 'hr-recruit':'MMS HR Recruitment Assignment', 'hr-letters':'MMS HR Offer Letter & Templates', 'hr-resig':'MMS HR Resignation Requests', 'hr-exits':'MMS HR Exit Requests', 'hr-exitrep':'MMS HR Exit Report', 'hr-att':'MMS HR Attendance', 'hr-punch':'MMS HR Punch Data', 'hr-punchap':'MMS HR Punch Approvals', 'hr-leave':'MMS HR Leave Requests', 'hr-compoff':'MMS HR Comp-off Claims', 'hr-reg':'MMS HR Regularization', 'hr-lbal':'MMS HR Leave Balance', 'hr-ledger':'MMS HR Comp Off Ledger', 'hr-rules':'MMS HR Attendance Rules', 'hr-matt':'MMS HR Monthly Attendance', 'hr-tds':'MMS HR TDS Dashboard', 'hr-tds-classic':'MMS HR TDS: full page', 'hr-assets':'MMS HR Assets', 'hr-itreq':'MMS HR Request IT Asset', 'hr-wf':'MMS HR Workforce & Attrition', 'hr-wf-classic':'MMS HR Workforce & Attrition: full page', 'hr-head':'MMS HR Headcount Analytics', 'hr-perf':'MMS HR Performance Analytics', 'hr-gaps':'MMS HR Tracking Gaps', 'hr-reports':'MMS HR Reports', 'hr-settings':'MMS HR Settings', 'hr-import':'MMS HR Bulk Import', 'hr-fix':'MMS HR Data fix', 'hr-hol':'MMS HR Holidays', 'hr-shifts':'MMS HR Shifts', 'hr-lf':'MMS HR Leave Formations', 'hr-salc':'MMS HR Salary Components', 'hr-doct':'MMS HR Document Templates', 'hr-uniform':'MMS HR Uniforms', 'hr-lochr':'MMS HR Location HR', 'tm-overview':'MMS Team Overview', 'tm-my':'MMS Team My team', 'tm-att':'MMS Team Attendance', 'tm-req':'MMS Team Requests', 'tm-hire':'MMS Team Hiring', 'tv-overview':'MMS Travel Overview', 'tv-my':'MMS Travel My requests', 'tv-on':'MMS Travel On travel', 'tv-hist':'MMS Travel History', 'tv-new':'MMS Travel New request', 'tv-admin':'MMS Travel Booking queue', 'tk-overview':'MMS Tasks Overview', 'tk-my':'MMS Tasks My tickets', 'tk-raised':'MMS Tasks Raised by me', 'tk-itq':'MMS Tasks IT', 'tk-prop':'MMS Tasks My property', 'tk-all':'MMS Tasks All', 'tk-new':'MMS Tasks New ticket', 'tk-its':'MMS Tasks IT Support', 'tk-proj':'MMS Tasks Projects', 'ok-overview':'MMS OKR Overview', 'ok-team':'MMS OKR My team', 'ok-corp':'MMS OKR Corporate team', 'ok-loc':'MMS OKR Location team', 'ok-ws':'MMS OKR Workspace', 'rv-overview':'MMS Revenue Overview', 'rv-portfolio':'MMS Revenue Portfolio', 'rv-gmv':'MMS Revenue Moustache GMV', 'rv-mtd':'MMS Revenue MTD', 'rv-monthly':'MMS Revenue Monthly', 'rv-qtr':'MMS Revenue Quarterly', 'rv-year':'MMS Revenue Yearly', 'rv-chcomp':'MMS Revenue Channel Comparison', 'rv-varch':'MMS Revenue Variance - Channel', 'rv-contrib':'MMS Revenue Contribution', 'rv-extra':'MMS Revenue Extra Revenue', 'rv-comp':'MMS Revenue Complimentary', 'rv-compset':'MMS Revenue Complimentary Settings', 'rv-unsold':'MMS Revenue Future Unsold', 'rv-pricing':'MMS Revenue Pricing', 'rv-pr-month':'MMS Revenue Month View', 'rv-pr-comp':'MMS Revenue Competitors', 'rv-pr-ready':'MMS Revenue Push Readiness', 'rv-pr-log':'MMS Revenue Push log', 'rv-fpricing':'MMS Revenue Future Pricing', 'rv-shopper':'MMS Revenue Rate Shopper', 'rv-fnb':'MMS Revenue F&B Revenue', 'rv-units':'MMS Revenue Unit Sales', 'rv-fnbbud':'MMS Revenue Daily Budget', 'rv-items':'MMS Revenue Item Sub-categories', 'rv-rest':'MMS Revenue Restaurants', 'rv-bkaudit':'MMS Revenue Booking Audit', 'rv-budget':'MMS Revenue Budget', 'rv-actuals':'MMS Revenue Historical Actuals', 'rv-sync':'MMS Revenue Sync Status', 'rv-team':'MMS Revenue Revenue Team', 'rv-auditlog':'MMS Revenue Audit Log', 'rv-settings':'MMS Revenue Property Settings'})[h] || 'MMS Home Redesign';
+  document.title = Object.assign({}, {...{founder:'MMS Founder Overview', perf:'MMS Performance Analytics', goals:'MMS Goal Window', ezee:'MMS eZee Data', 'audit-log':'MMS Audit Log', typography:'MMS Typography', 'ap-all':'MMS All Approvals', 'ap-salary':'MMS Salary Approval', 'ap-incentive':'MMS Incentive Approval', 'ap-expense':'MMS Expense Approval'}, 'db-overview':'MMS Dashboard Builder', 'db-mine':'MMS My Dashboards', 'db-feeds':'MMS Feeds', 'db-feedbuilder':'MMS Feed Builder', 'db-depts':'MMS Department Homes'}, {'mp-overview':'MMS My Portal', 'mp-profile':'MMS My Profile', 'mp-idcard':'MMS ID card', 'mp-password':'MMS Change password', 'mp-policy':'MMS HR policy', 'mp-docs':'MMS Documents', 'mp-goals':'MMS My Goal', 'mp-pay':'MMS Salary Slips', 'mp-tds':'MMS TDS Declaration', 'mp-att':'MMS My Attendance', 'mp-leave':'MMS Leave Statement', 'mp-holidays':'MMS Holidays', 'mp-shifts':'MMS My Shifts', 'mp-reg':'MMS Regularization', 'mp-exp':'MMS Expense Claims', 'mp-assets':'MMS My Assets', 'mp-ref':'MMS Referrals', 'mt-overview':'MMS Maintenance', 'mt-requests':'MMS Maintenance Requests', 'mt-hlp':'MMS HLP Dashboard', 'mt-hlp-read':'MMS HLP Daily Readings', 'mt-hlp-budget':'MMS HLP Budget', 'mt-prev':'MMS Maintenance Preventive', 'mt-spend':'MMS Maintenance Spend vs Budget', 'hr-overview':'MMS HR Overview', 'hr-emp':'MMS HR Employees', 'hr-pos':'MMS HR Positions', 'hr-onb':'MMS HR Onboarding Request', 'hr-forms':'MMS HR Forms Received', 'hr-openreq':'MMS HR Opening requests', 'hr-openpos':'MMS HR Open Positions', 'hr-recruit':'MMS HR Recruitment Assignment', 'hr-letters':'MMS HR Offer Letter & Templates', 'hr-resig':'MMS HR Resignation Requests', 'hr-exits':'MMS HR Exit Requests', 'hr-exitrep':'MMS HR Exit Report', 'hr-att':'MMS HR Attendance', 'hr-punch':'MMS HR Punch Data', 'hr-punchap':'MMS HR Punch Approvals', 'hr-leave':'MMS HR Leave Requests', 'hr-compoff':'MMS HR Comp-off Claims', 'hr-reg':'MMS HR Regularization', 'hr-lbal':'MMS HR Leave Balance', 'hr-ledger':'MMS HR Comp Off Ledger', 'hr-rules':'MMS HR Attendance Rules', 'hr-matt':'MMS HR Monthly Attendance', 'hr-tds':'MMS HR TDS Dashboard', 'hr-tds-classic':'MMS HR TDS: full page', 'hr-assets':'MMS HR Assets', 'hr-itreq':'MMS HR Request IT Asset', 'hr-wf':'MMS HR Workforce & Attrition', 'hr-wf-classic':'MMS HR Workforce & Attrition: full page', 'hr-head':'MMS HR Headcount Analytics', 'hr-perf':'MMS HR Performance Analytics', 'hr-gaps':'MMS HR Tracking Gaps', 'hr-reports':'MMS HR Reports', 'hr-settings':'MMS HR Settings', 'hr-import':'MMS HR Bulk Import', 'hr-fix':'MMS HR Data fix', 'hr-hol':'MMS HR Holidays', 'hr-shifts':'MMS HR Shifts', 'hr-lf':'MMS HR Leave Formations', 'hr-salc':'MMS HR Salary Components', 'hr-doct':'MMS HR Document Templates', 'hr-uniform':'MMS HR Uniforms', 'hr-lochr':'MMS HR Location HR', 'tm-overview':'MMS Team Overview', 'tm-my':'MMS Team Direct Reports', 'tm-att':'MMS Team Attendance', 'tm-req':'MMS Team My approvals', 'tm-hire':'MMS Team Hiring', 'tv-overview':'MMS Travel Overview', 'tv-my':'MMS Travel My requests', 'tv-on':'MMS Travel On travel', 'tv-hist':'MMS Travel History', 'tv-new':'MMS Travel New request', 'tv-admin':'MMS Travel Booking queue', 'tk-overview':'MMS Tasks Overview', 'tk-my':'MMS Tasks My tickets', 'tk-raised':'MMS Tasks Raised by me', 'tk-itq':'MMS Tasks IT', 'tk-prop':'MMS Tasks My property', 'tk-all':'MMS Tasks All', 'tk-new':'MMS Tasks New ticket', 'tk-its':'MMS Tasks IT Support', 'tk-proj':'MMS Tasks Projects', 'ok-overview':'MMS OKR Overview', 'ok-team':'MMS OKR My team', 'ok-corp':'MMS OKR Corporate team', 'ok-loc':'MMS OKR Location team', 'ok-ws':'MMS OKR Workspace', 'mp-itreq':'MMS IT Requests', 'mp-resign':'MMS Resign', 'mp-trlimit':'MMS Department Travel Limit', 'mt-amcs':'MMS Maintenance AMCs', 'mt-approvals':'MMS Maintenance Approvals', 'mt-inv':'MMS Maintenance Inventory', 'mt-lic':'MMS Maintenance Statutory licences', 'mt-myreq':'MMS Maintenance My Requests', 'mt-reports':'MMS Maintenance Reports', 'mt-spend-full':'MMS Maintenance Spend vs Budget: full page', 'tm-addemp':'MMS Team Add New Employee', 'tm-an':'MMS Team Analytics', 'tm-exit':'MMS Team Employee Exit', 'tm-itacc':'MMS Team IT Access', 'tm-leaves':'MMS Team Leaves', 'tm-org':'MMS Team Org Tree', 'tm-payadj':'MMS Team Payroll Adjustments', 'tm-punch':'MMS Team Punch Approvals', 'tm-reg':'MMS Team Regularization', 'tm-tree':'MMS Team Reporting Tree', 'rv-overview':'MMS Revenue Overview', 'rv-portfolio':'MMS Revenue Portfolio', 'rv-gmv':'MMS Revenue Moustache GMV', 'rv-mtd':'MMS Revenue MTD', 'rv-monthly':'MMS Revenue Monthly', 'rv-qtr':'MMS Revenue Quarterly', 'rv-year':'MMS Revenue Yearly', 'rv-chcomp':'MMS Revenue Channel Comparison', 'rv-varch':'MMS Revenue Variance - Channel', 'rv-contrib':'MMS Revenue Contribution', 'rv-extra':'MMS Revenue Extra Revenue', 'rv-comp':'MMS Revenue Complimentary', 'rv-compset':'MMS Revenue Complimentary Settings', 'rv-unsold':'MMS Revenue Future Unsold', 'rv-pricing':'MMS Revenue Pricing', 'rv-pr-month':'MMS Revenue Month View', 'rv-pr-comp':'MMS Revenue Competitors', 'rv-pr-ready':'MMS Revenue Push Readiness', 'rv-pr-log':'MMS Revenue Push log', 'rv-fpricing':'MMS Revenue Future Pricing', 'rv-shopper':'MMS Revenue Rate Shopper', 'rv-fnb':'MMS Revenue F&B Revenue', 'rv-units':'MMS Revenue Unit Sales', 'rv-fnbbud':'MMS Revenue Daily Budget', 'rv-items':'MMS Revenue Item Sub-categories', 'rv-rest':'MMS Revenue Restaurants', 'rv-bkaudit':'MMS Revenue Booking Audit', 'rv-budget':'MMS Revenue Budget', 'rv-actuals':'MMS Revenue Historical Actuals', 'rv-sync':'MMS Revenue Sync Status', 'rv-team':'MMS Revenue Revenue Team', 'rv-auditlog':'MMS Revenue Audit Log', 'rv-settings':'MMS Revenue Property Settings'})[h] || 'MMS Home Redesign';
   window.scrollTo(0,0);
 }
 /* ---------- Theme toggle ---------- */

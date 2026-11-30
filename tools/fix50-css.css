@@ -1,0 +1,36 @@
+/* fix50: split pages + every table fits its card at 1600px (wrap text, shorter cells, tighter padding) */
+#mt-sub .sub2 a,#mp-sub .sub2 a,#team-sub .sub2 a{height:auto;min-height:28px;padding:5px 8px;line-height:1.3;white-space:normal}
+a.btn-solid{text-decoration:none}
+/* Maintenance overview: renewals item names wrap */
+#mto-ren td{white-space:normal}
+#mto-ren td:first-child,#mto-ren td:nth-child(4){white-space:nowrap}
+/* Maintenance requests: 13 columns */
+#view-mt-requests th,#view-mt-requests td{padding-left:7px;padding-right:7px;white-space:normal}
+#view-mt-requests th:first-child,#view-mt-requests td:first-child{padding-left:12px}
+#view-mt-requests td.num,#view-mt-requests td:nth-child(7),#view-mt-requests td:nth-child(8),#view-mt-requests td:nth-child(9){white-space:nowrap}
+#view-mt-requests td.wrap{min-width:180px}
+#view-mt-reports td{white-space:normal}
+#view-mt-reports td.num,#view-mt-reports td.r{white-space:nowrap}
+#view-mt-reports td.wrap{min-width:220px}
+/* HLP budget: 12 month cells + one two-line total cell */
+.mt-bud th,.mt-bud td{padding:6px 4px}
+.mt-bud th{white-space:normal}
+.mt-bud td.pr{min-width:0;width:84px;padding-left:12px}
+.mt-bud input{width:40px;padding:0 4px}
+.mt-bud .btn-ghost{padding:0 8px}
+/* Revenue: wide report grids (room type, channel variance, month-wise) */
+#view-rv-monthly .rvm-tw th,#view-rv-monthly .rvm-tw td,#view-rv-qtr .rvm-tw th,#view-rv-qtr .rvm-tw td,
+#view-rv-year .rvm-tw th,#view-rv-year .rvm-tw td,#view-rv-varch .rvm-tw th,#view-rv-varch .rvm-tw td{padding:7px 5px;font-size:11.5px}
+#view-rv-monthly .rvm-tw th,#view-rv-qtr .rvm-tw th,#view-rv-year .rvm-tw th,#view-rv-varch .rvm-tw th{white-space:normal;font-size:9.5px;letter-spacing:.04em}
+#view-rv-monthly .rvm-tw th:first-child,#view-rv-monthly .rvm-tw td:first-child,#view-rv-qtr .rvm-tw th:first-child,#view-rv-qtr .rvm-tw td:first-child,
+#view-rv-year .rvm-tw th:first-child,#view-rv-year .rvm-tw td:first-child,#view-rv-varch .rvm-tw th:first-child,#view-rv-varch .rvm-tw td:first-child{padding-left:10px}
+#view-rv-monthly .rvm-tw tbody td:first-child,#view-rv-qtr .rvm-tw tbody td:first-child,#view-rv-year .rvm-tw tbody td:first-child,#view-rv-varch .rvm-tw tbody td:first-child{min-width:110px}
+#view-rv-monthly .rvm-tw td:nth-child(2),#view-rv-qtr .rvm-tw td:nth-child(2),#view-rv-year .rvm-tw td:nth-child(2){white-space:normal}
+/* Revenue month view: 12 month input cells */
+#view-rv-pr-month .rvm-grid th,#view-rv-pr-month .rvm-grid td{padding-left:4px;padding-right:4px}
+#view-rv-pr-month .rvm-grid input{width:64px;padding:0 5px}
+#view-rv-pr-month .rvm-grid tbody td:first-child{min-width:140px}
+/* Revenue uploads: long property lists and file names wrap */
+#view-rv-budget .rvm-tw td,#view-rv-actuals .rvm-tw td{white-space:normal}
+#view-rv-budget .rvm-tw tbody td:first-child,#view-rv-actuals .rvm-tw tbody td:first-child{min-width:0}
+#view-rv-budget .rvm-tw td.r,#view-rv-actuals .rvm-tw td.r,#view-rv-budget .rvm-tw td .chip,#view-rv-actuals .rvm-tw td .chip{white-space:nowrap}

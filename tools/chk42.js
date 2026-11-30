@@ -32,7 +32,7 @@ const V = ['ap-salary','ap-incentive','ap-expense','mp-idcard','mp-password','mp
   await p.click('#rg-f button[type=submit]'); await p.waitForTimeout(100);
   const reg = [await p.textContent('#rg-used'), await p.$$eval('#rg-body tr', r => r.length)];
   await p.screenshot({ path: path.join(out, 'chk42-mp-reg-after.png'), fullPage: true });
-  await p.goto(file + '#mp-exp'); await p.waitForTimeout(200);
+  await p.goto(file + '#mp-trlimit'); await p.waitForTimeout(200);
   await p.fill('#tr-dest', 'Goa'); await p.fill('#tr-bud', '7000'); await p.fill('#tr-dep', '2026-12-10'); await p.fill('#tr-purp', 'Site visit');
   const who = await p.textContent('#tr-who');
   await p.click('#tr-f button[type=submit]'); await p.waitForTimeout(100);
