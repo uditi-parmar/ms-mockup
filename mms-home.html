@@ -1595,6 +1595,35 @@ td.pv-num.neg{color:var(--act-fg)}
 .hr-vars button{padding:2px 8px;border:1px solid var(--border);border-radius:999px;background:var(--surface-2);font:500 11px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--accent-ink)}
 .hr-vars button:hover{border-color:var(--accent-ink)}
 .mtv td .hr-bl{display:block;width:120px}
+/* Team module pages (reuse .mtv, .hlp-kpis, .mt-empty, .mt-note, .pp-form, .hr-sub, .hr-ban) */
+.tm-pg{display:flex;flex-direction:column}
+.tm-pg a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;color:var(--ink);text-decoration:none}
+.tm-pg a:hover{background:var(--surface-2)}
+.tm-pg a>span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.tm-pg a b{font-size:13px;font-weight:600}
+.tm-pg a small{font-size:12px;font-weight:500;color:var(--muted)}
+.tm-pg a .i{width:14px;height:14px;margin-left:auto;flex:none;color:var(--faint)}
+.tm-g12{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px;align-items:stretch}
+.tm-g12 .fld input{width:100%;min-width:0}
+.tm-g12 .hlp-ctl{flex-wrap:nowrap}
+.tm-pick{justify-content:center}
+.tm-sel{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:10px;background:var(--pale)}
+.tm-sel[hidden]{display:none}
+.tm-sel small{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tm-sel b{font-size:13px;font-weight:600;color:var(--ink)}
+.tm-sel span{font-size:12px;color:var(--muted)}
+.tm-chk{height:auto;min-height:40px;align-items:center;line-height:1.4}
+.tm-chk input{flex:none;background-color:#fff}
+.tm-up{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tm-up small{font-size:11.5px;color:var(--muted)}
+.tm-up label.btn-ghost{cursor:pointer}
+.tm-docs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tm-docs div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;border:1px solid var(--border);border-radius:10px}
+.tm-docs b{font-size:13px;font-weight:500;color:var(--ink)}
+.mtv .mod-h h3 .chip.nodot{margin-left:6px}
+.pp-form.tm-f4{grid-template-columns:repeat(4,minmax(0,1fr))}
+[id^="view-tm-"] .mod-h>div:first-child{flex:1 1 0;min-width:0}
+.pp-form.tm-f4 .tm-s3{grid-column:span 3}
 .chip.band-top{color:var(--top-fg);background:var(--top-bg)}
 .okr-panel{gap:16px}
 .okr-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -1873,7 +1902,14 @@ td .mono-nm{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12
           <a href="#hr-set-pay" data-fv="hr-set-pay">Pay &amp; letters</a>
         </div>
       </div>
-      <a href="#"><svg class="i"><use href="#brief"/></svg>Team</a>
+      <a href="#tm-overview" class="parent" data-view="team" aria-expanded="false"><svg class="i"><use href="#brief"/></svg>Team<svg class="i caret"><use href="#chev"/></svg></a>
+      <div class="subnav" id="team-sub" aria-label="Team sections" hidden>
+        <a href="#tm-overview" data-fv="tm-overview">Overview</a>
+        <a href="#tm-my" data-fv="tm-my">My team</a>
+        <a href="#tm-att" data-fv="tm-att">Attendance</a>
+        <a href="#tm-req" data-fv="tm-req">Requests</a>
+        <a href="#tm-hire" data-fv="tm-hire">Hiring</a>
+      </div>
       <a href="#"><svg class="i"><use href="#plane"/></svg>Travel</a>
       <a href="#"><svg class="i"><use href="#task"/></svg>Tasks &amp; Projects</a>
       <a href="#"><svg class="i"><use href="#play"/></svg>OKR</a>
@@ -4192,6 +4228,233 @@ HR Team
       </section>
     </main>
 
+    <main class="content view mtv" id="view-tm-overview" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Team <span>/</span> Overview</div><h1>Manager overview</h1><p class="mt-note">Uditi Parmar · Gokarna Luxuria</p></div>
+        <div class="hlp-ctl"><button class="btn-ghost" type="button" data-nd="Uniforms module"><svg class="i ic-s"><use href="#ext"/></svg>Uniforms</button><button class="btn-ghost" type="button" data-nd="Location HR module"><svg class="i ic-s"><use href="#ext"/></svg>Location HR</button><button class="btn-solid" type="button" data-nd="OKR matrix"><svg class="i ic-s"><use href="#grid"/></svg>Open OKR matrix</button></div>
+      </section>
+      <div class="hlp-kpis card">
+        <div><small>Direct reports</small><b class="num">0</b></div>
+        <div><small>Leave approvals</small><b class="num">0</b></div>
+        <div><small>Regularizations</small><b class="num">0</b></div>
+        <div><small>Punch approvals</small><b class="num">0</b></div>
+        <div><small>Onboarding</small><b class="num ok">0</b></div>
+      </div>
+      <p class="hr-ban"><svg class="i"><use href="#info"/></svg><span>No team members found - you have no direct reports, and you're not set as a property head.</span></p>
+      <div class="mt-g2">
+        <section class="card panel" aria-labelledby="tmo-my-h">
+          <div class="mod-h"><h3 id="tmo-my-h"><svg class="i"><use href="#users"/></svg>My team</h3></div>
+          <div class="tm-pg">
+            <a href="#tm-my"><span><b>Direct Reports</b><small>Your direct reports with designation, contact details, property and joining date</small></span><svg class="i"><use href="#chev"/></svg></a>
+            <a href="#tm-my"><span><b>Reporting Tree</b><small>The full reporting chain under you, level by level, expandable</small></span><svg class="i"><use href="#chev"/></svg></a>
+            <a href="#tm-my"><span><b>Org Tree</b><small>Every manager's team at a glance: key figures, items needing attention and the team tree</small></span><svg class="i"><use href="#chev"/></svg></a>
+            <a href="#tm-my"><span><b>Team Analytics</b><small>Goal results for the year: achieved, missed and pending, month by month, by team and property</small></span><svg class="i"><use href="#chev"/></svg></a>
+          </div>
+        </section>
+        <section class="card panel" aria-labelledby="tmo-att-h">
+          <div class="mod-h"><h3 id="tmo-att-h"><svg class="i"><use href="#calcheck"/></svg>Attendance</h3></div>
+          <div class="tm-pg">
+            <a href="#tm-att"><span><b>Team Attendance</b><small>Daily, weekly and monthly attendance for your team, or your whole property if you run one</small></span><svg class="i"><use href="#chev"/></svg></a>
+            <a href="#tm-att"><span><b>Team Leaves</b><small>All your team's leave requests at any stage, with their balance, and approve the pending ones</small></span><svg class="i"><use href="#chev"/></svg></a>
+            <a href="#tm-att"><span><b>Punch Approvals</b><small>Your team's flagged punches waiting for your approval or rejection</small></span><svg class="i"><use href="#chev"/></svg></a>
+            <a href="#tm-att"><span><b>Regularization</b><small>Your team's requests to correct missed or wrong punches, for you to approve or reject</small></span><svg class="i"><use href="#chev"/></svg></a>
+          </div>
+        </section>
+        <section class="card panel" aria-labelledby="tmo-req-h">
+          <div class="mod-h"><h3 id="tmo-req-h"><svg class="i"><use href="#tasklist"/></svg>Requests</h3></div>
+          <div class="tm-pg">
+            <a href="#tm-req"><span><b>My approvals</b><small>Everything waiting for your own decision, such as leave, punches and payroll, with approve and reject</small></span><svg class="i"><use href="#chev"/></svg></a>
+            <a href="#tm-req"><span><b>Employee Exit</b><small>Start an exit for someone in your team, with last working day and reason</small></span><svg class="i"><use href="#chev"/></svg></a>
+            <a href="#tm-req"><span><b>Payroll Adjustments</b><small>Request incentives, advances or deductions for your team and track their status</small></span><svg class="i"><use href="#chev"/></svg></a>
+            <a href="#tm-req"><span><b>IT Access</b><small>Request and track IT equipment and software access for people in your team</small></span><svg class="i"><use href="#chev"/></svg></a>
+          </div>
+        </section>
+        <section class="card panel" aria-labelledby="tmo-hi-h">
+          <div class="mod-h"><h3 id="tmo-hi-h"><svg class="i"><use href="#user"/></svg>Hiring</h3></div>
+          <div class="tm-pg">
+            <a href="#tm-hire"><span><b>Hiring</b><small>Raise a new position, onboard a direct hire, and track your hiring requests and approvals</small></span><svg class="i"><use href="#chev"/></svg></a>
+            <a href="#tm-hire" data-tmgo="tmh-ob-h"><span><b>Add New Employee</b><small>Opens hiring on the new-onboarding form, to add a direct hire against an open position</small></span><svg class="i"><use href="#chev"/></svg></a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <main class="content view mtv" id="view-tm-my" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Team <span>/</span> My team</div><h1>My team</h1><p class="mt-note">0 people under Uditi Parmar · 0 direct</p></div>
+      </section>
+      <section class="card panel" aria-labelledby="tmm-dr-h">
+        <div class="mod-h"><div><h3 id="tmm-dr-h"><svg class="i"><use href="#users"/></svg>Direct reports</h3><p>Your direct reports with designation, contact details, property and joining date</p></div></div>
+        <div class="mt-empty">No active employees report to Uditi Parmar right now.</div>
+        <p class="mt-note">If someone should be here, check that their profile's manager field points to Uditi Parmar on the <a class="link" href="#hr-people">HR Employee page</a>.</p>
+      </section>
+      <section class="card panel" aria-labelledby="tmm-rt-h">
+        <div class="mod-h"><div><h3 id="tmm-rt-h"><svg class="i"><use href="#table2"/></svg>Reporting tree</h3><p>The full reporting chain under you, level by level, expandable</p></div>
+          <form class="hlp-ctl tm-f" novalidate><label class="fld"><span>Search</span><input type="search" placeholder="Search name, ID, designation"></label><button class="btn-ghost" type="submit"><svg class="i ic-s"><use href="#search"/></svg>Search</button><button class="btn-ghost" type="button" data-msg="There is no one under Uditi Parmar to expand."><svg class="i ic-s"><use href="#expand"/></svg>Expand all</button></form></div>
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Name</th><th>Employee ID</th><th>Designation</th></tr></thead>
+          <tbody><tr><td colspan="3"><div class="mt-empty">No active employees report to Uditi Parmar.</div></td></tr></tbody></table></div>
+        <p class="mt-note">0 people under Uditi Parmar · 0 direct</p>
+      </section>
+      <section class="card panel" aria-labelledby="tmm-ot-h">
+        <div class="mod-h"><div><h3 id="tmm-ot-h"><svg class="i"><use href="#people3"/></svg>Org tree <span class="chip blue nodot">0 Direct Reports</span></h3><p>Every manager's team at a glance: key figures, items needing attention and the team tree</p></div>
+          <button class="btn-ghost" type="button" data-nd="OKR matrix"><svg class="i ic-s"><use href="#grid"/></svg>Open OKR matrix</button></div>
+        <div class="tm-g12">
+          <div class="hr-sub">
+            <div class="mod-h"><div><h3>Team structure</h3><p id="tmm-cnt">0 reports in this view</p></div><span class="chip act nodot" id="tmm-allc" hidden>All reports</span></div>
+            <div class="hlp-ctl"><label class="fld"><span>View</span><select id="tmm-view"><option value="ind">Individual</option><option value="all">All</option></select></label><label class="fld grow"><span>Search</span><input type="search" placeholder="Search name, code, role..."></label></div>
+            <div class="tm-sel" id="tmm-sel" hidden><small>Selected</small><b>All Team Members</b><span>Bulk OKR template download &amp; upload</span></div>
+            <div class="mt-empty">No direct reports.</div>
+          </div>
+          <div class="hr-sub tm-pick"><div class="mt-empty" id="tmm-pick">Select a team member to view their performance.</div></div>
+        </div>
+      </section>
+      <section class="card panel" aria-labelledby="tmm-an-h">
+        <div class="mod-h"><div><h3 id="tmm-an-h"><svg class="i"><use href="#chart"/></svg>Team analytics <span class="muted">FY2627</span></h3><p>Goal results for the year: achieved, missed and pending, month by month, by team and property</p></div></div>
+        <div class="hlp-kpis hr-k6">
+          <div><small>Achievement</small><b class="num">0%</b><em>No scores yet</em></div>
+          <div><small>Reports</small><b class="num">0</b><em>direct + indirect</em></div>
+          <div><small>Goals set</small><b class="num">0</b><em>this FY</em></div>
+          <div><small>Achieved</small><b class="num ok">0</b></div>
+          <div><small>Missed</small><b class="num bad">0</b></div>
+          <div><small>Pending</small><b class="num">0</b><em>not yet scored</em></div>
+        </div>
+        <div class="hr-sub"><div class="mod-h"><h3>Monthly trend</h3></div><div class="mt-empty">No data yet.</div></div>
+        <div class="mt-g2">
+          <div class="hr-sub"><div class="mod-h"><h3>Top performers</h3></div><div class="mt-empty">No data yet.</div></div>
+          <div class="hr-sub"><div class="mod-h"><h3>Per-employee breakdown</h3></div><div class="mt-empty">No data yet.</div></div>
+        </div>
+      </section>
+    </main>
+
+    <main class="content view mtv" id="view-tm-att" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Team <span>/</span> Attendance</div><h1>Attendance approvals</h1></div>
+      </section>
+      <section class="card panel" aria-labelledby="tma-at-h">
+        <div class="mod-h"><div><h3 id="tma-at-h"><svg class="i"><use href="#cal"/></svg>Team attendance</h3><p>Daily, weekly and monthly attendance for your team, or your whole property if you run one</p></div></div>
+        <div class="mt-empty">No team members found - you have no direct reports, and you're not set as a property head.</div>
+      </section>
+      <section class="card panel" aria-labelledby="tma-lv-h">
+        <div class="mod-h"><div><h3 id="tma-lv-h"><svg class="i"><use href="#calcheck"/></svg>Team leaves</h3><p>Every leave request from your team - pending, approved, rejected and past. Approve or reject the ones awaiting you.</p></div></div>
+        <div class="mt-empty">No team members report to you yet, so there are no team leaves to show.</div>
+      </section>
+      <section class="card panel" aria-labelledby="tma-pu-h">
+        <div class="mod-h"><div><h3 id="tma-pu-h"><svg class="i"><use href="#clock"/></svg>Punch approvals <span class="chip blue nodot">Beta</span></h3><p>View-only for HR. Punches captured outside the property geofence are approved by the employee's reporting manager - HR does not action them here.</p></div></div>
+        <div class="mt-empty">No punches awaiting approval</div>
+      </section>
+      <section class="card panel" aria-labelledby="tma-rg-h">
+        <div class="mod-h"><div><h3 id="tma-rg-h"><svg class="i"><use href="#pen"/></svg>Regularization approvals <span class="muted">0 pending</span></h3><p>Review missed-punch regularization requests from your direct reports. Approving creates the IN/OUT punches and counts them in attendance.</p></div>
+          <div class="hlp-ctl"><label class="fld"><span>Show</span><select id="tma-rgs"><option data-e="No pending requests." selected>Pending</option><option data-e="No approved requests.">Approved</option><option data-e="No rejected requests.">Rejected</option><option data-e="No cancelled requests.">Cancelled</option><option data-e="No requests.">All</option></select></label></div></div>
+        <div class="mt-empty" id="tma-rge">No pending requests.</div>
+      </section>
+    </main>
+
+    <main class="content view mtv" id="view-tm-req" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Team <span>/</span> Requests</div><h1>Team requests &amp; approvals</h1><p class="mt-note">Submitting as Uditi Parmar.</p></div>
+      </section>
+      <section class="card panel" aria-labelledby="tmr-ap-h">
+        <div class="mod-h"><div><h3 id="tmr-ap-h"><svg class="i"><use href="#check"/></svg>My approvals <span class="muted">Nothing is waiting on you</span></h3><p>Everything waiting for your own decision, such as leave, punches and payroll, with approve and reject</p></div>
+          <button class="btn-ghost" type="button" data-nd="Discussions panel"><svg class="i ic-s"><use href="#bell"/></svg>Discussions</button></div>
+        <div class="mt-empty">Nothing pending. New requests routed to you will show here.</div>
+      </section>
+      <section class="card panel" aria-labelledby="tmr-ex-h">
+        <div class="mod-h"><div><h3 id="tmr-ex-h"><svg class="i"><use href="#user"/></svg>Notify HR - employee leaving</h3><p>When someone on your team is leaving, send the details here. HR will action the offboarding from their side.</p></div></div>
+        <form class="pp-form tm-f" data-msg="Sending to HR is not wired in this mockup." novalidate>
+          <label class="fld"><span>Employee leaving *</span><select><option>- pick from your team -</option></select><small>No active team members visible to you.</small></label>
+          <label class="fld"><span>Proposed last working day</span><input type="date"></label>
+          <label class="fld"><span>Reason for exit</span><select><option>- pick a reason -</option><option>Absconded</option><option>Better opportunity</option><option>End of contract</option><option>Health</option><option>Higher studies</option><option>Other</option><option>Performance</option><option>Personal reasons</option><option>Relocation</option><option>Retirement</option></select></label>
+          <div class="fld span3"><span>Internal transfer (not attrition)</span><label class="pp-chk tm-chk"><input type="checkbox">Tick if the person is moving to another role/entity inside Moustache. Excludes the exit from attrition stats.</label></div>
+          <label class="fld span3"><span>Notes for HR (handover, replacement, knowledge-transfer plans)</span><textarea rows="3"></textarea></label>
+          <div class="pp-act span3"><button class="btn-solid" type="submit">Send to HR</button></div>
+        </form>
+        <div class="hr-sub"><div class="mod-h"><h3>My recent exit notifications <span class="muted">(0)</span></h3></div><div class="mt-empty">No notifications yet.</div></div>
+      </section>
+      <section class="card panel" aria-labelledby="tmr-pa-h">
+        <div class="mod-h"><div><h3 id="tmr-pa-h"><svg class="i"><use href="#pay"/></svg>Payroll adjustment requests</h3><p>Raise an addition (bonus, incentive, reimbursement) or deduction (fine, recovery) for someone in your reporting chain. HR reviews and approves. Approved rows are applied automatically when payroll is run for the month.</p></div>
+          <button class="btn-solid" type="button" data-nd="Payroll adjustment request form"><svg class="i ic-s"><use href="#plus"/></svg>Raise request</button></div>
+        <div class="hr-sub"><div class="mod-h"><h3>Open requests <span class="muted">(0)</span></h3></div><div class="mt-empty">Nothing open.</div></div>
+      </section>
+      <section class="card panel" aria-labelledby="tmr-it-h">
+        <div class="mod-h"><div><h3 id="tmr-it-h"><svg class="i"><use href="#zap"/></svg>IT access requests</h3><p>Raise an IT access request for anyone in your reporting chain. It will route to the configured approver, then to the IT person who provisions it.</p></div>
+          <button class="btn-solid" type="button" data-nd="IT access request form"><svg class="i ic-s"><use href="#plus"/></svg>Raise new request</button></div>
+        <div class="hr-sub"><div class="mod-h"><h3>Open requests <span class="muted">(0)</span></h3></div><div class="mt-empty">No open requests right now.</div></div>
+      </section>
+    </main>
+
+    <main class="content view mtv" id="view-tm-hire" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Team <span>/</span> Hiring</div><h1>Hiring</h1><p class="mt-note">Raise a new position, onboard a direct hire, and track your hiring requests and approvals.</p></div>
+        <div class="hlp-ctl"><button class="btn-solid" type="button" data-tmgo="tmh-ob-h"><svg class="i ic-s"><use href="#plus"/></svg>Add new employee</button></div>
+      </section>
+      <section class="card panel" aria-labelledby="tmh-np-h">
+        <div class="mod-h"><div><h3 id="tmh-np-h"><svg class="i"><use href="#brief"/></svg>New position request</h3><p>For a new role in any department within your purview. Approval climbs every level of your manager chain up to a Founder.</p></div></div>
+        <form class="pp-form tm-f4 tm-f" data-msg="Submitting for approval is not wired in this mockup." novalidate>
+          <label class="fld"><span>Property</span><select><option>Gokarna Luxuria</option></select></label>
+          <label class="fld"><span>Department *</span><select><option>- select -</option><option>Admin</option><option>Business Controller</option><option>Business Development</option><option>Corporate F&amp;B</option><option>Engineering</option><option>Finance</option><option>Human Resources</option><option>Internal Audit</option><option>IT</option><option>Legal &amp; Compilance</option><option>Management</option><option>Marketing</option><option>Operations</option><option>Revenue</option><option>Sales - B2B</option><option>Sales - B2C</option><option>Transformation</option></select></label>
+          <label class="fld"><span>Sub-department</span><select disabled><option>-</option></select></label>
+          <label class="fld"><span>Designation *</span><input type="text" placeholder="e.g. Front Office Executive"></label>
+          <label class="fld"><span>Salary budget - min (₹/mo)</span><input type="number" min="0"></label>
+          <label class="fld"><span>Salary budget - max (₹/mo)</span><input type="number" min="0"></label>
+          <label class="fld"><span>Urgency</span><select><option>Normal</option><option>High</option></select></label>
+          <label class="fld"><span>Expected joining date</span><input type="date"></label>
+          <label class="fld span3"><span>Job description / justification</span><textarea rows="3" placeholder="Why this role is needed, key responsibilities..."></textarea></label>
+          <div class="fld span3"><span>Attach JD file (optional)</span><div class="tm-up"><label class="btn-ghost sm">Choose file<input type="file" class="tm-file" hidden></label><small>No file chosen</small></div></div>
+          <div class="pp-act span3"><button class="btn-solid" type="submit">Submit for approval</button></div>
+        </form>
+      </section>
+      <section class="card panel" aria-labelledby="tmh-ob-h">
+        <div class="mod-h"><div><h3 id="tmh-ob-h"><svg class="i"><use href="#user"/></svg>New employee onboarding</h3><p>Add a direct hire against an open position.</p></div></div>
+        <form class="pp-form tm-f4 tm-f" data-msg="Submitting to HR Ops is not wired in this mockup." novalidate>
+          <label class="fld"><span>Property / location</span><select><option>- all locations -</option></select></label>
+          <label class="fld"><span>Open position *</span><select><option>- select an open position -</option></select></label>
+          <label class="fld"><span>Employee type *</span><select><option>Temporary (Temp code)</option></select></label>
+          <label class="fld"><span>Candidate full name *</span><input type="text"></label>
+          <label class="fld"><span>Designation</span><input type="text" placeholder="Pick an open position first" readonly></label>
+          <label class="fld"><span>Phone</span><input type="tel"></label>
+          <label class="fld"><span>Personal email</span><input type="email"></label>
+          <label class="fld"><span>Work email</span><input type="email"></label>
+          <label class="fld"><span>Date of joining</span><input type="date"></label>
+          <label class="fld"><span>Date of birth</span><input type="date"></label>
+          <label class="fld"><span>CTC (₹ / month) *</span><input type="number" min="0" placeholder="e.g. 25000"></label>
+          <label class="fld"><span>In hand (₹ / month) *</span><input type="number" min="0" placeholder="e.g. 22000"></label>
+          <label class="fld"><span>Salary date (day of month)</span><select><option>-</option></select></label>
+          <label class="fld"><span>Notice period</span><input type="text" placeholder="e.g. 30 days"></label>
+          <label class="fld"><span>Staff food</span><select><option>-</option></select></label>
+          <div class="fld"><span>Staff accommodation</span><label class="pp-chk tm-chk"><input type="checkbox">Provided</label></div>
+          <label class="fld"><span>Aadhaar number</span><input type="text" inputmode="numeric" placeholder="12-digit Aadhaar"></label>
+          <label class="fld"><span>UAN number</span><input type="text" inputmode="numeric" placeholder="12-digit UAN (leave blank if first job)"></label>
+          <label class="fld"><span>Reporting manager</span><select><option>- defaults to you -</option></select></label>
+          <label class="fld"><span>Bank details</span><input type="text"></label>
+          <label class="fld tm-s3"><span>Notes</span><input type="text"></label>
+          <div class="fld span3"><span>Documents</span>
+            <div class="tm-docs">
+              <div><b>Aadhaar card - front *</b><button class="btn-ghost sm" type="button" data-nd="Document upload">Upload</button></div>
+              <div><b>Aadhaar card - back</b><button class="btn-ghost sm" type="button" data-nd="Document upload">Upload</button></div>
+              <div><b>PAN Card *</b><button class="btn-ghost sm" type="button" data-nd="Document upload">Upload</button></div>
+              <div><b>Photo *</b><button class="btn-ghost sm" type="button" data-nd="Document upload">Upload</button></div>
+              <div><b>Form 11 (if applicable)</b><button class="btn-ghost sm" type="button" data-nd="Document upload">Upload</button></div>
+              <div><b>ESI Information Form</b><button class="btn-ghost sm" type="button" data-nd="Document upload">Upload</button></div>
+            </div>
+          </div>
+          <div class="fld span3"><span>Other documents</span><div class="tm-up"><button class="btn-ghost sm" type="button" data-nd="Add document dialog"><svg class="i ic-s"><use href="#plus"/></svg>Add document</button><small>Optional. .jpg, .png, .webp or .pdf. Give it a clear name before uploading - it's shown to HR exactly as typed.</small></div></div>
+          <div class="fld span3"><span>Uniform</span><label class="pp-chk tm-chk"><input type="checkbox">Uniform required - tick if this role is issued a stitched uniform. Measurements are taken now and go to the tailor.</label></div>
+          <div class="pp-act span3"><button class="btn-solid" type="submit">Submit to HR Ops</button></div>
+        </form>
+      </section>
+      <section class="card panel" aria-labelledby="tmh-my-h">
+        <div class="mod-h"><h3 id="tmh-my-h"><svg class="i"><use href="#tasklist"/></svg>My requests</h3></div>
+        <div class="mt-g2">
+          <div class="hr-sub"><div class="mod-h"><h3>Position requests</h3></div><div class="mt-empty">None yet.</div></div>
+          <div class="hr-sub"><div class="mod-h"><h3>Onboarding requests</h3></div><div class="mt-empty">None yet.</div></div>
+        </div>
+      </section>
+      <section class="card panel" aria-labelledby="tmh-ap-h">
+        <div class="mod-h"><h3 id="tmh-ap-h"><svg class="i"><use href="#check"/></svg>Approvals</h3></div>
+        <div class="mt-empty">Nothing awaiting your approval.</div>
+      </section>
+    </main>
+
 
 
 
@@ -5872,6 +6135,39 @@ Udaipur Verandah~W~0~:0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0~0~0
   $('#hrs-itf').addEventListener('submit', e => { e.preventDefault(); say('This form is a mockup - no IT request was raised.'); });
 })();
 
+/* ---------- Team module pages (read from the live app, 30 Nov 2026; the logged-in manager has no reports, so every list is empty) ---------- */
+(() => {
+  const say = m => { let t = $('#toast'); if(!t){ t = document.createElement('div'); t.id='toast'; t.className='toast'; t.setAttribute('role','status'); document.body.appendChild(t); }
+    t.innerHTML = `<span>${esc(m)}</span>`; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => t.hidden = true, 3500); };
+  const TM = document.querySelectorAll('[id^="view-tm-"]');
+
+  /* Light interactions: filters and forms show a toast, buttons for missing forms say so, nothing is submitted */
+  TM.forEach(v => {
+    v.addEventListener('submit', e => { e.preventDefault(); say(e.target.dataset.msg || 'Filters applied.'); });
+    v.addEventListener('click', e => {
+      const g = e.target.closest('[data-tmgo]');
+      if(g){ e.preventDefault(); if(!location.hash.endsWith('tm-hire')) location.hash = 'tm-hire';
+        setTimeout(() => document.getElementById(g.dataset.tmgo).closest('section').scrollIntoView({block:'start', behavior:'smooth'}), 60); return; }
+      const b = e.target.closest('[data-nd],button[data-msg]'); if(!b || b.tagName === 'FORM') return; e.preventDefault();
+      say(b.dataset.nd ? `The ${b.dataset.nd} has not been designed yet.` : b.dataset.msg);
+    });
+  });
+
+  /* Org tree: Individual / All view */
+  const view = $('#tmm-view');
+  view.addEventListener('change', () => { const all = view.value === 'all';
+    $('#tmm-sel').hidden = !all; $('#tmm-allc').hidden = !all;
+    $('#tmm-pick').textContent = all ? 'The bulk OKR sheet is available to founders and the developer head only.' : 'Select a team member to view their performance.'; });
+
+  /* Regularization: status filter changes the empty message */
+  const rg = $('#tma-rgs');
+  rg.addEventListener('change', () => { $('#tma-rge').textContent = rg.selectedOptions[0].dataset.e; });
+
+  /* File pickers show the chosen file name */
+  document.querySelectorAll('#view-tm-hire .tm-file').forEach(f => f.addEventListener('change', () => {
+    f.closest('.tm-up').querySelector('small').textContent = f.files.length ? f.files[0].name : 'No file chosen'; }));
+})();
+
 /* ---------- Founder area tabs ---------- */
 document.querySelectorAll('[data-ftab]').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('[data-ftab]').forEach(x => x.setAttribute('aria-selected', x===b));
@@ -5886,13 +6182,14 @@ const DVIEWS = {'db-overview':'view-db-overview', 'db-mine':'view-db-mine', 'db-
 const MVIEWS = {'mp-leave':'view-mp-leave', 'mp-holidays':'view-mp-holidays', 'mp-shifts':'view-mp-shifts', 'mp-reg':'view-mp-reg', 'mp-tds':'view-mp-tds', 'mp-overview':'view-mp-overview', 'mp-profile':'view-mp-profile', 'mp-idcard':'view-mp-idcard', 'mp-password':'view-mp-password', 'mp-policy':'view-mp-policy', 'mp-docs':'view-mp-docs', 'mp-goals':'view-mp-goals', 'mp-pay':'view-mp-pay', 'mp-att':'view-mp-att', 'mp-exp':'view-mp-exp', 'mp-assets':'view-mp-assets', 'mp-ref':'view-mp-ref'};
 const TVIEWS = {'mt-overview':'view-mt-overview', 'mt-requests':'view-mt-requests', 'mt-hlp':'view-mt-hlp', 'mt-hlp-read':'view-mt-hlp-read', 'mt-hlp-budget':'view-mt-hlp-budget', 'mt-prev':'view-mt-prev', 'mt-spend':'view-mt-spend'};
 const HVIEWS = {'hr-overview':'view-hr-overview', 'hr-people':'view-hr-people', 'hr-hiring':'view-hr-hiring', 'hr-exits':'view-hr-exits', 'hr-att':'view-hr-att', 'hr-att-q':'view-hr-att-q', 'hr-att-leave':'view-hr-att-leave', 'hr-payroll':'view-hr-payroll', 'hr-assets':'view-hr-assets', 'hr-analytics':'view-hr-analytics', 'hr-an-head':'view-hr-an-head', 'hr-an-perf':'view-hr-an-perf', 'hr-settings':'view-hr-settings', 'hr-set-time':'view-hr-set-time', 'hr-set-pay':'view-hr-set-pay'};
-const SECTIONS = [['founder','founder-sub',FVIEWS], ['dash','dash-sub',DVIEWS], ['portal','mp-sub',MVIEWS], ['maint','mt-sub',TVIEWS], ['hr','hr-sub',HVIEWS]];
+const TMVIEWS = {'tm-overview':'view-tm-overview', 'tm-my':'view-tm-my', 'tm-att':'view-tm-att', 'tm-req':'view-tm-req', 'tm-hire':'view-tm-hire'};
+const SECTIONS = [['founder','founder-sub',FVIEWS], ['dash','dash-sub',DVIEWS], ['portal','mp-sub',MVIEWS], ['maint','mt-sub',TVIEWS], ['hr','hr-sub',HVIEWS], ['team','team-sub',TMVIEWS]];
 const SUBS = [['pg-sub','[data-pg]',h => h==='perf'||h==='goals'], ['ap-sub','[data-apr]',h => h.startsWith('ap-')],
   ['ctl-sub','[data-ctl]',h => h==='audit-log'||h==='typography'], ['bld-sub','[data-bld]',h => h==='db-feeds'||h==='db-feedbuilder'],
   ['att-sub','[data-attgrp]',h => ['mp-att','mp-leave','mp-holidays','mp-shifts','mp-reg'].includes(h)], ['pay-sub','[data-paygrp]',h => h==='mp-pay'||h==='mp-tds'], ['prof-sub','[data-prof]',h => ['mp-profile','mp-idcard','mp-password','mp-policy','mp-docs','mp-goals'].includes(h)], ['hlp-sub','[data-hlpgrp]',h => h.startsWith('mt-hlp')], ['hratt-sub','[data-hratt]',h => h.startsWith('hr-att')], ['hran-sub','[data-hran]',h => h==='hr-analytics'||h.startsWith('hr-an-')], ['hrset-sub','[data-hrset]',h => h==='hr-settings'||h.startsWith('hr-set-')]];
 function route(){
   const h = location.hash.slice(1);
-  const all = Object.assign({}, FVIEWS, DVIEWS, MVIEWS, TVIEWS, HVIEWS), inSec = !!all[h];
+  const all = Object.assign({}, FVIEWS, DVIEWS, MVIEWS, TVIEWS, HVIEWS, TMVIEWS), inSec = !!all[h];
   $('#view-home').hidden = inSec;
   Object.entries(all).forEach(([k,id]) => $('#'+id).hidden = k !== h);
   SECTIONS.forEach(([v,sub,map]) => { const on = !!map[h]; $('#'+sub).hidden = !on;
@@ -5902,7 +6199,7 @@ function route(){
   const hl = $('.nav a[data-view="home"]');
   hl.classList.toggle('on', !inSec);
   if(!inSec){ hl.setAttribute('aria-current','page'); show(h); } else hl.removeAttribute('aria-current');
-  document.title = Object.assign({}, {...{founder:'MMS Founder Overview', perf:'MMS Performance Analytics', goals:'MMS Goal Window', ezee:'MMS eZee Data', 'audit-log':'MMS Audit Log', typography:'MMS Typography', 'ap-all':'MMS All Approvals', 'ap-salary':'MMS Salary Approval', 'ap-incentive':'MMS Incentive Approval', 'ap-expense':'MMS Expense Approval'}, 'db-overview':'MMS Dashboard Builder', 'db-mine':'MMS My Dashboards', 'db-feeds':'MMS Feeds', 'db-feedbuilder':'MMS Feed Builder', 'db-depts':'MMS Department Homes'}, {'mp-overview':'MMS My Portal', 'mp-profile':'MMS My Profile', 'mp-idcard':'MMS ID card', 'mp-password':'MMS Change password', 'mp-policy':'MMS HR policy', 'mp-docs':'MMS Documents', 'mp-goals':'MMS My Goal', 'mp-pay':'MMS Salary Slips', 'mp-tds':'MMS TDS Declaration', 'mp-att':'MMS My Attendance', 'mp-leave':'MMS Leave Statement', 'mp-holidays':'MMS Holidays', 'mp-shifts':'MMS My Shifts', 'mp-reg':'MMS Regularization', 'mp-exp':'MMS Expenses & travel', 'mp-assets':'MMS Assets & IT', 'mp-ref':'MMS Referrals & exit', 'mt-overview':'MMS Maintenance', 'mt-requests':'MMS Maintenance Requests', 'mt-hlp':'MMS HLP Dashboard', 'mt-hlp-read':'MMS HLP Daily Readings', 'mt-hlp-budget':'MMS HLP Budget', 'mt-prev':'MMS Preventive & compliance', 'mt-spend':'MMS Spend & stock', 'hr-overview':'MMS HR Overview', 'hr-people':'MMS HR People', 'hr-hiring':'MMS HR Hiring & onboarding', 'hr-exits':'MMS HR Exits & F&F', 'hr-att':'MMS HR Attendance', 'hr-att-q':'MMS HR Attendance approvals', 'hr-att-leave':'MMS HR Leave & rules', 'hr-payroll':'MMS HR Payroll', 'hr-assets':'MMS HR Assets', 'hr-analytics':'MMS HR Workforce & attrition', 'hr-an-head':'MMS HR Headcount', 'hr-an-perf':'MMS HR Performance & reports', 'hr-settings':'MMS HR Settings', 'hr-set-time':'MMS HR Holidays, shifts & leave', 'hr-set-pay':'MMS HR Pay & letters'})[h] || 'MMS Home Redesign';
+  document.title = Object.assign({}, {...{founder:'MMS Founder Overview', perf:'MMS Performance Analytics', goals:'MMS Goal Window', ezee:'MMS eZee Data', 'audit-log':'MMS Audit Log', typography:'MMS Typography', 'ap-all':'MMS All Approvals', 'ap-salary':'MMS Salary Approval', 'ap-incentive':'MMS Incentive Approval', 'ap-expense':'MMS Expense Approval'}, 'db-overview':'MMS Dashboard Builder', 'db-mine':'MMS My Dashboards', 'db-feeds':'MMS Feeds', 'db-feedbuilder':'MMS Feed Builder', 'db-depts':'MMS Department Homes'}, {'mp-overview':'MMS My Portal', 'mp-profile':'MMS My Profile', 'mp-idcard':'MMS ID card', 'mp-password':'MMS Change password', 'mp-policy':'MMS HR policy', 'mp-docs':'MMS Documents', 'mp-goals':'MMS My Goal', 'mp-pay':'MMS Salary Slips', 'mp-tds':'MMS TDS Declaration', 'mp-att':'MMS My Attendance', 'mp-leave':'MMS Leave Statement', 'mp-holidays':'MMS Holidays', 'mp-shifts':'MMS My Shifts', 'mp-reg':'MMS Regularization', 'mp-exp':'MMS Expenses & travel', 'mp-assets':'MMS Assets & IT', 'mp-ref':'MMS Referrals & exit', 'mt-overview':'MMS Maintenance', 'mt-requests':'MMS Maintenance Requests', 'mt-hlp':'MMS HLP Dashboard', 'mt-hlp-read':'MMS HLP Daily Readings', 'mt-hlp-budget':'MMS HLP Budget', 'mt-prev':'MMS Preventive & compliance', 'mt-spend':'MMS Spend & stock', 'hr-overview':'MMS HR Overview', 'hr-people':'MMS HR People', 'hr-hiring':'MMS HR Hiring & onboarding', 'hr-exits':'MMS HR Exits & F&F', 'hr-att':'MMS HR Attendance', 'hr-att-q':'MMS HR Attendance approvals', 'hr-att-leave':'MMS HR Leave & rules', 'hr-payroll':'MMS HR Payroll', 'hr-assets':'MMS HR Assets', 'hr-analytics':'MMS HR Workforce & attrition', 'hr-an-head':'MMS HR Headcount', 'hr-an-perf':'MMS HR Performance & reports', 'hr-settings':'MMS HR Settings', 'hr-set-time':'MMS HR Holidays, shifts & leave', 'hr-set-pay':'MMS HR Pay & letters', 'tm-overview':'MMS Team Overview', 'tm-my':'MMS Team My team', 'tm-att':'MMS Team Attendance', 'tm-req':'MMS Team Requests', 'tm-hire':'MMS Team Hiring'})[h] || 'MMS Home Redesign';
   window.scrollTo(0,0);
 }
 /* ---------- Theme toggle ---------- */

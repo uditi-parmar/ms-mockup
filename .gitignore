@@ -2,3 +2,4 @@
 node_modules/
 .tooling/
 tools/live-hr/
+tools/live-*/
