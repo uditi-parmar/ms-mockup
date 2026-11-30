@@ -1,0 +1,135 @@
+    <main class="content view mtv" id="view-ap-salary" hidden>
+      <section class="f-head"><div><div class="crumb">Founder <span>/</span> Approvals <span>/</span> Salary approval</div><h1>Salary approval</h1><p class="mt-note">Approve or reject salary change requests, comparing current and proposed pay line by line.</p></div>
+        <span class="chip na nodot big-chip">0 pending</span></section>
+      <section class="card panel">
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Employee</th><th>Property</th><th class="r">Current pay</th><th class="r">Proposed pay</th><th class="r">Change</th><th>Requested by</th><th>Status</th><th></th></tr></thead>
+          <tbody><tr><td colspan="8"><div class="mt-empty">No salary change requests waiting for you.</div></td></tr></tbody></table></div>
+      </section>
+    </main>
+    <main class="content view mtv" id="view-ap-incentive" hidden>
+      <section class="f-head"><div><div class="crumb">Founder <span>/</span> Approvals <span>/</span> Incentive approval</div><h1>Incentive approval</h1><p class="mt-note">Approve or reject HR-entered monthly incentives in bulk; approved ones go into that month's payroll.</p></div>
+        <span class="chip na nodot big-chip">0 pending</span></section>
+      <section class="card panel">
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Employee</th><th>Property</th><th>Month</th><th class="r">Incentive</th><th>Entered by</th><th>Status</th></tr></thead>
+          <tbody><tr><td colspan="6"><div class="mt-empty">No incentives waiting for approval.</div></td></tr></tbody></table></div>
+      </section>
+    </main>
+    <main class="content view mtv" id="view-ap-expense" hidden>
+      <section class="f-head"><div><div class="crumb">Founder <span>/</span> Approvals <span>/</span> Expense approval</div><h1>Expense approval</h1><p class="mt-note">Expense claims waiting for your sign-off, as manager or as founder; open one to approve or reject it.</p></div>
+        <span class="chip na nodot big-chip">Manager - 0</span></section>
+      <section class="card panel">
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Claim</th><th>Employee</th><th>Category</th><th class="r">Amount</th><th>Submitted</th><th>Status</th></tr></thead>
+          <tbody><tr><td colspan="6"><div class="mt-empty">Nothing waiting on you here.</div></td></tr></tbody></table></div>
+      </section>
+    </main>
+    <main class="content view" id="view-mp-idcard" hidden></main>
+    <main class="content view" id="view-mp-password" hidden></main>
+    <main class="content view mtv" id="view-mp-docs" hidden>
+      <section class="f-head"><div><div class="crumb">My Portal <span>/</span> Profile <span>/</span> Documents</div><h1>Documents</h1></div></section>
+      <section class="card panel"><div class="mt-empty pp-big"><svg class="i"><use href="#file"/></svg><b>No letter has been issued to you</b><span>When HR issues a letter to you, it will show here and you will get a notification.</span></div></section>
+    </main>
+    <main class="content view mtv" id="view-mp-pay" hidden>
+      <section class="f-head"><div><div class="crumb">My Portal <span>/</span> Pay &amp; tax <span>/</span> Salary slips</div><h1>Salary slips</h1></div></section>
+      <section class="card panel"><div class="mt-empty pp-big"><svg class="i"><use href="#pay"/></svg><b>No slips available yet.</b></div></section>
+    </main>
+    <main class="content view mtv" id="view-mp-leave" hidden>
+      <section class="f-head"><div><div class="crumb">My Portal <span>/</span> Attendance &amp; leave <span>/</span> Leave statement</div><h1>Leave statement</h1></div>
+        <div class="hlp-ctl pp-yr" data-k="fy"><button class="btn-ghost" type="button" data-d="-1">FY 2025-26</button><span class="chip blue nodot">FY 2026-27</span><button class="btn-ghost" type="button" data-d="1">FY 2027-28</button></div></section>
+      <section class="card panel">
+        <div class="mod-h"><h3>Paid leave - balance</h3></div>
+        <div class="pp-eq"><div class="big"><b class="num">0</b><span>days<br>available to take</span></div>
+          <div><small>Earned</small><b class="num">0</b></div><i>+</i><div><small>Comp off</small><b class="num">0</b></div><i>-</i><div><small>Taken</small><b class="num">0</b></div><i>=</i><div class="tot"><small>Paid leave</small><b class="num">0</b></div></div>
+      </section>
+      <section class="card panel">
+        <div class="mod-h"><h3>Leaves statement</h3><a class="btn-solid" href="#mp-att"><svg class="i ic-s"><use href="#plus"/></svg>Apply for leave</a></div>
+        <div class="mt-empty pp-big"><svg class="i"><use href="#cal"/></svg><b>No leave activity yet this year</b><span>Credits appear here as you earn them - monthly, every Sunday, and for a holiday worked.</span></div>
+      </section>
+    </main>
+    <main class="content view mtv" id="view-mp-holidays" hidden>
+      <section class="f-head"><div><div class="crumb">My Portal <span>/</span> Attendance &amp; leave <span>/</span> Holidays</div><h1>Holidays</h1></div>
+        <div class="hlp-ctl pp-yr" data-k="year"><button class="btn-ghost" type="button" data-d="-1">2025</button><span class="chip blue nodot">2026</span><button class="btn-ghost" type="button" data-d="1">2027</button></div></section>
+      <section class="card panel">
+        <div class="mod-h"><span class="muted" id="hol-used">9 compulsory + 0 approved = 9 used</span><span class="chip good nodot" id="hol-left">3 remaining of 12</span></div>
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Date</th><th>Day</th><th>Holiday</th><th>Kind</th><th>Notes</th><th>Status</th></tr></thead><tbody id="hol-body"></tbody></table></div>
+      </section>
+    </main>
+    <main class="content view mtv" id="view-mp-shifts" hidden>
+      <section class="f-head"><div><div class="crumb">My Portal <span>/</span> Attendance &amp; leave <span>/</span> My shifts</div><h1>My shifts</h1></div>
+        <div class="hlp-ctl"><button class="btn-ghost" type="button" id="sh-prev">Prev</button><span class="chip blue nodot" id="sh-range">2026-11-30 - 2026-12-06</span><button class="btn-ghost" type="button" id="sh-next">Next</button></div></section>
+      <section class="card panel">
+        <div class="pp-week" id="sh-week"></div>
+        <p class="mt-note">Click on any working day to request a swap with a colleague.</p>
+      </section>
+      <section class="card panel"><div class="mod-h"><h3>Swap requests</h3></div><div class="mt-empty">No swap activity yet.</div></section>
+    </main>
+    <main class="content view mtv" id="view-mp-reg" hidden>
+      <section class="f-head"><div><div class="crumb">My Portal <span>/</span> Attendance &amp; leave <span>/</span> Regularization</div><h1>Regularization</h1></div>
+        <span class="chip blue nodot big-chip" id="rg-used">0 of 6 used this month</span></section>
+      <div class="idc-warn pp-warn"><svg class="i"><use href="#info"/></svg><span>Allowed for the last 7 days only. Older corrections need HR. <b id="rg-used2">0 of 6 regularizations used this month (6 left).</b> From 1 November every request goes to your manager for approval, and only for a day you punched. With no punch, apply for leave on the day itself.</span></div>
+      <section class="card panel">
+        <div class="mod-h"><h3>New request</h3></div>
+        <form class="pp-form" id="rg-f" novalidate>
+          <label class="fld span3"><span>Request type</span><select id="rg-type"><option>Punch-time correction - I forgot to punch in/out</option></select></label>
+          <label class="fld"><span>Shift date (in)</span><input type="date" id="rg-date" value="2026-11-30"></label>
+          <div class="fld"><span>Check-in time</span><div class="pp-seg" id="rg-mode"><button type="button" class="on" data-v="rec">Recorded</button><button type="button" data-v="man">Manual</button></div></div>
+          <label class="fld"><span>In time (IST) - <em id="rg-in-l">recorded</em></span><input type="time" id="rg-in" value="09:25" readonly><small class="ok">Punched</small></label>
+          <label class="fld"><span>Out time (IST)</span><input type="time" id="rg-out"></label>
+          <div class="fld"><span>Out date</span><label class="pp-chk"><input type="checkbox" id="rg-night">Night shift (next day)</label><small>Out date: <b id="rg-outd">2026-11-30</b></small></div>
+          <label class="fld span3"><span>Reason *</span><textarea id="rg-reason" rows="2" placeholder="e.g. Came in early for a guest checkout, forgot to punch."></textarea></label>
+          <div class="span3 pp-act"><button class="btn-solid" type="submit">Submit request</button></div>
+        </form>
+      </section>
+      <section class="card panel"><div class="mod-h"><h3>My regularization requests</h3></div>
+        <div class="tbl-wrap" id="rg-tw" hidden><table class="compact"><thead><tr><th>Date</th><th>Type</th><th>In</th><th>Out</th><th>Reason</th><th>Status</th></tr></thead><tbody id="rg-body"></tbody></table></div>
+        <div class="mt-empty" id="rg-empty">No requests yet.</div></section>
+    </main>
+    <main class="content view mtv" id="view-mp-exp" hidden>
+      <section class="f-head"><div><div class="crumb">My Portal <span>/</span> Expenses &amp; travel</div><h1>Expenses &amp; travel</h1></div></section>
+      <section class="card panel"><div class="mod-h"><h3>My expenses</h3><button class="btn-solid" type="button" id="ex-new"><svg class="i ic-s"><use href="#plus"/></svg>New claim</button></div>
+        <div class="mt-empty">No claims yet. Click New claim to start one.</div></section>
+      <div class="pp-g12">
+        <section class="card panel"><div class="mod-h"><h3>IT - travel expense limit</h3></div>
+          <b class="pp-lim num">₹5,000</b><p class="mt-note">At or below this, your department head approves. Above it, the Founder approves.</p><p class="mt-note">Set by your department head</p></section>
+        <section class="card panel"><div class="mod-h"><h3>New travel request</h3></div>
+          <form class="pp-form" id="tr-f" novalidate>
+            <label class="fld"><span>Destination *</span><input id="tr-dest" type="text"></label>
+            <label class="fld"><span>Estimated budget (₹)</span><input id="tr-bud" type="number" min="0" step="1"></label>
+            <label class="fld"><span>Departure *</span><input id="tr-dep" type="date"></label>
+            <label class="fld"><span>Return</span><input id="tr-ret" type="date"></label>
+            <label class="fld"><span>Transport needed</span><select id="tr-tr"><option>None</option></select></label>
+            <div class="fld"><span>Hotel needed</span><label class="pp-chk"><input type="checkbox" id="tr-hotel">Yes</label></div>
+            <label class="fld span3"><span>Purpose *</span><input id="tr-purp" type="text"></label>
+            <label class="fld span3"><span>Notes</span><textarea id="tr-notes" rows="2"></textarea></label>
+            <div class="span3 pp-act"><span class="mt-note" id="tr-who">Within the ₹5,000 limit - Devanshu Ojha (department head) will approve.</span><button class="btn-solid" type="submit">Submit travel request</button></div>
+          </form></section>
+      </div>
+      <section class="card panel"><div class="mod-h"><h3>My travel requests</h3></div>
+        <div class="tbl-wrap" id="tr-tw" hidden><table class="compact"><thead><tr><th>Destination</th><th>Departure</th><th>Return</th><th class="r">Budget</th><th>Approver</th><th>Status</th></tr></thead><tbody id="tr-body"></tbody></table></div>
+        <div class="mt-empty" id="tr-empty">No travel requests yet.</div></section>
+    </main>
+    <main class="content view mtv" id="view-mp-assets" hidden>
+      <section class="f-head"><div><div class="crumb">My Portal <span>/</span> Assets &amp; IT</div><h1>Assets &amp; IT</h1></div>
+        <button class="btn-ghost" type="button" id="as-print"><svg class="i ic-s"><use href="#file"/></svg>Print acknowledgement</button></section>
+      <section class="card panel"><div class="mod-h"><h3>Hardware <span class="muted">2</span></h3></div>
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Asset</th><th>Tag</th><th>Type</th><th>Status</th><th>Acknowledged</th></tr></thead><tbody>
+          <tr><td><span class="nm">Apple A2518</span></td><td class="num">IHPL-CH-90</td><td>Power Adapter / Charger</td><td><span class="chip good">Issued</span></td><td>25 Nov 2026</td></tr>
+          <tr><td><span class="nm">Apple MacBook Pro 2020 A2251</span></td><td class="num">IHPL-LAP-39</td><td>Business Laptop</td><td><span class="chip good">Issued</span></td><td>25 Nov 2026</td></tr>
+        </tbody></table></div></section>
+      <div class="pp-g2">
+        <section class="card panel"><div class="mod-h"><h3>IT requests - pending your approval <span class="muted">0</span></h3></div><div class="mt-empty">No requests waiting for your approval.</div></section>
+        <section class="card panel"><div class="mod-h"><div><h3>Pending your provisioning <span class="muted">0</span></h3><p>Approved requests waiting for you to actually create the access. Marking provisioned will record the grant on the employee's profile.</p></div></div><div class="mt-empty">Nothing to provision right now.</div></section>
+      </div>
+    </main>
+    <main class="content view mtv" id="view-mp-ref" hidden>
+      <section class="f-head"><div><div class="crumb">My Portal <span>/</span> Referrals &amp; exit</div><h1>Referrals &amp; exit</h1></div></section>
+      <div class="pp-g2">
+        <section class="card panel"><div class="mod-h"><div><h3>Refer a friend</h3><p>Know someone right for Moustache? Refer them - if they join and complete probation, you get a ₹2,000 referral bonus in your salary.</p></div><button class="btn-solid" type="button" id="rf-new">Submit referral</button></div>
+          <div class="mod-h"><h3>My referrals</h3></div><div class="mt-empty">No referrals yet - your first one could be a ₹2,000 bonus.</div></section>
+        <section class="card panel"><div class="mod-h"><div><h3>Submit resignation</h3><p>Uditi Parmar - Associate - Head Office. DOJ: 2026-11-23 - Manager: Devanshu Ojha</p></div></div>
+          <form class="pp-form two" id="rs-f" novalidate>
+            <label class="fld"><span>Proposed last working day</span><input type="date" id="rs-date"><small>If left blank, HR will agree a date with you separately.</small></label>
+            <label class="fld"><span>Reason (optional)</span><textarea id="rs-reason" rows="2"></textarea></label>
+            <div class="span3 pp-act"><button class="btn-solid pp-danger" type="submit">Submit resignation</button></div>
+          </form></section>
+      </div>
+    </main>
