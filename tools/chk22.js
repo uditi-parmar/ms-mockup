@@ -1,0 +1,20 @@
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch(); const p = await b.newPage({viewport:{width:1600,height:900}});
+  const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+  const dir='/tmp/claude-0/-home-user/f7db019a-fc06-5e38-ba68-be3fbdbacbb4/scratchpad/';
+  await p.goto('file://'+dir+'mms-home.html'); await p.waitForTimeout(300);
+  await p.click('a[data-view="portal"]'); await p.waitForTimeout(300);
+  const o = await p.evaluate(()=>({ov:!document.querySelector('#view-mp-overview').hidden, sub:!document.querySelector('#mp-sub').hidden, sh:document.documentElement.scrollHeight}));
+  await p.screenshot({path:dir+'mp-ov.png'});
+  await p.click('a[data-prof]'); await p.waitForTimeout(300);
+  const pr = await p.evaluate(()=>({prof:!document.querySelector('#view-mp-profile').hidden, sub2:!document.querySelector('#prof-sub').hidden, sh:document.documentElement.scrollHeight, sw:document.documentElement.scrollWidth}));
+  await p.screenshot({path:dir+'mp-prof.png', fullPage:true});
+  await p.click('a[data-fv="mp-docs"]'); await p.waitForTimeout(200);
+  const dc = await p.evaluate(()=>!document.querySelector('#view-mp-docs').hidden);
+  await p.click('a[data-view="founder"]'); await p.waitForTimeout(200);
+  const f = await p.evaluate(()=>({founder:!document.querySelector('#view-founder').hidden, mp:document.querySelector('#mp-sub').hidden}));
+  await p.click('a[data-view="dash"]'); await p.waitForTimeout(200);
+  const dsh = await p.evaluate(()=>!document.querySelector('#view-db-overview').hidden);
+  console.log(JSON.stringify({o,pr,dc,f,dsh,errs})); await b.close();
+})();

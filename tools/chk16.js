@@ -1,0 +1,20 @@
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch(); const p = await b.newPage({viewport:{width:1600,height:900}});
+  const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+  const dir='/tmp/claude-0/-home-user/f7db019a-fc06-5e38-ba68-be3fbdbacbb4/scratchpad/';
+  await p.goto('file://'+dir+'mms-home.html#founder'); await p.waitForTimeout(300);
+  await p.click('a[data-apr]'); await p.waitForTimeout(300);
+  await p.screenshot({path:dir+'ap.png'});
+  await p.click('#ap-body tr:first-child [data-do="approve"]');
+  const a1 = await p.evaluate(()=>({total:document.querySelector('#ap-total').textContent, rows:document.querySelectorAll('#ap-body tr').length, toast:document.querySelector('#toast')?.innerText}));
+  await p.click('#toast-undo');
+  await p.selectOption('#ap-type','Leave Request');
+  const a2 = await p.evaluate(()=>({rows:document.querySelectorAll('#ap-body tr').length, cnt:document.querySelector('#ap-count').textContent}));
+  await p.click('#ap-body [data-full]'); await p.waitForTimeout(200);
+  await p.screenshot({path:dir+'ap-full.png'});
+  await p.keyboard.press('Escape');
+  await p.click('a[data-fv="ap-salary"]'); await p.waitForTimeout(200);
+  const a3 = await p.evaluate(()=>({sal:!document.querySelector('#view-ap-salary').hidden, sw:document.documentElement.scrollWidth}));
+  console.log(JSON.stringify({a1,a2,a3,errs})); await b.close();
+})();

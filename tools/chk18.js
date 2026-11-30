@@ -1,0 +1,21 @@
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch(); const p = await b.newPage({viewport:{width:1600,height:900}});
+  const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+  const dir='/tmp/claude-0/-home-user/f7db019a-fc06-5e38-ba68-be3fbdbacbb4/scratchpad/';
+  await p.goto('file://'+dir+'mms-home.html#db-overview'); await p.waitForTimeout(400);
+  const plus = await p.evaluate(()=>document.querySelectorAll('.lib-item .plus').length);
+  const icons = await p.evaluate(()=>document.querySelector('[data-w="w0"] .w-tools').children.length);
+  await p.click('[data-w="w0"] [data-act="settings"]'); await p.waitForTimeout(200);
+  await p.fill('#ws-title','Accommodation revenue - Bgt vs Act (test)'); await p.click('#ws-size [data-size="L"]');
+  const t = await p.evaluate(()=>({h:document.querySelector('[data-w="w0"] h4').textContent, span:document.querySelector('[data-w="w0"]').style.gridColumn, sw:document.documentElement.scrollWidth}));
+  await p.screenshot({path:dir+'ws.png'});
+  await p.click('#ws-close');
+  await p.click('[data-w="w0"] [data-act="drill"]'); await p.waitForTimeout(200);
+  const dr = await p.evaluate(()=>document.querySelectorAll('#dr-body tbody tr').length);
+  await p.screenshot({path:dir+'drill.png'});
+  await p.keyboard.press('Escape');
+  await p.click('[data-w="w1"] [data-act="remove"]');
+  const cnt = await p.evaluate(()=>document.querySelector('#db-count').textContent);
+  console.log(JSON.stringify({plus,icons,t,dr,cnt,errs})); await b.close();
+})();

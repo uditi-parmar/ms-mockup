@@ -1,0 +1,27 @@
+const { chromium } = require('playwright');
+(async () => {
+  const b = await chromium.launch(); const p = await b.newPage({viewport:{width:1600,height:900}});
+  const errs=[]; p.on('pageerror',e=>errs.push(e.message));
+  const dir='/tmp/claude-0/-home-user/f7db019a-fc06-5e38-ba68-be3fbdbacbb4/scratchpad/';
+  await p.goto('file://'+dir+'mms-home.html#db-depts'); await p.waitForTimeout(400);
+  await p.screenshot({path:dir+'dh-design.png'});
+  await p.click('#dh-groups [data-add="deep"]');
+  const c1 = await p.evaluate(()=>document.querySelector('#dh-count').textContent);
+  await p.click('#dh-undo');
+  const c2 = await p.evaluate(()=>document.querySelector('#dh-count').textContent);
+  await p.click('#dh-layout [data-i="0"] [data-mv="1"]');
+  const first = await p.evaluate(()=>document.querySelector('#dh-layout [data-i="0"] b').textContent);
+  await p.click('#dh-layout [data-i="0"] [data-ren]'); await p.fill('.dh-rename','Guest requests'); await p.click('#dh-layout [data-i="0"] [data-ok]');
+  const ren = await p.evaluate(()=>document.querySelector('#dh-layout [data-i="0"] b').textContent);
+  await p.click('.dh-steps [data-step="preview"]'); await p.click('[data-lang="hi"]');
+  await p.screenshot({path:dir+'dh-preview.png'});
+  const tiles = await p.evaluate(()=>[...document.querySelectorAll('#dh-tiles b')].map(x=>x.textContent).slice(0,2));
+  await p.click('#dh-save');
+  const live = await p.evaluate(()=>document.querySelector('#dh-status').textContent);
+  await p.click('[data-dept="Kitchen"]');
+  const kit = await p.evaluate(()=>[...document.querySelectorAll('#dh-layout .dh-n b')].map(x=>x.textContent));
+  await p.click('[data-dept="Front Desk"]');
+  const fd = await p.evaluate(()=>document.querySelector('#dh-count').textContent);
+  const sw = await p.evaluate(()=>document.documentElement.scrollWidth);
+  console.log(JSON.stringify({c1,c2,first,ren,tiles,live,kit,fd,sw,errs})); await b.close();
+})();
