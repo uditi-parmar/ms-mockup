@@ -1740,6 +1740,74 @@ td.pv-num.neg{color:var(--act-fg)}
 .tk-pills{display:flex;flex-wrap:wrap;gap:6px}
 .tk-pills button{height:28px;padding:0 12px;border:1px solid var(--border);border-radius:999px;font-size:12px;font-weight:600;color:var(--muted)}
 .tk-pills button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+/* OKR module pages (reuse .mtv, .hlp-kpis, .mt-empty, .mt-note, .tm-pg, .hr-ban, .tk-flag) */
+.okm-kpis div{gap:1px}
+.okm-kpis div span{font-size:11.5px;font-weight:500;color:var(--muted)}
+.okm-kpis div.on{background:var(--pale);border-radius:12px 0 0 12px}
+.okm-kpis .okm-blue{color:var(--icon-blue)}
+.okm-objs{align-items:stretch}
+.okm-objs[hidden]{display:none}
+.okm-obj{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border:1px solid var(--border);border-radius:12px}
+.okm-obj header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.okm-obj header b{flex:1 1 200px;font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.35}
+.okm-obj header small{flex:none;font-size:11.5px;font-weight:500;color:var(--muted)}
+.okm-obj ol{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--text);line-height:1.4}
+.okm-pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.mtv .okm-ctl{flex-wrap:nowrap;align-items:center}
+.okm-pills{display:flex;gap:6px}
+.okm-pills button{height:32px;padding:0 12px;border:1px solid var(--border);border-radius:999px;font-size:12px;font-weight:600;color:var(--muted)}
+.okm-pills button.on{background:var(--pale);border-color:var(--icon-blue);color:var(--accent-ink)}
+.okm-grid th.c,.okm-grid td.c{text-align:center;width:72px}
+.okm-grid th:first-child{width:auto}
+.okm-who{display:flex;align-items:center;gap:10px}
+.okm-who>span:nth-child(2){display:flex;flex-direction:column;gap:1px}
+.okm-who b{font-size:13px;font-weight:600;color:var(--ink)}
+.okm-who b .chip{margin-left:4px;padding:1px 7px;font-size:10px}
+.okm-who small{font-size:11.5px;color:var(--muted)}
+.okm-who .btn-ghost{height:26px;padding:0 10px;font-size:11.5px;text-decoration:none;margin-left:8px}
+.okm-av{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pale);color:var(--icon-blue);flex:none}
+.okm-av .i{width:15px;height:15px}
+.okm-grid td.okm-pre{background:var(--surface)}
+.okm-fill{display:inline-grid;place-items:center;width:44px;height:26px;border:1.5px dashed var(--icon-blue);border-radius:8px;color:var(--icon-blue)}
+.okm-fill .i{width:13px;height:13px}
+.okm-fill:hover{background:var(--pale)}
+.okm-leg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:12px;font-weight:500;color:var(--muted)}
+.okm-leg>span{display:inline-flex;align-items:center;gap:6px}
+.okm-leg>b{font-size:12px;font-weight:600;color:var(--ink)}
+.okm-sw{display:inline-block;width:14px;height:10px;border-radius:3px}
+.okm-sw.s100{background:var(--good-fg)}
+.okm-sw.s75{background:var(--good-bg);box-shadow:inset 0 0 0 1px var(--good-fg)}
+.okm-sw.s50{background:var(--watch-bg);box-shadow:inset 0 0 0 1px var(--watch-fg)}
+.okm-sw.s25{background:var(--act-bg);box-shadow:inset 0 0 0 1px var(--act-fg)}
+.okm-sw.s0{background:var(--act-fg)}
+.okm-sw.hat{background:repeating-linear-gradient(135deg,var(--surface-2) 0 3px,var(--border) 3px 5px)}
+.okm-sw.none{background:var(--na-bg)}
+.okm-sw.fill{border:1.5px dashed var(--icon-blue)}
+.okm-sw.pre{border:1.5px solid var(--watch-fg)}
+.okm-tw[hidden],#okt-none[hidden]{display:none}
+.okm-sort{width:11px;height:11px;margin-left:3px;vertical-align:-1px}
+.okm-tot td{background:var(--pale)}
+.okm-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.okm-steps{display:flex;gap:8px}
+.okm-steps button,.okm-how>div,.okm-start>*{display:flex;align-items:center;gap:10px;text-align:left}
+.okm-steps button{padding:7px 14px 7px 8px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2)}
+.okm-steps button.on{background:var(--surface);border-color:var(--icon-blue)}
+.okm-steps i,.okm-how i{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--icon-blue);color:#fff;font-style:normal;font-size:12px;font-weight:700;flex:none}
+.okm-steps span,.okm-how span,.okm-start span{display:flex;flex-direction:column;gap:1px}
+.okm-steps b,.okm-how b,.okm-start b{font-size:13px;font-weight:600;color:var(--ink)}
+.okm-steps small,.okm-how small,.okm-start small{font-size:12px;font-weight:500;color:var(--muted)}
+.okm-how{align-items:stretch}
+.okm-how>div{padding:12px 14px;border:1px solid var(--border);border-radius:12px}
+.okm-how>div.on{border-color:var(--icon-blue);background:var(--pale)}
+.okm-start{align-items:stretch}
+.okm-start>*{padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.okm-start>button:hover{border-color:var(--icon-blue);background:var(--pale)}
+.okm-start .i{width:18px;height:18px;color:var(--icon-blue);flex:none}
+.okm-start>div .btn-ghost{margin-left:auto;flex:none}
+.mtv .mod-h.okm-h{flex-wrap:nowrap;align-items:flex-start}
+.mtv .mod-h.okm-h>div:first-child{flex:1;min-width:0}
+.mtv .mod-h.okm-h .hlp-ctl{flex:none;flex-wrap:nowrap}
+.mtv .okm-ctl .fld input{height:32px;width:200px;border-radius:999px}
 .chip.band-top{color:var(--top-fg);background:var(--top-bg)}
 .okr-panel{gap:16px}
 .okr-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -2053,7 +2121,14 @@ td .mono-nm{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12
         </div>
         <a href="#tk-proj" data-fv="tk-proj">Projects</a>
       </div>
-      <a href="#"><svg class="i"><use href="#play"/></svg>OKR</a>
+      <a href="#ok-overview" class="parent" data-view="okr" aria-expanded="false"><svg class="i"><use href="#play"/></svg>OKR<svg class="i caret"><use href="#chev"/></svg></a>
+      <div class="subnav" id="okr-sub" aria-label="OKR sections" hidden>
+        <a href="#ok-overview" data-fv="ok-overview">Overview</a>
+        <a href="#ok-team" data-fv="ok-team">My team</a>
+        <a href="#ok-corp" data-fv="ok-corp">Corporate team</a>
+        <a href="#ok-loc" data-fv="ok-loc">Location team</a>
+        <a href="#ok-ws" data-fv="ok-ws">Workspace</a>
+      </div>
       <div class="lbl">REVENUE &amp; SALES</div>
       <a href="#"><svg class="i"><use href="#trend"/></svg>Revenue</a>
       <a href="#"><svg class="i"><use href="#radar"/></svg>BD Control Center</a>
@@ -5041,6 +5116,124 @@ HR Team
       <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>The New project form was not opened on the live app (it is a plain button that may create a project straight away), so it is not designed here.</p>
     </main>
 
+    <main class="content view mtv" id="view-ok-overview" hidden>
+      <section class="f-head">
+        <div><div class="crumb">OKR <span>/</span> Overview</div><h1>Team matrix</h1><p class="mt-note">Direct reports across the financial year · You · FY 2026-27</p></div>
+      </section>
+      <div class="hlp-kpis card okm-kpis">
+        <div class="on"><small>Team achievement · FY</small><b class="num okm-blue">0%</b><span>mean across 0 people</span></div>
+        <div><small>Months needing work</small><b class="num">0</b><span>unscored or no goals</span></div>
+        <div><small>Goals set · Nov 26</small><b class="num">0</b><span>0 direct reports</span></div>
+        <div><small>Below 60%</small><b class="num">0</b><span>reports need a conversation</span></div>
+        <div><small>Goals achieved · FY</small><b class="num">0%</b><span>0 of 0 monthly goals</span></div>
+      </div>
+      <section class="card panel" aria-labelledby="oko-obj-h">
+        <div class="mod-h okm-h"><div><h3 id="oko-obj-h"><svg class="i"><use href="#radar"/></svg>Company objectives · FY 2026-27 <span class="chip na nodot">3 objectives</span></h3><p>The annual objectives and key results the whole company works to, set by the founders and written down once. A department head adds key results and monthly goals underneath them.</p></div>
+          <div class="hlp-ctl"><span class="chip blue nodot">Founder-owned</span><button class="btn-ghost" type="button" id="oko-tog" aria-expanded="true" aria-controls="oko-objs"><svg class="i ic-s"><use href="#chevd"/></svg>Collapse</button></div></div>
+        <div class="mt-g3 okm-objs" id="oko-objs">
+          <article class="okm-obj"><header><span class="chip blue nodot">OBJ 1</span><b>Maximize Revenue and Profitability</b><small>5 key results</small></header>
+            <ol><li>Achieve March 2027 monthly revenue run rate of INR 10 Cr</li><li>Achieve EBITDA of INR 8 Cr for FY27</li><li>7.5% increase in the revenue from properties that operated for 12 months during FY26</li><li>Generate a total of INR 2.5 Cr of other income for FY27</li><li>25% of the total revenue generated should be from A La Carte and Bar</li></ol></article>
+          <article class="okm-obj"><header><span class="chip blue nodot">OBJ 2</span><b>Enhance Guest Experience and Brand Value</b><small>5 key results</small></header>
+            <ol><li>Guest Review Ratings above 4.5 for all locations</li><li>Reduce negative reviews to below 5% of total reviews, subject to a maximum of 10 negative reviews a month (a review or rating below 50% of the rating)</li><li>Introduce 5 new guest initiatives at company level</li><li>Create a unique USP statement for all sub-brands</li><li>90% implementation of clearly defined Brand Standards in all properties</li></ol></article>
+          <article class="okm-obj"><header><span class="chip blue nodot">OBJ 3</span><b>Identify and Create Leaders in the Organization and Streamline Operations</b><small>4 key results</small></header>
+            <ol><li>Reduce attrition rate to half of that for FY26</li><li>Promotion of at least 40 people</li><li>Assign at least 12 people with new work profiles that would otherwise have been fulfilled from external recruitment</li><li>Automate at least 12 processes during the year using technology</li></ol></article>
+        </div>
+      </section>
+      <section class="card panel" aria-labelledby="oko-pg-h">
+        <div class="mod-h"><h3 id="oko-pg-h"><svg class="i"><use href="#file"/></svg>OKR pages</h3></div>
+        <div class="tm-pg okm-pg">
+          <a href="#ok-team"><span><b>My team</b><small>Direct reports across the financial year. A row starts at the month that person joined.</small></span><svg class="i"><use href="#chev"/></svg></a>
+          <a href="#ok-corp"><span><b>Corporate team</b><small>Department performance: every department under you</small></span><svg class="i"><use href="#chev"/></svg></a>
+          <a href="#ok-loc"><span><b>Location team</b><small>Location OKRs, for a property GM and the property they head</small></span><svg class="i"><use href="#chev"/></svg></a>
+          <a href="#ok-ws"><span><b>Workspace</b><small>Plan annual priorities, assign measurable results, and score monthly execution</small></span><svg class="i"><use href="#chev"/></svg></a>
+        </div>
+      </section>
+      <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Restructured: on the live app Overview and My team open the same Team matrix page (KPI tiles, company objectives, monthly grid) with step tabs on the page; here the tabs are sidebar items, Overview holds the tiles and company objectives (shown open, collapsed by default on the live page) and My team holds the monthly grid. The OKR pages card is added here; its lines are taken from the live page notes.</p>
+    </main>
+
+    <main class="content view mtv" id="view-ok-team" hidden>
+      <section class="f-head">
+        <div><div class="crumb">OKR <span>/</span> My team</div><h1>My team</h1><p class="mt-note">Direct reports across the financial year · You · FY 2026-27</p></div>
+      </section>
+      <div class="hlp-kpis card okm-kpis">
+        <div class="on"><small>Team achievement · FY</small><b class="num okm-blue">0%</b><span>mean across 0 people</span></div>
+        <div><small>Months needing work</small><b class="num">0</b><span>unscored or no goals</span></div>
+        <div><small>Goals set · Nov 26</small><b class="num">0</b><span>0 direct reports</span></div>
+        <div><small>Below 60%</small><b class="num">0</b><span>reports need a conversation</span></div>
+        <div><small>Goals achieved · FY</small><b class="num">0%</b><span>0 of 0 monthly goals</span></div>
+      </div>
+      <section class="card panel" aria-labelledby="okt-h">
+        <div class="mod-h okm-h"><div><h3 id="okt-h"><svg class="i"><use href="#table"/></svg>Monthly achievement</h3><p>One cell per person per month, coloured by monthly-goal achievement. Click any cell to open the month underneath the row.</p></div>
+          <form class="hlp-ctl okm-ctl" id="okt-f" novalidate>
+            <label class="fld"><input type="search" id="okt-q" aria-label="Search people" placeholder="Search 0 people..."></label>
+            <div class="okm-pills" id="okt-pills" role="group" aria-label="Show"><button type="button" class="on" aria-pressed="true" data-p="dr">Direct reports</button><button type="button" aria-pressed="false" data-p="ns">Needs scoring</button><button type="button" aria-pressed="false" data-p="b60">Below 60%</button></div>
+            <button class="btn-ghost" type="button" id="okt-exp"><svg class="i ic-s"><use href="#expand"/></svg>Expand all</button>
+          </form></div>
+        <div class="tbl-wrap okm-tw" id="okt-w"><table class="compact okm-grid"><thead><tr><th>Report</th><th class="c">Apr</th><th class="c">May</th><th class="c">Jun</th><th class="c">Jul</th><th class="c">Aug</th><th class="c">Sep</th><th class="c">Oct</th><th class="c">Nov</th><th class="r">FY</th></tr></thead>
+          <tbody id="okt-body"><tr data-who="you associate head office">
+            <td><div class="okm-who"><span class="okm-av"><svg class="i"><use href="#user"/></svg></span><span><b>You <span class="chip blue nodot">you</span></b><small>Associate · Head Office</small></span><a class="btn-ghost" href="#ok-ws"><svg class="i ic-s"><use href="#plus"/></svg>KR</a></div></td>
+            <td class="c okm-pre"></td><td class="c okm-pre"></td><td class="c okm-pre"></td><td class="c okm-pre"></td><td class="c okm-pre"></td><td class="c okm-pre"></td><td class="c okm-pre"></td>
+            <td class="c"><button type="button" class="okm-fill" id="okt-nov" aria-label="Fill this month (Nov 26)"><svg class="i"><use href="#plus"/></svg></button></td>
+            <td class="r"><span class="chip act nodot">0% · 1m</span></td></tr></tbody></table></div>
+        <div class="mt-empty" id="okt-none" hidden>No one matches this search.</div>
+        <div class="okm-leg"><span><i class="okm-sw s100"></i>100%</span><span><i class="okm-sw s75"></i>75%</span><span><i class="okm-sw s50"></i>50%</span><span><i class="okm-sw s25"></i>25%</span><span><i class="okm-sw s0"></i>0%</span><span><i class="okm-sw hat"></i>Not all scored</span><span><i class="okm-sw none"></i>No OKR set · counts 0</span><span><i class="okm-sw fill"></i>Fill this month</span><span><i class="okm-sw pre"></i>Before joining date</span></div>
+      </section>
+      <p class="hr-ban"><svg class="i"><use href="#info"/></svg><span>A row starts at that person's joining month; months before it are blank on purpose. Grey 0 means no goals were set; a hatched cell means goals were set but not all scored. Dated before joining: goals exist for a month earlier than the recorded joining date. The month is shown rather than hidden, as hiding it would drop real scores out of the figures; either the joining date is wrong or goals were bulk-set for the whole year, and both are worth fixing at source.</span></p>
+      <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Not captured: the month editor that opens under the row from the Nov cell (not opened on the live app in case it creates a month record). The live grid has a dark header; here it uses the shared light table header.</p>
+    </main>
+
+    <main class="content view mtv" id="view-ok-corp" hidden>
+      <section class="f-head">
+        <div><div class="crumb">OKR <span>/</span> Corporate team</div><h1>Department performance</h1><p class="mt-note">Every department under you. Click a row to open its reporting tree.</p></div>
+        <form class="hlp-ctl" id="okc-f" novalidate>
+          <button class="btn-ghost" type="button" id="okc-col"><svg class="i ic-s"><use href="#expand"/></svg>Collapse all</button>
+          <label class="fld"><span>Period</span><select id="okc-per"><option>Financial year to date</option><option>Apr 26</option><option>May 26</option><option>Jun 26</option><option>Jul 26</option><option>Aug 26</option><option>Sept 26</option><option>Oct 26</option><option>Nov 26</option></select></label>
+        </form>
+      </section>
+      <section class="card panel" aria-labelledby="okc-h">
+        <div class="mod-h"><h3 id="okc-h"><svg class="i"><use href="#building"/></svg>Departments <span class="chip na nodot" id="okc-per-chip">Financial year to date</span></h3>
+          <div class="okm-leg okm-band"><b>Achievement</b><span><i class="okm-sw s100"></i>60%+</span><span><i class="okm-sw s75"></i>40-59%</span><span><i class="okm-sw s50"></i>20-39%</span><span><i class="okm-sw s0"></i>under 20%</span><span><i class="okm-sw none"></i>no OKRs set</span></div></div>
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Department</th><th class="r">People</th><th class="r">With OKRs</th><th class="r">Avg achieved<svg class="i okm-sort"><use href="#chevd"/></svg></th><th class="r">Goals scored</th><th class="r">Coverage</th></tr></thead>
+          <tbody><tr class="okm-tot" id="okc-all"><td><b>All departments</b></td><td class="r num">0</td><td class="r num">0</td><td class="r na">-</td><td class="r na">-</td><td class="r na">-</td></tr></tbody></table></div>
+        <div class="mt-empty">No one reports to you yet.</div>
+        <p class="mt-note">Average is the mean of people who actually have OKRs: a department where nobody does shows a dash, never 0%, because there is nothing to average. Bands read against the department, not across the company: Revenue tracks hundreds of goals a month and Marketing tens, so the same percentage does not mean the same effort.</p>
+      </section>
+      <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Restructured: Collapse all and Period sit in the page header and the card heading with the period chip is added; the live table has a dark header, here it uses the shared light header.</p>
+      <p class="hr-ban"><svg class="i"><use href="#lock"/></svg><span>Insights are shown to founders, the developer head and HR across every department, and to a department head for their own department.</span></p>
+    </main>
+
+    <main class="content view mtv" id="view-ok-loc" hidden>
+      <section class="f-head">
+        <div><div class="crumb">OKR <span>/</span> Location team</div><h1>Location team</h1><p class="mt-note">Location OKRs for each property</p></div>
+      </section>
+      <section class="card panel" aria-labelledby="okl-h">
+        <div class="mt-empty pp-big"><svg class="i"><use href="#building"/></svg><b id="okl-h">You don't head a property.</b><span>Location OKRs are shown to founders, the developer head and HR across every property, and to a property GM for the property they head.</span></div>
+      </section>
+      <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Not accessible to this account: the live page shows only this access note, so the location list is not designed here.</p>
+    </main>
+
+    <main class="content view mtv" id="view-ok-ws" hidden>
+      <section class="f-head">
+        <div><div class="crumb">OKR <span>/</span> Workspace</div><h1>OKR Workspace</h1><p class="mt-note">Plan annual priorities, assign measurable results, and score monthly execution · You · Associate · IT</p></div>
+        <div class="hlp-ctl"><label class="fld"><select id="okw-mon" aria-label="Months" disabled><option>All months</option></select></label><button class="btn-solid" type="button" id="okw-done">Done editing</button><button class="btn-ghost" type="button" data-okw-imp><svg class="i ic-s"><use href="#down"/></svg>Import</button></div>
+      </section>
+      <section class="card panel" aria-labelledby="okw-h">
+        <div class="mod-h"><h3 id="okw-h" class="okm-sr">Steps</h3>
+          <div class="okm-steps" id="okw-steps" role="group" aria-label="Workspace steps"><button type="button" class="on" aria-pressed="true"><i>1</i><span><b>Objective</b><small>Annual priority</small></span></button><button type="button" aria-pressed="false"><i>2</i><span><b>Key Result</b><small>Measurable outcome</small></span></button><button type="button" aria-pressed="false"><i>3</i><span><b>Monthly Goals</b><small>Execution plan</small></span></button></div>
+          <div class="okm-leg"><span class="chip good">Achieved</span><span class="chip act">Missed</span><span class="chip na">In progress</span></div></div>
+        <div class="mt-g3 okm-how">
+          <div data-st="0" class="on"><i>1</i><span><b>Create objectives</b><small>Define the annual priorities this person owns.</small></span></div>
+          <div data-st="1"><i>2</i><span><b>Add key results</b><small>Attach measurable outcomes to every objective.</small></span></div>
+          <div data-st="2"><i>3</i><span><b>Plan monthly goals</b><small>Break each result into monthly execution goals.</small></span></div>
+        </div>
+        <div class="mt-g2 okm-start">
+          <button type="button" id="okw-add"><svg class="i"><use href="#plus"/></svg><span><b>Add the first Objective</b><small>Type one in, fastest if you only have a couple in mind.</small></span></button>
+          <div><svg class="i"><use href="#table2"/></svg><span><b>Bulk import from Excel</b><small>Drop a filled sheet to add all Objectives, KRs, monthly Goals and Scores in one go.</small></span><button class="btn-ghost" type="button" data-okw-imp>Import</button></div>
+        </div>
+      </section>
+      <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Not captured: the Add objective form, the Import dialog and the Done editing switch were not opened on the live app (they may create or save straight away), so they are not designed here. The All months filter is disabled on the live page too.</p>
+    </main>
+
 
 
 
@@ -7072,6 +7265,46 @@ Udaipur Verandah~W~0~:0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0~0~0
   all();
 })();
 
+/* ---------- OKR pages (read from the live app, 30 Nov 2026; the logged-in user is shown as You, nothing is saved) ---------- */
+(() => {
+  const say = m => { let t = $('#toast'); if(!t){ t = document.createElement('div'); t.id='toast'; t.className='toast'; t.setAttribute('role','status'); document.body.appendChild(t); }
+    t.innerHTML = `<span>${esc(m)}</span>`; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => t.hidden = true, 3500); };
+
+  /* Overview: company objectives collapse / expand */
+  $('#oko-tog').addEventListener('click', e => { const b = e.currentTarget, open = b.getAttribute('aria-expanded') !== 'true';
+    $('#oko-objs').hidden = !open; b.setAttribute('aria-expanded', open);
+    b.innerHTML = `<svg class="i ic-s"><use href="#${open ? 'chevd' : 'chev'}"/></svg>${open ? 'Collapse' : 'Expand'}`; });
+
+  /* My team: search, show pills, expand all, fill this month */
+  const tf = $('#okt-f');
+  const filt = () => { const q = $('#okt-q').value.trim().toLowerCase();
+    const rows = [...$('#okt-body').querySelectorAll('tr[data-who]')]; let n = 0;
+    rows.forEach(r => { const on = !q || r.dataset.who.includes(q); r.hidden = !on; n += on; });
+    $('#okt-w').hidden = !n; $('#okt-none').hidden = !!n; };
+  tf.addEventListener('submit', e => e.preventDefault());
+  $('#okt-q').addEventListener('input', filt);
+  $('#okt-pills').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return;
+    const on = !b.classList.contains('on'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); filt(); });
+  $('#okt-exp').addEventListener('click', e => { const b = e.currentTarget, ex = b.textContent.includes('Expand');
+    b.innerHTML = `<svg class="i ic-s"><use href="#expand"/></svg>${ex ? 'Collapse all' : 'Expand all'}`;
+    say('No one reports to you yet, so there are no rows to ' + (ex ? 'expand.' : 'collapse.')); });
+  $('#okt-nov').addEventListener('click', () => say('The Nov 26 month editor opens under the row on the live app; it was not captured, so it is not designed here.'));
+
+  /* Corporate team: period chip, collapse all */
+  $('#okc-f').addEventListener('submit', e => e.preventDefault());
+  $('#okc-per').addEventListener('change', e => { $('#okc-per-chip').textContent = e.target.value; say('Showing ' + e.target.value + '. No one reports to you yet, so the figures stay empty.'); });
+  $('#okc-col').addEventListener('click', e => { const b = e.currentTarget, col = b.textContent.includes('Collapse');
+    b.innerHTML = `<svg class="i ic-s"><use href="#expand"/></svg>${col ? 'Expand all' : 'Collapse all'}`; });
+
+  /* Workspace: step strip, actions not captured */
+  const steps = [...$('#okw-steps').children], how = [...document.querySelectorAll('.okm-how>div')];
+  $('#okw-steps').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; const i = steps.indexOf(b);
+    steps.forEach((s, k) => { s.classList.toggle('on', k === i); s.setAttribute('aria-pressed', k === i); });
+    how.forEach((h, k) => h.classList.toggle('on', k === i)); });
+  $('#okw-add').addEventListener('click', () => say('The Add objective form was not captured from the live app, so it is not designed here.'));
+  document.querySelectorAll('[data-okw-imp]').forEach(b => b.addEventListener('click', () => say('The Excel import dialog was not captured from the live app, so it is not designed here.')));
+  $('#okw-done').addEventListener('click', () => say('Done editing was not captured from the live app (it may save straight away).'));
+})();
 /* ---------- Founder area tabs ---------- */
 document.querySelectorAll('[data-ftab]').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('[data-ftab]').forEach(x => x.setAttribute('aria-selected', x===b));
@@ -7089,13 +7322,14 @@ const HVIEWS = {'hr-overview':'view-hr-overview', 'hr-people':'view-hr-people', 
 const TMVIEWS = {'tm-overview':'view-tm-overview', 'tm-my':'view-tm-my', 'tm-att':'view-tm-att', 'tm-req':'view-tm-req', 'tm-hire':'view-tm-hire'};
 const TRVVIEWS = {'tv-overview':'view-tv-overview', 'tv-my':'view-tv-my', 'tv-on':'view-tv-on', 'tv-hist':'view-tv-hist', 'tv-new':'view-tv-new', 'tv-admin':'view-tv-admin'};
 const TKVIEWS = {'tk-overview':'view-tk-overview', 'tk-my':'view-tk-my', 'tk-raised':'view-tk-raised', 'tk-itq':'view-tk-itq', 'tk-prop':'view-tk-prop', 'tk-all':'view-tk-all', 'tk-new':'view-tk-new', 'tk-its':'view-tk-its', 'tk-proj':'view-tk-proj'};
-const SECTIONS = [['founder','founder-sub',FVIEWS], ['dash','dash-sub',DVIEWS], ['portal','mp-sub',MVIEWS], ['maint','mt-sub',TVIEWS], ['hr','hr-sub',HVIEWS], ['team','team-sub',TMVIEWS], ['travel','travel-sub',TRVVIEWS], ['tasks','tasks-sub',TKVIEWS]];
+const OKVIEWS = {'ok-overview':'view-ok-overview', 'ok-team':'view-ok-team', 'ok-corp':'view-ok-corp', 'ok-loc':'view-ok-loc', 'ok-ws':'view-ok-ws'};
+const SECTIONS = [['founder','founder-sub',FVIEWS], ['dash','dash-sub',DVIEWS], ['portal','mp-sub',MVIEWS], ['maint','mt-sub',TVIEWS], ['hr','hr-sub',HVIEWS], ['team','team-sub',TMVIEWS], ['travel','travel-sub',TRVVIEWS], ['tasks','tasks-sub',TKVIEWS], ['okr','okr-sub',OKVIEWS]];
 const SUBS = [['pg-sub','[data-pg]',h => h==='perf'||h==='goals'], ['ap-sub','[data-apr]',h => h.startsWith('ap-')],
   ['ctl-sub','[data-ctl]',h => h==='audit-log'||h==='typography'], ['bld-sub','[data-bld]',h => h==='db-feeds'||h==='db-feedbuilder'],
   ['att-sub','[data-attgrp]',h => ['mp-att','mp-leave','mp-holidays','mp-shifts','mp-reg'].includes(h)], ['pay-sub','[data-paygrp]',h => h==='mp-pay'||h==='mp-tds'], ['prof-sub','[data-prof]',h => ['mp-profile','mp-idcard','mp-password','mp-policy','mp-docs','mp-goals'].includes(h)], ['hlp-sub','[data-hlpgrp]',h => h.startsWith('mt-hlp')], ['hratt-sub','[data-hratt]',h => h.startsWith('hr-att')], ['hran-sub','[data-hran]',h => h==='hr-analytics'||h.startsWith('hr-an-')], ['hrset-sub','[data-hrset]',h => h==='hr-settings'||h.startsWith('hr-set-')], ['trvreq-sub','[data-trvreq]',h => ['tv-my','tv-on','tv-hist','tv-new'].includes(h)], ['tktk-sub','[data-tktk]',h => ['tk-my','tk-raised','tk-itq','tk-prop','tk-all','tk-new','tk-its'].includes(h)]];
 function route(){
   const h = location.hash.slice(1);
-  const all = Object.assign({}, FVIEWS, DVIEWS, MVIEWS, TVIEWS, HVIEWS, TMVIEWS, TRVVIEWS, TKVIEWS), inSec = !!all[h];
+  const all = Object.assign({}, FVIEWS, DVIEWS, MVIEWS, TVIEWS, HVIEWS, TMVIEWS, TRVVIEWS, TKVIEWS, OKVIEWS), inSec = !!all[h];
   $('#view-home').hidden = inSec;
   Object.entries(all).forEach(([k,id]) => $('#'+id).hidden = k !== h);
   SECTIONS.forEach(([v,sub,map]) => { const on = !!map[h]; $('#'+sub).hidden = !on;
@@ -7105,7 +7339,7 @@ function route(){
   const hl = $('.nav a[data-view="home"]');
   hl.classList.toggle('on', !inSec);
   if(!inSec){ hl.setAttribute('aria-current','page'); show(h); } else hl.removeAttribute('aria-current');
-  document.title = Object.assign({}, {...{founder:'MMS Founder Overview', perf:'MMS Performance Analytics', goals:'MMS Goal Window', ezee:'MMS eZee Data', 'audit-log':'MMS Audit Log', typography:'MMS Typography', 'ap-all':'MMS All Approvals', 'ap-salary':'MMS Salary Approval', 'ap-incentive':'MMS Incentive Approval', 'ap-expense':'MMS Expense Approval'}, 'db-overview':'MMS Dashboard Builder', 'db-mine':'MMS My Dashboards', 'db-feeds':'MMS Feeds', 'db-feedbuilder':'MMS Feed Builder', 'db-depts':'MMS Department Homes'}, {'mp-overview':'MMS My Portal', 'mp-profile':'MMS My Profile', 'mp-idcard':'MMS ID card', 'mp-password':'MMS Change password', 'mp-policy':'MMS HR policy', 'mp-docs':'MMS Documents', 'mp-goals':'MMS My Goal', 'mp-pay':'MMS Salary Slips', 'mp-tds':'MMS TDS Declaration', 'mp-att':'MMS My Attendance', 'mp-leave':'MMS Leave Statement', 'mp-holidays':'MMS Holidays', 'mp-shifts':'MMS My Shifts', 'mp-reg':'MMS Regularization', 'mp-exp':'MMS Expenses & travel', 'mp-assets':'MMS Assets & IT', 'mp-ref':'MMS Referrals & exit', 'mt-overview':'MMS Maintenance', 'mt-requests':'MMS Maintenance Requests', 'mt-hlp':'MMS HLP Dashboard', 'mt-hlp-read':'MMS HLP Daily Readings', 'mt-hlp-budget':'MMS HLP Budget', 'mt-prev':'MMS Preventive & compliance', 'mt-spend':'MMS Spend & stock', 'hr-overview':'MMS HR Overview', 'hr-people':'MMS HR People', 'hr-hiring':'MMS HR Hiring & onboarding', 'hr-exits':'MMS HR Exits & F&F', 'hr-att':'MMS HR Attendance', 'hr-att-q':'MMS HR Attendance approvals', 'hr-att-leave':'MMS HR Leave & rules', 'hr-payroll':'MMS HR Payroll', 'hr-assets':'MMS HR Assets', 'hr-analytics':'MMS HR Workforce & attrition', 'hr-an-head':'MMS HR Headcount', 'hr-an-perf':'MMS HR Performance & reports', 'hr-settings':'MMS HR Settings', 'hr-set-time':'MMS HR Holidays, shifts & leave', 'hr-set-pay':'MMS HR Pay & letters', 'tm-overview':'MMS Team Overview', 'tm-my':'MMS Team My team', 'tm-att':'MMS Team Attendance', 'tm-req':'MMS Team Requests', 'tm-hire':'MMS Team Hiring', 'tv-overview':'MMS Travel Overview', 'tv-my':'MMS Travel My requests', 'tv-on':'MMS Travel On travel', 'tv-hist':'MMS Travel History', 'tv-new':'MMS Travel New request', 'tv-admin':'MMS Travel Booking queue', 'tk-overview':'MMS Tasks Overview', 'tk-my':'MMS Tasks My tickets', 'tk-raised':'MMS Tasks Raised by me', 'tk-itq':'MMS Tasks IT', 'tk-prop':'MMS Tasks My property', 'tk-all':'MMS Tasks All', 'tk-new':'MMS Tasks New ticket', 'tk-its':'MMS Tasks IT Support', 'tk-proj':'MMS Tasks Projects'})[h] || 'MMS Home Redesign';
+  document.title = Object.assign({}, {...{founder:'MMS Founder Overview', perf:'MMS Performance Analytics', goals:'MMS Goal Window', ezee:'MMS eZee Data', 'audit-log':'MMS Audit Log', typography:'MMS Typography', 'ap-all':'MMS All Approvals', 'ap-salary':'MMS Salary Approval', 'ap-incentive':'MMS Incentive Approval', 'ap-expense':'MMS Expense Approval'}, 'db-overview':'MMS Dashboard Builder', 'db-mine':'MMS My Dashboards', 'db-feeds':'MMS Feeds', 'db-feedbuilder':'MMS Feed Builder', 'db-depts':'MMS Department Homes'}, {'mp-overview':'MMS My Portal', 'mp-profile':'MMS My Profile', 'mp-idcard':'MMS ID card', 'mp-password':'MMS Change password', 'mp-policy':'MMS HR policy', 'mp-docs':'MMS Documents', 'mp-goals':'MMS My Goal', 'mp-pay':'MMS Salary Slips', 'mp-tds':'MMS TDS Declaration', 'mp-att':'MMS My Attendance', 'mp-leave':'MMS Leave Statement', 'mp-holidays':'MMS Holidays', 'mp-shifts':'MMS My Shifts', 'mp-reg':'MMS Regularization', 'mp-exp':'MMS Expenses & travel', 'mp-assets':'MMS Assets & IT', 'mp-ref':'MMS Referrals & exit', 'mt-overview':'MMS Maintenance', 'mt-requests':'MMS Maintenance Requests', 'mt-hlp':'MMS HLP Dashboard', 'mt-hlp-read':'MMS HLP Daily Readings', 'mt-hlp-budget':'MMS HLP Budget', 'mt-prev':'MMS Preventive & compliance', 'mt-spend':'MMS Spend & stock', 'hr-overview':'MMS HR Overview', 'hr-people':'MMS HR People', 'hr-hiring':'MMS HR Hiring & onboarding', 'hr-exits':'MMS HR Exits & F&F', 'hr-att':'MMS HR Attendance', 'hr-att-q':'MMS HR Attendance approvals', 'hr-att-leave':'MMS HR Leave & rules', 'hr-payroll':'MMS HR Payroll', 'hr-assets':'MMS HR Assets', 'hr-analytics':'MMS HR Workforce & attrition', 'hr-an-head':'MMS HR Headcount', 'hr-an-perf':'MMS HR Performance & reports', 'hr-settings':'MMS HR Settings', 'hr-set-time':'MMS HR Holidays, shifts & leave', 'hr-set-pay':'MMS HR Pay & letters', 'tm-overview':'MMS Team Overview', 'tm-my':'MMS Team My team', 'tm-att':'MMS Team Attendance', 'tm-req':'MMS Team Requests', 'tm-hire':'MMS Team Hiring', 'tv-overview':'MMS Travel Overview', 'tv-my':'MMS Travel My requests', 'tv-on':'MMS Travel On travel', 'tv-hist':'MMS Travel History', 'tv-new':'MMS Travel New request', 'tv-admin':'MMS Travel Booking queue', 'tk-overview':'MMS Tasks Overview', 'tk-my':'MMS Tasks My tickets', 'tk-raised':'MMS Tasks Raised by me', 'tk-itq':'MMS Tasks IT', 'tk-prop':'MMS Tasks My property', 'tk-all':'MMS Tasks All', 'tk-new':'MMS Tasks New ticket', 'tk-its':'MMS Tasks IT Support', 'tk-proj':'MMS Tasks Projects', 'ok-overview':'MMS OKR Overview', 'ok-team':'MMS OKR My team', 'ok-corp':'MMS OKR Corporate team', 'ok-loc':'MMS OKR Location team', 'ok-ws':'MMS OKR Workspace'})[h] || 'MMS Home Redesign';
   window.scrollTo(0,0);
 }
 /* ---------- Theme toggle ---------- */

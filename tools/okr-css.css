@@ -1,0 +1,68 @@
+/* OKR module pages (reuse .mtv, .hlp-kpis, .mt-empty, .mt-note, .tm-pg, .hr-ban, .tk-flag) */
+.okm-kpis div{gap:1px}
+.okm-kpis div span{font-size:11.5px;font-weight:500;color:var(--muted)}
+.okm-kpis div.on{background:var(--pale);border-radius:12px 0 0 12px}
+.okm-kpis .okm-blue{color:var(--icon-blue)}
+.okm-objs{align-items:stretch}
+.okm-objs[hidden]{display:none}
+.okm-obj{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border:1px solid var(--border);border-radius:12px}
+.okm-obj header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.okm-obj header b{flex:1 1 200px;font-size:13.5px;font-weight:600;color:var(--ink);line-height:1.35}
+.okm-obj header small{flex:none;font-size:11.5px;font-weight:500;color:var(--muted)}
+.okm-obj ol{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--text);line-height:1.4}
+.okm-pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.mtv .okm-ctl{flex-wrap:nowrap;align-items:center}
+.okm-pills{display:flex;gap:6px}
+.okm-pills button{height:32px;padding:0 12px;border:1px solid var(--border);border-radius:999px;font-size:12px;font-weight:600;color:var(--muted)}
+.okm-pills button.on{background:var(--pale);border-color:var(--icon-blue);color:var(--accent-ink)}
+.okm-grid th.c,.okm-grid td.c{text-align:center;width:72px}
+.okm-grid th:first-child{width:auto}
+.okm-who{display:flex;align-items:center;gap:10px}
+.okm-who>span:nth-child(2){display:flex;flex-direction:column;gap:1px}
+.okm-who b{font-size:13px;font-weight:600;color:var(--ink)}
+.okm-who b .chip{margin-left:4px;padding:1px 7px;font-size:10px}
+.okm-who small{font-size:11.5px;color:var(--muted)}
+.okm-who .btn-ghost{height:26px;padding:0 10px;font-size:11.5px;text-decoration:none;margin-left:8px}
+.okm-av{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--pale);color:var(--icon-blue);flex:none}
+.okm-av .i{width:15px;height:15px}
+.okm-grid td.okm-pre{background:var(--surface)}
+.okm-fill{display:inline-grid;place-items:center;width:44px;height:26px;border:1.5px dashed var(--icon-blue);border-radius:8px;color:var(--icon-blue)}
+.okm-fill .i{width:13px;height:13px}
+.okm-fill:hover{background:var(--pale)}
+.okm-leg{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:12px;font-weight:500;color:var(--muted)}
+.okm-leg>span{display:inline-flex;align-items:center;gap:6px}
+.okm-leg>b{font-size:12px;font-weight:600;color:var(--ink)}
+.okm-sw{display:inline-block;width:14px;height:10px;border-radius:3px}
+.okm-sw.s100{background:var(--good-fg)}
+.okm-sw.s75{background:var(--good-bg);box-shadow:inset 0 0 0 1px var(--good-fg)}
+.okm-sw.s50{background:var(--watch-bg);box-shadow:inset 0 0 0 1px var(--watch-fg)}
+.okm-sw.s25{background:var(--act-bg);box-shadow:inset 0 0 0 1px var(--act-fg)}
+.okm-sw.s0{background:var(--act-fg)}
+.okm-sw.hat{background:repeating-linear-gradient(135deg,var(--surface-2) 0 3px,var(--border) 3px 5px)}
+.okm-sw.none{background:var(--na-bg)}
+.okm-sw.fill{border:1.5px dashed var(--icon-blue)}
+.okm-sw.pre{border:1.5px solid var(--watch-fg)}
+.okm-tw[hidden],#okt-none[hidden]{display:none}
+.okm-sort{width:11px;height:11px;margin-left:3px;vertical-align:-1px}
+.okm-tot td{background:var(--pale)}
+.okm-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.okm-steps{display:flex;gap:8px}
+.okm-steps button,.okm-how>div,.okm-start>*{display:flex;align-items:center;gap:10px;text-align:left}
+.okm-steps button{padding:7px 14px 7px 8px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2)}
+.okm-steps button.on{background:var(--surface);border-color:var(--icon-blue)}
+.okm-steps i,.okm-how i{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--icon-blue);color:#fff;font-style:normal;font-size:12px;font-weight:700;flex:none}
+.okm-steps span,.okm-how span,.okm-start span{display:flex;flex-direction:column;gap:1px}
+.okm-steps b,.okm-how b,.okm-start b{font-size:13px;font-weight:600;color:var(--ink)}
+.okm-steps small,.okm-how small,.okm-start small{font-size:12px;font-weight:500;color:var(--muted)}
+.okm-how{align-items:stretch}
+.okm-how>div{padding:12px 14px;border:1px solid var(--border);border-radius:12px}
+.okm-how>div.on{border-color:var(--icon-blue);background:var(--pale)}
+.okm-start{align-items:stretch}
+.okm-start>*{padding:14px 16px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+.okm-start>button:hover{border-color:var(--icon-blue);background:var(--pale)}
+.okm-start .i{width:18px;height:18px;color:var(--icon-blue);flex:none}
+.okm-start>div .btn-ghost{margin-left:auto;flex:none}
+.mtv .mod-h.okm-h{flex-wrap:nowrap;align-items:flex-start}
+.mtv .mod-h.okm-h>div:first-child{flex:1;min-width:0}
+.mtv .mod-h.okm-h .hlp-ctl{flex:none;flex-wrap:nowrap}
+.mtv .okm-ctl .fld input{height:32px;width:200px;border-radius:999px}
