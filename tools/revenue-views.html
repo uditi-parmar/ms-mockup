@@ -1,0 +1,719 @@
+    <main class="content view mtv" id="view-rv-overview" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Revenue <span>/</span> Overview</div><h1>Revenue Dashboard</h1><p class="mt-note">This month's revenue against budget for your properties · Nov 2026</p></div>
+        <div class="hlp-ctl rvm-ctl"><a class="btn-ghost" href="#rv-sync"><svg class="i ic-s"><use href="#check"/></svg>Data health: Healthy</a></div>
+      </section>
+      <div class="hlp-kpis rvm-k6 rvm-kp card">
+        <div><small>Revenue · Nov 2026</small><b class="num">₹6.41 Cr</b><span>129% of Oct so far · ₹6,41,35,890</span></div>
+        <div><small>Budget</small><b class="num">₹8.37 Cr</b><span>₹8,37,47,559</span></div>
+        <div><small>Achieved</small><b class="num">76.6%</b><span>of this month's budget</span></div>
+        <div><small>Gap to budget</small><b class="num bad">-₹1,96,11,668</b><span>behind budget</span></div>
+        <div><small>Room nights</small><b class="num">20,999</b><span>107% of Oct so far · sold this month</span></div>
+        <div><small>ADR</small><b class="num">₹3,054</b><span>up ₹515 vs Oct</span></div>
+      </div>
+      <div class="mt-g21">
+        <section class="card panel" aria-labelledby="rvo-ch-h">
+          <div class="mod-h"><h3 id="rvo-ch-h"><svg class="i"><use href="#chart"/></svg>Revenue vs budget · top 10</h3><div class="ck-legend"><span><i class="sw bar-sw"></i>Revenue</span><span><i class="sw" style="background:var(--muted);opacity:.35"></i>Budget</span><a class="btn-ghost" href="#rv-portfolio">Portfolio</a></div></div>
+          <div class="rvm-ch"><div class="rvm-hb" id="rvo-bars" role="img" aria-label="Revenue against budget for the top 10 properties, Nov 2026. Hover a row for figures."></div><div class="tip" hidden></div></div>
+          <p class="mt-note">27 of 39 properties with a budget are behind it so far this month.</p>
+        </section>
+        <section class="card panel" aria-labelledby="rvo-dh-h">
+          <div class="mod-h"><h3 id="rvo-dh-h"><svg class="i"><use href="#shield"/></svg>Data health</h3><span class="chip good">Healthy</span></div>
+          <div class="mt-mix">
+            <div><span>Last sync · status ok</span><b class="num">2h ago</b><em></em></div>
+            <div><span>Properties active</span><b class="num">47 of 49</b><em></em></div>
+            <div><span>Sync runs logged</span><b class="num">47,926</b><em></em></div>
+          </div>
+          <a class="btn-ghost" href="#rv-sync">Sync status</a>
+        </section>
+      </div>
+      <section class="card panel" aria-labelledby="rvo-t-h">
+        <div class="mod-h"><h3 id="rvo-t-h"><svg class="i"><use href="#table"/></svg>Properties · Nov 2026 <span class="chip na nodot" id="rvo-n">45 properties</span></h3>
+          <form class="hlp-ctl rvm-ctl" id="rvo-f" novalidate>
+            <label class="fld"><input type="search" id="rvo-q" aria-label="Search properties" placeholder="Search properties..."></label>
+            <div class="pp-seg rvm-seg" id="rvo-seg" role="group" aria-label="Status"><button type="button" class="on" aria-pressed="true" data-s="">All</button><button type="button" aria-pressed="false" data-s="Ahead">Ahead</button><button type="button" aria-pressed="false" data-s="Close">Close</button><button type="button" aria-pressed="false" data-s="Behind">Behind</button><button type="button" aria-pressed="false" data-s="No budget">No budget</button></div>
+          </form></div>
+        <div class="tbl-wrap rvm-tw" id="rvo-w"><table class="compact"><thead><tr><th>Property</th><th class="r">Revenue</th><th class="r">Budget</th><th class="r">Achieved</th><th class="r">Gap</th><th>Status</th></tr></thead><tbody id="rvo-body"></tbody></table></div>
+        <div class="mt-empty" id="rvo-none" hidden>No property matches this filter.</div>
+      </section>
+      <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Restructured: the live in-page tab strip (Overview, Revenue reports, Contribution &amp; extras, Pricing &amp; inventory, F&amp;B, Booking Audit, Data &amp; setup) is the Revenue sidebar group here. The live "Dashboard" leaf under Revenue reports opens this same page, so it is not repeated. One live row is an unnamed property id (₹741, no budget); it is shown as "Unnamed property". The status filter and search are added here.</p>
+    </main>
+
+    <main class="content view mtv" id="view-rv-portfolio" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Revenue <span>/</span> Revenue reports <span>/</span> Portfolio</div><h1>Portfolio</h1><p class="mt-note">Every location side by side for a month: hotel and restaurant revenue shown separately plus a combined total</p></div>
+        <div class="hlp-ctl rvm-ctl"><label class="fld"><select data-rvm-per aria-label="Month"><option>Nov 2026</option><option>Oct 2026</option></select></label></div>
+      </section>
+      <div class="hlp-kpis mt-k4 rvm-kp card">
+        <div><small>Combined revenue</small><b class="num">₹7.29 Cr</b><span>Gross sum across entities · Hotel ₹6.41 Cr · Restaurant ₹87.29 L</span></div>
+        <div><small>Hotel revenue</small><b class="num">₹6.41 Cr</b><span>Rooms only · summed across locations</span></div>
+        <div><small>Restaurant revenue</small><b class="num">₹87.29 L</b><span>Per restaurant total · summed</span></div>
+        <div><small>Inter-entity settlement</small><b class="num">₹0</b><span>Carried for transparency, not subtracted from Combined.</span></div>
+      </div>
+      <div class="mt-g21">
+        <section class="card panel" aria-labelledby="rvp-t-h">
+          <div class="mod-h"><div><h3 id="rvp-t-h"><svg class="i"><use href="#table"/></svg>All locations</h3><p>Each property and its linked restaurant. Combined is the gross sum; click any column to sort.</p></div></div>
+          <div class="tbl-wrap rvm-tw"><table class="compact" id="rvp-tbl"><thead><tr><th class="rvm-sort" data-k="0">Location</th><th class="r rvm-sort" data-k="1">Hotel</th><th class="r rvm-sort" data-k="2">Restaurant</th><th class="r">Settlement</th><th class="r rvm-sort on" data-k="3">Combined</th></tr></thead><tbody id="rvp-body"></tbody>
+            <tfoot><tr><td>Portfolio total · 45 locations</td><td class="r num">₹6,41,35,890</td><td class="r num">₹87,29,012</td><td class="r num">₹0</td><td class="r num">₹7,28,64,903</td></tr></tfoot></table></div>
+          <p class="mt-note">Combined is the gross sum of hotel room revenue and restaurant total revenue. Inter-entity settlement (the hotel to restaurant payment for guests' included meals) is not yet netted out; that consolidation is a post-demo refinement.</p>
+        </section>
+        <section class="card panel" aria-labelledby="rvp-mx-h">
+          <div class="mod-h"><div><h3 id="rvp-mx-h"><svg class="i"><use href="#chart"/></svg>Revenue mix</h3><p>Share of combined revenue by entity. Settlement is shown for reference, not part of the donut total.</p></div></div>
+          <div class="rvm-donut"><div class="d" style="background:conic-gradient(var(--icon-blue) 0 88%, #0d9488 88% 100%)" role="img" aria-label="Hotel 88.0 percent, restaurant 12.0 percent"><span><b>₹7.29 Cr</b>COMBINED</span></div>
+            <ul><li><i class="sw bar-sw"></i><span>Hotel</span><b class="num">₹6.41 Cr</b><small>88.0% · rooms only</small></li><li><i class="sw rvm-c2"></i><span>Restaurant</span><b class="num">₹87.29 L</b><small>12.0% · per restaurant total</small></li></ul></div>
+        </section>
+      </div>
+    </main>
+
+    <main class="content view mtv" id="view-rv-gmv" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Revenue <span>/</span> Revenue reports <span>/</span> Moustache GMV</div><h1>Moustache GMV</h1><p class="mt-note">Full FY grid · April to March, every month</p></div>
+        <div class="hlp-ctl rvm-ctl"><button class="btn-ghost" type="button" data-rvm-x="Download Excel"><svg class="i ic-s"><use href="#down"/></svg>Download Excel</button><button class="btn-solid" type="button" data-rvm-x="Sync from eZee">Sync from eZee</button></div>
+      </section>
+      <section class="card panel" aria-labelledby="rvg-h">
+        <div class="mod-h"><h3 id="rvg-h"><svg class="i"><use href="#table2"/></svg>GMV by location <span class="chip na nodot">60 rows</span></h3>
+          <div class="hlp-ctl rvm-ctl"><div class="pp-seg rvm-seg" id="rvg-seg" role="group" aria-label="Show"><button type="button" class="on" aria-pressed="true" data-s="all">All rows</button><button type="button" aria-pressed="false" data-s="tot">State totals</button></div></div></div>
+        <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr class="grp"><th colspan="2"></th><th colspan="4">Nov 2026</th><th colspan="4">Total FY 2026-27</th></tr><tr><th>Location</th><th>Segment</th><th class="r rvm-bl">Last year</th><th class="r">Budget</th><th class="r">Actual</th><th class="r">%</th><th class="r rvm-bl">Last year</th><th class="r">Budget</th><th class="r">Actual</th><th class="r">%</th></tr></thead><tbody id="rvg-body"></tbody></table></div>
+        <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Shortened: the live grid shows last year, budget, actual and % for every month April 2026 to March 2027; only the Nov 2026 and Total columns were captured, so the other eleven months are left out. The live "View" menu was not opened.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv" id="view-rv-mtd" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Revenue <span>/</span> Revenue reports <span>/</span> MTD</div><h1>Month-to-Date Revenue</h1><p class="mt-note">3 properties · Goa Luxuria, Gokarna Luxuria, Jaipur Hostel</p></div>
+        <div class="hlp-ctl rvm-ctl"><label class="fld"><input type="date" value="2026-11-30" data-rvm-per aria-label="As of date"></label></div>
+      </section>
+      <div class="hlp-kpis rvm-k6 rvm-kp card">
+        <div><small>Actual revenue</small><b class="num">₹78,99,315</b></div>
+        <div><small>Room nights</small><b class="num">4,265</b></div>
+        <div><small>MTD budget revenue</small><b class="num">₹1,07,29,853</b></div>
+        <div><small>MTD total variance</small><b class="num bad">-₹28,30,537</b></div>
+        <div><small>Occupancy</small><b class="num">68%</b></div>
+        <div><small>Day 30 of 30</small><b class="num">100%</b><i class="rvm-prog"><s style="width:100%"></s></i></div>
+      </div>
+      <section class="card panel" aria-labelledby="rvm-rt-h">
+        <div class="mod-h"><h3 id="rvm-rt-h"><svg class="i"><use href="#table"/></svg>By room type <span class="muted">November 2026, month to date</span></h3></div>
+        <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr class="grp"><th colspan="2"></th><th colspan="4">Actual</th><th colspan="4">MTD budget</th><th colspan="4">Vs MTD budget</th></tr><tr><th>Room type</th><th class="r">Nos</th><th class="r rvm-bl">RN</th><th class="r">Revenue</th><th class="r">ADR</th><th class="r">Occ %</th><th class="r rvm-bl">RN</th><th class="r">Revenue</th><th class="r">ADR</th><th class="r">Capacity</th><th class="r rvm-bl">Volume</th><th class="r">Rate</th><th class="r">%RN</th><th class="r">%Rev</th></tr></thead><tbody id="rvm-rt"></tbody></table></div>
+      </section>
+      <section class="card panel" aria-labelledby="rvm-ch-h">
+        <div class="mod-h"><h3 id="rvm-ch-h"><svg class="i"><use href="#users"/></svg>Channel contribution <span class="muted">November 2026</span></h3><span class="chip blue nodot">Direct share 37% · ₹28,81,430 of ₹77,67,574</span></div>
+        <div class="tbl-wrap rvm-tw rvm-sh"><table class="compact"><thead><tr><th>Channel</th><th class="r">Rooms</th><th class="r">Rooms share</th><th class="r">ADR</th><th class="r">Achieved</th><th class="r">Revenue share</th><th class="r">Budget revenue</th><th class="r">Vs budget</th><th class="r">% of budget</th></tr></thead><tbody id="rvm-chn"></tbody></table></div>
+        <p class="mt-note">Channel rows expand on the live page; the expanded rows were not captured.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv" id="view-rv-monthly" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Revenue <span>/</span> Revenue reports <span>/</span> Monthly</div><h1>Monthly</h1><p class="mt-note">3 properties · Goa Luxuria, Gokarna Luxuria, Jaipur Hostel</p></div>
+        <div class="hlp-ctl rvm-ctl"><label class="fld"><select data-rvm-per aria-label="Month"><option>Oct 2026</option><option>Nov 2026</option></select></label><button class="btn-ghost" type="button" data-rvm-x="Export Excel"><svg class="i ic-s"><use href="#down"/></svg>Export Excel</button></div>
+      </section>
+      <div class="hlp-kpis rvm-kp card">
+        <div><small>Room revenue</small><b class="num">₹69,32,541</b></div>
+        <div><small>Total accommodation</small><b class="num">₹72,34,434</b></div>
+        <div><small>Budget revenue</small><b class="num">₹70,16,301</b></div>
+        <div><small>Total variance</small><b class="num bad">-₹83,760</b></div>
+        <div><small>Occupancy</small><b class="num">68%</b></div>
+      </div>
+      <section class="card panel" aria-labelledby="rvmo-rt-h">
+        <div class="mod-h"><h3 id="rvmo-rt-h"><svg class="i"><use href="#table"/></svg>By room type <span class="muted">October 2026</span></h3></div>
+        <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr class="grp"><th colspan="2"></th><th colspan="4">Actual</th><th colspan="4">Budget</th><th colspan="4">Vs budget</th><th colspan="4">Year-over-year</th></tr><tr><th>Room type</th><th class="r">Nos</th><th class="r rvm-bl">RN</th><th class="r">Revenue</th><th class="r">ADR</th><th class="r">Occ %</th><th class="r rvm-bl">RN</th><th class="r">Revenue</th><th class="r">ADR</th><th class="r">Capacity</th><th class="r rvm-bl">Volume</th><th class="r">Rate</th><th class="r">%RN</th><th class="r">%Rev</th><th class="r rvm-bl">LY revenue</th><th class="r">YoY %</th><th class="r">LY ADR</th><th class="r">YoY ADR %</th></tr></thead><tbody id="rvmo-rt"></tbody></table></div>
+        <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Shortened: the live table has 35 room types; the first 11 and the property total were captured.</p>
+      </section>
+      <section class="card panel" aria-labelledby="rvmo-ch-h">
+        <div class="mod-h"><h3 id="rvmo-ch-h"><svg class="i"><use href="#users"/></svg>Channel contribution <span class="muted">October 2026</span></h3><span class="chip blue nodot">Direct share 38% · ₹26,59,432 of ₹69,41,645</span></div>
+        <div class="tbl-wrap rvm-tw rvm-sh"><table class="compact"><thead><tr><th>Channel</th><th class="r">Rooms</th><th class="r">Rooms share</th><th class="r">ADR</th><th class="r">Achieved</th><th class="r">Revenue share</th><th class="r">Budget revenue</th><th class="r">Vs budget</th><th class="r">% of budget</th></tr></thead><tbody id="rvmo-chn"></tbody></table></div>
+      </section>
+    </main>
+
+    <main class="content view mtv" id="view-rv-qtr" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Revenue <span>/</span> Revenue reports <span>/</span> Quarterly</div><h1>Quarterly</h1><p class="mt-note">3 properties · Goa Luxuria, Gokarna Luxuria, Jaipur Hostel</p></div>
+        <div class="hlp-ctl rvm-ctl"><label class="fld"><select data-rvm-per aria-label="Quarter"><option>Q1 · Apr-Jun</option><option>Q2 · Jul-Sep</option><option>Q3 · Oct-Dec</option><option>Q4 · Jan-Mar</option></select></label><label class="fld"><select data-rvm-per aria-label="Financial year"><option>FY 2026-27</option></select></label></div>
+      </section>
+      <div class="hlp-kpis rvm-kp card">
+        <div><small>Room revenue (QTD)</small><b class="num">₹1,45,72,559</b></div>
+        <div><small>Total accommodation</small><b class="num">₹1,52,87,766</b></div>
+        <div><small>QTD budget</small><b class="num">₹1,23,99,325</b></div>
+        <div><small>Total variance</small><b class="num ok">+₹21,73,234</b></div>
+        <div><small>Occupancy</small><b class="num">60%</b></div>
+      </div>
+      <section class="card panel" aria-labelledby="rvq-mw-h">
+        <div class="mod-h"><h3 id="rvq-mw-h"><svg class="i"><use href="#cal"/></svg>Month-wise <span class="muted">FY26 Q1</span></h3></div>
+        <div class="tbl-wrap rvm-tw rvm-sh"><table class="compact"><thead><tr class="grp"><th></th><th colspan="4">Actual</th><th colspan="3">Budget</th><th colspan="4">Vs budget</th><th colspan="2">Year-over-year</th></tr><tr><th>Month</th><th class="r rvm-bl">RN</th><th class="r">Revenue</th><th class="r">ADR</th><th class="r">Occ %</th><th class="r rvm-bl">RN</th><th class="r">Revenue</th><th class="r">ADR</th><th class="r rvm-bl">Volume</th><th class="r">Rate</th><th class="r">%RN</th><th class="r">%Rev</th><th class="r rvm-bl">LY revenue</th><th class="r">YoY %</th></tr></thead><tbody id="rvq-mw"></tbody></table></div>
+      </section>
+      <section class="card panel" aria-labelledby="rvq-rt-h">
+        <div class="mod-h"><h3 id="rvq-rt-h"><svg class="i"><use href="#table"/></svg>By room type <span class="muted">FY26 Q1 full quarter</span></h3></div>
+        <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr class="grp"><th colspan="2"></th><th colspan="4">Actual</th><th colspan="4">Period budget</th><th colspan="2">QTD budget</th><th colspan="4">Vs QTD budget</th><th colspan="4">Year-over-year</th></tr><tr><th>Room type</th><th class="r">Nos</th><th class="r rvm-bl">RN</th><th class="r">Revenue</th><th class="r">ADR</th><th class="r">Occ %</th><th class="r rvm-bl">RN</th><th class="r">Revenue</th><th class="r">ADR</th><th class="r">Capacity</th><th class="r rvm-bl">RN</th><th class="r">Revenue</th><th class="r rvm-bl">Volume</th><th class="r">Rate</th><th class="r">%RN</th><th class="r">%Rev</th><th class="r rvm-bl">LY revenue</th><th class="r">YoY %</th><th class="r">LY ADR</th><th class="r">YoY ADR %</th></tr></thead><tbody id="rvq-rt"></tbody></table></div>
+        <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Shortened: the live table has 35 room types; the first 6 and the property total were captured.</p>
+      </section>
+      <section class="card panel" aria-labelledby="rvq-ch-h">
+        <div class="mod-h"><h3 id="rvq-ch-h"><svg class="i"><use href="#users"/></svg>Channel contribution <span class="muted">FY26 Q1</span></h3><span class="chip blue nodot">Direct share 39% · ₹56,52,712 of ₹1,45,81,691</span></div>
+        <div class="tbl-wrap rvm-tw rvm-sh"><table class="compact"><thead><tr><th>Channel</th><th class="r">Rooms</th><th class="r">Rooms share</th><th class="r">ADR</th><th class="r">Achieved</th><th class="r">Revenue share</th><th class="r">Budget revenue</th><th class="r">Vs budget</th><th class="r">% of budget</th></tr></thead><tbody id="rvq-chn"></tbody></table></div>
+      </section>
+    </main>
+
+    <main class="content view mtv" id="view-rv-year" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Revenue <span>/</span> Revenue reports <span>/</span> Yearly</div><h1>Yearly</h1><p class="mt-note">3 properties · Goa Luxuria, Gokarna Luxuria, Jaipur Hostel</p></div>
+        <div class="hlp-ctl rvm-ctl"><label class="fld"><select data-rvm-per aria-label="Financial year"><option>FY 2026-27</option></select></label></div>
+      </section>
+      <div class="hlp-kpis rvm-kp card">
+        <div><small>Room revenue (YTD)</small><b class="num">₹4,38,84,392</b></div>
+        <div><small>Total accommodation</small><b class="num">₹4,59,24,474</b></div>
+        <div><small>YTD budget</small><b class="num">₹7,14,63,489</b></div>
+        <div><small>Total variance</small><b class="num bad">-₹2,75,79,097</b></div>
+        <div><small>Occupancy</small><b class="num">63%</b></div>
+      </div>
+      <section class="card panel" aria-labelledby="rvy-mw-h">
+        <div class="mod-h"><h3 id="rvy-mw-h"><svg class="i"><use href="#cal"/></svg>Month-wise <span class="muted">FY 2026-27</span></h3></div>
+        <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr class="grp"><th></th><th colspan="4">Actual</th><th colspan="3">Budget</th><th colspan="4">Vs budget</th><th colspan="2">Year-over-year</th></tr><tr><th>Month</th><th class="r rvm-bl">RN</th><th class="r">Revenue</th><th class="r">ADR</th><th class="r">Occ %</th><th class="r rvm-bl">RN</th><th class="r">Revenue</th><th class="r">ADR</th><th class="r rvm-bl">Volume</th><th class="r">Rate</th><th class="r">%RN</th><th class="r">%Rev</th><th class="r rvm-bl">LY revenue</th><th class="r">YoY %</th></tr></thead><tbody id="rvy-mw"></tbody></table></div>
+      </section>
+      <section class="card panel" aria-labelledby="rvy-rt-h">
+        <div class="mod-h"><h3 id="rvy-rt-h"><svg class="i"><use href="#table"/></svg>By room type <span class="muted">FY 2026-27 full year</span></h3></div>
+        <div class="tbl-wrap rvm-tw rvm-sh"><table class="compact"><thead><tr><th>Room type</th><th class="r">Nos</th><th class="r">RN</th><th class="r">Revenue</th><th class="r">ADR</th><th class="r">Occ %</th><th class="r">Budget RN</th><th class="r">Budget revenue</th><th class="r">Budget ADR</th><th class="r">Capacity</th><th class="r">YTD RN</th><th class="r">YTD budget</th><th class="r">Volume</th><th class="r">Rate</th><th class="r">%RN</th><th class="r">%Rev</th><th class="r">LY revenue</th><th class="r">YoY %</th><th class="r">LY ADR</th><th class="r">YoY ADR %</th></tr></thead>
+          <tbody><tr class="tot"><td>Property Total</td><td class="r num">210 <span class="rvm-x">+41 blocked</span></td><td class="r num">32,067</td><td class="r num">₹4,38,84,392</td><td class="r num">₹1,369</td><td class="r num">63%</td><td class="r num">55,029</td><td class="r num">₹10,69,02,351</td><td class="r num">₹1,943</td><td class="r num">76,650</td><td class="r num">36,787</td><td class="r num">₹7,14,63,489</td><td class="r num neg">-₹91,68,630</td><td class="r num neg">-₹1,84,10,467</td><td class="r num">87%</td><td class="r num">61%</td><td class="r num">₹5,88,83,479</td><td class="r num">+11.5%</td><td class="r num">₹1,506</td><td class="r num">-9.1%</td></tr></tbody></table></div>
+        <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Shortened: only the property total row of the 35-room-type table was captured.</p>
+      </section>
+      <section class="card panel" aria-labelledby="rvy-ch-h">
+        <div class="mod-h"><h3 id="rvy-ch-h"><svg class="i"><use href="#users"/></svg>Channel contribution <span class="muted">FY 2026-27</span></h3><span class="chip blue nodot">Direct share 40% · ₹1,76,09,857 of ₹4,37,93,081</span></div>
+        <div class="tbl-wrap rvm-tw rvm-sh"><table class="compact"><thead><tr><th>Channel</th><th class="r">Rooms</th><th class="r">Rooms share</th><th class="r">ADR</th><th class="r">Achieved</th><th class="r">Revenue share</th><th class="r">Budget revenue</th><th class="r">Vs budget</th><th class="r">% of budget</th></tr></thead><tbody id="rvy-chn"></tbody></table></div>
+      </section>
+    </main>
+
+    <main class="content view mtv" id="view-rv-chcomp" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Revenue <span>/</span> Revenue reports <span>/</span> Channel Comparison</div><h1>Channel Comparison</h1><p class="mt-note">Booking channel mix across properties, grouped by state</p></div>
+        <div class="hlp-ctl rvm-ctl"><label class="fld"><select data-rvm-per aria-label="From month"><option>Nov 2026</option><option>Oct 2026</option></select></label><label class="fld"><select data-rvm-per aria-label="To month"><option>Nov 2026</option></select></label></div>
+      </section>
+      <div class="hlp-kpis mt-k3 rvm-kp card">
+        <div><small>Portfolio revenue</small><b class="num">6.22 Cr</b><span>12 states</span></div>
+        <div><small>Top channel</small><b>OTA Channels</b><span>3.40 Cr · 55% of portfolio</span></div>
+        <div><small>Direct-booking share</small><b class="num">45%</b><span>non-OTA share of revenue</span></div>
+      </div>
+      <p class="mt-note"><svg class="i ic-s"><use href="#clock"/></svg> Nov 2026 is the current month - it is still in progress so this figure is partial and will keep growing until the month closes. Completed months are final.</p>
+      <section class="card panel" aria-labelledby="rvc-ch-h">
+        <div class="mod-h"><div><h3 id="rvc-ch-h"><svg class="i"><use href="#chart"/></svg>Channel mix by state <span class="muted">Nov 2026 · 12 states · ₹6,21,80,826 total</span></h3></div>
+          <div class="pp-seg rvm-seg" id="rvc-seg" role="group" aria-label="Show as"><button type="button" class="on" aria-pressed="true" data-s="rev">Revenue</button><button type="button" aria-pressed="false" data-s="pct">Share %</button></div></div>
+        <div class="ck-legend" id="rvc-leg"></div>
+        <div class="rvm-ch"><div class="rvm-hb rvm-gr" id="rvc-bars" role="img" aria-label="Channel revenue by state, Nov 2026. Hover a state for the split."></div><div class="tip" hidden></div></div>
+        <div class="rvm-ax" id="rvc-ax"></div>
+        <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr><th>State</th><th class="r">Total revenue</th><th class="r">Sales B2C</th><th class="r">Website / Book on Google</th><th class="r">B2B</th><th class="r">Walk-in / Extension</th><th class="r">OTA Channels</th><th class="r">Unassigned</th></tr></thead><tbody id="rvc-body"></tbody></table></div>
+        <p class="mt-note">State rows expand to properties on the live page; the property rows were not captured. Channel amounts are shown as the live page rounds them (L = lakh, Cr = crore).</p>
+      </section>
+    </main>
+
+    <main class="content view mtv" id="view-rv-varch" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Revenue <span>/</span> Revenue reports <span>/</span> Variance - Channel</div><h1>Variance - Channel</h1><p class="mt-note">Each booking channel's actual revenue against its budget · Goa Luxuria</p></div>
+        <div class="hlp-ctl rvm-ctl"><label class="fld"><select data-rvm-per aria-label="Month"><option>Nov 2026</option><option>Oct 2026</option></select></label></div>
+      </section>
+      <div class="hlp-kpis mt-k4 rvm-kp card">
+        <div><small>Actual revenue</small><b class="num">38.78 L</b></div>
+        <div><small>Budget revenue</small><b class="num">39.03 L</b></div>
+        <div><small>Total variance</small><b class="num bad">-₹25,279</b></div>
+        <div><small>Direct-booking share</small><b class="num">32%</b><span>1 - OTA share of actual revenue</span></div>
+      </div>
+      <section class="card panel" aria-labelledby="rvv-h">
+        <div class="mod-h"><h3 id="rvv-h"><svg class="i"><use href="#table"/></svg>Channels</h3></div>
+        <div class="tbl-wrap rvm-tw rvm-sh"><table class="compact"><thead><tr class="grp"><th></th><th colspan="5">Actual</th><th colspan="3">Budget</th><th colspan="4">Vs budget</th><th colspan="2">Year-over-year</th></tr><tr><th>Channel</th><th class="r rvm-bl">RN</th><th class="r">Revenue</th><th class="r">Revenue (post-tax)</th><th class="r">ADR</th><th class="r">ADR (post-tax)</th><th class="r rvm-bl">RN</th><th class="r">Revenue</th><th class="r">ADR</th><th class="r rvm-bl">Volume</th><th class="r">Rate</th><th class="r">%RN</th><th class="r">%Rev</th><th class="r rvm-bl">LY revenue</th><th class="r">YoY %</th></tr></thead><tbody id="rvv-body"></tbody></table></div>
+        <p class="mt-note">Channel actuals come from the monthly eZee ledger. Pre-tax Revenue / ADR match the eZee Contribution Analysis and drive variance vs the pre-tax channel budget. Post-tax = pre-tax + GST. Display only - the primary Revenue / ADR columns are pre-tax.</p>
+        <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>The live picker showed 3 properties; the figures match the Goa Luxuria budget, so the page is labelled Goa Luxuria here (not confirmed on the live page).</p>
+      </section>
+    </main>
+
+    <main class="content view mtv" id="view-rv-contrib" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Revenue <span>/</span> Contribution &amp; extras <span>/</span> Contribution</div><h1>Contribution</h1><p class="mt-note">Last updated: 30 Nov 2026 12:31 pm · Auto IST · live eZee ledger · auto-updates daily</p></div>
+        <div class="hlp-ctl rvm-ctl"><label class="fld"><select data-rvm-per aria-label="Month"><option>Oct 2026</option><option>Nov 2026</option></select></label><button class="btn-solid" type="button" data-rvm-x="Sync from eZee ledger">Sync from eZee ledger</button></div>
+      </section>
+      <div class="mt-g2">
+        <section class="card panel" aria-labelledby="rvco-h">
+          <div class="mod-h"><h3 id="rvco-h"><svg class="i"><use href="#users"/></svg>Direct booking share</h3><span class="chip good">Above target</span></div>
+          <div class="rvm-big"><b class="num">38.3%</b><span class="chip good nodot">+20.3pp vs target</span></div>
+          <div class="mt-mix">
+            <div><span>Target</span><b class="num">18.0%</b><em></em></div>
+            <div><span>Vs last month</span><b class="num bad">-3.0pp</b><em></em></div>
+            <div><span>Direct</span><b class="num">₹26,59,432</b><em>of ₹69,41,645 total</em></div>
+          </div>
+          <p class="mt-note">Direct share counts every channel except OTA. The <a href="#rv-varch">Variance - Channel</a> page drills into per-channel budget variance.</p>
+        </section>
+        <section class="card panel" aria-labelledby="rvco-tr-h">
+          <div class="mod-h"><h3 id="rvco-tr-h"><svg class="i"><use href="#chart"/></svg>6-Month Trend</h3><div class="ck-legend"><span><i class="sw bar-sw"></i>Actual</span><span><i class="sw rvm-sw-t"></i>Target</span></div></div>
+          <div class="rvm-ch rvm-lc" id="rvco-wrap"><svg role="img" aria-label="Direct share by month, May to Oct 2026. Hover a month for the value."></svg><div class="tip" hidden></div></div>
+          <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>The live chart also draws a last-year (LY) line, but its values are not labelled, so it is left out here.</p>
+        </section>
+      </div>
+      <section class="card panel" aria-labelledby="rvco-t-h">
+        <div class="mod-h"><h3 id="rvco-t-h"><svg class="i"><use href="#table"/></svg>Channel breakdown <span class="muted">October 2026</span></h3></div>
+        <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr><th>Channel</th><th>Type</th><th class="r">RN</th><th class="r">Revenue</th><th class="r">% of total</th></tr></thead><tbody id="rvco-body"></tbody></table></div>
+      </section>
+    </main>
+
+    <main class="content view mtv" id="view-rv-extra" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Revenue <span>/</span> Contribution &amp; extras <span>/</span> Extra Revenue</div><h1>Extra Revenue</h1><p class="mt-note">Hotel income beyond rooms: food on the guest bill, laundry, extra beds and other</p></div>
+        <div class="hlp-ctl rvm-ctl"><label class="fld"><select data-rvm-per aria-label="Month"><option>Nov 2026</option><option>Oct 2026</option></select></label><button class="btn-solid" type="button" data-rvm-x="Sync from eZee ledger">Sync from eZee ledger</button></div>
+      </section>
+      <div class="hlp-kpis rvm-k2 rvm-kp card">
+        <div><small>Total extra revenue (pre-tax)</small><b class="num">3.10 L</b><span>analysis-only (no budget)</span></div>
+        <div><small>Categories</small><b class="num">4</b></div>
+      </div>
+      <section class="card panel" aria-labelledby="rvx-h">
+        <div class="mod-h"><h3 id="rvx-h"><svg class="i"><use href="#table"/></svg>Category breakdown <span class="muted">Nov 2026</span></h3></div>
+        <div class="tbl-wrap rvm-tw rvm-sh"><table class="compact"><thead><tr><th>Category</th><th class="r">Qty</th><th class="r">Pre-tax rev</th><th class="r">% of total</th></tr></thead>
+          <tbody><tr><td>F&amp;B <span class="rvm-tag">12 items</span></td><td class="r num">266</td><td class="r num">₹2,23,537</td><td class="r num">72%</td></tr><tr><td>Other <span class="rvm-tag">12 items</span></td><td class="r num">262</td><td class="r num">₹47,254</td><td class="r num">15%</td></tr><tr><td>Laundry <span class="rvm-tag">8 items</span></td><td class="r num">47</td><td class="r num">₹20,686</td><td class="r num">7%</td></tr><tr><td>Extra Bed <span class="rvm-tag">4 items</span></td><td class="r num">10</td><td class="r num">₹18,408</td><td class="r num">6%</td></tr></tbody>
+          <tfoot><tr><td>Total</td><td></td><td class="r num">₹3,09,886</td><td class="r num">100%</td></tr></tfoot></table></div>
+        <p class="mt-note">Category rows expand to items on the live page; the item rows were not captured.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv" id="view-rv-comp" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Revenue <span>/</span> Contribution &amp; extras <span>/</span> Complimentary</div><h1>Complimentary</h1><p class="mt-note">Daily complimentary meals and items by category · Mon 30 Nov 2026</p></div>
+        <div class="hlp-ctl rvm-ctl"><a class="btn-ghost" href="#rv-compset"><svg class="i ic-s"><use href="#gear"/></svg>Category settings</a><label class="fld"><input type="date" value="2026-11-30" aria-label="From" data-rvm-per></label><label class="fld"><input type="date" value="2026-11-30" aria-label="To" data-rvm-per></label>
+          <div class="pp-seg rvm-seg" id="rvcm-seg" role="group" aria-label="Show"><button type="button" class="on" aria-pressed="true">Today</button><button type="button" aria-pressed="false">Yesterday</button><button type="button" aria-pressed="false">Last 7 days</button><button type="button" aria-pressed="false">This month</button></div>
+          <button class="btn-solid" type="button" data-rvm-x="Sync from Optimus">Sync from Optimus</button></div>
+      </section>
+      <div class="mt-g21">
+        <section class="card panel" aria-labelledby="rvcm-h">
+          <div class="mod-h"><h3 id="rvcm-h"><svg class="i"><use href="#clip"/></svg>Mon 30 Nov 2026</h3></div>
+          <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr><th>Category</th><th>Source</th><th class="r">Rate</th><th class="r">Count</th><th class="r">Amount</th><th></th></tr></thead><tbody id="rvcm-body"></tbody></table></div>
+          <p class="mt-note">Counts come from eZee Optimus - there is nothing to type here. Use Adjust only for a comp that never went through the POS. Staff food is split out of the hotel-settlement total.</p>
+        </section>
+        <section class="card panel" aria-labelledby="rvcm-7-h">
+          <div class="mod-h"><h3 id="rvcm-7-h"><svg class="i"><use href="#cal"/></svg>Last 7 days</h3></div>
+          <div class="rvm-strip" style="grid-template-columns:repeat(2,minmax(0,1fr))"><div>Tue 24 Nov<b class="num">24,120</b></div><div>Wed 25 Nov<b class="num">19,500</b></div><div>Thu 26 Nov<b class="num">16,800</b></div><div>Fri 27 Nov<b class="num">33,425</b></div><div>Sat 28 Nov<b class="num">29,375</b></div><div>Sun 29 Nov<b class="num">29,350</b></div><div>Mon 30 Nov<b class="num">-</b></div></div>
+        </section>
+      </div>
+      <section class="card panel" aria-labelledby="rvcm-r-h">
+        <div class="mod-h"><h3 id="rvcm-r-h"><svg class="i"><use href="#clock"/></svg>Recent entries</h3></div>
+        <div class="tbl-wrap rvm-tw rvm-sh"><table class="compact"><thead><tr><th>Date</th><th>Category</th><th>Source</th><th class="r">Rate</th><th class="r">Count</th><th class="r">Amount</th></tr></thead><tbody id="rvcm-rec"></tbody></table></div>
+        <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Shortened: about 55 recent entries on the live page; the 16 newest were captured. The property is not named on the live page (first property in the picker). The Adjust dialog was not opened.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv" id="view-rv-compset" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Revenue <span>/</span> Contribution &amp; extras <span>/</span> Complimentary Settings</div><h1>Complimentary Settings</h1><p class="mt-note">Categories for Goa Luxuria. eZee items = comma-separated POS item names that should land in this category (e.g. Mango Cheesecake, Cheesecake). The rate is what each count is valued at.</p></div>
+        <div class="hlp-ctl rvm-ctl"><button class="btn-ghost" type="button" data-rvm-x="Copy to location">Copy to location</button><button class="btn-ghost" type="button" data-rvm-x="Copy to all locations">Copy to all locations</button></div>
+      </section>
+      <section class="card panel" aria-labelledby="rvcs-h">
+        <div class="mod-h"><h3 id="rvcs-h"><svg class="i"><use href="#gear"/></svg>Categories <span class="chip na nodot" id="rvcs-n">11 categories</span></h3></div>
+        <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr><th></th><th>Category</th><th class="r">Rate</th><th>Staff food</th><th>eZee item name(s) - comma separated</th><th class="r">Order</th><th></th></tr></thead><tbody id="rvcs-body"></tbody>
+          <tfoot><tr><td></td><td><input id="rvcs-new" aria-label="New category" placeholder="New category"></td><td class="r"><input type="number" id="rvcs-rate" value="0" aria-label="Rate"></td><td><label class="pp-chk"><input type="checkbox" id="rvcs-staff" aria-label="Staff food"></label></td><td><input class="w" id="rvcs-items" aria-label="eZee item names"></td><td class="r"><input type="number" value="0" aria-label="Order" style="width:60px"></td><td><button class="btn-solid sm" type="button" id="rvcs-add">Add</button></td></tr></tfoot></table></div>
+      </section>
+    </main>
+
+    <main class="content view mtv" id="view-rv-unsold" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Revenue <span>/</span> Pricing &amp; inventory <span>/</span> Future Unsold</div><h1>Future Unsold</h1><p class="mt-note">Last updated: 30 Nov 2026 8:05 am · Auto IST · live eZee rates · auto-updates hourly</p></div>
+        <div class="hlp-ctl rvm-ctl"><label class="fld"><select data-rvm-per aria-label="From month"><option>Nov 2026</option><option>Dec 2026</option></select></label><label class="fld"><select data-rvm-per aria-label="To month"><option>Nov 2026</option><option>Dec 2026</option></select></label></div>
+      </section>
+      <div class="hlp-kpis mt-k4 rvm-kp card">
+        <div><small>Total unsold RN</small><b class="num">123</b></div>
+        <div><small>Total opportunity</small><b class="num">₹2,55,429</b><span>unsold x lowest live rate</span></div>
+        <div><small>Forecast occupancy</small><b class="num">41%</b></div>
+        <div><small>Total capacity RN</small><b class="num">210</b></div>
+      </div>
+      <section class="card panel" aria-labelledby="rvu-h">
+        <div class="mod-h"><h3 id="rvu-h"><svg class="i"><use href="#table"/></svg>November 2026</h3><label class="pp-chk"><input type="checkbox" id="rvu-only">Only room types with unsold rooms</label></div>
+        <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr><th>Room type</th><th class="r">Capacity</th><th class="r">Booked</th><th class="r">Unsold</th><th class="r">Live ADR</th><th class="r">Opportunity</th></tr></thead><tbody id="rvu-body"></tbody>
+          <tfoot><tr><td>Property Total</td><td class="r num">210</td><td class="r num">87</td><td class="r num">123</td><td class="r num">₹2,077</td><td class="r num">₹2,55,429</td></tr></tfoot></table></div>
+        <p class="mt-note">Room types are shown with their system codes, as on the live page. The "only unsold" filter is added here.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv" id="view-rv-pricing" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Revenue <span>/</span> Pricing &amp; inventory <span>/</span> Pricing</div><h1>Pricing</h1><p class="mt-note">Property Pricing · Goa Luxuria · 12 room categories</p></div>
+        <div class="hlp-ctl rvm-ctl"><label class="fld"><select aria-label="Push plan" data-rvm-per><option>Room Only</option></select></label><button class="btn-ghost" type="button" data-rvm-x="Test eZee connection">Test eZee connection</button><button class="btn-ghost" type="button" id="rvpr-hide" aria-expanded="true" aria-controls="rvpr-checks">Hide checks</button></div>
+      </section>
+      <section class="card panel" aria-labelledby="rvpr-h">
+        <div class="mod-h"><div><h3 id="rvpr-h"><svg class="i"><use href="#shield"/></svg>Push readiness <span class="chip act">Not ready</span></h3><p>1 thing to fix before this property can push · Checked for 3 month(s) from today · 12 room categories</p></div></div>
+        <ul class="rvm-checks" id="rvpr-checks">
+          <li><span class="chip good">Done</span>eZee connected</li><li><span class="chip good">Done</span>Room categories mapped (12)</li>
+          <li><span class="chip good">Done</span>Rate plans synced (4)</li><li><span class="chip good">Done</span>Push plan set - Room Only</li>
+          <li class="wide"><span class="chip act">Blocking</span><span>Base prices entered<small>No base price for any room category in Nov 26, Dec 26, Jan 27. Nothing can be priced, so nothing will be sent. · Revenue · <a href="#rv-pr-month">Fix</a></small></span></li>
+          <li><span class="chip good">Done</span>Budget ADR available</li><li><span class="chip good">Done</span>Competitors tracked</li>
+        </ul>
+      </section>
+      <div class="mt-g2">
+        <section class="card panel" aria-labelledby="rvpr-a-h">
+          <div class="mod-h"><h3 id="rvpr-a-h"><svg class="i"><use href="#zap"/></svg>Auto-push to eZee</h3></div>
+          <p class="mt-note"><span class="chip good">Done</span> Competitor worker: 6 AM run · 3-15 days - finished 30 Nov 10:38 am IST · 1977/2292 nights priced · 278 min. Next run 6 PM today.</p>
+          <div class="rvm-auto" id="rvpr-auto">
+            <div><b>A · 0-3 days</b><span>today to +2 nights · every hour · <em class="st">Off</em></span><button class="btn-ghost" type="button">Turn on</button></div>
+            <div><b>B · 3-15 days</b><span>+3 to +14 nights · 10 AM &amp; 9 PM · <em class="st">Off</em></span><button class="btn-ghost" type="button">Turn on</button></div>
+            <div><b>C · 15 days to FY end</b><span>+15 nights to 31 Mar · daily 6 AM · <em class="st">Off</em></span><button class="btn-ghost" type="button">Turn on</button></div>
+          </div>
+        </section>
+        <section class="card panel" aria-labelledby="rvpr-r-h">
+          <div class="mod-h"><h3 id="rvpr-r-h"><svg class="i"><use href="#clock"/></svg>Recent pushes</h3><a class="btn-ghost" href="#rv-pr-log">Push log</a></div>
+          <div class="mt-empty">No pushes yet. Push to eZee or turn on Auto-push - every push shows here for 30 days.</div>
+        </section>
+      </div>
+      <section class="card panel" aria-labelledby="rvpr-g-h">
+        <div class="mod-h"><div><h3 id="rvpr-g-h"><svg class="i"><use href="#cal"/></svg>Rate grid <span class="muted">30 Nov - 6 Dec</span></h3><p>₹ · bounded to 31 Mar 2028</p></div>
+          <div class="hlp-ctl rvm-ctl"><button class="btn-ghost" type="button" data-rvm-x="Revert last push">Revert last push</button><button class="btn-ghost" type="button" data-rvm-x="Sync rate plans from eZee">Sync rate plans from eZee</button><button class="btn-solid" type="button" data-rvm-x="Push to eZee">Push to eZee</button></div></div>
+        <div class="tbl-wrap rvm-tw"><table class="compact rvm-grid"><thead><tr><th>Room type · rate plan</th><th></th><th class="r">Mon 30 Nov</th><th class="r">Tue 1 Dec</th><th class="r">Wed 2 Dec</th><th class="r">Thu 3 Dec</th><th class="r">Fri 4 Dec</th><th class="r">Sat 5 Dec</th><th class="r">Sun 6 Dec</th></tr></thead><tbody id="rvpr-grid"></tbody></table></div>
+        <div class="ck-legend"><span><span class="chip good nodot">Synced to eZee</span></span><span><span class="chip watch nodot">Pending push</span></span><span><span class="chip na nodot">Manual</span></span></div>
+        <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Restructured: the live Pricing page has in-page tabs (Property Pricing, Month View, Competitors, Rate Shopper, Push Readiness, Push log); here they are sidebar items, and the Rate Shopper tab's worker log is shown on the Rate Shopper page. The property is not named on the live page; Goa Luxuria is taken from Push Readiness (12 categories). Each room on the live page also has "LY same date: n/d" and "Manual pricing" rows, left out here.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv" id="view-rv-pr-month" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Revenue <span>/</span> Pricing &amp; inventory <span>/</span> Month View</div><h1>Month View</h1><p class="mt-note">Pricing · Goa Luxuria · Not ready: no base price for any room category in Nov 26. Nothing can be priced, so nothing will be sent.</p></div>
+        <div class="hlp-ctl rvm-ctl"><label class="fld"><select data-rvm-per aria-label="Month"><option>Nov 26</option><option>Dec 26</option></select></label><button class="btn-ghost" type="button" data-rvm-x="Sequence">Sequence</button><button class="btn-ghost" type="button" id="rvmv-save">Save draft</button><button class="btn-solid" type="button" data-rvm-x="Push month to eZee">Push month to eZee</button></div>
+      </section>
+      <section class="card panel" aria-labelledby="rvmv-h">
+        <div class="mod-h"><div><h3 id="rvmv-h"><svg class="i"><use href="#gear"/></svg>Monthly settings - season · base ₹ per room · occupancy response</h3><p>Base price is the floor for that month; max price is the ceiling (price never goes above it).</p></div><span class="chip act nodot" id="rvmv-cnt">Base prices entered: 0 of 144</span></div>
+        <div class="tbl-wrap rvm-tw"><table class="compact rvm-grid"><thead><tr><th>Season / room category</th><th class="r">Apr 26</th><th class="r">May 26</th><th class="r">Jun 26</th><th class="r">Jul 26</th><th class="r">Aug 26</th><th class="r">Sep 26</th><th class="r">Oct 26</th><th class="r">Nov 26</th><th class="r">Dec 26</th><th class="r">Jan 27</th><th class="r">Feb 27</th><th class="r">Mar 27</th></tr></thead><tbody id="rvmv-body"></tbody></table></div>
+      </section>
+      <div class="mt-g2">
+        <section class="card panel" aria-labelledby="rvmv-o-h">
+          <div class="mod-h"><h3 id="rvmv-o-h"><svg class="i"><use href="#meter"/></svg>Occupancy response %</h3><button class="btn-ghost" type="button" data-rvm-x="Add band"><svg class="i ic-s"><use href="#plus"/></svg>Add band</button></div>
+          <div class="rvm-bands"><div><b>Occ below _ %</b>Follow % - no competitor floor</div><div><b>Occ 40 - _ %</b>Follow % - no competitor floor</div><div><b>Occ 70 - _ %</b>Not below 90% of competitor</div><div><b>Occ above 85 %</b>Not below 90% of competitor</div></div>
+          <p class="mt-note">Blackout categories: none added (used on 0 date(s)).</p>
+        </section>
+        <section class="card panel" aria-labelledby="rvmv-c-h">
+          <div class="mod-h"><h3 id="rvmv-c-h"><svg class="i"><use href="#radar"/></svg>Competitor floor and today's price cut</h3></div>
+          <div class="mt-mix">
+            <div><span>Competitor floor - tomorrow onwards: never below _% of that day's lowest competitor starting price</span><b>01 Dec 2026</b><em>applies</em></div>
+            <div><span>Today's price cut - from 6:00 AM: drop to _% of today's lowest competitor starting price (never below base)</span><b>Off</b><em></em></div>
+            <div><span>Today · Mon 30 Nov 2026 - today keeps its normal price</span><b>Off</b><em></em></div>
+          </div>
+        </section>
+      </div>
+      <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Shortened: the live page also has a day calendar (days 1-30 with blackout date, blackout type and festival rows, every room showing "base - not set"); it is left out because no prices were set. Sequence, Save draft and Push month were not clicked on the live page.</p>
+    </main>
+
+    <main class="content view mtv" id="view-rv-pr-comp" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Revenue <span>/</span> Pricing &amp; inventory <span>/</span> Competitors</div><h1>Competitors</h1><p class="mt-note">Pricing · Goa Luxuria</p></div>
+      </section>
+      <section class="card panel" aria-labelledby="rvcp-d-h">
+        <div class="mod-h"><h3 id="rvcp-d-h"><svg class="i"><use href="#radar"/></svg>Dorm competitors <span class="chip good nodot">Per bed · 1 adult</span></h3></div>
+        <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr><th>Competitor</th><th>Main link · OTA links</th><th>Set</th><th>In pricing</th><th>Rates coverage</th><th></th></tr></thead><tbody id="rvcp-body"></tbody>
+          <tfoot><tr><td><input id="rvcp-name" aria-label="Competitor name" placeholder="e.g. Zostel Udaipur"></td><td colspan="4"><input class="w" aria-label="OTA link or reference" placeholder="OTA link / reference (optional - used by the rate scraper)"></td><td><button class="btn-solid sm" type="button" id="rvcp-add">Add</button></td></tr></tfoot></table></div>
+      </section>
+      <div class="mt-g3">
+        <section class="card panel" aria-labelledby="rvcp-p-h">
+          <div class="mod-h"><h3 id="rvcp-p-h"><svg class="i"><use href="#building"/></svg>Private-room competitors <span class="chip blue nodot">Per room · 2 adults</span></h3></div>
+          <div class="mt-empty">No private competitors yet - add the first one below.</div>
+          <div class="hlp-ctl rvm-ctl"><label class="fld"><input aria-label="Name" placeholder="e.g. Hotel Pearl Palace"></label><button class="btn-ghost" type="button" data-rvm-x="Add private competitor">Add</button></div>
+        </section>
+        <section class="card panel" aria-labelledby="rvcp-u-h">
+          <div class="mod-h"><h3 id="rvcp-u-h"><svg class="i"><use href="#down"/></svg>Pull competitor data</h3></div>
+          <p class="mt-note">Pull rates now - next 14 days. Rate shopper (Booking.com) · Last check-in 30 Nov, 2:22 pm IST · rate shopper mode · <span class="chip good">Running</span></p>
+          <div class="hlp-ctl rvm-ctl"><a class="btn-ghost" href="#rv-shopper">All properties</a><label class="fld"><select aria-label="Nights"><option>Next 15 nights</option></select></label><button class="btn-solid" type="button" data-rvm-x="Run now">Run now</button></div>
+        </section>
+        <section class="card panel" aria-labelledby="rvcp-b-h">
+          <div class="mod-h"><h3 id="rvcp-b-h"><svg class="i"><use href="#file"/></svg>Bulk import comp set</h3></div>
+          <p class="mt-note">The live Preview step was not opened, so its form is not designed here.</p>
+          <button class="btn-ghost" type="button" data-rvm-x="Preview">Preview</button>
+        </section>
+      </div>
+    </main>
+
+    <main class="content view mtv" id="view-rv-pr-ready" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Revenue <span>/</span> Pricing &amp; inventory <span>/</span> Push Readiness</div><h1>Push readiness - all properties</h1><p class="mt-note">12 of 43 can push today · checked for the next 3 month(s)</p></div>
+        <div class="hlp-ctl rvm-ctl"><button class="btn-ghost" type="button" id="rvrd-all">Show all</button><button class="btn-ghost" type="button" data-rvm-x="Refresh">Refresh</button><button class="btn-solid" type="button" data-rvm-x="Test eZee on all">Test eZee on all</button></div>
+      </section>
+      <div class="hlp-kpis mt-k3 rvm-kp card">
+        <div><small>Revenue - enter base prices</small><b class="num">16</b></div>
+        <div><small>Revenue - choose the push plan</small><b class="num">9</b></div>
+        <div><small>Revenue - sync rate plans</small><b class="num">6</b></div>
+      </div>
+      <section class="card panel" aria-labelledby="rvrd-h">
+        <div class="mod-h"><h3 id="rvrd-h"><svg class="i"><use href="#shield"/></svg>Properties that cannot push <span class="chip act nodot">31 blocked</span></h3>
+          <div class="pp-seg rvm-seg" id="rvrd-seg" role="group" aria-label="Fix"><button type="button" class="on" aria-pressed="true" data-s="">All</button><button type="button" aria-pressed="false" data-s="b">Base prices</button><button type="button" aria-pressed="false" data-s="p">Push plan</button><button type="button" aria-pressed="false" data-s="r">Rate plans</button></div></div>
+        <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr><th>Property</th><th>Status</th><th>What is pending · who fixes it</th><th>Push plan</th></tr></thead><tbody id="rvrd-body"></tbody></table></div>
+        <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>The 12 properties that can push are listed only after "Show all" on the live page; they were not captured. The fix filter is added here. Summary counts are shown as tiles.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv" id="view-rv-pr-log" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Revenue <span>/</span> Pricing &amp; inventory <span>/</span> Push log</div><h1>Push log</h1><p class="mt-note" id="rvpl-n">61 pushes match</p></div>
+      </section>
+      <section class="card panel" aria-labelledby="rvpl-h">
+        <div class="mod-h"><h3 id="rvpl-h"><svg class="i"><use href="#clock"/></svg>Pushes</h3>
+          <form class="hlp-ctl rvm-ctl" id="rvpl-f" novalidate>
+            <div class="pp-seg rvm-seg" id="rvpl-seg" role="group" aria-label="Source"><button type="button" class="on" aria-pressed="true" data-s="">All</button><button type="button" aria-pressed="false" data-s="Manual">Manual</button><button type="button" aria-pressed="false" data-s="A">A</button><button type="button" aria-pressed="false" data-s="B">B</button><button type="button" aria-pressed="false" data-s="C">C</button><button type="button" aria-pressed="false" data-s="Revert">Revert</button></div>
+            <label class="fld"><input type="date" aria-label="Pushed from"></label><label class="fld"><input type="date" aria-label="Pushed to"></label>
+            <label class="fld"><select aria-label="Room"><option>All rooms</option></select></label>
+            <label class="pp-chk"><input type="checkbox" id="rvpl-zero" checked>Include runs that changed nothing</label>
+          </form></div>
+        <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr><th>Time (IST)</th><th>Property</th><th>Who</th><th>Rooms</th><th>Nights</th><th class="r">Rates changed</th><th>Status</th></tr></thead><tbody id="rvpl-body"></tbody></table></div>
+        <div class="mt-empty" id="rvpl-none" hidden>No pushes match this filter.</div>
+        <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Shortened: 61 pushes on the live page; the 16 newest were captured, so the source and "changed nothing" filters work on these 16 only.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv" id="view-rv-fpricing" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Revenue <span>/</span> Pricing &amp; inventory <span>/</span> Future Pricing</div><h1>Future Pricing</h1><p class="mt-note">Price a financial year that has not started yet · Goa Luxuria · FY27-28 · Apr 2027 - Mar 2028</p></div>
+        <div class="hlp-ctl rvm-ctl"><label class="fld"><select data-rvm-per aria-label="Month"><option>Apr 27</option><option>May 27</option></select></label><label class="fld"><select data-rvm-per aria-label="Financial year"><option>FY27-28</option></select></label><button class="btn-ghost" type="button" data-rvm-x="Add FY"><svg class="i ic-s"><use href="#plus"/></svg>Add FY</button><button class="btn-ghost" type="button" data-rvm-x="Sequence">Sequence</button><button class="btn-ghost" type="button" data-rvm-x="Save draft">Save draft</button><button class="btn-solid" type="button" data-rvm-x="Push month to eZee">Push month to eZee</button></div>
+      </section>
+      <section class="card panel" aria-labelledby="rvfp-r-h">
+        <div class="mod-h"><div><h3 id="rvfp-r-h"><svg class="i"><use href="#shield"/></svg>Push readiness <span class="chip act">Not ready</span></h3><p>1 thing to fix before this property can push · Checked for 1 month(s) from today · 12 room categories. Next: No base price for any room category in Apr 27. Nothing can be priced, so nothing will be sent.</p></div><button class="btn-ghost" type="button" data-rvm-x="Test eZee connection">Test eZee connection</button></div>
+      </section>
+      <section class="card panel" aria-labelledby="rvfp-h">
+        <div class="mod-h"><div><h3 id="rvfp-h"><svg class="i"><use href="#wallet"/></svg>Budget ADR ₹ · FY27-28 - Budget Builder</h3><p>Season for every month is Mid. Base price (entered by hand, floor for that month) and max price (ceiling; blank = no ceiling) are empty for every category.</p></div><span class="chip act nodot">Base prices entered: 0 of 144</span></div>
+        <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr><th>Room category</th><th class="r">Apr 27</th><th class="r">May 27</th><th class="r">Jun 27</th><th class="r">Jul 27</th><th class="r">Aug 27</th><th class="r">Sep 27</th><th class="r">Oct 27</th><th class="r">Nov 27</th><th class="r">Dec 27</th><th class="r">Jan 28</th><th class="r">Feb 28</th><th class="r">Mar 28</th></tr></thead><tbody id="rvfp-body"></tbody></table></div>
+        <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Shortened: the empty base price and max price grids, the three empty blackout categories and the April 2027 day calendar are summarised in the line above instead of drawn.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv" id="view-rv-shopper" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Revenue <span>/</span> Pricing &amp; inventory <span>/</span> Rate Shopper</div><h1>Rate Shopper</h1><p class="mt-note">Worker <span class="chip good">Running</span> · Last check-in 30 Nov, 02:26 pm IST · rate shopper mode</p></div>
+        <div class="hlp-ctl rvm-ctl"><label class="fld"><select aria-label="Nights"><option>Next 15 nights</option></select></label><button class="btn-solid" type="button" data-rvm-x="Run now">Run now</button></div>
+      </section>
+      <div class="hlp-kpis mt-k4 rvm-kp card">
+        <div><small>Competitors tracked</small><b class="num">246</b></div>
+        <div><small>Matched on Booking.com</small><b class="num">191 / 246</b></div>
+        <div><small>Not found / wrong country</small><b class="num">55 / 0</b></div>
+        <div><small>Next 14 nights priced</small><b class="num">68%</b></div>
+      </div>
+      <section class="card panel" aria-labelledby="rvsh-h">
+        <div class="mod-h"><div><h3 id="rvsh-h"><svg class="i"><use href="#building"/></svg>By property <span class="chip na nodot" id="rvsh-n">38 properties</span></h3><p>Prices for 2026-11-30 onward · Run now prices the nights picked here</p></div>
+          <label class="pp-chk"><input type="checkbox" id="rvsh-att">Needs attention only</label></div>
+        <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr><th>Property</th><th class="r">Competitors</th><th class="r">Matched</th><th class="r">Not found</th><th class="r">Next 14 nights</th><th>Last price</th><th>Last run</th><th></th></tr></thead><tbody id="rvsh-body"></tbody></table></div>
+        <p class="mt-note">"Needs attention only" here keeps properties with competitors not found; the live rule was not shown. Property rows expand to their competitors on the live page; those rows were not captured.</p>
+      </section>
+      <section class="card panel" aria-labelledby="rvsh-l-h">
+        <div class="mod-h"><h3 id="rvsh-l-h"><svg class="i"><use href="#clock"/></svg>Worker log <span class="muted">Goa Luxuria · updated 2:24 pm IST</span></h3><button class="btn-ghost" type="button" data-rvm-x="Refresh">Refresh</button></div>
+        <div class="tbl-wrap rvm-tw rvm-sh"><table class="compact"><thead><tr><th>Time (IST)</th><th>Level</th><th>What happened</th></tr></thead><tbody id="rvsh-log"></tbody></table></div>
+        <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Moved: this log is the Rate Shopper tab of the live Pricing page (36 rows; 15 captured). Its note reads: No Run-now requests for this property yet. The worker's 6 AM and 6 PM runs price every property on its own.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv" id="view-rv-fnb" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Revenue <span>/</span> F&amp;B <span>/</span> F&amp;B Revenue</div><h1>F&amp;B Revenue</h1><p class="mt-note">This month last synced: 30 Nov 2026 12:04 am</p></div>
+        <div class="hlp-ctl rvm-ctl"><label class="fld"><select data-rvm-per aria-label="Month"><option>Oct 2026</option><option>Nov 2026</option></select></label><button class="btn-solid" type="button" data-rvm-x="Sync F&amp;B">Sync F&amp;B</button><a class="btn-ghost" href="#rv-fnbbud">Daily budget</a></div>
+      </section>
+      <div class="hlp-kpis rvm-k6 rvm-kp card">
+        <div><small>Total restaurant revenue</small><b class="num">₹13.25 L</b><span>Ala-carte ₹6.55 L + Comp ₹6.70 L</span></div>
+        <div><small>Budget</small><b class="num">₹14.80 L</b><span>₹47,742/day</span></div>
+        <div><small>Achievement</small><b class="num">89.5%</b><span>Total / budget</span></div>
+        <div><small>Avg bill (ala-carte)</small><b class="num">₹551</b><span>1,189 bills</span></div>
+        <div><small>Per cover (ala-carte)</small><b class="num">-</b><span>covers not set</span></div>
+        <div><small>Per F&amp;B employee</small><b class="num">₹1,20,481</b><span>auto: 11 kitchen/F&amp;B by title</span></div>
+      </div>
+      <section class="card panel" aria-labelledby="rvf-ch-h">
+        <div class="mod-h"><h3 id="rvf-ch-h"><svg class="i"><use href="#chart"/></svg>Daily revenue vs target <span class="muted">October 2026</span></h3><div class="ck-legend"><span><i class="sw bar-sw"></i>Total</span><span><i class="sw rvm-sw-t"></i>Budget</span></div></div>
+        <div class="chart-wrap rvm-ch" id="rvf-wrap"><svg id="rvf-chart" role="img" aria-label="Daily restaurant revenue against the daily budget, October 2026. Hover a day for details."></svg><div class="tip" hidden></div></div>
+      </section>
+      <section class="card panel" aria-labelledby="rvf-t-h">
+        <div class="mod-h"><h3 id="rvf-t-h"><svg class="i"><use href="#table"/></svg>Daily detail</h3></div>
+        <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr><th>Date</th><th>Day</th><th class="r">Food</th><th class="r">Beverages</th><th class="r">Bar</th><th class="r">Comp</th><th class="r">Total</th><th class="r">Bills</th><th class="r">Avg bill</th><th class="r">Per cover</th><th class="r">Per emp</th><th class="r">Budget</th><th class="r">% Ach</th></tr></thead><tbody id="rvf-body"></tbody>
+          <tfoot><tr><td>Total</td><td></td><td class="r num">₹2,76,763</td><td class="r num">₹85,413</td><td class="r num">₹2,93,007</td><td class="r num">₹6,70,110</td><td class="r num">₹13,25,293</td><td class="r num">1,189</td><td class="r num">₹551</td><td class="r num">-</td><td class="r num">₹1,20,481</td><td class="r num">₹14,80,012</td><td class="r num">89.5%</td></tr></tfoot></table></div>
+        <p class="mt-note">The restaurant is not named on the live page (first property in the picker).</p>
+      </section>
+    </main>
+
+    <main class="content view mtv" id="view-rv-units" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Revenue <span>/</span> F&amp;B <span>/</span> Unit Sales</div><h1>FnB · Unit Sales</h1><p class="mt-note">Last updated: 29 Nov 2026 8:12 pm · Auto IST · Optimus · auto-updates hourly</p></div>
+        <div class="hlp-ctl rvm-ctl"><a class="btn-ghost" href="#rv-items">Edit sub-categories</a></div>
+      </section>
+      <div class="hlp-kpis mt-k3 rvm-kp card">
+        <div><small>Total units sold (FY)</small><b class="num">24,050</b></div>
+        <div><small>Menu items sold</small><b class="num">272</b></div>
+        <div><small>Ala-carte value (FY)</small><b class="num">₹32,27,661</b><span>item sale value</span></div>
+      </div>
+      <div class="mt-g21">
+        <section class="card panel" aria-labelledby="rvun-i-h">
+          <div class="mod-h"><h3 id="rvun-i-h"><svg class="i"><use href="#table"/></svg>Items by month <span class="muted">Bar · Beer and Vodka</span></h3></div>
+          <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr><th>Item</th><th class="r">Avg price</th><th class="r">Apr</th><th class="r">May</th><th class="r">Jun</th><th class="r">Jul</th><th class="r">Aug</th><th class="r">Sep</th><th class="r">Oct</th><th class="r">Nov</th><th class="r">Dec-Mar</th><th class="r">Total</th></tr></thead><tbody id="rvun-items"></tbody></table></div>
+          <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Shortened: the live grid lists about 310 rows (every item under every sub-category, April to March); only the Beer and Vodka items were captured. Dec to Mar are empty for these items and are merged into one column.</p>
+        </section>
+        <section class="card panel" aria-labelledby="rvun-s-h">
+          <div class="mod-h"><h3 id="rvun-s-h"><svg class="i"><use href="#tasklist"/></svg>Units by sub-category</h3></div>
+          <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr><th>Sub-category</th><th class="r">Units (FY)</th></tr></thead><tbody id="rvun-subs"></tbody></table></div>
+        </section>
+      </div>
+    </main>
+
+    <main class="content view mtv" id="view-rv-fnbbud" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Revenue <span>/</span> F&amp;B <span>/</span> Daily Budget</div><h1>FnB · Daily Budget</h1><p class="mt-note">Splits the monthly restaurant revenue budget into daily targets by weekday pattern; single days can be changed</p></div>
+        <div class="hlp-ctl rvm-ctl"><label class="fld"><select data-rvm-per aria-label="Month"><option>Oct 2026</option><option>Nov 2026</option></select></label><button class="btn-solid" type="button" id="rvfb-save">Save budget</button></div>
+      </section>
+      <div class="hlp-kpis rvm-k2 rvm-kp card">
+        <div><small>Monthly budget (P&amp;L gross)</small><b class="num">₹14,80,012</b></div>
+        <div><small>Sum of daily</small><b class="num" id="rvfb-sum">₹14,80,012</b></div>
+      </div>
+      <section class="card panel" aria-labelledby="rvfb-h">
+        <div class="mod-h"><h3 id="rvfb-h"><svg class="i"><use href="#cal"/></svg>October 2026</h3></div>
+        <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr><th>Date</th><th>Day</th><th class="r">Weighted target</th><th class="r">Override</th><th class="r">Effective</th></tr></thead><tbody id="rvfb-body"></tbody></table></div>
+      </section>
+    </main>
+
+    <main class="content view mtv" id="view-rv-items" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Revenue <span>/</span> F&amp;B <span>/</span> Item Sub-categories</div><h1>FnB · Item Sub-categories</h1><p class="mt-note" id="rvit-n">280 items · 0 changed · Type a sub-category, or clear it to fall back to the auto guess.</p></div>
+        <div class="hlp-ctl rvm-ctl"><button class="btn-solid" type="button" id="rvit-save">Save</button></div>
+      </section>
+      <section class="card panel" aria-labelledby="rvit-h">
+        <div class="mod-h"><h3 id="rvit-h"><svg class="i"><use href="#tasklist"/></svg>Bar</h3></div>
+        <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr><th>Item</th><th class="r">Units (FY)</th><th>Sub-category</th><th>Source</th></tr></thead><tbody id="rvit-body"></tbody></table></div>
+        <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Shortened: 280 items in Bar, Beverage, Food and Other groups on the live page; the first 20 Bar items were captured.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv" id="view-rv-rest" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Revenue <span>/</span> F&amp;B <span>/</span> Restaurants</div><h1>Restaurants</h1><p class="mt-note">Restaurants run as businesses separate from their hotels, and their POS connection</p></div>
+        <div class="hlp-ctl rvm-ctl"><button class="btn-solid" type="button" data-rvm-x="Add restaurant"><svg class="i ic-s"><use href="#plus"/></svg>Add restaurant</button></div>
+      </section>
+      <section class="card panel" aria-labelledby="rvrs-h">
+        <div class="mod-h"><h3 id="rvrs-h"><svg class="i"><use href="#building"/></svg>Restaurants <span class="chip na nodot">19 restaurants</span></h3></div>
+        <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr><th>Name</th><th>Located at</th><th>GST</th><th class="r">Optimus code</th><th>Credentials</th><th>Status</th><th></th></tr></thead><tbody id="rvrs-body"></tbody></table></div>
+        <p class="mt-note">The add and edit forms were not opened on the live page, so they are not designed here.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv" id="view-rv-bkaudit" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Revenue <span>/</span> Booking Audit</div><h1>Booking Audit</h1><p class="mt-note">All franchise properties</p></div>
+        <div class="hlp-ctl rvm-ctl"><label class="fld"><select aria-label="Month"><option>Every month</option></select></label><label class="fld"><select aria-label="Audit result"><option>Every audit result</option></select></label><button class="btn-ghost" type="button" data-rvm-x="Excel export">Excel</button><button class="btn-ghost" type="button" data-rvm-x="PDF export">PDF</button><button class="btn-ghost" type="button" data-rvm-x="CSV export">CSV</button></div>
+      </section>
+      <div class="hlp-kpis rvm-kp card">
+        <div><small>Entries</small><b class="num">0</b></div>
+        <div><small>Pending</small><b class="num">0</b></div>
+        <div><small>Solved</small><b class="num">0</b></div>
+        <div><small>Pending amount</small><b class="num">₹0.00</b></div>
+        <div><small>Properties</small><b class="num">0</b></div>
+      </div>
+      <section class="card panel" aria-labelledby="rvba-h">
+        <div class="mod-h"><h3 id="rvba-h"><svg class="i"><use href="#audit"/></svg>Booking Audit - all franchise properties</h3>
+          <div class="pp-seg rvm-seg" id="rvba-seg" role="group" aria-label="State"><button type="button" class="on" aria-pressed="true">Pending (0)</button><button type="button" aria-pressed="false">Solved (0)</button><button type="button" aria-pressed="false">All (0)</button></div></div>
+        <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr><th>Property</th><th>Segment</th><th>Month</th><th>Booking</th><th>Guest</th><th>Source</th><th>Status</th><th>Paid via</th><th class="r">Collected</th><th class="r">Gap</th><th>Audit</th><th>Reason</th><th>State</th><th>Solved remark</th><th>Solved by</th><th>Solved on</th></tr></thead><tbody></tbody></table></div>
+        <div class="mt-empty" id="rvba-empty">No pending entries for this choice.</div>
+      </section>
+    </main>
+
+    <main class="content view mtv" id="view-rv-budget" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Revenue <span>/</span> Data &amp; setup <span>/</span> Budget</div><h1>Budget</h1><p class="mt-note">Upload each property's room-type and channel budget and see which months it already covers</p></div>
+      </section>
+      <div class="mt-g2">
+        <section class="card panel" aria-labelledby="rvbu-u-h">
+          <div class="mod-h"><div><h3 id="rvbu-u-h"><svg class="i"><use href="#file"/></svg>Upload Revenue 2026 budget workbook</h3><p>Uploading to Goa Luxuria - change from the location selector at the top</p></div></div>
+          <label class="rvm-drop" id="rvbu-drop"><input type="file" accept=".xlsx" hidden id="rvbu-file"><b>Drop the Revenue 2026 .xlsx here, or click to browse</b><small>.xlsx only · Reads the "Revenue 2026" sheet - room-type Budget RN (col F) + ADR (col H) per monthly block.</small></label>
+          <div><button class="btn-solid" type="button" id="rvbu-up" disabled>Upload Budget</button></div>
+        </section>
+        <section class="card panel" aria-labelledby="rvbu-s-h">
+          <div class="mod-h"><h3 id="rvbu-s-h"><svg class="i"><use href="#wallet"/></svg>Uploaded budget - Goa Luxuria · FY26-27</h3></div>
+          <div class="mt-mix">
+            <div><span>Room budget</span><b class="num">₹4,15,65,189</b><em></em></div>
+            <div><span>Room nights</span><b class="num">19,841.3</b><em></em></div>
+            <div><span>Room types · last saved 7 Jul 2026</span><b class="num">12</b><em></em></div>
+          </div>
+          <p class="mt-note">Pick another property with View in the tables below.</p>
+        </section>
+      </div>
+      <div class="mt-g2">
+        <section class="card panel" aria-labelledby="rvbu-rt-h">
+          <div class="mod-h"><h3 id="rvbu-rt-h"><svg class="i"><use href="#table"/></svg>By room type <span class="muted">revenue</span></h3></div>
+          <div class="tbl-wrap rvm-tw rvm-sh"><table class="compact"><thead><tr><th>Room type</th><th class="r">Nov 26</th><th class="r">Total FY</th></tr></thead><tbody id="rvbu-rt"></tbody></table></div>
+        </section>
+        <section class="card panel" aria-labelledby="rvbu-ch-h">
+          <div class="mod-h"><h3 id="rvbu-ch-h"><svg class="i"><use href="#users"/></svg>By channel <span class="muted">revenue</span></h3></div>
+          <div class="tbl-wrap rvm-tw rvm-sh"><table class="compact"><thead><tr><th>Channel</th><th class="r">Nov 26</th><th class="r">Total FY</th></tr></thead><tbody id="rvbu-ch"></tbody></table></div>
+          <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Shortened: the live tables show every month Apr 26 to Mar 27 with a Revenue / Room nights / ADR switch; only Nov 26 and the total revenue were captured.</p>
+        </section>
+      </div>
+      <div class="mt-g21">
+        <section class="card panel" aria-labelledby="rvbu-h-h">
+          <div class="mod-h"><h3 id="rvbu-h-h"><svg class="i"><use href="#clock"/></svg>Upload history</h3></div>
+          <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr><th>When</th><th>User</th><th>Property</th><th>File</th><th class="r">Rows (ins / upd / fail)</th><th>Status</th></tr></thead><tbody id="rvbu-hist"></tbody></table></div>
+          <p class="mt-note">20 uploads on the live page; 19 captured. User emails are hidden.</p>
+        </section>
+        <section class="card panel" aria-labelledby="rvbu-c-h">
+          <div class="mod-h"><h3 id="rvbu-c-h"><svg class="i"><use href="#building"/></svg>Coverage</h3></div>
+          <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr><th>Property</th><th class="r">Room rows</th><th class="r">Channel</th></tr></thead><tbody id="rvbu-cov"></tbody></table></div>
+        </section>
+      </div>
+    </main>
+
+    <main class="content view mtv" id="view-rv-actuals" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Revenue <span>/</span> Data &amp; setup <span>/</span> Historical Actuals</div><h1>Historical Actuals</h1><p class="mt-note">Upload last year's actual revenue per property, used for year-on-year comparisons</p></div>
+      </section>
+      <div class="mt-g21">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <section class="card panel" aria-labelledby="rvac-u-h">
+            <div class="mod-h"><div><h3 id="rvac-u-h"><svg class="i"><use href="#file"/></svg>Upload last-year actuals workbook</h3><p>Goa Luxuria</p></div></div>
+            <label class="rvm-drop" id="rvac-drop"><input type="file" accept=".xlsx" hidden id="rvac-file"><b>Drop the detailed-working .xlsx here, or click to browse</b><small>.xlsx only · Reads the "Revenue 2025" sheet - room-type RN (col B) + Revenue (col C). Feeds the year-over-year columns.</small></label>
+            <div><button class="btn-solid" type="button" id="rvac-up" disabled>Upload Historical Actuals</button></div>
+          </section>
+          <section class="card panel" aria-labelledby="rvac-r-h">
+            <div class="mod-h"><h3 id="rvac-r-h"><svg class="i"><use href="#clock"/></svg>Recent uploads <span class="chip na nodot">2 total</span></h3></div>
+            <div class="tbl-wrap rvm-tw rvm-sh"><table class="compact"><thead><tr><th>When</th><th>User</th><th>Property</th><th>File</th><th>Fiscal year</th><th class="r">Rows / months</th><th>Status</th></tr></thead>
+              <tbody><tr><td>27/6/2026, 5:38:16 pm</td><td class="mut">(email hidden)</td><td>Goa Luxuria</td><td>Goa Luxuria Detailed Working Sheet 2025-26.xlsx</td><td>-</td><td class="r num">144 / 12</td><td><span class="chip good">ok</span></td></tr><tr><td>27/6/2026, 5:37:42 pm</td><td class="mut">(email hidden)</td><td>Delhi Hostel</td><td>Moustache Delhi Detailed Working 2025 - 2026.xlsx</td><td>-</td><td class="r num">96 / 12</td><td><span class="chip good">ok</span></td></tr></tbody></table></div>
+          </section>
+        </div>
+        <section class="card panel" aria-labelledby="rvac-c-h">
+          <div class="mod-h"><h3 id="rvac-c-h"><svg class="i"><use href="#building"/></svg>LY actuals by property</h3></div>
+          <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr><th>Property</th><th class="r">LY actuals rows</th></tr></thead><tbody id="rvac-body"></tbody></table></div>
+        </section>
+      </div>
+    </main>
+
+    <main class="content view mtv" id="view-rv-sync" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Revenue <span>/</span> Data &amp; setup <span>/</span> Sync Status</div><h1>Sync Status</h1><p class="mt-note">Health of the eZee data sync for each property · Updated 6s ago</p></div>
+        <div class="hlp-ctl rvm-ctl"><button class="btn-solid" type="button" data-rvm-x="Trigger sync">Trigger sync</button></div>
+      </section>
+      <section class="card panel" aria-labelledby="rvsy-h">
+        <div class="mod-h"><h3 id="rvsy-h"><svg class="i"><use href="#clock"/></svg>Recent sync runs <span class="chip na nodot" id="rvsy-n">25 runs</span></h3>
+          <form class="hlp-ctl rvm-ctl" id="rvsy-f" novalidate><label class="fld"><select id="rvsy-p" aria-label="Property"><option value="">All properties</option></select></label>
+            <div class="pp-seg rvm-seg" id="rvsy-seg" role="group" aria-label="Status"><button type="button" class="on" aria-pressed="true" data-s="">All</button><button type="button" aria-pressed="false" data-s="ok">Ok</button><button type="button" aria-pressed="false" data-s="partial">Partial</button><button type="button" aria-pressed="false" data-s="error">Error</button><button type="button" aria-pressed="false" data-s="running">Running</button></div></form></div>
+        <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr><th>Property</th><th>Source</th><th>Started</th><th class="r">Duration</th><th class="r">Records</th><th>Trigger</th><th>Status</th><th>Errors</th></tr></thead><tbody id="rvsy-body"></tbody></table></div>
+        <div class="mt-empty" id="rvsy-none" hidden>No sync runs match this filter.</div>
+        <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Shortened: 50 runs on the live page, all ok; the 25 newest were captured.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv" id="view-rv-team" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Revenue <span>/</span> Data &amp; setup <span>/</span> Revenue Team</div><h1>Revenue Team</h1><p class="mt-note">Assign each property to a revenue team member; picking a member in the top bar loads all their properties</p></div>
+      </section>
+      <section class="card panel" aria-labelledby="rvtm-m-h">
+        <div class="mod-h"><div><h3 id="rvtm-m-h"><svg class="i"><use href="#users"/></svg>Team member names</h3><p>One list used for both Revenue and OTA assignments below. Counts show revenue · OTA.</p></div></div>
+        <div class="rvm-members" id="rvtm-mem"></div>
+      </section>
+      <section class="card panel" aria-labelledby="rvtm-h">
+        <div class="mod-h"><h3 id="rvtm-h"><svg class="i"><use href="#building"/></svg>Property assignments <span class="chip watch nodot" id="rvtm-gap">3 without revenue · 3 without OTA</span></h3></div>
+        <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr><th>Property</th><th>Revenue member</th><th>OTA member</th></tr></thead><tbody id="rvtm-body"></tbody></table></div>
+      </section>
+    </main>
+
+    <main class="content view mtv" id="view-rv-auditlog" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Revenue <span>/</span> Data &amp; setup <span>/</span> Audit Log</div><h1>Audit Log</h1><p class="mt-note">Every change made in Revenue, who made it and when</p></div>
+      </section>
+      <section class="card panel" aria-labelledby="rval-h">
+        <div class="mod-h"><h3 id="rval-h"><svg class="i"><use href="#audit"/></svg>Changes <span class="chip na nodot" id="rval-n">27 changes</span></h3>
+          <form class="hlp-ctl rvm-ctl" id="rval-f" novalidate><label class="fld"><select id="rval-a" aria-label="Action"><option value="">entity: all</option><option>budget_upload</option><option>room_type_reconcile</option><option>room_total_from_room_types</option></select></label><button class="btn-solid" type="submit">Apply</button><button class="btn-ghost" type="button" id="rval-clr">Clear</button></form></div>
+        <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr><th>When</th><th>Who</th><th>Action</th><th>Entity</th></tr></thead><tbody id="rval-body"></tbody></table></div>
+        <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Shortened: 50 changes on the live page; the 27 newest were captured. The row detail was not opened. User emails are hidden. The action filter options come from the captured rows.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv" id="view-rv-settings" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Revenue <span>/</span> Data &amp; setup <span>/</span> Property Settings</div><h1>Property Settings</h1><p class="mt-note">Revenue setup for each property: total rooms, financial year start and whether the eZee sync is on</p></div>
+      </section>
+      <section class="card panel" aria-labelledby="rvps-h">
+        <div class="mod-h"><h3 id="rvps-h"><svg class="i"><use href="#gear"/></svg>Properties <span class="chip na nodot">47 properties</span></h3></div>
+        <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr><th>Property</th><th class="r">Total rooms</th><th>FY start</th><th>Sync</th><th>Last synced</th></tr></thead><tbody id="rvps-body"></tbody></table></div>
+        <p class="mt-note">Last synced is 30/11/2026 unless another date is shown.</p>
+      </section>
+    </main>
