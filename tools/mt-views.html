@@ -1,0 +1,166 @@
+    <main class="content view mtv" id="view-mt-overview" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Maintenance <span>/</span> Overview</div><h1>Maintenance overview</h1></div>
+        <div class="hlp-ctl"><button class="btn-ghost mt-hlpnew" type="button"><svg class="i ic-s"><use href="#plus"/></svg>HLP Reading</button><button class="btn-solid mt-newreq" type="button"><svg class="i ic-s"><use href="#plus"/></svg>Maintenance request</button></div>
+      </section>
+      <div class="hlp-kpis mt-k4 card">
+        <div><small>Total stock value</small><b class="num">₹4,830</b></div>
+        <div><small>Open tickets</small><b class="num bad">850</b></div>
+        <div><small>Properties tracked</small><b class="num">23</b></div>
+        <div><small>Renewals due (month)</small><b class="num bad">11</b></div>
+      </div>
+      <div class="mt-g2">
+        <section class="card panel" aria-labelledby="mto-st-h">
+          <div class="mod-h"><h3 id="mto-st-h">Maintenance stock value</h3><a class="link" href="#mt-spend">Open inventory <svg class="i"><use href="#arrow"/></svg></a></div>
+          <div class="tbl-wrap"><table class="compact"><thead><tr><th>Property</th><th class="r">Stock value<small>avg cost</small></th></tr></thead><tbody id="mto-stock"></tbody><tfoot><tr><td>Total</td><td class="r num">₹4,830</td></tr></tfoot></table></div>
+        </section>
+        <section class="card panel" aria-labelledby="mto-hlp-h">
+          <div class="mod-h"><h3 id="mto-hlp-h">HLP missing entries and MTD allowance use <span class="muted">day 30</span></h3><a class="link" href="#mt-hlp">Open HLP <svg class="i"><use href="#arrow"/></svg></a></div>
+          <div class="tbl-wrap"><table class="compact"><thead><tr><th>Property</th><th class="r">Entered</th><th class="r">Missing</th><th class="r">Allowance used</th></tr></thead><tbody id="mto-hlp"></tbody></table></div>
+        </section>
+        <section class="card panel" aria-labelledby="mto-age-h">
+          <div class="mod-h"><h3 id="mto-age-h">Open tickets per location <span class="muted">ageing</span></h3><a class="link" href="#mt-requests">Open requests <svg class="i"><use href="#arrow"/></svg></a></div>
+          <div class="tbl-wrap"><table class="compact"><thead><tr><th>Property</th><th class="r">Open</th><th class="r">0-7d</th><th class="r">8-30d</th><th class="r">31-90d</th><th class="r">90+d</th></tr></thead><tbody id="mto-age"></tbody></table></div>
+        </section>
+        <section class="card panel" aria-labelledby="mto-ren-h">
+          <div class="mod-h"><h3 id="mto-ren-h">Renewals due this month <span class="muted">AMC, license, preventive maintenance</span></h3><a class="link" href="#mt-prev">Open compliance <svg class="i"><use href="#arrow"/></svg></a></div>
+          <div class="tbl-wrap"><table class="compact"><thead><tr><th>Type</th><th>Property</th><th>Item</th><th>Due</th><th>When</th></tr></thead><tbody id="mto-ren"></tbody></table></div>
+        </section>
+      </div>
+    </main>
+
+    <main class="content view mtv" id="view-mt-requests" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Maintenance <span>/</span> Requests</div><h1>Requests</h1></div>
+        <div class="hlp-ctl"><button class="btn-ghost mt-exp" type="button" data-x="Excel"><svg class="i ic-s"><use href="#down"/></svg>Excel</button><button class="btn-ghost mt-exp" type="button" data-x="PDF"><svg class="i ic-s"><use href="#down"/></svg>PDF</button><button class="btn-solid mt-newreq" type="button"><svg class="i ic-s"><use href="#plus"/></svg>Maintenance request</button></div>
+      </section>
+      <section class="card panel">
+        <form class="hlp-ctl mt-filt" id="mtr-f" novalidate>
+          <label class="fld"><span>Location</span><select id="mtr-loc"><option>Gokarna Luxuria</option></select></label>
+          <label class="fld"><span>Status</span><select id="mtr-st"><option>All statuses</option><option>Pending GM review</option></select></label>
+          <label class="fld"><span>From</span><input type="date" id="mtr-from"></label>
+          <label class="fld"><span>To</span><input type="date" id="mtr-to"></label>
+          <label class="fld"><span>Single day</span><input type="date" id="mtr-day"></label>
+          <button class="btn-solid" type="submit">Apply</button>
+          <button class="btn-ghost" type="reset">Clear</button>
+          <span class="mt-note">Single day overrides the From - To range.</span>
+        </form>
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Code</th><th>Property</th><th>Title</th><th>Where</th><th>Category</th><th>Urgency</th><th>Requested</th><th>Due</th><th>Deadline</th><th class="r">Est. cost</th><th class="r">Approved</th><th>Status</th><th>Raised by</th></tr></thead><tbody id="mtr-body"></tbody></table></div>
+      </section>
+    </main>
+
+    <main class="content view mtv" id="view-mt-hlp" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Maintenance <span>/</span> Utilities (HLP) <span>/</span> Dashboard</div><h1>HLP dashboard</h1></div>
+        <div class="hlp-ctl"><label class="fld"><span>Month</span><select id="mth-month"><option>November 2026</option></select></label><button class="btn-ghost" type="button" id="mth-ref">Refresh</button><button class="btn-solid mt-exp" type="button" data-x="Export"><svg class="i ic-s"><use href="#down"/></svg>Export</button></div>
+      </section>
+      <section class="card panel" aria-labelledby="mth-log-h">
+        <div class="mod-h"><h3 id="mth-log-h">Daily readings log</h3><span class="chip act nodot">9 days missing</span></div>
+        <div class="mt-esc">
+          <div><span class="n"><svg class="i"><use href="#info"/></svg></span><p><b>Day missed</b><span>No reading saved for the day</span></p></div>
+          <div><span class="n">1</span><p><b>After 2 days - GM</b><span>Property GM - bell + email</span></p></div>
+          <div><span class="n">2</span><p><b>After 4 days - Cluster head + CP sir</b><span>Cluster head(s) - bell + email. CP sir: Chandra Prakash</span></p></div>
+          <div><span class="n">3</span><p><b>After 6 days - Founder email</b><span>To: Abhishek Khandelwal. CC: Pareedhi Ghiya, Chandra Prakash</span></p></div>
+        </div>
+        <div class="tbl-wrap"><table class="compact mt-log"><thead id="mth-log-h2"></thead><tbody id="mth-log"></tbody><tfoot id="mth-log-f"></tfoot></table></div>
+      </section>
+      <section class="card panel" aria-labelledby="mth-el-h">
+        <div class="mod-h"><h3 id="mth-el-h">Electricity readings - filled up to</h3><span class="chips"><span class="chip act">1 over budget</span><span class="chip good">All 1 up to date</span></span></div>
+        <p class="mt-note">Gokarna Luxuria, as chosen in the property selector. Budget compares consumption and budget through the same day of the month, so partially-filled months are judged fairly.</p>
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Property</th><th>Filled up to</th><th class="r">Days since</th><th>Status</th><th>Actual vs budget - November 2026</th></tr></thead>
+          <tbody><tr><td><span class="nm">Gokarna Luxuria</span></td><td>30 Nov 2026</td><td class="r num">0</td><td><span class="chip good">Up to date</span></td><td class="num">51,72,439 / 35,502 kWh <span class="bad">+14,469.4%</span> <span class="mt-note">(to day 30)</span></td></tr></tbody></table></div>
+      </section>
+      <div class="mt-g3">
+        <section class="card panel mt-uc"><div class="top"><span class="hu-ic"><svg class="i"><use href="#zap"/></svg></span><h3>Electricity</h3></div><div class="tot"><small>Total consumption</small><b class="num">51,72,439 kWh</b><span class="delta pos">-12.6%</span></div><dl><div><dt>Highest</dt><dd class="num">10,73,600 kWh</dd></div><div><dt>Lowest</dt><dd class="num">269 kWh</dd></div><div><dt>Avg / day</dt><dd class="num">2,46,306.6 kWh</dd></div></dl></section>
+        <section class="card panel mt-uc"><div class="top"><span class="hu-ic ds"><svg class="i"><use href="#fuel"/></svg></span><h3>Diesel</h3></div><div class="tot"><small>Total consumption</small><b class="num">204 L</b><span class="delta neg">+28.3%</span></div><dl><div><dt>Highest</dt><dd class="num">53 L</dd></div><div><dt>Lowest</dt><dd class="num">1 L</dd></div><div><dt>Avg / day</dt><dd class="num">17.0 L</dd></div></dl></section>
+        <section class="card panel mt-uc"><div class="top"><span class="hu-ic wt"><svg class="i"><use href="#drop"/></svg></span><h3>Water</h3></div><div class="tot"><small>Total consumption</small><b class="num">0 KL</b><span class="mt-note">No previous data</span></div><dl><div><dt>Highest</dt><dd class="num">0 KL</dd></div><div><dt>Lowest</dt><dd class="num">0 KL</dd></div><div><dt>Avg / day</dt><dd class="num">0.0 KL</dd></div></dl></section>
+      </div>
+      <div class="mt-g21">
+        <section class="card panel chart-panel" aria-labelledby="mth-tr-h">
+          <div class="mod-h"><h3 id="mth-tr-h">Monthly trend <span class="muted">November 2026</span></h3><div class="ck-legend"><span><i class="sw bar-sw"></i>Electricity (kWh)</span><span><i class="sw line-sw"></i>Diesel (L)</span></div></div>
+          <div class="chart-wrap" id="mth-wrap"><svg id="mth-chart" role="img" aria-label="Electricity and diesel consumption per day, November 2026. Hover a day for details."></svg><div class="tip" hidden></div></div>
+        </section>
+        <section class="card panel" aria-labelledby="mth-mix-h">
+          <div class="mod-h"><h3 id="mth-mix-h">Consumption by utility <span class="muted">November 2026</span></h3></div>
+          <div class="mt-mix">
+            <div class="tot"><small>Total (combined)</small><b class="num">51,72,643</b></div>
+            <div><span>Electricity (kWh)</span><b class="num">51,72,439</b><em>100.0%</em><i class="bar"><s style="width:100%"></s></i></div>
+            <div><span>Diesel (L)</span><b class="num">204</b><em>0.0%</em><i class="bar"><s style="width:0%"></s></i></div>
+            <div><span>Water (KL)</span><b class="num">0</b><em>0.0%</em><i class="bar"><s style="width:0%"></s></i></div>
+          </div>
+        </section>
+      </div>
+      <section class="card panel" aria-labelledby="mth-det-h">
+        <div class="mod-h"><h3 id="mth-det-h">Monthly reading details <span class="muted">November 2026</span></h3></div>
+        <div class="tbl-wrap"><table class="compact hlp-tbl">
+          <thead><tr><th rowspan="2">Date</th><th class="grp" colspan="4">Electricity (kWh)</th><th class="grp" colspan="4">Diesel (L)</th><th class="grp" colspan="4">Water (KL)</th><th class="r gl" rowspan="2">Total cost</th></tr>
+            <tr class="h2"><th class="r gl">Reading</th><th class="r">Consumption</th><th class="r">Unit cost</th><th class="r">Cost</th><th class="r gl">Reading</th><th class="r">Consumption</th><th class="r">Unit cost</th><th class="r">Cost</th><th class="r gl">Reading</th><th class="r">Consumption</th><th class="r">Unit cost</th><th class="r">Cost</th></tr></thead>
+          <tbody id="mth-det"></tbody>
+          <tfoot><tr><td>Total (November 2026)</td><td class="gl"></td><td class="r num">51,72,439</td><td></td><td class="r num">₹4,65,51,951</td><td class="gl"></td><td class="r num">204</td><td></td><td class="r num">₹19,380</td><td class="gl"></td><td class="r num">0</td><td></td><td class="r num">₹0</td><td class="r num gl">₹4,65,71,331</td></tr></tfoot>
+        </table></div>
+      </section>
+    </main>
+
+    <main class="content view mtv" id="view-mt-hlp-budget" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Maintenance <span>/</span> Utilities (HLP) <span>/</span> Budget</div><h1>HLP budget - FY 2026-27</h1></div>
+        <div class="hlp-ctl"><button class="btn-ghost mt-fy" type="button">Prev FY</button><span class="chip blue nodot mt-fy-l">FY 2026-27</span><button class="btn-ghost mt-fy" type="button">Next FY</button></div>
+      </section>
+      <section class="card panel">
+        <p class="mt-note">Monthly ₹ comes from the Budget module - to change a month's number, edit it on the Budget page. The small box in each month cell is that month's rate; the "Rate - all" column applies one rate to every month at once. Save each row after editing.</p>
+        <div class="tbl-wrap mt-bud-w"><table class="compact mt-bud"><thead><tr><th>Property</th><th>Utility</th><th class="r">Rate - all</th><th class="r">Apr</th><th class="r">May</th><th class="r">Jun</th><th class="r">Jul</th><th class="r">Aug</th><th class="r">Sep</th><th class="r">Oct</th><th class="r">Nov</th><th class="r">Dec</th><th class="r">Jan</th><th class="r">Feb</th><th class="r">Mar</th><th class="r">Total units</th><th class="r">Total ₹</th><th></th></tr></thead><tbody id="mtb-body"></tbody><tfoot id="mtb-foot"></tfoot></table></div>
+      </section>
+    </main>
+
+    <main class="content view mtv" id="view-mt-prev" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Maintenance <span>/</span> Preventive &amp; compliance</div><h1>Preventive &amp; compliance</h1></div>
+        <div class="hlp-ctl"><label class="fld"><span>Property</span><select id="mtp-prop"><option>Gokarna Luxuria</option></select></label></div>
+      </section>
+      <div class="mt-g3">
+        <section class="card panel" aria-labelledby="mtp-pm-h"><div class="mod-h"><h3 id="mtp-pm-h"><svg class="i"><use href="#wrench"/></svg>Preventive maintenance</h3><button class="btn-solid mt-nf" type="button" data-f="asset"><svg class="i ic-s"><use href="#plus"/></svg>New asset</button></div><div class="mt-empty">No assets tracked for this property yet.</div></section>
+        <section class="card panel" aria-labelledby="mtp-amc-h"><div class="mod-h"><h3 id="mtp-amc-h"><svg class="i"><use href="#file"/></svg>Property AMCs</h3><button class="btn-solid mt-nf" type="button" data-f="AMC"><svg class="i ic-s"><use href="#plus"/></svg>New AMC</button></div><div class="mt-empty">No AMCs recorded for this property yet.</div></section>
+        <section class="card panel" aria-labelledby="mtp-lic-h"><div class="mod-h"><h3 id="mtp-lic-h"><svg class="i"><use href="#shield"/></svg>Statutory licences</h3><button class="btn-solid mt-nf" type="button" data-f="license"><svg class="i ic-s"><use href="#plus"/></svg>New license</button></div><div class="mt-empty">No licenses recorded for this property yet.</div></section>
+      </div>
+    </main>
+
+    <main class="content view mtv" id="view-mt-spend" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Maintenance <span>/</span> Spend &amp; stock</div><h1>Spend &amp; stock</h1></div>
+        <form class="hlp-ctl" id="mts-f" novalidate><label class="fld"><span>Property</span><select id="mts-prop"><option>Gokarna Luxuria</option></select></label><label class="fld"><span>FY (start year)</span><select id="mts-fy"><option>FY 26-27</option></select></label><button class="btn-ghost" type="submit">Apply</button></form>
+      </section>
+      <div class="mt-g2">
+        <section class="card panel" aria-labelledby="mts-mb-h">
+          <div class="mod-h"><h3 id="mts-mb-h">Maintenance - budget vs approved spend</h3></div>
+          <div class="tbl-wrap"><table class="compact"><thead><tr><th>Month</th><th class="r">Budget</th><th class="r">Approved</th><th class="r">% used</th><th>Status</th></tr></thead><tbody id="mts-mb"></tbody><tfoot><tr><td>FY total</td><td class="r num">₹1.40 L</td><td class="r na">-</td><td class="r num">0%</td><td></td></tr></tfoot></table></div>
+        </section>
+        <section class="card panel" aria-labelledby="mts-el-h">
+          <div class="mod-h"><h3 id="mts-el-h">Electricity - budget vs consumed <span class="muted">HLP x ₹9.00/kWh</span></h3><span class="hlp-ctl"><a class="link" href="#mt-hlp-read">HLP history <svg class="i"><use href="#arrow"/></svg></a><button class="btn-ghost mt-hlpnew" type="button"><svg class="i ic-s"><use href="#plus"/></svg>HLP entry</button></span></div>
+          <div class="tbl-wrap"><table class="compact"><thead><tr><th>Month</th><th class="r">Budget</th><th class="r">kWh used</th><th class="r">Cost</th><th class="r">% used</th><th>Status</th></tr></thead><tbody id="mts-el"></tbody><tfoot><tr><td>FY total</td><td class="r num">₹17.33 L</td><td class="r num">1,10,91,639</td><td class="r num">₹9.98 Cr</td><td class="r num bad">5,760%</td><td></td></tr></tfoot></table></div>
+        </section>
+      </div>
+      <section class="card panel" aria-labelledby="mts-sum-h">
+        <div class="mod-h"><h3 id="mts-sum-h">Summary - November 2026</h3><span class="muted">1 ticket</span></div>
+        <div class="hlp-kpis"><div><small>Tickets in month</small><b class="num">1</b></div><div><small>Estimated cost</small><b class="num">₹0</b></div><div><small>Approved cost</small><b class="num">₹0</b></div><div><small>Actual cost</small><b class="num">₹0</b></div><div><small>Inventory consumed</small><b class="num">₹0</b></div></div>
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Ticket</th><th>Property</th><th>Title</th><th>Status</th><th>Assignee</th><th class="r">Estimated</th><th class="r">Approved</th><th class="r">Actual</th><th class="r">Inv ₹</th><th class="r">Total spent</th></tr></thead>
+          <tbody><tr><td class="num">MNT-2611-001</td><td>Gokarna Luxuria</td><td class="wrap">The Master file is not Accessible need to check and Resolve this issue.</td><td><span class="chip watch">Pending GM review</span></td><td class="na">-</td><td class="r na">-</td><td class="r na">-</td><td class="r na">-</td><td class="r na">-</td><td class="r na">-</td></tr></tbody></table></div>
+      </section>
+      <div class="mt-g3">
+        <section class="card panel" aria-labelledby="mts-inv-h">
+          <div class="mod-h"><h3 id="mts-inv-h"><svg class="i"><use href="#cart"/></svg>Inventory</h3><span class="hlp-ctl"><button class="btn-ghost mt-exp" type="button" data-x="Reorder CSV"><svg class="i ic-s"><use href="#down"/></svg>Reorder CSV</button><button class="btn-solid mt-nf" type="button" data-f="tracked item"><svg class="i ic-s"><use href="#plus"/></svg>Track item</button></span></div>
+          <div class="hlp-kpis mt-k3"><div><small>Reorder</small><b class="num bad">0</b></div><div><small>Slow / non</small><b class="num bad">0</b></div><div><small>Items</small><b class="num">0</b></div></div>
+          <p class="mt-note">01 Nov 2026 - 30 Nov 2026</p>
+          <div class="mt-empty">No inventory items tracked for this property yet.</div>
+          <div class="mod-h"><div><h3>Stock register movements</h3><p>Purchases, adjustments, openings and ticket-linked uses.</p></div></div>
+          <div class="mt-empty">No stock register entries yet.</div>
+        </section>
+        <section class="card panel" aria-labelledby="mts-ro-h">
+          <div class="mod-h"><h3 id="mts-ro-h">Reorder needed</h3><span class="muted">0 items at or under reorder level</span></div>
+          <div class="mt-empty">Everything is above its reorder level.</div>
+        </section>
+        <section class="card panel" aria-labelledby="mts-sl-h">
+          <div class="mod-h"><h3 id="mts-sl-h">Slow / non-moving items</h3><span class="muted">0 items</span></div>
+          <div class="mt-empty">No slow movers detected.</div>
+        </section>
+      </div>
+    </main>

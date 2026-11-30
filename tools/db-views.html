@@ -1,0 +1,30 @@
+    <main class="content view dbv" id="view-db-mine" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Dashboards <span>/</span> My dashboards</div><h1>My dashboards</h1></div>
+        <div class="hlp-ctl"><button class="btn-solid" type="button" id="dbm-new"><svg class="i ic-s"><use href="#plus"/></svg>New blank dashboard</button></div>
+      </section>
+      <section class="card panel" aria-labelledby="dbm-my-h">
+        <div class="mod-h"><h3 id="dbm-my-h">My dashboards</h3><span class="muted" id="dbm-my-n">0 dashboards</span></div>
+        <div class="tbl-wrap" id="dbm-my-w" hidden><table class="compact"><thead><tr><th>Dashboard</th><th>Type</th><th class="r">Widgets</th><th></th></tr></thead><tbody id="dbm-my"></tbody></table></div>
+        <div class="mt-empty" id="dbm-my-e">No personal dashboards yet. Personalize a copy of an org template or start a blank one.</div>
+      </section>
+      <section class="card panel" aria-labelledby="dbm-org-h">
+        <div class="mod-h"><h3 id="dbm-org-h">Org templates</h3><span class="muted">Only founders can edit org templates</span></div>
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Dashboard</th><th>Type</th><th class="r">Widgets</th><th></th></tr></thead><tbody id="dbm-org"></tbody></table></div>
+      </section>
+    </main>
+    <main class="content view dbv" id="view-db-feeds" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Dashboards <span>/</span> Build <span>/</span> Feeds</div><h1>Feeds</h1><p class="mt-note">Your dashboard feeds: the data panels you have access to, laid out in one grid.</p></div>
+        <div class="hlp-ctl"><span class="chip blue nodot" id="fd-n">0 feeds on</span><a class="btn-ghost" href="#db-feedbuilder"><svg class="i ic-s"><use href="#cog"/></svg>Feed builder</a></div>
+      </section>
+      <div class="fd-grid" id="fd-grid"></div>
+      <div class="mt-empty" id="fd-empty">No feeds enabled yet. Switch feeds on in the Feed builder.</div>
+    </main>
+    <main class="content view dbv" id="view-db-feedbuilder" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Dashboards <span>/</span> Build <span>/</span> Feed builder</div><h1>Feed builder</h1><p class="mt-note">Choose which dashboard feeds are switched on and arrange them, grouped by module.</p></div>
+        <div class="hlp-ctl"><span class="chip blue nodot" id="fb-n">0 of 31 on</span><a class="btn-ghost" href="#db-feeds"><svg class="i ic-s"><use href="#eye"/></svg>View feeds</a><button class="btn-solid" type="button" id="fb-save">Save</button></div>
+      </section>
+      <div class="fb-grid" id="fb-grid"></div>
+    </main>

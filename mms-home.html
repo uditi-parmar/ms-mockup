@@ -1251,6 +1251,123 @@ td.pv-num.neg{color:var(--act-fg)}
 @media (max-width:640px){.dre-row.three,.dre-row.two,.dre-photo{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:1280px){.hlp-grid{grid-template-columns:minmax(0,1fr)}.hlp-status{grid-template-columns:repeat(2,minmax(0,1fr))}.hu-dl{flex-wrap:wrap;row-gap:8px}}
 @media (max-width:720px){.hlp-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.hlp-kpis div+div{border-left:0}.hlp-status{grid-template-columns:minmax(0,1fr)}}
+/* Maintenance pages (Overview, Requests, HLP dashboard, HLP budget, Preventive, Spend) */
+.mtv{gap:10px}
+.mtv .panel{padding:16px 18px;gap:12px;border-radius:16px}
+.mtv .mod-h{min-height:0}
+.mtv .mod-h h3{margin:0;font-size:15px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:8px}
+.mtv .mod-h h3 .i{width:16px;height:16px;color:var(--icon-blue)}
+.mtv .muted{font-size:12px;font-weight:500;color:var(--muted)}
+.mtv .bad{color:var(--act-fg)}
+.mtv .ok{color:var(--good-fg)}
+.mtv .na{color:var(--muted)}
+.mtv .tbl-wrap{max-height:360px}
+.mtv th.r,.mtv td.r{text-align:right}
+.mtv td{white-space:nowrap}
+.mtv td.wrap{white-space:normal;min-width:260px}
+.mtv tfoot td{background:var(--surface-2);font-weight:600;border-top:1px solid var(--border)}
+.mtv .hlp-ctl{align-items:center}
+.mtv .f-head .hlp-ctl,.mtv form.hlp-ctl{align-items:flex-end}
+.mt-note{margin:0;font-size:12px;font-weight:500;color:var(--muted)}
+.mt-filt .mt-note{align-self:center}
+.mt-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+.mt-g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
+.mt-g21{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;align-items:stretch}
+.hlp-kpis.mt-k4{grid-template-columns:repeat(4,minmax(0,1fr));border-radius:16px}
+.hlp-kpis.mt-k3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.mt-empty{padding:18px;border:1px dashed var(--border);border-radius:12px;text-align:center;font-size:13px;color:var(--muted)}
+.mt-esc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--border);border-radius:12px}
+.mt-esc>div{display:flex;gap:10px;align-items:flex-start;padding:10px 14px}
+.mt-esc>div+div{border-left:1px solid var(--border)}
+.mt-esc .n{width:24px;height:24px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:11px;font-weight:700;background:var(--act-bg);color:var(--act-fg)}
+.mt-esc .n .i{width:13px;height:13px}
+.mt-esc p{margin:0;display:flex;flex-direction:column;gap:2px}
+.mt-esc b{font-size:13px;font-weight:600;color:var(--ink)}
+.mt-esc p span{font-size:12px;color:var(--muted)}
+.mt-log th,.mt-log td{padding:6px 2px;text-align:center}
+.mt-log th:first-child,.mt-log td:first-child{text-align:left;padding-left:14px}
+.mt-log th:last-child,.mt-log td:last-child{padding-right:14px}
+.mt-log th small{color:var(--faint)}
+.mt-log td .loc{display:block}
+.mt-d{width:22px;height:22px;border-radius:6px;display:inline-grid;place-items:center}
+.mt-d .i{width:12px;height:12px;stroke-width:2.6}
+.mt-d.y{background:var(--good-bg);color:var(--good-fg)}
+.mt-d.n{background:var(--act-bg);color:var(--act-fg)}
+.mt-uc .mt-uc-h{display:flex;align-items:center;gap:10px}
+.mt-uc .mt-uc-h h3{margin:0;font-size:15px;font-weight:600;color:var(--ink)}
+.mt-uc .hu-ic{width:32px;height:32px}
+.mt-uc .hu-ic .i{width:16px;height:16px}
+.mt-uc .tot,.mt-mix .tot{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.mt-uc .tot small,.mt-mix .tot small,.mt-uc dt{width:100%;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.mt-uc .tot b,.mt-mix .tot b{font-size:20px;font-weight:600;color:var(--heading)}
+.mt-uc dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border-top:1px solid var(--line);padding-top:10px}
+.mt-uc dd{margin:2px 0 0;font-size:13px;font-weight:600;color:var(--ink)}
+.mt-mix{display:flex;flex-direction:column;gap:14px}
+.mt-mix>div:not(.tot){display:grid;grid-template-columns:1fr auto 52px;gap:4px 10px;align-items:center;font-size:13px;color:var(--text)}
+.mt-mix b{font-weight:600;color:var(--ink)}
+.mt-mix em{font-style:normal;font-size:12px;color:var(--muted);text-align:right}
+.mt-mix .mt-bar{display:block;grid-column:1/-1;height:6px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.mt-mix .mt-bar s{display:block;height:100%;background:var(--icon-blue)}
+#mth-wrap{min-height:240px}
+#mth-chart{width:100%;display:block}
+#mth-chart .grid{stroke:var(--border);stroke-dasharray:3 4}
+#mth-chart .ax,#mth-chart .mx{font:500 11px var(--font);fill:var(--muted)}
+#mth-chart .rbar{fill:var(--icon-blue)}
+#mth-chart .ln{fill:none;stroke:var(--muted);stroke-width:2}
+#mth-chart .ln.gap{stroke-dasharray:3 4}
+#mth-chart .dt{fill:var(--surface);stroke:var(--muted);stroke-width:2}
+#mth-chart .hover-col{fill:transparent}
+#mth-chart .hover-col.on{fill:var(--surface-2)}
+.mt-bud-w.tbl-wrap{max-height:600px}
+.mt-bud tfoot td{position:static}
+.mt-bud td.pr,.mt-bud thead th:first-child{position:sticky;left:0;background:var(--surface);z-index:1}
+.mt-bud thead th:first-child{z-index:3;background:var(--surface-2)}
+#view-mt-spend .mt-g2 .tbl-wrap{max-height:600px}
+#view-mt-requests td.wrap{min-width:200px}
+.mt-bud th,.mt-bud td{padding:6px 8px}
+.mt-bud td.pr{white-space:normal;min-width:140px;font-weight:600;vertical-align:top;border-right:1px solid var(--line)}
+.mt-bud tr.g1 td{border-top:1px solid var(--border)}
+.mt-bud .cell{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:12px;font-variant-numeric:tabular-nums}
+.mt-bud .cell small{font-size:11px;color:var(--muted)}
+.mt-bud input{width:44px;height:22px;padding:0 5px;border:1px solid var(--border);border-radius:6px;background:var(--surface);font:500 11px var(--font);color:var(--ink);text-align:right}
+.mt-bud td.ut b{display:block;font-size:12px;font-weight:600;color:var(--ink)}
+.mt-bud td.ut small{font-size:10px;color:var(--muted);text-transform:uppercase}
+.mt-bud .btn-ghost{height:26px;padding:0 10px}
+/* Dashboards: My dashboards, Feeds, Feed builder (reuses .mt-empty, .mt-note from Maintenance) */
+.dbv{gap:10px}
+.dbv .panel{padding:16px 18px;gap:12px;border-radius:16px}
+.dbv .mod-h h3{margin:0;font-size:15px;font-weight:600;color:var(--ink);display:flex;align-items:center;gap:8px}
+.dbv .muted{font-size:12px;font-weight:500;color:var(--muted)}
+.dbv .f-head .mt-note{margin-top:4px}
+.dbv .hlp-ctl{align-items:center}
+.dbv a.btn-ghost{text-decoration:none}
+.dbv th.r,.dbv td.r{text-align:right}
+.dbv td .acts{display:flex;gap:8px;justify-content:flex-end}
+.dbv .tbl-wrap[hidden],.dbv .mt-empty[hidden]{display:none}
+.mod-dot{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block}
+.fd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fd-grid:empty{display:none}
+.fd-card{display:flex;flex-direction:column;gap:8px;padding:14px 16px;border-radius:16px}
+.fd-card h3{margin:0;font-size:14px;font-weight:600;color:var(--ink)}
+.fd-card .meta{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.fd-card .ph{display:grid;place-items:center;height:96px;border-radius:10px;background:var(--surface-2);font-size:12px;color:var(--faint)}
+.fb-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
+.fb-mod{display:flex;flex-direction:column;padding:14px 16px;border-radius:16px;gap:8px}
+.fb-mod-h{display:flex;align-items:center;gap:8px}
+.fb-mod-h h3{margin:0;font-size:14px;font-weight:600;color:var(--ink)}
+.fb-mod-h .muted{margin-left:auto}
+.fb-row{display:grid;grid-template-columns:20px minmax(0,1fr) auto 52px;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:13px;color:var(--ink)}
+.fb-row label{display:contents;cursor:pointer}
+.fb-row input[type=checkbox]{appearance:none;-webkit-appearance:none;width:18px;height:18px;margin:0;border:1.5px solid #cbd5e1;border-radius:5px;background:var(--surface) center/12px no-repeat;cursor:pointer}
+.fb-row input[type=checkbox]:checked{border-color:var(--icon-blue);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.fb-row input[type=checkbox]:focus-visible{outline:2px solid var(--icon-blue);outline-offset:2px}
+.fb-mv{display:flex;gap:2px}
+.fb-mv button{width:24px;height:24px;border-radius:6px;border:1px solid var(--border);display:grid;place-items:center;color:var(--muted)}
+.fb-mv button:hover:not(:disabled){color:var(--accent-ink);border-color:var(--accent-ink)}
+.fb-mv button:disabled{opacity:.35;cursor:default}
+.fb-mv .i{width:13px;height:13px}
+.fb-mv .up .i{transform:rotate(-90deg)}
+.fb-mv .dn .i{transform:rotate(90deg)}
 .chip.band-top{color:var(--top-fg);background:var(--top-bg)}
 .okr-panel{gap:16px}
 .okr-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -2254,17 +2371,35 @@ td .mono-nm{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12
       </div>
     </main>
 
-    <main class="content view" id="view-db-mine" hidden>
-      <section class="f-head"><div><div class="crumb">Dashboards <span>/</span> My dashboards</div><h1>My dashboards</h1></div></section>
-      <div class="empty"><svg class="i"><use href="#grid"/></svg><b>My dashboards</b><span>This page hasn't been designed yet.</span></div>
+    <main class="content view dbv" id="view-db-mine" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Dashboards <span>/</span> My dashboards</div><h1>My dashboards</h1></div>
+        <div class="hlp-ctl"><button class="btn-solid" type="button" id="dbm-new"><svg class="i ic-s"><use href="#plus"/></svg>New blank dashboard</button></div>
+      </section>
+      <section class="card panel" aria-labelledby="dbm-my-h">
+        <div class="mod-h"><h3 id="dbm-my-h">My dashboards</h3><span class="muted" id="dbm-my-n">0 dashboards</span></div>
+        <div class="tbl-wrap" id="dbm-my-w" hidden><table class="compact"><thead><tr><th>Dashboard</th><th>Type</th><th class="r">Widgets</th><th></th></tr></thead><tbody id="dbm-my"></tbody></table></div>
+        <div class="mt-empty" id="dbm-my-e">No personal dashboards yet. Personalize a copy of an org template or start a blank one.</div>
+      </section>
+      <section class="card panel" aria-labelledby="dbm-org-h">
+        <div class="mod-h"><h3 id="dbm-org-h">Org templates</h3><span class="muted">Only founders can edit org templates</span></div>
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Dashboard</th><th>Type</th><th class="r">Widgets</th><th></th></tr></thead><tbody id="dbm-org"></tbody></table></div>
+      </section>
     </main>
-    <main class="content view" id="view-db-feeds" hidden>
-      <section class="f-head"><div><div class="crumb">Dashboards <span>/</span> Build <span>/</span> Feeds</div><h1>Feeds</h1></div></section>
-      <div class="empty"><svg class="i"><use href="#tasklist"/></svg><b>Feeds</b><span>This page hasn't been designed yet.</span></div>
+    <main class="content view dbv" id="view-db-feeds" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Dashboards <span>/</span> Build <span>/</span> Feeds</div><h1>Feeds</h1><p class="mt-note">Your dashboard feeds: the data panels you have access to, laid out in one grid.</p></div>
+        <div class="hlp-ctl"><span class="chip blue nodot" id="fd-n">0 feeds on</span><a class="btn-ghost" href="#db-feedbuilder"><svg class="i ic-s"><use href="#cog"/></svg>Feed builder</a></div>
+      </section>
+      <div class="fd-grid" id="fd-grid"></div>
+      <div class="mt-empty" id="fd-empty">No feeds enabled yet. Switch feeds on in the Feed builder.</div>
     </main>
-    <main class="content view" id="view-db-feedbuilder" hidden>
-      <section class="f-head"><div><div class="crumb">Dashboards <span>/</span> Build <span>/</span> Feed builder</div><h1>Feed builder</h1></div></section>
-      <div class="empty"><svg class="i"><use href="#cog"/></svg><b>Feed builder</b><span>This page hasn't been designed yet.</span></div>
+    <main class="content view dbv" id="view-db-feedbuilder" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Dashboards <span>/</span> Build <span>/</span> Feed builder</div><h1>Feed builder</h1><p class="mt-note">Choose which dashboard feeds are switched on and arrange them, grouped by module.</p></div>
+        <div class="hlp-ctl"><span class="chip blue nodot" id="fb-n">0 of 31 on</span><a class="btn-ghost" href="#db-feeds"><svg class="i ic-s"><use href="#eye"/></svg>View feeds</a><button class="btn-solid" type="button" id="fb-save">Save</button></div>
+      </section>
+      <div class="fb-grid" id="fb-grid"></div>
     </main>
     <main class="content view" id="view-db-depts" hidden>
       <section class="f-head"><div><div class="crumb">Dashboards <span>/</span> Department homes</div><h1>Department homes</h1></div></section>
@@ -2738,30 +2873,173 @@ td .mono-nm{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12
       <section class="f-head"><div><div class="crumb">My Portal <span>/</span> Referrals &amp; exit</div><h1>Referrals &amp; exit</h1></div></section>
       <div class="empty"><svg class="i"><use href="#users"/></svg><b>Referrals &amp; exit</b><span>This page hasn't been designed yet.</span></div>
     </main>
-    <main class="content view" id="view-mt-overview" hidden>
-      <section class="f-head"><div><div class="crumb">Maintenance <span>/</span> Overview</div><h1>Maintenance overview</h1></div></section>
-      <div class="empty"><svg class="i"><use href="#wrench"/></svg><b>Maintenance overview</b><span>This page hasn't been designed yet.</span></div>
+    <main class="content view mtv" id="view-mt-overview" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Maintenance <span>/</span> Overview</div><h1>Maintenance overview</h1></div>
+        <div class="hlp-ctl"><button class="btn-ghost mt-hlpnew" type="button"><svg class="i ic-s"><use href="#plus"/></svg>HLP Reading</button><button class="btn-solid mt-newreq" type="button"><svg class="i ic-s"><use href="#plus"/></svg>Maintenance request</button></div>
+      </section>
+      <div class="hlp-kpis mt-k4 card">
+        <div><small>Total stock value</small><b class="num">₹4,830</b></div>
+        <div><small>Open tickets</small><b class="num bad">850</b></div>
+        <div><small>Properties tracked</small><b class="num">23</b></div>
+        <div><small>Renewals due (month)</small><b class="num bad">11</b></div>
+      </div>
+      <div class="mt-g2">
+        <section class="card panel" aria-labelledby="mto-st-h">
+          <div class="mod-h"><h3 id="mto-st-h">Maintenance stock value</h3><a class="link" href="#mt-spend">Open inventory <svg class="i"><use href="#arrow"/></svg></a></div>
+          <div class="tbl-wrap"><table class="compact"><thead><tr><th>Property</th><th class="r">Stock value<small>avg cost</small></th></tr></thead><tbody id="mto-stock"></tbody><tfoot><tr><td>Total</td><td class="r num">₹4,830</td></tr></tfoot></table></div>
+        </section>
+        <section class="card panel" aria-labelledby="mto-hlp-h">
+          <div class="mod-h"><h3 id="mto-hlp-h">HLP missing entries and MTD allowance use <span class="muted">day 30</span></h3><a class="link" href="#mt-hlp">Open HLP <svg class="i"><use href="#arrow"/></svg></a></div>
+          <div class="tbl-wrap"><table class="compact"><thead><tr><th>Property</th><th class="r">Entered</th><th class="r">Missing</th><th class="r">Allowance used</th></tr></thead><tbody id="mto-hlp"></tbody></table></div>
+        </section>
+        <section class="card panel" aria-labelledby="mto-age-h">
+          <div class="mod-h"><h3 id="mto-age-h">Open tickets per location <span class="muted">ageing</span></h3><a class="link" href="#mt-requests">Open requests <svg class="i"><use href="#arrow"/></svg></a></div>
+          <div class="tbl-wrap"><table class="compact"><thead><tr><th>Property</th><th class="r">Open</th><th class="r">0-7d</th><th class="r">8-30d</th><th class="r">31-90d</th><th class="r">90+d</th></tr></thead><tbody id="mto-age"></tbody></table></div>
+        </section>
+        <section class="card panel" aria-labelledby="mto-ren-h">
+          <div class="mod-h"><h3 id="mto-ren-h">Renewals due this month <span class="muted">AMC, license, preventive maintenance</span></h3><a class="link" href="#mt-prev">Open compliance <svg class="i"><use href="#arrow"/></svg></a></div>
+          <div class="tbl-wrap"><table class="compact"><thead><tr><th>Type</th><th>Property</th><th>Item</th><th>Due</th><th>When</th></tr></thead><tbody id="mto-ren"></tbody></table></div>
+        </section>
+      </div>
     </main>
-    <main class="content view" id="view-mt-requests" hidden>
-      <section class="f-head"><div><div class="crumb">Maintenance <span>/</span> Requests</div><h1>Requests</h1></div></section>
-      <div class="empty"><svg class="i"><use href="#tasklist"/></svg><b>Requests</b><span>This page hasn't been designed yet.</span></div>
+
+    <main class="content view mtv" id="view-mt-requests" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Maintenance <span>/</span> Requests</div><h1>Requests</h1></div>
+        <div class="hlp-ctl"><button class="btn-ghost mt-exp" type="button" data-x="Excel"><svg class="i ic-s"><use href="#down"/></svg>Excel</button><button class="btn-ghost mt-exp" type="button" data-x="PDF"><svg class="i ic-s"><use href="#down"/></svg>PDF</button><button class="btn-solid mt-newreq" type="button"><svg class="i ic-s"><use href="#plus"/></svg>Maintenance request</button></div>
+      </section>
+      <section class="card panel">
+        <form class="hlp-ctl mt-filt" id="mtr-f" novalidate>
+          <label class="fld"><span>Location</span><select id="mtr-loc"><option>Gokarna Luxuria</option></select></label>
+          <label class="fld"><span>Status</span><select id="mtr-st"><option>All statuses</option><option>Pending GM review</option></select></label>
+          <label class="fld"><span>From</span><input type="date" id="mtr-from"></label>
+          <label class="fld"><span>To</span><input type="date" id="mtr-to"></label>
+          <label class="fld"><span>Single day</span><input type="date" id="mtr-day"></label>
+          <button class="btn-solid" type="submit">Apply</button>
+          <button class="btn-ghost" type="reset">Clear</button>
+          <span class="mt-note">Single day overrides the From - To range.</span>
+        </form>
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Code</th><th>Property</th><th>Title</th><th>Where</th><th>Category</th><th>Urgency</th><th>Requested</th><th>Due</th><th>Deadline</th><th class="r">Est. cost</th><th class="r">Approved</th><th>Status</th><th>Raised by</th></tr></thead><tbody id="mtr-body"></tbody></table></div>
+      </section>
     </main>
-    <main class="content view" id="view-mt-hlp" hidden>
-      <section class="f-head"><div><div class="crumb">Maintenance <span>/</span> Utilities (HLP) <span>/</span> Dashboard</div><h1>HLP dashboard</h1></div></section>
-      <div class="empty"><svg class="i"><use href="#chart"/></svg><b>HLP dashboard</b><span>This page hasn't been designed yet.</span></div>
+
+    <main class="content view mtv" id="view-mt-hlp" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Maintenance <span>/</span> Utilities (HLP) <span>/</span> Dashboard</div><h1>HLP dashboard</h1></div>
+        <div class="hlp-ctl"><label class="fld"><span>Month</span><select id="mth-month"><option>November 2026</option></select></label><button class="btn-ghost" type="button" id="mth-ref">Refresh</button><button class="btn-solid mt-exp" type="button" data-x="Export"><svg class="i ic-s"><use href="#down"/></svg>Export</button></div>
+      </section>
+      <section class="card panel" aria-labelledby="mth-log-h">
+        <div class="mod-h"><h3 id="mth-log-h">Daily readings log</h3><span class="chip act nodot">9 days missing</span></div>
+        <div class="mt-esc">
+          <div><span class="n"><svg class="i"><use href="#info"/></svg></span><p><b>Day missed</b><span>No reading saved for the day</span></p></div>
+          <div><span class="n">1</span><p><b>After 2 days - GM</b><span>Property GM - bell + email</span></p></div>
+          <div><span class="n">2</span><p><b>After 4 days - Cluster head + CP sir</b><span>Cluster head(s) - bell + email. CP sir: Chandra Prakash</span></p></div>
+          <div><span class="n">3</span><p><b>After 6 days - Founder email</b><span>To: Abhishek Khandelwal. CC: Pareedhi Ghiya, Chandra Prakash</span></p></div>
+        </div>
+        <div class="tbl-wrap"><table class="compact mt-log"><thead id="mth-log-h2"></thead><tbody id="mth-log"></tbody><tfoot id="mth-log-f"></tfoot></table></div>
+      </section>
+      <section class="card panel" aria-labelledby="mth-el-h">
+        <div class="mod-h"><h3 id="mth-el-h">Electricity readings - filled up to</h3><span class="chips"><span class="chip act">1 over budget</span><span class="chip good">All 1 up to date</span></span></div>
+        <p class="mt-note">Gokarna Luxuria, as chosen in the property selector. Budget compares consumption and budget through the same day of the month, so partially-filled months are judged fairly.</p>
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Property</th><th>Filled up to</th><th class="r">Days since</th><th>Status</th><th>Actual vs budget - November 2026</th></tr></thead>
+          <tbody><tr><td><span class="nm">Gokarna Luxuria</span></td><td>30 Nov 2026</td><td class="r num">0</td><td><span class="chip good">Up to date</span></td><td class="num">51,72,439 / 35,502 kWh <span class="bad">+14,469.4%</span> <span class="mt-note">(to day 30)</span></td></tr></tbody></table></div>
+      </section>
+      <div class="mt-g3">
+        <section class="card panel mt-uc"><div class="mt-uc-h"><span class="hu-ic"><svg class="i"><use href="#zap"/></svg></span><h3>Electricity</h3></div><div class="tot"><small>Total consumption</small><b class="num">51,72,439 kWh</b><span class="delta pos">-12.6%</span></div><dl><div><dt>Highest</dt><dd class="num">10,73,600 kWh</dd></div><div><dt>Lowest</dt><dd class="num">269 kWh</dd></div><div><dt>Avg / day</dt><dd class="num">2,46,306.6 kWh</dd></div></dl></section>
+        <section class="card panel mt-uc"><div class="mt-uc-h"><span class="hu-ic ds"><svg class="i"><use href="#fuel"/></svg></span><h3>Diesel</h3></div><div class="tot"><small>Total consumption</small><b class="num">204 L</b><span class="delta neg">+28.3%</span></div><dl><div><dt>Highest</dt><dd class="num">53 L</dd></div><div><dt>Lowest</dt><dd class="num">1 L</dd></div><div><dt>Avg / day</dt><dd class="num">17.0 L</dd></div></dl></section>
+        <section class="card panel mt-uc"><div class="mt-uc-h"><span class="hu-ic wt"><svg class="i"><use href="#drop"/></svg></span><h3>Water</h3></div><div class="tot"><small>Total consumption</small><b class="num">0 KL</b><span class="mt-note">No previous data</span></div><dl><div><dt>Highest</dt><dd class="num">0 KL</dd></div><div><dt>Lowest</dt><dd class="num">0 KL</dd></div><div><dt>Avg / day</dt><dd class="num">0.0 KL</dd></div></dl></section>
+      </div>
+      <div class="mt-g21">
+        <section class="card panel chart-panel" aria-labelledby="mth-tr-h">
+          <div class="mod-h"><h3 id="mth-tr-h">Monthly trend <span class="muted">November 2026</span></h3><div class="ck-legend"><span><i class="sw bar-sw"></i>Electricity (kWh)</span><span><i class="sw line-sw"></i>Diesel (L)</span></div></div>
+          <div class="chart-wrap" id="mth-wrap"><svg id="mth-chart" role="img" aria-label="Electricity and diesel consumption per day, November 2026. Hover a day for details."></svg><div class="tip" hidden></div></div>
+        </section>
+        <section class="card panel" aria-labelledby="mth-mix-h">
+          <div class="mod-h"><h3 id="mth-mix-h">Consumption by utility <span class="muted">November 2026</span></h3></div>
+          <div class="mt-mix">
+            <div class="tot"><small>Total (combined)</small><b class="num">51,72,643</b></div>
+            <div><span>Electricity (kWh)</span><b class="num">51,72,439</b><em>100.0%</em><i class="mt-bar"><s style="width:100%"></s></i></div>
+            <div><span>Diesel (L)</span><b class="num">204</b><em>0.0%</em><i class="mt-bar"><s style="width:0%"></s></i></div>
+            <div><span>Water (KL)</span><b class="num">0</b><em>0.0%</em><i class="mt-bar"><s style="width:0%"></s></i></div>
+          </div>
+        </section>
+      </div>
+      <section class="card panel" aria-labelledby="mth-det-h">
+        <div class="mod-h"><h3 id="mth-det-h">Monthly reading details <span class="muted">November 2026</span></h3></div>
+        <div class="tbl-wrap"><table class="compact hlp-tbl">
+          <thead><tr><th rowspan="2">Date</th><th class="grp" colspan="4">Electricity (kWh)</th><th class="grp" colspan="4">Diesel (L)</th><th class="grp" colspan="4">Water (KL)</th><th class="r gl" rowspan="2">Total cost</th></tr>
+            <tr class="h2"><th class="r gl">Reading</th><th class="r">Used</th><th class="r">Unit cost</th><th class="r">Cost</th><th class="r gl">Reading</th><th class="r">Used</th><th class="r">Unit cost</th><th class="r">Cost</th><th class="r gl">Reading</th><th class="r">Used</th><th class="r">Unit cost</th><th class="r">Cost</th></tr></thead>
+          <tbody id="mth-det"></tbody>
+          <tfoot><tr><td>Total</td><td class="gl"></td><td class="r num">51,72,439</td><td></td><td class="r num">₹4,65,51,951</td><td class="gl"></td><td class="r num">204</td><td></td><td class="r num">₹19,380</td><td class="gl"></td><td class="r num">0</td><td></td><td class="r num">₹0</td><td class="r num gl">₹4,65,71,331</td></tr></tfoot>
+        </table></div>
+      </section>
     </main>
-    <main class="content view" id="view-mt-hlp-budget" hidden>
-      <section class="f-head"><div><div class="crumb">Maintenance <span>/</span> Utilities (HLP) <span>/</span> Budget</div><h1>HLP budget</h1></div></section>
-      <div class="empty"><svg class="i"><use href="#wallet"/></svg><b>HLP budget</b><span>This page hasn't been designed yet.</span></div>
+
+    <main class="content view mtv" id="view-mt-hlp-budget" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Maintenance <span>/</span> Utilities (HLP) <span>/</span> Budget</div><h1>HLP budget - FY 2026-27</h1></div>
+        <div class="hlp-ctl"><button class="btn-ghost mt-fy" type="button">Prev FY</button><span class="chip blue nodot mt-fy-l">FY 2026-27</span><button class="btn-ghost mt-fy" type="button">Next FY</button></div>
+      </section>
+      <section class="card panel">
+        <p class="mt-note">Monthly ₹ comes from the Budget module - to change a month's number, edit it on the Budget page. The small box in each month cell is that month's rate; the "Rate - all" column applies one rate to every month at once. Save each row after editing.</p>
+        <div class="tbl-wrap mt-bud-w"><table class="compact mt-bud"><thead><tr><th>Property</th><th>Utility</th><th class="r">Rate - all</th><th class="r">Apr</th><th class="r">May</th><th class="r">Jun</th><th class="r">Jul</th><th class="r">Aug</th><th class="r">Sep</th><th class="r">Oct</th><th class="r">Nov</th><th class="r">Dec</th><th class="r">Jan</th><th class="r">Feb</th><th class="r">Mar</th><th class="r">Total units</th><th class="r">Total ₹</th><th></th></tr></thead><tbody id="mtb-body"></tbody><tfoot id="mtb-foot"></tfoot></table></div>
+      </section>
     </main>
-    <main class="content view" id="view-mt-prev" hidden>
-      <section class="f-head"><div><div class="crumb">Maintenance <span>/</span> Preventive &amp; compliance</div><h1>Preventive &amp; compliance</h1></div></section>
-      <div class="empty"><svg class="i"><use href="#shield"/></svg><b>Preventive &amp; compliance</b><span>This page hasn't been designed yet.</span></div>
+
+    <main class="content view mtv" id="view-mt-prev" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Maintenance <span>/</span> Preventive &amp; compliance</div><h1>Preventive &amp; compliance</h1></div>
+        <div class="hlp-ctl"><label class="fld"><span>Property</span><select id="mtp-prop"><option>Gokarna Luxuria</option></select></label></div>
+      </section>
+      <div class="mt-g3">
+        <section class="card panel" aria-labelledby="mtp-pm-h"><div class="mod-h"><h3 id="mtp-pm-h"><svg class="i"><use href="#wrench"/></svg>Preventive maintenance</h3><button class="btn-solid mt-nf" type="button" data-f="asset"><svg class="i ic-s"><use href="#plus"/></svg>New asset</button></div><div class="mt-empty">No assets tracked for this property yet.</div></section>
+        <section class="card panel" aria-labelledby="mtp-amc-h"><div class="mod-h"><h3 id="mtp-amc-h"><svg class="i"><use href="#file"/></svg>Property AMCs</h3><button class="btn-solid mt-nf" type="button" data-f="AMC"><svg class="i ic-s"><use href="#plus"/></svg>New AMC</button></div><div class="mt-empty">No AMCs recorded for this property yet.</div></section>
+        <section class="card panel" aria-labelledby="mtp-lic-h"><div class="mod-h"><h3 id="mtp-lic-h"><svg class="i"><use href="#shield"/></svg>Statutory licences</h3><button class="btn-solid mt-nf" type="button" data-f="license"><svg class="i ic-s"><use href="#plus"/></svg>New license</button></div><div class="mt-empty">No licenses recorded for this property yet.</div></section>
+      </div>
     </main>
-    <main class="content view" id="view-mt-spend" hidden>
-      <section class="f-head"><div><div class="crumb">Maintenance <span>/</span> Spend &amp; stock</div><h1>Spend &amp; stock</h1></div></section>
-      <div class="empty"><svg class="i"><use href="#cart"/></svg><b>Spend &amp; stock</b><span>This page hasn't been designed yet.</span></div>
+
+    <main class="content view mtv" id="view-mt-spend" hidden>
+      <section class="f-head">
+        <div><div class="crumb">Maintenance <span>/</span> Spend &amp; stock</div><h1>Spend &amp; stock</h1></div>
+        <form class="hlp-ctl" id="mts-f" novalidate><label class="fld"><span>Property</span><select id="mts-prop"><option>Gokarna Luxuria</option></select></label><label class="fld"><span>FY (start year)</span><select id="mts-fy"><option>FY 26-27</option></select></label><button class="btn-ghost" type="submit">Apply</button></form>
+      </section>
+      <div class="mt-g2">
+        <section class="card panel" aria-labelledby="mts-mb-h">
+          <div class="mod-h"><h3 id="mts-mb-h">Maintenance - budget vs approved spend</h3></div>
+          <div class="tbl-wrap"><table class="compact"><thead><tr><th>Month</th><th class="r">Budget</th><th class="r">Approved</th><th class="r">% used</th><th>Status</th></tr></thead><tbody id="mts-mb"></tbody><tfoot><tr><td>FY total</td><td class="r num">₹1.40 L</td><td class="r na">-</td><td class="r num">0%</td><td></td></tr></tfoot></table></div>
+        </section>
+        <section class="card panel" aria-labelledby="mts-el-h">
+          <div class="mod-h"><h3 id="mts-el-h">Electricity - budget vs consumed <span class="muted">HLP x ₹9.00/kWh</span></h3><span class="hlp-ctl"><a class="link" href="#mt-hlp-read">HLP history <svg class="i"><use href="#arrow"/></svg></a><button class="btn-ghost mt-hlpnew" type="button"><svg class="i ic-s"><use href="#plus"/></svg>HLP entry</button></span></div>
+          <div class="tbl-wrap"><table class="compact"><thead><tr><th>Month</th><th class="r">Budget</th><th class="r">kWh used</th><th class="r">Cost</th><th class="r">% used</th><th>Status</th></tr></thead><tbody id="mts-el"></tbody><tfoot><tr><td>FY total</td><td class="r num">₹17.33 L</td><td class="r num">1,10,91,639</td><td class="r num">₹9.98 Cr</td><td class="r num bad">5,760%</td><td></td></tr></tfoot></table></div>
+        </section>
+      </div>
+      <section class="card panel" aria-labelledby="mts-sum-h">
+        <div class="mod-h"><h3 id="mts-sum-h">Summary - November 2026</h3><span class="muted">1 ticket</span></div>
+        <div class="hlp-kpis"><div><small>Tickets in month</small><b class="num">1</b></div><div><small>Estimated cost</small><b class="num">₹0</b></div><div><small>Approved cost</small><b class="num">₹0</b></div><div><small>Actual cost</small><b class="num">₹0</b></div><div><small>Inventory consumed</small><b class="num">₹0</b></div></div>
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Ticket</th><th>Property</th><th>Title</th><th>Status</th><th>Assignee</th><th class="r">Estimated</th><th class="r">Approved</th><th class="r">Actual</th><th class="r">Inv ₹</th><th class="r">Total spent</th></tr></thead>
+          <tbody><tr><td class="num">MNT-2611-001</td><td>Gokarna Luxuria</td><td class="wrap">The Master file is not Accessible need to check and Resolve this issue.</td><td><span class="chip watch">Pending GM review</span></td><td class="na">-</td><td class="r na">-</td><td class="r na">-</td><td class="r na">-</td><td class="r na">-</td><td class="r na">-</td></tr></tbody></table></div>
+      </section>
+      <div class="mt-g3">
+        <section class="card panel" aria-labelledby="mts-inv-h">
+          <div class="mod-h"><h3 id="mts-inv-h"><svg class="i"><use href="#cart"/></svg>Inventory</h3><span class="hlp-ctl"><button class="btn-ghost mt-exp" type="button" data-x="Reorder CSV"><svg class="i ic-s"><use href="#down"/></svg>Reorder CSV</button><button class="btn-solid mt-nf" type="button" data-f="tracked item"><svg class="i ic-s"><use href="#plus"/></svg>Track item</button></span></div>
+          <div class="hlp-kpis mt-k3"><div><small>Reorder</small><b class="num bad">0</b></div><div><small>Slow / non</small><b class="num bad">0</b></div><div><small>Items</small><b class="num">0</b></div></div>
+          <p class="mt-note">01 Nov 2026 - 30 Nov 2026</p>
+          <div class="mt-empty">No inventory items tracked for this property yet.</div>
+          <div class="mod-h"><div><h3>Stock register movements</h3><p>Purchases, adjustments, openings and ticket-linked uses.</p></div></div>
+          <div class="mt-empty">No stock register entries yet.</div>
+        </section>
+        <section class="card panel" aria-labelledby="mts-ro-h">
+          <div class="mod-h"><h3 id="mts-ro-h">Reorder needed</h3><span class="muted">0 items at or under reorder level</span></div>
+          <div class="mt-empty">Everything is above its reorder level.</div>
+        </section>
+        <section class="card panel" aria-labelledby="mts-sl-h">
+          <div class="mod-h"><h3 id="mts-sl-h">Slow / non-moving items</h3><span class="muted">0 items</span></div>
+          <div class="mt-empty">No slow movers detected.</div>
+        </section>
+      </div>
     </main>
+
     <main class="content view" id="view-mt-hlp-read" hidden>
       <section class="f-head">
         <div><div class="crumb">Maintenance <span>/</span> Utilities (HLP) <span>/</span> Daily readings</div><h1>Daily readings</h1></div>
@@ -4088,6 +4366,224 @@ $('#hrp-pdf').addEventListener('click', () => { let t = $('#toast'); if(!t){ t =
   $('#hlp-ctl').addEventListener('submit', e => { e.preventDefault(); toast(`Showing ${$('#hlp-prop').value} for ${new Date($('#hlp-month').value+'-01').toLocaleString('en-GB',{month:'long',year:'numeric'})}.`); });
   $('#hlp-new').addEventListener('click', openNew);
   $('#hlp-complete').addEventListener('click', () => toast('The electricity reading form opens here.'));
+})();
+
+/* ---------- Maintenance pages: data read from the live app on 30 Nov 2026 ---------- */
+const MT_BUD = `Delhi Cowork~E~9~13680:123120 14255:128291 16200:145800 7440:66960 8370:75330 10800:97200 13950:125550 15300:137700 16740:150660 13950:125550 12600:113400 14880:133920~158165~1423481
+Delhi Cowork~D~0~:36480 :38012 :43200 :19840 :22320 :28800 :37200 :40800 :44640 :37200 :33600 :39680~0~421772
+Delhi Cowork~W~0~:4560 :4752 :5400 :2480 :2790 :3600 :4650 :5100 :5580 :4650 :4200 :4960~0~52722
+Goa Luxuria~E~9~17485:157365 18988:170888 18750:168750 17179:154613 15113:136013 15938:143438 15371:138338 15938:143438 16469:148219 14531:130781 13125:118125 13563:122063~192448~1732028
+Goa Luxuria~D~90~255:22961 284:25552 294:26494 284:25552 264:23727 294:26494 284:25552 294:26494 345:31027 304:27377 275:24728 284:25552~3461~311508
+Goa Luxuria~W~0~:21938 :24413 :25313 :24413 :22669 :25313 :24413 :25313 :29644 :26156 :23625 :24413~0~297619
+Gokarna Luxuria~E~9~0:0 0:0 0:0 0:0 0:0 0:0 10989:98899 35502:319519 44547:400921 39306:353753 30769:276917 31445:283003~192557~1733011
+Gokarna Luxuria~D~95~0:0 0:0 0:0 0:0 0:0 0:0 225:21405 728:69155 913:86773 806:76564 631:59934 645:61252~3948~375083
+Gokarna Luxuria~W~0~:0 :0 :0 :0 :0 :0 :429 :1386 :1739 :1535 :1201 :1228~0~7517
+Head Office~E~9~0:0 0:0 0:0 0:0 0:0 0:0 0:0 0:0 0:0 0:0 0:0 0:0~0~0
+Head Office~D~0~:0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0~0~0
+Head Office~W~0~:0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0~0~0
+Jaipur Hostel~E~9~16333:147000 18556:167000 19667:177000 21333:192000 18556:167000 16889:152000 29111:262000 23111:208000 23111:208000 27111:244000 24111:217000 33111:298000~271000~2439000
+Jaipur Hostel~D~0~:4000 :4000 :4000 :4000 :4000 :4000 :4000 :4000 :4000 :4000 :4000 :4000~0~48000
+Jaipur Hostel~W~0~:4000 :4000 :4000 :4000 :4000 :4000 :9000 :9000 :9000 :9000 :9000 :9000~0~78000
+Jawai Luxuria~E~9~0:0 0:0 0:0 0:0 0:0 0:0 0:0 0:0 0:0 0:0 0:0 0:0~0~0
+Jawai Luxuria~D~0~:0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0~0~0
+Jawai Luxuria~W~0~:0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0~0~0
+Kings Abode Ranakpur~E~9~0:0 0:0 0:0 0:0 0:0 17113:154021 19599:176392 29929:269360 37679:339111 33477:301294 30651:275861 29592:266329~198041~1782368
+Kings Abode Ranakpur~D~0~:0 :0 :0 :0 :0 :38505 :44098 :67340 :84778 :75323 :68965 :66582~0~445592
+Kings Abode Ranakpur~W~0~:0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0~0~0
+Koksar Luxuria~E~9~3927:35347 4058:36525 3927:35347 1522:13697 761:6849 1473:13255 2536:22828 2455:22092 3551:31960 761:6849 0:0 0:0~24972~224749
+Koksar Luxuria~D~0~:1478 :1528 :1478 :573 :286 :554 :955 :924 :1337 :286 :0 :0~0~9400
+Koksar Luxuria~W~0~:0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0~0~0
+Mcleodganj Select~E~9~6397:57575 8263:74367 8530:76766 2754:24789 3856:34705 3732:33585 6060:54536 6930:62373 8263:74367 6060:54536 0:0 5473:49258~66318~596859
+Mcleodganj Select~D~0~:10433 :13476 :13910 :4492 :6289 :6086 :9882 :11302 :13476 :9882 :0 :8926~0~108153
+Mcleodganj Select~W~0~:1102 :1423 :1469 :474 :664 :643 :1043 :1193 :1423 :1043 :0 :942~0~11420
+Moustache Hostel Tapovan, Rishikesh~E~9~12675:114079 12913:116215 12675:114079 7322:65894 7322:65894 7753:69776 10351:93159 9865:88784 12047:108425 10351:93159 9578:86198 12480:112320~125331~1127982
+Moustache Hostel Tapovan, Rishikesh~D~0~:34224 :34864 :34224 :19768 :19768 :20933 :27948 :26635 :32527 :27948 :25859 :33696~0~338395
+Moustache Hostel Tapovan, Rishikesh~W~0~:2805 :2899 :2805 :1194 :1194 :1485 :2387 :2145 :2558 :2387 :2002 :2728~0~26587
+Moustache Luxuria Jim Corbett~E~9~0:0 0:0 0:0 0:0 0:0 0:0 10333:93000 12000:108000 16533:148800 14467:130200 10267:92400 12400:111600~76000~684000
+Moustache Luxuria Jim Corbett~D~0~:0 :0 :0 :0 :0 :0 :46500 :54000 :74400 :65100 :46200 :55800~0~342000
+Moustache Luxuria Jim Corbett~W~0~:0 :0 :0 :0 :0 :0 :3100 :3600 :4960 :4340 :3080 :3720~0~22800
+Mussoorie Select~E~9~23363:210263 25751:231756 27620:248577 14002:126017 14002:126017 13550:121952 16094:144848 15575:140175 22532:202787 14002:126017 12647:113822 22532:202787~221669~1995017
+Mussoorie Select~D~0~:31725 :34968 :37506 :19014 :19014 :18401 :21855 :21150 :30597 :19014 :17174 :30597~0~301014
+Mussoorie Select~W~0~:33750 :37200 :39900 :20228 :20228 :19575 :23250 :22500 :32550 :20228 :18270 :32550~0~320228
+Nainital Select~E~9~13680:123120 14255:128291 16200:145800 7440:66960 8370:75330 10800:97200 13950:125550 15300:137700 16740:150660 13950:125550 12600:113400 14880:133920~158165~1423481
+Nainital Select~D~0~:36480 :38012 :43200 :19840 :22320 :28800 :37200 :40800 :44640 :37200 :33600 :39680~0~421772
+Nainital Select~W~0~:4560 :4752 :5400 :2480 :2790 :3600 :4650 :5100 :5580 :4650 :4200 :4960~0~52722
+Ranthambore~E~9~4235:38115 4114:37026 4235:38115 3581:32225 3581:32225 3465:31185 5968:53708 6160:55440 6763:60869 5570:50127 5031:45276 5172:46547~57873~520856
+Ranthambore~D~0~:8663 :8415 :8663 :7324 :7324 :7088 :12206 :12600 :13834 :11393 :10290 :10579~0~118376
+Ranthambore~W~0~:0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0~0~0
+Rishikesh Luxuria~E~9~29700:267300 32736:294624 29225:263023 0:0 0:0 0:0 0:0 0:0 0:0 0:0 0:0 0:0~91661~824947
+Rishikesh Luxuria~D~0~:37645 :41493 :37042 :0 :0 :0 :0 :0 :0 :0 :0 :0~0~116180
+Rishikesh Luxuria~W~0~:0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0~0~0
+Rishikesh Riverside~E~9~5955:53592 6153:55378 5955:53592 4195:37758 4545:40905 4060:36540 5943:53491 5752:51765 5943:53491 5943:53491 5368:48314 5943:53491~65756~591806
+Rishikesh Riverside~D~0~:55440 :57288 :55440 :39060 :42315 :37800 :55335 :53550 :55335 :55335 :49980 :55335~0~612213
+Rishikesh Riverside~W~0~:0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0~0~0
+Rishikesh Select~E~9~13059:117533 13495:121451 12869:115822 9719:87467 9719:87467 13116:118048 14595:131353 14692:132224 15313:137819 11676:105083 8903:80129 12585:113267~149740~1347661
+Rishikesh Select~D~0~:17630 :18218 :17373 :8397 :8397 :12878 :15762 :17630 :20673 :15762 :12019 :16990~0~181729
+Rishikesh Select~W~0~:0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0~0~0
+Rishikesh Select Mohanchatti~E~9~0:0 1553:13980 12717:114450 7130:64170 7130:64170 12650:113850 15448:139035 16100:144900 19013:171120 16637:149730 15027:135240 16637:149730~140042~1260375
+Rishikesh Select Mohanchatti~D~0~:0 :7456 :61040 :34224 :34224 :60720 :74152 :77280 :91264 :79856 :72128 :79856~0~672200
+Rishikesh Select Mohanchatti~W~0~:0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0~0~0
+Sales B2C~E~9~0:0 0:0 0:0 0:0 0:0 0:0 0:0 0:0 0:0 0:0 0:0 0:0~0~0
+Sales B2C~D~0~:0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0~0~0
+Sales B2C~W~0~:0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0~0~0
+Sisodia Bagh~E~9~0:0 0:0 0:0 0:0 0:0 4185:37665 11532:103788 22320:200880 24506:220550 23064:207576 19530:175770 20181:181629~125318~1127858
+Sisodia Bagh~D~0~:0 :0 :0 :0 :0 :7695 :21204 :41040 :45059 :42408 :35910 :37107~0~230423
+Sisodia Bagh~W~0~:0 :0 :0 :0 :0 :1215 :3348 :6480 :7115 :6696 :5670 :5859~0~36383
+Udaipur Luxuria~E~9~6848:61632 6634:59706 7276:65484 7519:67667 7519:67667 6848:61632 7076:63686 8218:73958 8492:76424 8226:74035 7430:66871 8138:73239~90222~812002
+Udaipur Luxuria~D~0~:14592 :14136 :15504 :16021 :16021 :14592 :15078 :17510 :18094 :17529 :15832 :17340~0~192250
+Udaipur Luxuria~W~0~:960 :930 :1020 :1054 :1054 :960 :992 :1152 :1190 :1153 :1042 :1141~0~12648
+Udaipur Select Haridasji~E~9~10000:90000 10333:93000 10000:90000 13433:120900 13433:120900 13000:117000 14467:130200 14000:126000 14467:130200 13433:120900 12133:109200 13433:120900~152133~1369200
+Udaipur Select Haridasji~D~0~:7875 :8138 :7875 :10579 :10579 :10238 :11393 :11025 :11393 :10579 :9555 :10579~0~119805
+Udaipur Select Haridasji~W~0~:450 :465 :450 :605 :605 :585 :651 :630 :651 :605 :546 :605~0~6846
+Udaipur Verandah~E~9~17268:155411 17843:160591 17268:155411 20392:183532 20392:183532 19735:177612 20392:183532 19735:177612 21667:195003 21667:195003 18419:165771 20392:183532~235171~2116543
+Udaipur Verandah~D~0~:13367 :13812 :13367 :15785 :15785 :15276 :15785 :15276 :16772 :16772 :14258 :15785~0~182039
+Udaipur Verandah~W~0~:0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0~0~0
+`;
+(() => {
+  const say = m => { let t = $('#toast'); if(!t){ t = document.createElement('div'); t.id='toast'; t.className='toast'; t.setAttribute('role','status'); document.body.appendChild(t); }
+    t.innerHTML = `<span>${esc(m)}</span>`; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => t.hidden = true, 3500); };
+  const IN = n => Math.round(n).toLocaleString('en-IN');
+  const rs = n => '₹' + IN(n);
+  const dash = '<span class="na">-</span>';
+  const td = (v, c='') => `<td${c ? ` class="${c}"` : ''}>${v}</td>`;
+
+  /* Overview */
+  const PROPS = ['Delhi Cowork','Goa Luxuria','Gokarna Luxuria','Head Office','Jaipur Hostel','Jawai Luxuria','Kings Abode Ranakpur','Koksar Luxuria','Mcleodganj Select','Moustache Hostel Tapovan, Rishikesh','Moustache Luxuria Jim Corbett','Mussoorie Select','Nainital Select','Ranthambore','Rishikesh Luxuria','Rishikesh Riverside','Rishikesh Select','Rishikesh Select Mohanchatti','Sales B2C','Sisodia Bagh','Udaipur Luxuria','Udaipur Select Haridasji','Udaipur Verandah'];
+  $('#mto-stock').innerHTML = PROPS.map(p => `<tr>${td(p)}${p==='Goa Luxuria' ? td('₹4,830','r num') : td(dash,'r')}</tr>`).join('');
+  const HLPM = [['Delhi Cowork',0,0],['Head Office',0,null],['Moustache Hostel Tapovan, Rishikesh',0,0],['Moustache Luxuria Jim Corbett',0,0],['Rishikesh Luxuria',0,null],['Sales B2C',0,null],
+    ['Rishikesh Select Mohanchatti',5,16],['Rishikesh Riverside',9,0],['Jaipur Hostel',15,66],['Mussoorie Select',17,54],['Gokarna Luxuria',21,14569],['Mcleodganj Select',23,145],['Nainital Select',24,62],
+    ['Udaipur Verandah',25,57],['Rishikesh Select',25,7],['Koksar Luxuria',27,160],['Udaipur Select Haridasji',27,88],['Sisodia Bagh',28,0],['Goa Luxuria',29,146],['Udaipur Luxuria',29,70],
+    ['Kings Abode Ranakpur',29,30],['Ranthambore',29,30],['Jawai Luxuria',29,null]];
+  $('#mto-hlp').innerHTML = HLPM.map(([p,e,a]) => `<tr>${td(p)}${td(e+' / 30','r num')}${td((30-e)+'d','r num'+(30-e >= 7 ? ' bad' : ''))}${a==null ? td(dash,'r') : td(IN(a)+'%','r num '+(a>100 ? 'bad' : 'ok'))}</tr>`).join('');
+  const AGE = [['Delhi Cowork',1,0,0,0,1],['Goa Luxuria',295,5,27,45,218],['Gokarna Luxuria',1,0,1,0,0],['Head Office',12,0,0,2,10],['Jaipur Hostel',35,2,3,10,20],['Jawai Luxuria',11,0,1,4,6],
+    ['Kings Abode Ranakpur',1,0,0,1,0],['Koksar Luxuria',5,1,0,0,4],['Mcleodganj Select',122,0,3,54,65],['Mussoorie Select',67,0,0,27,40],['Nainital Select',14,0,0,1,13],['Ranthambore',50,1,0,8,41],
+    ['Rishikesh Luxuria',1,0,0,0,1],['Rishikesh Riverside',64,0,0,11,53],['Rishikesh Select',14,0,6,2,6],['Rishikesh Select Mohanchatti',12,2,0,1,9],['Sisodia Bagh',3,0,0,3,0],
+    ['Udaipur Luxuria',32,0,0,0,32],['Udaipur Select Haridasji',76,0,1,1,74],['Udaipur Verandah',34,0,0,0,34]];
+  $('#mto-age').innerHTML = AGE.map(r => `<tr>${td(r[0])}${td(r[1],'r num n')}${r.slice(2).map((v,i) => v ? td(v,'r num'+(i===3 ? ' bad' : '')) : td(dash,'r')).join('')}</tr>`).join('');
+  const REN = [['PM','Goa Luxuria','DG Set service - DG',null],['PM','Mussoorie Select','Water tank cleaning - Heat Pump Tank cleaning',null],['PM','Mussoorie Select','Water tank cleaning',null],
+    ['AMC','Mussoorie Select','Lifts','18 Aug'],['PM','Mussoorie Select','DG Set service - Disel Genset','27 Jul'],['PM','Mussoorie Select','HVAC / AC service - AC Servicing','16 Oct'],
+    ['PM','Mussoorie Select','Water tank cleaning - Heat Pump tank cleaning A wing','29 Nov'],['PM','Mussoorie Select','Carpet shampoo - Carpet & Upholstery Shampooing','24 Feb'],
+    ['PM','Mussoorie Select','Water tank cleaning - RO - HK','19 Jul'],['PM','Mussoorie Select','Lift service - Elevator A & B Wing','31 Jul'],['PM','Rishikesh Select','Pest control - United Pestcontrol Service','14 Nov']];
+  $('#mto-ren').innerHTML = REN.map(([t,p,it,d]) => `<tr>${td(`<span class="chip blue nodot">${t}</span>`)}${td(p)}${td(esc(it))}${td(d || dash)}${td(d ? '<span class="chip watch">In 0d</span>' : '<span class="chip act">Never serviced</span>')}</tr>`).join('');
+
+  /* Requests */
+  $('#mtr-body').innerHTML = `<tr>${td('MNT-2611-001','num')}${td('Gokarna Luxuria')}${td('The Master file is not Accessible need to check and Resolve this issue.','wrap')}${td('Restaurant')}${td(dash)}${td('Normal')}${td('01 Nov 26')}${td(dash)}${td(dash)}${td(dash,'r')}${td(dash,'r')}${td('<span class="chip watch">Pending GM review</span>')}${td('Requester (email hidden)')}</tr>`;
+  $('#mtr-f').addEventListener('submit', e => { e.preventDefault(); say('Filters applied - 1 request for Gokarna Luxuria.'); });
+
+  /* HLP dashboard: daily log (1 = reading saved) */
+  const LOG = [0,0,1,1,1,1,0,0,1,0,1,1,1,1,0,1,1,1,1,1,0,1,1,1,1,1,0,1,0,1];
+  const DOW = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  $('#mth-log-h2').innerHTML = `<tr><th>Property</th>${LOG.map((_,i) => `<th>${i+1}<small>${DOW[i%7]}</small></th>`).join('')}<th class="r">Missing</th></tr>`;
+  const mark = v => `<span class="mt-d ${v ? 'y' : 'n'}" title="${v ? 'Reading saved' : 'Day missed'}"><svg class="i"><use href="#${v ? 'check' : 'x'}"/></svg></span>`;
+  $('#mth-log').innerHTML = `<tr><td><span class="nm">Gokarna Luxuria</span><span class="loc">GM: Ranjan Prasad</span></td>${LOG.map(v => td(mark(v))).join('')}${td('9','r num bad')}</tr>`;
+  $('#mth-log-f').innerHTML = `<tr><td>Total - logged of 1 property</td>${LOG.map(v => td(v+'/1','num')).join('')}${td('9','r num bad')}</tr>`;
+  $('#mth-ref').addEventListener('click', () => say('Dashboard refreshed.'));
+
+  /* Reading details: date, el reading, el units, el cost, diesel reading, diesel L, diesel cost, total */
+  const DET = [[3,21736,936800,8431200,127,9,855,8432055],[4,22054,254400,2289600,103,24,2280,2291880],[5,22335,224800,2023200,103,0,0,2023200],[6,22638,242400,2181600,136,53,5035,2186635],
+    [9,23980,1073600,9662400,128,8,760,9663160],[11,25230,1000000,9000000,120,8,760,9000760],[12,25973,594400,5349600,111,9,855,5350455],[13,26480,405600,3650400,161,0,0,3650400],
+    [14,27020,432000,3888000,161,0,0,3888000],[16,27948,928,8352,153,8,760,9112],[17,28335,387,3483,154,0,0,3483],[18,28689,354,3186,153,1,95,3281],[19,29122,433,3897,119,34,3230,7127],
+    [20,29391,269,2421,111,8,760,3181],[22,30290,899,8091,152,0,0,8091]];
+  $('#mth-det').innerHTML = DET.map(r => `<tr>${td(String(r[0]).padStart(2,'0')+' Nov 2026')}${td(IN(r[1]),'r num gl')}${td(IN(r[2]),'r num')}${td('9.00','r num')}${td(rs(r[3]),'r num')}${td(r[4],'r num gl')}${td(r[5],'r num')}${td('95.00','r num')}${td(rs(r[6]),'r num')}${td('0','r num gl')}${td('0','r num')}${td('0.00','r num')}${td('₹0','r num')}${td(rs(r[7]),'r num gl')}</tr>`).join('');
+  const byDay = Object.fromEntries(DET.map(r => [r[0], r]));
+  combo($('#mth-wrap'), {
+    padL: 72, padR: 40, barW: 14,
+    data: LOG.map((_,i) => ({m: String(i+1), el: byDay[i+1] ? byDay[i+1][2] : null, ds: byDay[i+1] ? byDay[i+1][5] : null})),
+    left:  {min:0, max:1200000, ticks:[0,300000,600000,900000,1200000], fmt: v => IN(v)},
+    right: {min:0, max:60, ticks:[0,15,30,45,60], fmt: v => v},
+    bar:  {key:'el', axis:'left', cls:'rbar'},
+    line: {key:'ds', axis:'right', cls:'ln'},
+    tip: d => `<b>${d.m} Nov 2026</b>` + (d.el==null ? `<span class="nd">No row in reading details</span>` : `<span class="tr">Electricity : ${IN(d.el)} kWh</span><span class="tn">Diesel : ${d.ds} L</span>`),
+  });
+
+  /* HLP budget */
+  const UN = {E:['Electricity','₹ / kWh','kWh'], D:['Diesel','₹ / L','L'], W:['Water','₹ / tanker','tankers']};
+  const rows = MT_BUD.trim().split('\n').map(l => { const [p,u,rate,m,tu,tr] = l.split('~');
+    return {p, u, rate:+rate, m: m.split(' ').map(x => { const [a,b] = x.split(':'); return {u: a==='' ? null : +a, r:+b}; }), tu:+tu, tr:+tr}; });
+  const cell = (m, rate) => `<td class="r"><span class="cell"><input type="number" min="0" step="0.01" value="${rate}" aria-label="Month rate"><span>${m.u==null ? '-' : IN(m.u)}</span><small>${rs(m.r)}</small></span></td>`;
+  $('#mtb-body').innerHTML = rows.map((r,i) => { const first = r.u==='E';
+    return `<tr class="${first ? 'g1' : ''}" data-i="${i}">${first ? `<td class="pr" rowspan="3">${esc(r.p)}</td>` : ''}<td class="ut"><b>${UN[r.u][0]}</b><small>${UN[r.u][1]}</small></td><td class="r"><input type="number" min="0" step="0.01" value="${r.rate}" class="mtb-all" aria-label="Rate for all months"></td>${r.m.map(m => cell(m, r.rate)).join('')}<td class="r num">${IN(r.tu)} ${UN[r.u][2]}</td><td class="r num n">${rs(r.tr)}</td><td><button class="btn-ghost mtb-save" type="button">Save</button></td></tr>`; }).join('');
+  const sum = (u, f) => rows.filter(r => r.u===u).reduce((a,r) => a + f(r), 0);
+  $('#mtb-foot').innerHTML = ['E','D','W'].map((u,k) => `<tr>${k ? '' : '<td rowspan="3">Total - all properties</td>'}<td class="ut"><b>${UN[u][0]}</b></td><td></td>${Array.from({length:12}, (_,j) => { const un = sum(u, r => r.m[j].u || 0), r = sum(u, r => r.m[j].r);
+      return `<td class="r"><span class="cell"><span>${u==='W' ? '-' : IN(un)}</span><small>${rs(r)}</small></span></td>`; }).join('')}<td class="r num">${IN(sum(u, r => r.tu))} ${UN[u][2]}</td><td class="r num">${rs(sum(u, r => r.tr))}</td><td></td></tr>`).join('');
+  $('#mtb-body').addEventListener('input', e => { if(!e.target.classList.contains('mtb-all')) return;
+    e.target.closest('tr').querySelectorAll('.cell input').forEach(i => i.value = e.target.value); });
+  $('#mtb-body').addEventListener('click', e => { const b = e.target.closest('.mtb-save'); if(!b) return;
+    const r = rows[+b.closest('tr').dataset.i]; say(`Saved ${UN[r.u][0].toLowerCase()} rates for ${r.p}.`); });
+  document.querySelectorAll('.mt-fy').forEach(b => b.addEventListener('click', () => say('Only FY 2026-27 is in this mockup.')));
+
+  /* Spend & stock */
+  const MB = ['Apr 26','May 26','Jun 26','Jul 26','Aug 26','Sep 26','Oct 26','Nov 26','Dec 26','Jan 27','Feb 27','Mar 27'];
+  $('#mts-mb').innerHTML = MB.map((m,i) => i < 5 ? `<tr>${td(m)}${td(dash,'r')}${td(dash,'r')}${td(dash,'r')}${td(dash)}</tr>`
+    : `<tr>${td(m)}${td('₹20.0 K','r num')}${td(dash,'r')}${td('0%','r num')}${td('<span class="chip good">On track</span>')}</tr>`).join('');
+  const EL = {'Oct 26':['₹98.9 K',5919200,'₹5.33 Cr','53,866%'], 'Nov 26':['₹3.20 L',5172439,'₹4.66 Cr','14,569%'], 'Dec 26':['₹4.01 L'], 'Jan 27':['₹3.54 L'], 'Feb 27':['₹2.77 L'], 'Mar 27':['₹2.83 L']};
+  $('#mts-el').innerHTML = MB.map(m => { const e = EL[m];
+    if(!e) return `<tr>${td(m)}${td(dash,'r')}${td('0','r num')}${td(dash,'r')}${td(dash,'r')}${td(dash)}</tr>`;
+    if(e.length===1) return `<tr>${td(m)}${td(e[0],'r num')}${td('0','r num')}${td(dash,'r')}${td('0%','r num')}${td('<span class="chip good">On track</span>')}</tr>`;
+    return `<tr>${td(m)}${td(e[0],'r num')}${td(IN(e[1]),'r num')}${td(e[2],'r num')}${td(e[3],'r num bad')}${td('<span class="chip act">Over</span>')}</tr>`; }).join('');
+  $('#mts-f').addEventListener('submit', e => { e.preventDefault(); say('Showing Gokarna Luxuria, FY 26-27.'); });
+
+  /* Shared buttons */
+  document.querySelectorAll('.mt-hlpnew').forEach(b => b.addEventListener('click', () => { location.hash = 'mt-hlp-read'; setTimeout(() => $('#hlp-new').click(), 60); }));
+  document.querySelectorAll('.mtv .mt-newreq').forEach(b => b.addEventListener('click', () => say('The maintenance request form has not been designed yet.')));
+  document.querySelectorAll('.mtv .mt-exp').forEach(b => b.addEventListener('click', () => say(b.dataset.x + ' download is not part of this mockup.')));
+  document.querySelectorAll('.mtv .mt-nf').forEach(b => b.addEventListener('click', () => say('The new ' + b.dataset.f + ' form has not been designed yet.')));
+})();
+
+/* ---------- Dashboards: My dashboards, Feeds, Feed builder (names read from the live app, 30 Nov 2026) ---------- */
+(() => {
+  const say = m => { let t = $('#toast'); if(!t){ t = document.createElement('div'); t.id='toast'; t.className='toast'; t.setAttribute('role','status'); document.body.appendChild(t); }
+    t.innerHTML = `<span>${esc(m)}</span>`; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => t.hidden = true, 3500); };
+
+  /* My dashboards */
+  const ORG = [['Founder Overview',13],['GM - Daily Ops',15],['Finance & Recon',6],['My Workspace',3]];
+  const mine = [];
+  const row = (n, type, w, i, own) => `<tr><td><span class="nm">${esc(n)}</span></td><td><span class="chip ${own ? 'good' : 'blue'} nodot">${type}</span></td><td class="r num">${w}</td>
+    <td><span class="acts">${own ? '' : `<button class="btn-ghost sm dbm-copy" type="button" data-i="${i}"><svg class="i ic-s"><use href="#pen"/></svg>Personalize a copy</button>`}<button class="btn-solid sm dbm-open" type="button" data-n="${esc(n)}">Open</button></span></td></tr>`;
+  const drawMine = () => {
+    $('#dbm-my').innerHTML = mine.map(m => row(m[0], 'My dashboard', m[1], 0, true)).join('');
+    $('#dbm-my-w').hidden = !mine.length; $('#dbm-my-e').hidden = !!mine.length;
+    $('#dbm-my-n').textContent = mine.length + (mine.length === 1 ? ' dashboard' : ' dashboards');
+  };
+  $('#dbm-org').innerHTML = ORG.map((o,i) => row(o[0], 'Org template', o[1], i, false)).join('');
+  $('#dbm-org').addEventListener('click', e => { const b = e.target.closest('.dbm-copy'); if(!b) return;
+    const o = ORG[+b.dataset.i]; mine.push([o[0] + ' (my copy)', o[1]]); drawMine(); say(`Copied ${o[0]} to My dashboards.`); });
+  $('#dbm-new').addEventListener('click', () => { mine.push(['Untitled dashboard', 0]); drawMine(); say('Blank dashboard added to My dashboards.'); });
+  $('#view-db-mine').addEventListener('click', e => { const b = e.target.closest('.dbm-open'); if(!b) return;
+    if(b.dataset.n === 'Founder Overview') location.hash = 'db-overview'; else say('Only the Founder Overview canvas is in this mockup.'); });
+  drawMine();
+
+  /* Feed builder: modules and widgets as listed in the live widget library */
+  const MODS = [
+    ['Revenue','var(--good-fg)',[['Total Revenue (GMV) - Bgt vs Act','Bar'],['Accommodation revenue - Bgt vs Act','Bar'],['F&B revenue - Bgt vs Act','Bar']]],
+    ['P&L / Budget','#7c3aed',[['Net profit (MTD)','KPI'],['Revenue vs target','Target'],['Budget vs actual','Bar'],['Net profit by property','Table']]],
+    ['Reconciliation','var(--icon-blue)',[['Unmatched amount','KPI'],['Gateway status','Table']]],
+    ['Human Resources','#f59e0b',[['Headcount','KPI'],['Staff by department','Bar'],['Late arrivals','KPI']]],
+    ['Operations','var(--act-fg)',[['Check-ins today','KPI'],['Occupancy heatmap','Heatmap'],['Maintenance requests','Table'],['Maintenance aging','Bar'],['Diesel purchased','KPI'],['HLP electricity readings','Table'],['Maintenance by agent','Table']]],
+    ['Audit','var(--act-fg)',[['Audit issues (raised / resolved / pending)','Table'],['Open audit issues','KPI']]],
+    ['HLP (Utilities)','#eab308',[['HLP usage - day-wise','Line'],['HLP usage - month-wise','Line']]],
+    ['B2B / B2C CRM','#14b8a6',[['Booking funnel','Funnel'],['Pipeline value','KPI']]],
+    ['My Workspace','#6366f1',[['My Tasks','Table'],['Pending Requests','Table'],['Google Calendar','Table']]],
+    ['Business Development','#f97316',[['BD Team performance','Table'],['BD Conversion by member','Table'],['Total leads worked','KPI']]],
+  ].map(([m,c,ws]) => ({m, c, ws: ws.map(([t,k]) => ({t, k, on:false}))}));
+  const TOTAL = MODS.reduce((a,x) => a + x.ws.length, 0);
+  const drawBuilder = () => {
+    $('#fb-grid').innerHTML = MODS.map((x,mi) => `<section class="card fb-mod" aria-label="${esc(x.m)} feeds"><div class="fb-mod-h"><i class="mod-dot" style="background:${x.c}"></i><h3>${esc(x.m)}</h3><span class="muted">${x.ws.filter(w => w.on).length} / ${x.ws.length} on</span></div>
+      ${x.ws.map((w,wi) => `<div class="fb-row"><label><input type="checkbox" data-m="${mi}" data-w="${wi}"${w.on ? ' checked' : ''}><span>${esc(w.t)}</span></label><span class="chip na nodot">${w.k}</span>
+        <span class="fb-mv"><button class="up" type="button" data-m="${mi}" data-w="${wi}" aria-label="Move ${esc(w.t)} up"${wi ? '' : ' disabled'}><svg class="i"><use href="#chev"/></svg></button><button class="dn" type="button" data-m="${mi}" data-w="${wi}" aria-label="Move ${esc(w.t)} down"${wi < x.ws.length-1 ? '' : ' disabled'}><svg class="i"><use href="#chev"/></svg></button></span></div>`).join('')}</section>`).join('');
+    const on = MODS.reduce((a,x) => a + x.ws.filter(w => w.on).length, 0);
+    $('#fb-n').textContent = `${on} of ${TOTAL} on`;
+    $('#fd-n').textContent = on + (on === 1 ? ' feed on' : ' feeds on');
+    $('#fd-grid').innerHTML = MODS.flatMap(x => x.ws.filter(w => w.on).map(w => `<section class="card fd-card"><h3>${esc(w.t)}</h3><span class="meta"><i class="mod-dot" style="background:${x.c}"></i>${esc(x.m)} - ${w.k}</span><div class="ph">Feed data is not part of this mockup</div></section>`)).join('');
+    $('#fd-empty').hidden = on > 0;
+  };
+  $('#fb-grid').addEventListener('change', e => { const c = e.target; if(c.type !== 'checkbox') return;
+    MODS[+c.dataset.m].ws[+c.dataset.w].on = c.checked; drawBuilder(); });
+  $('#fb-grid').addEventListener('click', e => { const b = e.target.closest('.fb-mv button'); if(!b || b.disabled) return;
+    const ws = MODS[+b.dataset.m].ws, i = +b.dataset.w, j = b.classList.contains('up') ? i-1 : i+1;
+    [ws[i], ws[j]] = [ws[j], ws[i]]; drawBuilder(); });
+  $('#fb-save').addEventListener('click', () => say('Feed layout saved.'));
+  drawBuilder();
 })();
 
 /* ---------- Founder area tabs ---------- */
