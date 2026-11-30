@@ -1,0 +1,818 @@
+    <main class="content view mtv hr2v" id="view-hr-overview" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Overview</div><h1>HR command center</h1><p class="mt-note">554 active people, 151 seats open</p></div>
+        <form class="hlp-ctl hr-f" data-msg="People search is not wired in this mockup." novalidate><label class="fld"><span>Search people</span><input type="search" placeholder="Search people"></label><a class="btn-ghost" href="#hr-reports">Reports</a><button class="btn-solid" type="button" data-nd="Add employee form">Add employee</button></form>
+      </section>
+      <div class="hlp-kpis hr-k6 card hr2-lk">
+        <a href="#hr-emp"><small>Active</small><b class="num">554</b><em class="ok">+28 vs last month</em><svg class="i hr2-cv"><use href="#chev"/></svg></a>
+        <a href="#hr-emp"><small>Joined MTD</small><b class="num">50</b><em>9% of headcount</em><svg class="i hr2-cv"><use href="#chev"/></svg></a>
+        <a href="#hr-emp"><small>On probation</small><b class="num">216</b><em>not yet moved to Permanent</em><svg class="i hr2-cv"><use href="#chev"/></svg></a>
+        <a href="#hr-exits"><small>On notice</small><b class="num">7</b><em>-5 vs last month</em><svg class="i hr2-cv"><use href="#chev"/></svg></a>
+        <a href="#hr-openpos"><small>Seats open</small><b class="num">151</b><em>-6 vs last month</em><svg class="i hr2-cv"><use href="#chev"/></svg></a>
+        <a href="#hr-exitrep"><small>Exits MTD</small><b class="num">38</b><em>-26 vs last month</em><svg class="i hr2-cv"><use href="#chev"/></svg></a>
+      </div>
+      <section class="card panel hr-recent" aria-labelledby="hro-ru-h">
+        <h3 id="hro-ru-h">Recently used</h3><span class="mt-note">Pages you open will collect here.</span><span class="chip act">Alerts 1</span>
+      </section>
+      <div class="mt-g21">
+        <section class="card panel chart-panel" aria-labelledby="hro-ch-h">
+          <div class="mod-h"><h3 id="hro-ch-h">Headcount and exits <span class="muted">Jun 26 - Nov 26</span></h3><div class="ck-legend"><span><i class="sw exit-sw"></i>Exits</span><span><i class="sw bar-sw"></i>Active headcount</span></div></div>
+          <div class="chart-wrap" id="hro-wrap"><svg id="hro-chart" role="img" aria-label="Active headcount and exits, Jun 26 to Nov 26. Hover a month for details."></svg><div class="tip" hidden></div></div>
+          <p class="mt-note">Month-end snapshots. Records begin Jun 26 - no earlier history exists.</p>
+        </section>
+        <section class="card panel" aria-labelledby="hro-na-h">
+          <div class="mod-h"><h3 id="hro-na-h">Needs attention</h3><span class="muted">142 requests awaiting a decision</span></div>
+          <div class="hr-na">
+            <small>Attendance</small>
+            <a href="#hr-punchap"><span>Punch Approvals</span><b class="num">50</b><svg class="i"><use href="#chev"/></svg></a>
+            <a href="#hr-leave"><span>Leave Requests</span><b class="num">37</b><svg class="i"><use href="#chev"/></svg></a>
+            <a href="#hr-reg"><span>Regularization</span><b class="num">32</b><svg class="i"><use href="#chev"/></svg></a>
+            <small>Onboarding &amp; hiring</small>
+            <a href="#hr-onb"><span>Onboarding Request</span><b class="num">2</b><svg class="i"><use href="#chev"/></svg></a>
+            <small>Exit &amp; F&amp;F</small>
+            <a href="#hr-exits"><span>Exit Requests</span><b class="num">12</b><svg class="i"><use href="#chev"/></svg></a>
+            <a href="#hr-resig"><span>Resignation Requests</span><b class="num">9</b><svg class="i"><use href="#chev"/></svg></a>
+          </div>
+        </section>
+      </div>
+      <section class="card panel" aria-labelledby="hro-os-h">
+        <div class="mod-h"><h3 id="hro-os-h">Open seats by property <span class="muted">151 across 18</span></h3><a class="link" href="#hr-openpos">Open positions <svg class="i"><use href="#arrow"/></svg></a></div>
+        <div class="tbl-wrap"><table class="compact hr2-rows"><thead><tr><th>Property</th><th class="r">Open</th><th class="r">Aged</th><th class="r">Avg days</th><th class="r">Oldest</th><th class="r">No date</th><th></th></tr></thead><tbody id="hro-seats"></tbody></table></div>
+        <p class="mt-note">"No date" seats predate positions.opened_at, so their vacancy date is unknown and they are never aged. A dash means there is nothing to age, not zero days. The count shrinks as seats reopen.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-emp" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> People <span>/</span> Employees</div><h1>Employees Directory</h1><p class="mt-note">Gokarna Luxuria, as chosen in the location selector.</p></div>
+        <div class="hlp-ctl"><button class="btn-ghost hr-x" type="button" data-x="Excel"><svg class="i ic-s"><use href="#down"/></svg>Excel</button><button class="btn-ghost" type="button" data-nd="Upload employees screen"><svg class="i ic-s hr-up"><use href="#down"/></svg>Upload</button><button class="btn-solid" type="button" data-nd="New employee form"><svg class="i ic-s"><use href="#plus"/></svg>New Employee</button></div>
+      </section>
+      <section class="card panel" aria-labelledby="hrp-em-h">
+        <div class="mod-h"><h3 id="hrp-em-h"><svg class="i"><use href="#users"/></svg>Employees <span class="muted">30 shown with current filters</span></h3></div>
+        <form class="hlp-ctl hr-f" novalidate>
+          <label class="fld"><span>Status</span><select><option>All statuses</option></select></label>
+          <label class="fld"><span>Designation</span><select><option>All designations</option></select></label>
+          <label class="fld"><span>Department</span><select><option>All departments</option></select></label>
+          <label class="fld"><span>Sub-dept</span><select disabled><option>All sub-depts</option></select></label>
+          <label class="fld"><span>Sub-sub-dept</span><select disabled><option>All sub-sub-depts</option></select></label>
+          <label class="fld"><span>Manager</span><select><option>All managers</option></select></label>
+          <label class="fld"><span>Employment type</span><select><option>All employment types</option></select></label>
+          <label class="fld grow"><span>Search</span><input type="search" placeholder="Search name / code / email / phone..."></label>
+          <button class="btn-solid" type="submit">Apply</button>
+        </form>
+        <div class="hlp-kpis hr-k7">
+          <div><small>Headcount</small><b class="num">30</b></div><div><small>Active</small><b class="num ok">30</b></div><div><small>On notice</small><b class="num">0</b></div><div><small>Offered</small><b class="num">0</b></div><div><small>Exited</small><b class="num">5</b></div><div><small>HR policy</small><b class="num bad">2</b></div><div><small>Probation</small><b class="num bad">28</b></div>
+        </div>
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th><input type="checkbox" class="hr-cb hr2-all" aria-label="Select all"></th><th>Code</th><th>Name</th><th>Dept</th><th>Sub-dept</th><th>Sub-sub-dept</th><th>Property</th><th>Manager</th><th>Status</th><th>Employee type</th><th>Exit date</th><th></th></tr></thead><tbody id="hrp-emp"></tbody></table></div>
+        <p class="mt-note">8 of the 30 rows, as captured from the live app.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-pos" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> People <span>/</span> Positions</div><h1>Properties &amp; Positions</h1><p class="mt-note">Properties and their staff positions, punch-in location radius, and position sync from Excel.</p></div>
+        <div class="hlp-ctl"><button class="btn-ghost hr-x" type="button" id="hrp-dl" data-x="Download"><svg class="i ic-s"><use href="#down"/></svg>Download "Gokarna Luxuria"</button><button class="btn-ghost" type="button" data-nd="Sync from Excel screen"><svg class="i ic-s"><use href="#table"/></svg>Sync from Excel</button></div>
+      </section>
+      <section class="card panel hr2-pick" aria-label="Property picker">
+        <label class="fld"><span>Property</span><select id="hrp-prop"></select></label>
+        <a class="link" href="#" data-nd="Properties portal">Manage properties <svg class="i"><use href="#arrow"/></svg></a>
+      </section>
+      <section class="card panel hr2-ph">
+        <div class="hr2-phl"><b id="hrp-pname">Gokarna Luxuria</b><span class="chip blue nodot" id="hrp-pcode" hidden></span><span class="muted" id="hrp-pcity"></span></div>
+        <span class="hlp-ctl"><button class="btn-ghost" type="button" data-nd="Edit property form"><svg class="i ic-s"><use href="#pen"/></svg>Edit property</button><button class="btn-solid" type="button" data-nd="New position form"><svg class="i ic-s"><use href="#plus"/></svg>Position</button></span>
+      </section>
+      <section class="card panel" aria-labelledby="hrp-po-h">
+        <div class="mod-h"><h3 id="hrp-po-h"><svg class="i"><use href="#file"/></svg>Positions <span class="muted" id="hrp-pn">(40)</span></h3></div>
+        <div class="tbl-wrap" id="hrp-ptw"><table class="compact"><thead><tr><th>Job code</th><th>Designation</th><th>Department</th><th>Status</th><th>Linked employee / candidate</th><th></th></tr></thead><tbody id="hrp-pos"></tbody></table></div>
+        <div class="mt-empty" id="hrp-pe" hidden>No positions yet - click "+ Position" above.</div>
+        <p class="mt-note" id="hrp-pnote">8 of the 40 rows, as captured from the live app. Punch-in location radius is not shown on this live page (probably inside Edit property).</p>
+      </section>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-onb" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Hiring &amp; onboarding <span>/</span> Onboarding Request</div><h1>Onboarding Request</h1><p class="mt-note">New-hire onboarding requests moving through HR approval, with joining details and uniform status. Gokarna Luxuria.</p></div>
+      </section>
+      <div class="hlp-kpis card"><div><small>Pending</small><b class="num">0</b></div><div><small>Approved</small><b class="num">1</b></div><div><small>Joined</small><b class="num ok">2</b></div><div><small>Declined</small><b class="num">0</b></div><div><small>Rejected</small><b class="num">0</b></div></div>
+      <section class="card panel" aria-labelledby="hrh-ob-h">
+        <div class="mod-h"><h3 id="hrh-ob-h"><svg class="i"><use href="#user"/></svg>Requests</h3>
+          <div class="hlp-ctl"><label class="fld"><span>Show</span><select id="hrh-obs"><option value="all">All</option><option value="Pending" selected>Pending</option><option value="Approved">Approved (offer extended)</option><option value="Joined">Joined</option><option value="Declined">Declined (didn't join)</option><option value="Rejected">Rejected</option></select></label></div></div>
+        <div class="tbl-wrap" id="hrh-obw" hidden><table class="compact"><thead><tr><th>Name</th><th>Designation</th><th>Department</th><th>Property</th><th>Joining</th><th class="r">CTC / mo</th><th class="r">In hand / mo</th><th>Submitted by</th><th>Status</th><th>Actions</th></tr></thead><tbody id="hrh-ob"></tbody></table></div>
+        <div class="mt-empty" id="hrh-obe">No pending requests for the chosen property.</div>
+      </section>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-forms" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Hiring &amp; onboarding <span>/</span> Forms Received</div><h1>Onboarding forms received</h1><p class="mt-note">Joining forms candidates have filled in, for HR to check before they become employee records.</p></div>
+      </section>
+      <div class="hlp-kpis mt-k3 card"><div><small>Awaiting verification</small><b class="num">0</b></div><div><small>Verified</small><b class="num">0</b></div><div><small>Total received</small><b class="num">0</b></div></div>
+      <section class="card panel" aria-labelledby="hrh-fr-h">
+        <div class="mod-h"><h3 id="hrh-fr-h"><svg class="i"><use href="#clip"/></svg>Forms</h3>
+          <div class="pp-seg hr2-seg" role="group" aria-label="Show"><button type="button" class="on" data-e="No forms waiting for verification right now.">Awaiting verification (0)</button><button type="button" data-e="No verified forms yet.">Verified (0)</button><button type="button" data-e="No forms received yet.">All received</button></div></div>
+        <div class="mt-empty hr2-segt">No forms waiting for verification right now.</div>
+      </section>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-openreq" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Hiring &amp; onboarding <span>/</span> Opening requests</div><h1>Opening Requests</h1><p class="mt-note">Raise a request for a new job opening and track it through manager and founder approval.</p></div>
+      </section>
+      <p class="hr-ban"><svg class="i"><use href="#info"/></svg><span>New position requests are now raised from <a class="link" href="#hr-lochr">Location HR &gt; Position Requests</a>. Any request already in progress below can still be reviewed and decided here.</span></p>
+      <section class="card panel" aria-labelledby="hrh-or-h">
+        <div class="mod-h"><h3 id="hrh-or-h"><svg class="i"><use href="#tasklist"/></svg>Requests</h3>
+          <div class="hlp-ctl"><label class="fld"><span>Show</span><select id="hrh-ors"><option value="me">Awaiting my action (0)</option><option value="all">All requests (44)</option></select></label></div></div>
+        <div class="mt-empty" id="hrh-ore">No requests here.</div>
+        <div class="tbl-wrap" id="hrh-orw" hidden><table class="compact"><thead><tr><th>Property</th><th>Designation</th><th>Department</th><th>Urgency</th><th>Salary</th><th>JD</th><th>Raised by</th><th>Approvals</th><th>Stage</th><th>Action</th></tr></thead><tbody id="hrh-or"></tbody></table></div>
+        <p class="mt-note" id="hrh-orn">Approved requests appear at <a class="link" href="#hr-openpos">HR &gt; Open Positions</a> and on <a class="link" href="#hr-lochr">Location HR Summary</a>.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-openpos" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Hiring &amp; onboarding <span>/</span> Open Positions</div><h1>Open Positions</h1><p class="mt-note">Every open position by property, with candidates in play, budget range and the assigned recruiter.</p></div>
+        <div class="hlp-ctl"><span class="muted hr2-opn">9 of 151 shown</span><button class="btn-ghost hr-x" type="button" data-x="Export CSV"><svg class="i ic-s"><use href="#down"/></svg>Export CSV</button></div>
+      </section>
+      <div class="hr-k2row">
+        <div class="hlp-kpis mt-k4 card"><div><small>Approved</small><b class="num hr-b">719</b></div><div><small>Occupied</small><b class="num ok">548</b></div><div><small>Offered</small><b class="num hr-w">2</b></div><div><small>Vacant</small><b class="num bad">158</b></div></div>
+        <div class="hlp-kpis hr-k6 card"><div><small>Total</small><b class="num">151</b></div><div><small>On notice</small><b class="num">0</b></div><div><small>Temporary cover</small><b class="num">7</b></div><div><small>Resigned</small><b class="num">0</b></div><div><small>Open</small><b class="num">151</b></div><div><small>With candidate</small><b class="num">0</b></div></div>
+      </div>
+      <section class="card panel" aria-labelledby="hrh-op-h">
+        <div class="mod-h"><h3 id="hrh-op-h"><svg class="i"><use href="#brief"/></svg>Positions</h3>
+          <div class="pp-seg hr2-seg" role="group" aria-label="View"><button type="button" class="on">List</button><button type="button" data-msg="Only the List view was captured from the live app.">By Department</button><button type="button" data-msg="Only the List view was captured from the live app.">By Location</button><button type="button" data-msg="Only the List view was captured from the live app.">By Ageing</button></div></div>
+        <form class="hlp-ctl hr-f" novalidate>
+          <label class="fld"><span>Location</span><select><option>Gokarna Luxuria</option></select></label>
+          <label class="fld"><span>Reason</span><select><option>All reasons</option></select></label>
+          <label class="fld"><span>Locations</span><select><option>All locations (151)</option></select></label>
+          <label class="fld"><span>Sub-department</span><select><option>All sub-departments (22)</option></select></label>
+          <label class="fld hr2-recf"><span>Recruiter</span><select><option>All recruiters</option></select></label>
+          <label class="fld grow"><span>Search</span><input type="search" placeholder="Search designation / dept / name..."></label>
+          <button class="btn-solid" type="submit">Apply</button>
+        </form>
+        <p class="hr-ban hr2-mine" hidden><svg class="i"><use href="#info"/></svg><span>Showing only positions assigned to you. <a class="link" href="#hr-openpos">See all open positions.</a></span></p>
+        <div class="tbl-wrap hr2-opw"><table class="compact"><thead><tr><th><input type="checkbox" class="hr-cb hr2-all" aria-label="Select all (9 filtered)"></th><th>Property</th><th>Designation</th><th>Department</th><th>Reason</th><th>Priority</th><th>Currently held by</th><th>Last working day</th><th>Reserved candidate</th><th>Recruiter</th></tr></thead><tbody id="hrh-op"></tbody></table></div>
+        <div class="mt-empty hr2-ope" hidden>No open positions match the filters.</div>
+        <p class="mt-note hr2-opnote">8 of the 9 Gokarna Luxuria rows, as captured from the live app.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-recruit" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Hiring &amp; onboarding <span>/</span> Recruitment Assignment</div><h1>Open Positions</h1><p class="mt-note">Only the open positions assigned to you as recruiter, with their candidates and status.</p></div>
+        <div class="hlp-ctl"><span class="muted">0 of 151 shown</span><button class="btn-ghost hr-x" type="button" data-x="Export CSV"><svg class="i ic-s"><use href="#down"/></svg>Export CSV</button></div>
+      </section>
+      <p class="mt-note">On live this is the Open Positions page filtered to recruiter = you (/hr/open-positions?recruiter=me): same tiles, the recruiter filter hidden, and a "showing only yours" notice.</p>
+      <div data-hr2-clone="hr-openpos"></div>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-letters" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Hiring &amp; onboarding <span>/</span> Offer Letter &amp; Templates</div><h1>Offer Letter &amp; Templates</h1><p class="mt-note">Generate offer, internship, job trainee and experience letters from HR's templates, or upload and send a letter you already have.</p></div>
+      </section>
+      <section class="card panel" aria-labelledby="hrh-lt-h">
+        <div class="mod-h"><h3 id="hrh-lt-h"><svg class="i"><use href="#file"/></svg>Offer Letter</h3></div>
+        <div class="hlp-ctl">
+          <label class="fld"><span>Letter</span><select id="hrh-lt"><option>Offer Letter</option><option>Appoint. Letter</option><option>Internship</option><option>Job Trainee</option><option>Experience</option><option>Appraisal</option><option>Promotion</option><option>Transfer &amp; Designation</option><option>Custom Letters</option><option>Letter Templates</option></select></label>
+          <label class="fld"><span>Step</span><select id="hrh-ls"><option>1 Generate from template</option><option>2 Upload a letter</option></select></label>
+          <label class="fld"><span>Template</span><select><option>Corporate offer letter</option><option>Jawai offer letter</option><option>Jawai internship letter</option><option>Koksar offer letter</option></select></label>
+        </div>
+        <div class="hr-prop"><span class="mt-note">The offer letter is for someone who is not in MS yet, so every detail is typed in here.</span><button class="btn-solid" type="button" data-nd="Offer letter form"><svg class="i ic-s"><use href="#plus"/></svg>Write an offer letter</button></div>
+        <div class="mt-empty">No offer of employment sent yet.</div>
+      </section>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-resig" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Exits &amp; F&amp;F <span>/</span> Resignation Requests</div><h1>Approval inbox</h1><p class="mt-note">Resignations waiting on a manager or HR decision, with approve and reject for your side of the queue.</p></div>
+        <form class="hlp-ctl hr-f" novalidate><label class="fld"><span>Search</span><input type="search" placeholder="Search name or employee code..."></label><div class="pp-seg hr2-seg" role="group" aria-label="Queue"><button type="button">My team</button><button type="button" class="on">All</button></div></form>
+      </section>
+      <section class="card panel" aria-labelledby="hrx-rs-h">
+        <div class="mod-h"><h3 id="hrx-rs-h"><svg class="i"><use href="#tasklist"/></svg>Resignations</h3></div>
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Employee</th><th>Code</th><th>Location</th><th>Submitted</th><th>Last day</th><th>Reason</th><th>Manager</th><th>HR</th><th>Overall</th><th>Action</th></tr></thead>
+          <tbody><tr><td colspan="10"><div class="mt-empty">No requests in this queue.</div></td></tr></tbody></table></div>
+        <p class="mt-note">The overview counts 9 resignation requests company-wide; this queue was empty for the logged-in user and location.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-exits" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Exits &amp; F&amp;F <span>/</span> Exit Requests</div><h1>Exits &amp; Resignations</h1><p class="mt-note">All exits in one list, both resignations and manager-raised exits, with their status. Gokarna Luxuria.</p></div>
+      </section>
+      <div class="hlp-kpis mt-k3 card"><div><small>Pending</small><b class="num bad">1</b></div><div><small>Approved</small><b class="num ok">0</b></div><div><small>Rejected</small><b class="num bad">0</b></div></div>
+      <section class="card panel" aria-labelledby="hrx-ex-h">
+        <div class="mod-h"><h3 id="hrx-ex-h"><svg class="i"><use href="#tasklist"/></svg>Exits</h3>
+          <form class="hlp-ctl hr-f" novalidate><label class="fld"><span>Search</span><input type="search" placeholder="Search name or employee code..."></label>
+            <label class="fld"><span>Status</span><select><option>All</option><option selected>Pending</option><option>Approved</option><option>Rejected</option><option>Withdrawn</option></select></label>
+            <label class="fld"><span>Source</span><select><option>All sources</option><option>Self-resignation</option><option>Manager marked</option><option>HR marked</option><option>Absconded</option><option>Termination</option></select></label><button class="btn-solid" type="submit">Apply</button></form></div>
+        <div class="hr-exit">
+          <div class="hr-exit-m">
+            <p><b>Employee 31</b><span class="num muted">IHPL9001</span><span class="chip blue nodot">Self-resignation</span><span class="chip act" id="hrx-st">Pending</span></p>
+            <p class="muted">Associate · Operations · Gokarna Luxuria</p>
+            <p><span class="muted">Approvals:</span><span class="chip watch">Manager: Pending</span><span class="chip watch" id="hrx-hr">HR: Pending</span></p>
+            <p class="muted">Resigned by Employee 31 on 19/11/2026</p>
+            <p class="muted">Relieving date: <b class="num">2026-12-19</b><button class="btn-ghost sm" type="button" data-nd="Relieving date editor"><svg class="i ic-s"><use href="#pen"/></svg>Edit</button></p>
+            <button class="link hr-lnk" type="button" data-nd="Full exit details panel"><svg class="i"><use href="#chev"/></svg>Show full details</button>
+          </div>
+          <div class="hlp-ctl"><button class="btn-ghost" type="button" id="hrx-rej"><svg class="i ic-s"><use href="#x"/></svg>Reject</button><button class="btn-solid" type="button" id="hrx-ok"><svg class="i ic-s"><use href="#check"/></svg>HR approve</button></div>
+        </div>
+      </section>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-exitrep" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Exits &amp; F&amp;F <span>/</span> Exit Report</div><h1>Monthly Exits</h1><p class="mt-note">FY 2026-27 · Location: Gokarna Luxuria (set via the top-bar Location) · internal transfers excluded</p></div>
+        <form class="hlp-ctl hr-f" novalidate><label class="fld"><span>Department</span><select id="hrx-dept"></select></label><button class="btn-solid" type="submit">Apply</button></form>
+      </section>
+      <section class="card panel" aria-labelledby="hrx-rp-h">
+        <div class="mod-h"><h3 id="hrx-rp-h"><svg class="i"><use href="#chart"/></svg>Exits by month <span class="muted">FY 2026-27 · 5 total</span></h3><button class="btn-solid hr-x" type="button" data-x="Download CSV"><svg class="i ic-s"><use href="#down"/></svg>Download CSV</button></div>
+        <div class="tbl-wrap hr-narrow"><table class="compact"><thead><tr><th>Month</th><th class="r">Gokarna Luxuria</th><th class="r">Total</th></tr></thead><tbody id="hrx-rep"></tbody><tfoot><tr><td>Total</td><td class="r num">5</td><td class="r num">5</td></tr></tfoot></table></div>
+        <p class="mt-note">Counts an employee in the month of their date of exit. Internal transfers are not counted as exits. Use the top-bar Location to filter to one property, and the Department dropdown to narrow further. Download CSV to open in Excel.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-att" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Attendance &amp; leave <span>/</span> Attendance</div><h1>Import Employee's Lumpsum Attendance</h1><p class="mt-note">Month/Year: November 2026 · Location: Gokarna Luxuria (set via the top-bar Location)</p></div>
+        <div class="hlp-ctl"><button class="btn-ghost hr-x" type="button" data-x="Pay Days Report"><svg class="i ic-s"><use href="#down"/></svg>Pay Days Report</button><button class="btn-ghost" type="button" data-nd="Upload adjustments screen"><svg class="i ic-s hr-up"><use href="#down"/></svg>Upload adjustments</button><button class="btn-solid hr-x" type="button" data-x="Download CSV"><svg class="i ic-s"><use href="#down"/></svg>Download CSV</button></div>
+      </section>
+      <section class="card panel" aria-labelledby="hra-at-h">
+        <div class="mod-h"><h3 id="hra-at-h"><svg class="i"><use href="#cal"/></svg>Attendance <span class="muted">Headcount as of 30 Nov</span></h3></div>
+        <form class="hlp-ctl hr-f" novalidate>
+          <label class="fld"><span>Month</span><select class="hr2-mon"></select></label>
+          <label class="fld"><span>Department</span><select class="hr-depts"></select></label>
+          <label class="fld"><span>Sub-department</span><select class="hr2-sub"></select></label>
+          <label class="fld"><span>Sub-sub-department</span><select class="hr2-ss"></select></label>
+          <button class="btn-solid" type="submit">Apply</button>
+        </form>
+        <div class="hlp-kpis hr-k7">
+          <div title="All employees in scope"><small>Total employees</small><b class="num">30</b></div><div><small>Present</small><b class="num ok">15</b></div><div><small>Absent</small><b class="num bad">12</b></div><div><small>On leave</small><b class="num">1</b></div><div><small>On holiday</small><b class="num">0</b></div><div><small>Weekly off</small><b class="num">2</b></div><div><small>Paydays</small><b class="num">30</b></div>
+        </div>
+        <details class="hr-det"><summary><b>Custom Report</b><span class="mt-note">Pick exactly the columns you need and export them as CSV.</span></summary><div class="mt-empty">The column picker was not opened in the live capture.</div></details>
+        <div class="hlp-ctl"><label class="fld grow"><span>Search</span><input type="search" placeholder="Search employees by name or code..."></label><span class="muted hr-cnt">30 of 30 shown</span></div>
+        <div class="tbl-wrap"><table class="compact hr-att"><thead><tr><th>Empcode</th><th>Name</th><th>Department</th><th class="r" title="P + PL + WO + HO + CO">Paydays</th><th class="r">P</th><th class="r">WO</th><th class="r">PL</th><th class="r">CO</th><th class="r">HO</th><th class="r">HD</th><th class="r">LOP</th><th class="r">AB</th><th class="r">INC</th><th class="r">Work hrs</th><th class="r">Req hrs</th><th class="r">+/- hrs</th><th class="r">Adj</th></tr></thead><tbody class="hr2-attb"></tbody></table></div>
+        <p class="mt-note">8 of the 30 rows, as captured from the live app.</p>
+        <p class="mt-note">A day is graded on actual hours worked: 07:00 hrs or more = full present, 04:00-07:00 hrs = half day (counts 0.5 in P), under 04:00 hrs = loss of pay. A day between 07:00 and 08:30 hrs is still full pay - it only raises an early-checkout flag, it is not a half day. PayDays = P + PL + WO + HO + CO - every day except LOP. Hover any column heading for its definition. INC days sit inside LOP until the employee files a regularization and the manager approves it, so clearing INC is what moves someone out of loss of pay. Click Download CSV to import into payroll - the CSV keeps the older AB and CW headings that the payroll importer expects.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-punch" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Attendance &amp; leave <span>/</span> Punch Data</div><h1>Punch Data <span class="chip blue nodot">Beta</span></h1><p class="mt-note">21 punches · 2026-11-30</p></div>
+        <div class="hlp-ctl"><button class="btn-ghost hr-x" type="button" data-x="Excel"><svg class="i ic-s"><use href="#down"/></svg>Excel</button><button class="btn-ghost hr-x" type="button" data-x="PDF"><svg class="i ic-s"><use href="#down"/></svg>PDF</button></div>
+      </section>
+      <section class="card panel" aria-labelledby="hra-pd-h">
+        <div class="mod-h"><h3 id="hra-pd-h"><svg class="i"><use href="#clock"/></svg>Punches</h3><div class="pp-seg hr2-seg" role="group" aria-label="Range"><button type="button" class="on">By Day</button><button type="button" data-msg="Only the By Day view was captured from the live app.">By Month</button><button type="button" data-msg="Only the By Day view was captured from the live app.">Custom Range</button></div></div>
+        <form class="hlp-ctl hr-f" novalidate>
+          <label class="fld"><span>Date</span><input type="date" value="2026-11-30"></label>
+          <label class="fld"><span>Employee</span><select><option>All employees</option></select></label>
+          <label class="fld"><span>Department</span><select><option>All departments</option></select></label>
+          <label class="fld"><span>Location</span><input type="text" value="Gokarna Luxuria" readonly></label>
+          <label class="fld"><span>Status</span><select><option>All statuses</option></select></label>
+          <button class="btn-solid" type="submit">Apply filters</button>
+        </form>
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Employee</th><th>Property</th><th>Date</th><th>Check-in</th><th>Check-out</th><th>Selfies</th><th>In location</th><th>Out location</th><th>Status</th></tr></thead><tbody id="hra-pd"></tbody></table></div>
+        <p class="mt-note">8 of the 21 punches, as captured from the live app. Selfie photos are not copied into the mockup.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-punchap" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Attendance &amp; leave <span>/</span> Punch Approvals</div><h1>Punch Approvals <span class="chip blue nodot">Beta</span></h1><p class="mt-note">Punches flagged for review, such as outside the property radius, waiting to be approved or rejected.</p></div>
+      </section>
+      <section class="card panel"><div class="mt-empty pp-big"><svg class="i"><use href="#check"/></svg><b>No punches awaiting approval</b></div>
+        <p class="mt-note">The overview counts 50 punch approvals company-wide; this queue was empty for the logged-in user and location.</p></section>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-leave" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Attendance &amp; leave <span>/</span> Leave Requests</div><h1>Leave Requests <span class="chip blue nodot">Beta</span></h1><p class="mt-note">All leave requests with status, flagging ones that exceed the balance or never reduced it.</p></div>
+      </section>
+      <section class="card panel" aria-labelledby="hrq-lr-h">
+        <div class="mod-h"><h3 id="hrq-lr-h"><svg class="i"><use href="#cal"/></svg>Requests</h3>
+          <div class="pp-seg hr2-seg" role="group" aria-label="Show"><button type="button" class="on" data-e="No pending leave requests.">Pending</button><button type="button" data-e="No approved leave requests.">Approved</button><button type="button" data-e="No rejected leave requests.">Rejected</button><button type="button" data-e="No leave requests.">All</button></div></div>
+        <div class="mt-empty hr2-segt">No pending leave requests.</div>
+        <p class="mt-note">The overview counts 37 leave requests company-wide; these lists were empty for the logged-in user and location, so the table layout was not visible.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-compoff" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Attendance &amp; leave <span>/</span> Comp-off Claims</div><h1>Comp-off claims</h1><p class="mt-note">Comp-off claims with their punch proof, for the department head and then HR to approve.</p></div>
+      </section>
+      <section class="card panel"><div class="mt-empty">No comp-off claims waiting.</div></section>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-reg" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Attendance &amp; leave <span>/</span> Regularization</div><h1>Regularization Approvals</h1><p class="mt-note">Requests from staff to correct missed or wrong punches, waiting to be approved or rejected.</p></div>
+      </section>
+      <section class="card panel" aria-labelledby="hrq-rg-h">
+        <div class="mod-h"><h3 id="hrq-rg-h"><svg class="i"><use href="#pen"/></svg>Requests</h3>
+          <div class="pp-seg hr2-seg" role="group" aria-label="Show"><button type="button" class="on" data-e="No pending requests.">Pending</button><button type="button" data-e="No approved requests.">Approved</button><button type="button" data-e="No rejected requests.">Rejected</button><button type="button" data-e="No cancelled requests.">Cancelled</button><button type="button" data-e="No requests.">All</button></div></div>
+        <div class="mt-empty hr2-segt">No pending requests.</div>
+        <p class="mt-note">The overview counts 32 regularizations company-wide; this queue was empty for the logged-in user and location.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-lbal" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Attendance &amp; leave <span>/</span> Leave Balance</div><h1>Leave Balances FY 2026-2027</h1><p class="mt-note">Each employee's leave balance by leave type, with bulk import and export for HR. Gokarna Luxuria.</p></div>
+        <div class="hlp-ctl"><button class="btn-solid" type="button" data-nd="Bulk import / export screen">Bulk Import / Export</button></div>
+      </section>
+      <section class="card panel" aria-labelledby="hrl-lb-h">
+        <div class="mod-h"><h3 id="hrl-lb-h"><svg class="i"><use href="#cal"/></svg>Balances</h3></div>
+        <form class="hlp-ctl hr-f" novalidate>
+          <label class="fld grow"><span>Search</span><input type="search" placeholder="Search by name, employee code or location..."></label>
+          <label class="fld"><span>Month</span><select><option>Nov</option></select></label>
+          <label class="fld"><span>View</span><select><option>1 Month movement</option><option>2 Balance</option></select></label>
+          <label class="fld"><span>Status</span><select><option>All Statuses</option><option>Active</option><option>On Notice</option><option>On Leave</option></select></label>
+          <button class="btn-solid" type="submit">Apply</button>
+        </form>
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Employee</th><th>Policy category</th><th class="r">Oct · start</th><th class="r">Oct · used</th><th class="r">Oct · closing</th><th class="r">Nov · added</th><th class="r">Nov · used</th><th class="r">Nov · quota</th><th class="r">Comp offs</th><th>Status</th><th></th></tr></thead><tbody id="hrl-lb"></tbody></table></div>
+        <p class="mt-note">10 of the 30 rows, as captured from the live app.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-ledger" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Attendance &amp; leave <span>/</span> Comp Off Ledger</div><h1>Comp-off &amp; leave ledger</h1><p class="mt-note">Full history of comp-offs earned and used and every leave request, each with its reason.</p></div>
+        <span class="chip na nodot"><svg class="i ic-s"><use href="#lock"/></svg>Your own ledger.</span>
+      </section>
+      <section class="card panel" aria-labelledby="hrl-cl-h">
+        <div class="mod-h"><h3 id="hrl-cl-h"><svg class="i"><use href="#tasklist"/></svg>Ledger</h3></div>
+        <form class="hlp-ctl hr-f" novalidate>
+          <label class="fld"><span>From</span><input type="date" value="2026-11-01"></label>
+          <label class="fld"><span>To</span><input type="date" value="2026-11-30"></label>
+          <label class="fld"><span>Find a person</span><input type="search" placeholder="Name or code"></label>
+          <button class="btn-solid" type="submit">Apply</button>
+          <button class="btn-ghost hr-x" type="button" data-x="CSV"><svg class="i ic-s"><use href="#down"/></svg>CSV</button>
+        </form>
+        <div class="hlp-kpis mt-k4"><div><small>People</small><b class="num">0</b></div><div><small>Earned in range</small><b class="num ok">+0</b></div><div><small>Consumed in range</small><b class="num bad">-0</b></div><div><small>Net</small><b class="num">+0</b></div></div>
+        <div class="mt-empty">Nothing in this range for the chosen property.</div>
+      </section>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-rules" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Attendance &amp; leave <span>/</span> Attendance Rules</div><h1>Attendance Rules <span class="chip na nodot">View only</span></h1><p class="mt-note">The working-day rules payroll grades attendance against, such as minimum hours.</p></div>
+      </section>
+      <section class="card panel" aria-labelledby="hrl-ru-h">
+        <div class="mod-h"><h3 id="hrl-ru-h"><svg class="i"><use href="#lock"/></svg>Working day rules</h3></div>
+        <p class="mt-note">Read only. These values decide how every day is graded and paid, so a change here would restate attendance for everyone - including months already paid. They are changed by a migration instead, which is reviewed and can be reverted. Ask an engineer if one needs to move.</p>
+        <div class="hr-rules">
+          <div><small>Working days</small><span class="hr-days"><i class="on">Mon</i><i class="on">Tue</i><i class="on">Wed</i><i class="on">Thu</i><i class="on">Fri</i><i class="on">Sat</i><i>Sun</i></span></div>
+          <div><small>Paid leaves / year (default)</small><b class="num">21</b><p>Organisation-wide default. Individual employees can hold more or fewer via the per-employee override on their profile's Personal tab.</p></div>
+          <div><small>Minimum hours per day (= 1 working day)</small><b class="num">9</b><p>Total hours needed across all shifts in one IST date for the day to count. A night shift spanning midnight is attributed to the IN punch's date.</p></div>
+          <div><small>Full day / half day thresholds (hours)</small><b class="num">8.5 / 4</b><p>At or above the first number the day is Present; at or above the second it is a Half Day; below it, Absent.</p></div>
+          <div><small>Probation period (months)</small><b class="num">3</b><p>No earned leave during probation. Comp-offs are still credited.</p></div>
+          <div><small>Max carry-forward at FY end</small><b>No cap</b><p>On 1 April the full leftover Paid Leave and comp-off balance carries into the new financial year. Nothing is dropped.</p></div>
+          <div><small>Auto-checkout after (hours)</small><b class="num">15</b><p>A punch left open this long is closed by the nightly job. Night-shift workers are exempt, so a genuine overnight shift is never force-closed.</p></div>
+          <div><small>Notice period blocks leaves</small><b>Yes</b><p>While on notice, the employee cannot take earned leave.</p></div>
+        </div>
+      </section>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-matt" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Attendance &amp; leave <span>/</span> Monthly Attendance</div><h1>Import Employee's Lumpsum Attendance</h1><p class="mt-note">Month/Year: November 2026 · Location: Gokarna Luxuria (set via the top-bar Location)</p></div>
+        <div class="hlp-ctl"><button class="btn-ghost hr-x" type="button" data-x="Pay Days Report"><svg class="i ic-s"><use href="#down"/></svg>Pay Days Report</button><button class="btn-ghost" type="button" data-nd="Upload adjustments screen"><svg class="i ic-s hr-up"><use href="#down"/></svg>Upload adjustments</button><button class="btn-solid hr-x" type="button" data-x="Download CSV"><svg class="i ic-s"><use href="#down"/></svg>Download CSV</button></div>
+      </section>
+      <p class="mt-note">Same page on live: Monthly Attendance (/hr/reports/attendance) shows exactly the same content as Attendance.</p>
+      <div data-hr2-clone="hr-att"></div>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-tds" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Payroll <span>/</span> TDS Dashboard</div><h1>TDS Dashboard</h1><p class="mt-note">Tax regime choices this year at a glance: who has chosen, who is undecided, who lacks a salary structure.</p></div>
+      </section>
+      <section class="card panel">
+        <div class="mt-empty pp-big"><svg class="i"><use href="#lock"/></svg><b>You currently don't have access to this screen</b><span>HR pages are for the HR team. Your own attendance, leave and payslips are in My Portal.</span>
+          <span class="mt-note">This account lacks <code>payroll.view_salary</code>, so no live data was captured for this page.</span>
+          <span class="hlp-ctl hr-mid"><a class="btn-solid" href="#mp-overview">Open My Portal</a><button class="btn-ghost" type="button" data-nd="Report a problem form">Report a problem</button><a class="btn-ghost" href="#home">Go to Home</a></span></div>
+      </section>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-tds-classic" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Payroll <span>/</span> TDS: full page</div><h1>TDS: full page</h1><p class="mt-note">The earlier full-page TDS view, listing each person's tax declaration and deduction.</p></div>
+      </section>
+      <p class="mt-note">Same page on live: /hr/tds?view=classic redirects to the same access-denied screen as TDS Dashboard.</p>
+      <div data-hr2-clone="hr-tds"></div>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-assets" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Assets <span>/</span> Assets</div><h1>Asset Tracking</h1><p class="mt-note">Issue, return and track laptops, badges and other items given to employees, with stock. Gokarna Luxuria.</p></div>
+        <div class="hlp-ctl"><button class="btn-ghost" type="button" data-nd="Categories editor">Categories</button><button class="btn-ghost" type="button" data-nd="Add to inventory form"><svg class="i ic-s"><use href="#plus"/></svg>Add to inventory</button><button class="btn-solid" type="button" data-nd="Issue to employee form"><svg class="i ic-s"><use href="#plus"/></svg>Issue to employee</button></div>
+      </section>
+      <div class="hlp-kpis card"><div><small>In inventory</small><b class="num">2</b></div><div><small>Available</small><b class="num ok">0</b></div><div><small>Issued</small><b class="num">2</b></div><div><small>Lost / damaged</small><b class="num bad">0</b></div><div><small>Open assignments</small><b class="num">0</b></div></div>
+      <section class="card panel" aria-labelledby="hrs-as-h">
+        <div class="mod-h"><h3 id="hrs-as-h"><svg class="i"><use href="#people3"/></svg>Assignments</h3></div>
+        <form class="hlp-ctl hr-f" novalidate><label class="fld"><span>Category</span><select><option>All categories</option></select></label><label class="fld"><span>Employee</span><select><option>All employees</option></select></label><label class="fld"><span>Show</span><select><option>Currently issued</option></select></label><button class="btn-solid" type="submit">Apply</button></form>
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Employee</th><th>Employee ID</th><th>Location</th><th>Category</th><th>Item</th><th class="r">Qty</th><th>Issued</th><th>Returned</th><th>Action</th></tr></thead>
+          <tbody><tr><td colspan="9"><div class="mt-empty">No assignments for the chosen property.</div></td></tr></tbody></table></div>
+      </section>
+      <section class="card panel" aria-labelledby="hrs-in-h">
+        <div class="mod-h"><h3 id="hrs-in-h"><svg class="i"><use href="#clip"/></svg>Inventory</h3></div>
+        <form class="hlp-ctl hr-f" novalidate><label class="fld"><span>Category</span><select><option>All categories</option></select></label><button class="btn-solid" type="submit">Apply</button></form>
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Tag</th><th>Category</th><th>Brand / model</th><th>Serial</th><th>Property</th><th>Status</th><th class="r">Value</th><th></th></tr></thead>
+          <tbody>
+            <tr><td class="num">IHPL-MOB-24</td><td>Mobile Smartphone</td><td>Samsung Galaxy M07 5G SM-M075F/DS</td><td class="num">R9ZL60GVHDD</td><td><span class="na">-</span></td><td><span class="chip blue">Issued</span></td><td class="r num">₹16,999</td><td><button class="btn-ghost sm" type="button" data-nd="Item menu">More</button></td></tr>
+            <tr><td class="num">IHPL-SIM-42</td><td>SIM Card</td><td>Airtel (number hidden)</td><td>Postpaid</td><td><span class="na">-</span></td><td><span class="chip blue">Issued</span></td><td class="r"><span class="na">-</span></td><td><button class="btn-ghost sm" type="button" data-nd="Item menu">More</button></td></tr>
+          </tbody></table></div>
+        <p class="mt-note">On live, Assignments and Inventory are two tabs of one card; both are shown here.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-itreq" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Assets <span>/</span> Request IT Asset</div><h1>Request IT Asset / Access</h1><p class="mt-note">Raise a laptop, SIM or software-access request for any employee, sent to the IT team.</p></div>
+      </section>
+      <div class="mt-g21 hr-top">
+        <section class="card panel" aria-labelledby="hrs-it-h">
+          <div class="mod-h"><h3 id="hrs-it-h"><svg class="i"><use href="#zap"/></svg>New request</h3></div>
+          <form class="pp-form" id="hrs-itf" novalidate>
+            <label class="fld span3"><span>Employee</span><input type="search" placeholder="Search employee by name or code..."></label>
+            <label class="fld"><span>Category</span><select><option>- select category -</option></select></label>
+            <label class="fld"><span>Software type</span><select><option>- select type -</option></select></label>
+            <label class="fld"><span>Software</span><select><option>- select software -</option></select></label>
+            <label class="fld"><span>Access item</span><select><option>-</option></select></label>
+            <label class="fld"><span>Reason for request</span><select><option>- select -</option></select></label>
+            <label class="fld"><span>Priority</span><select><option>Normal</option></select></label>
+            <label class="fld"><span>Needed by</span><input type="date"></label>
+            <label class="fld"><span>Quantity</span><input type="number" min="1" value="1"></label>
+            <label class="fld"><span>Hand-over location</span><input type="text" placeholder="Where should it be handed over?"></label>
+            <label class="fld span3"><span>Notes for IT (optional)</span><textarea rows="2" placeholder="Anything the IT team should know..."></textarea></label>
+            <div class="pp-act span3"><button class="btn-solid" type="submit">Raise request</button></div>
+          </form>
+        </section>
+        <section class="card panel" aria-labelledby="hrs-my-h">
+          <div class="mod-h"><h3 id="hrs-my-h">My raised requests</h3></div>
+          <div class="mt-empty">You haven't raised any IT requests yet.</div>
+        </section>
+      </div>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-wf" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Analytics <span>/</span> Workforce &amp; Attrition</div><h1>Workforce &amp; Attrition</h1><p class="mt-note">Budgeted seats against people in them, open seats and for how long, joiners, leavers and reasons. Location Gokarna Luxuria.</p></div>
+        <form class="hlp-ctl hr-f" novalidate><label class="fld"><span>From</span><select><option>Apr '26</option></select></label><label class="fld"><span>To</span><select><option>Nov '26</option></select></label><button class="btn-solid" type="submit">Apply</button><span class="chip good">Records complete</span><button class="btn-ghost hr-x" type="button" data-x="Export CSV"><svg class="i ic-s"><use href="#down"/></svg>Export CSV</button><button class="btn-ghost hr-x" type="button" data-x="Print"><svg class="i ic-s"><use href="#file"/></svg>Print</button></form>
+      </section>
+      <section class="card panel" aria-labelledby="hrw-ov-h">
+        <div class="mod-h"><h3 id="hrw-ov-h"><svg class="i"><use href="#building"/></svg>Overview - all properties</h3><span class="hlp-ctl"><label class="fld"><span>Filter</span><input type="search" class="hr2-wfq" placeholder="Filter property or team..."></label></span></div>
+        <div class="hlp-kpis">
+          <div><small>Budgeted headcount</small><b class="num">721</b><em>from the P&amp;L salaries rule</em></div>
+          <div><small>Actual on board</small><b class="num">555</b><em>positions with a person</em></div>
+          <div><small>Shortfall</small><b class="num bad">166</b><em>seats to fill</em></div>
+          <div><small>Exits in period</small><b class="num">271</b><em>Apr '26 to Nov '26</em></div>
+          <div><small>Attrition</small><b class="num bad">56.3%</b><em>exits / avg on-roll</em></div>
+        </div>
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Property / team</th><th>Model</th><th class="r">Budget</th><th class="r">Actual</th><th class="r">Gap</th><th class="r">Fill %</th><th class="r">Avg on-roll</th><th class="r">Joined</th><th class="r">Exits</th><th class="r">Attrition</th><th class="r">Left &lt;=90d</th><th class="r">Interns</th><th class="r">Priority</th></tr></thead><tbody class="hr2-wfov"></tbody></table></div>
+        <p class="mt-note">6 of the 37 rows, as captured from the live app.</p>
+        <p class="mt-note">Budget counts every position on the property that is not Closed; Actual counts a position with a person assigned - the identical rule the Budget &gt; P&amp;L &gt; Salaries tab uses, so the two pages cannot disagree. Attrition is exits / average month-end on-roll across the selected months. Team rows use today's team size as the base, because month-end headcount is not stored per department. Franchise properties are excluded throughout.</p>
+      </section>
+      <section class="card panel" aria-labelledby="hrw-pd-h">
+        <div class="mod-h"><h3 id="hrw-pd-h"><svg class="i"><use href="#building"/></svg>Property detail <span class="muted">Showing Gokarna Luxuria · Lease</span></h3><span class="mt-note">Driven by the PMS location switcher above - no separate selector on this page.</span></div>
+        <div class="hlp-kpis">
+          <div><small>Budgeted</small><b class="num">40</b><em>accommodation + F&amp;B</em></div>
+          <div><small>Actual</small><b class="num">30</b><em>click for names</em></div>
+          <div><small>Joined</small><b class="num">30</b><em>Apr '26 to Nov '26</em></div>
+          <div><small>Exits</small><b class="num">5</b></div>
+          <div><small>Attrition</small><b class="num bad">55.6%</b></div>
+        </div>
+        <div class="mt-g2">
+          <div class="hr-sub">
+            <div class="mod-h"><div><h3>Salaries - staff count block</h3><p>Mirrors Budget &gt; P&amp;L &gt; Salaries exactly. Same rule, same numbers - if this block and the P&amp;L ever disagree, one of them has a bug.</p></div></div>
+            <div class="tbl-wrap"><table class="compact"><thead><tr><th>Line</th><th class="r">Budget</th><th class="r">Actual</th><th class="r">Gap</th><th class="r">Fill %</th></tr></thead>
+              <tbody><tr><td>Accommodation staff count</td><td class="r num">21</td><td class="r num">16</td><td class="r num bad">-5</td><td class="r num">76.2%</td></tr><tr><td>Restaurant / F&amp;B staff count</td><td class="r num">19</td><td class="r num">14</td><td class="r num bad">-5</td><td class="r num">73.7%</td></tr></tbody>
+              <tfoot><tr><td>Total staff accommodation</td><td class="r num">40</td><td class="r num">30</td><td class="r num bad">-10</td><td class="r num">75%</td></tr></tfoot></table></div>
+          </div>
+          <div class="hr-sub">
+            <div class="mod-h"><div><h3>Monthly movement</h3><p>Joiners above the line, exits below · headcount on roll at month end.</p></div><div class="ck-legend"><span><i class="sw bar-sw"></i>Joined</span><span><i class="sw exit-sw"></i>Left</span><span><i class="sw hr-roll-sw"></i>On roll at month end</span></div></div>
+            <div class="hr-mv hr2-mv"></div>
+          </div>
+        </div>
+        <div class="mod-h"><div><h3>Exits in the selected period</h3><p>5 people left Gokarna Luxuria between Apr '26 and Nov '26.</p></div></div>
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Name</th><th>Employee ID</th><th>Email</th><th>Designation</th><th>Last working day</th><th>Reason</th><th class="r">Tenure</th></tr></thead><tbody class="hr2-wfex"></tbody></table></div>
+      </section>
+      <section class="card panel" aria-labelledby="hrw-hr-h">
+        <div class="mod-h"><h3 id="hrw-hr-h"><svg class="i"><use href="#people3"/></svg>Hiring &amp; retention</h3></div>
+        <div class="mt-g2">
+          <div class="hr-sub">
+            <div class="mod-h"><div><h3>Time on the open-seat register</h3><p>How long each unfilled seat has been sitting.</p></div></div>
+            <div class="tbl-wrap"><table class="compact"><thead><tr><th>Property</th><th class="r">Open</th><th>How long they have been open</th><th class="r">&gt;90d</th><th class="r">Avg days</th><th class="r">Oldest days</th></tr></thead><tbody class="hr2-wfos"></tbody>
+              <tfoot><tr><td>Total</td><td class="r num">151</td><td class="hr-wr">33 &lt;=30d · 31 31-60d · 16 61-90d · 45 not aged</td><td class="r num">26</td><td></td><td></td></tr></tfoot></table></div>
+            <p class="mt-note">8 of the 20 rows, as captured. This is a proxy, not a true time-to-fill. positions has no opened_at, so this counts days since the seat was entered into the PMS. Seats loaded in the 28-May-2026 bulk import are excluded outright - 45 of them, because they would all look the same age. A seat that reopens when someone leaves also keeps its original date. Adding opened_at makes this exact with no other change.</p>
+            <p class="mt-note">Avg days and Oldest days are durations in days - how long a seat has been sitting unfilled. The figure next to the bar is a count of seats, not days. Marked open is not the same as the Gap column on the Overview. This counts seats whose status is literally Open; Gap counts every seat with nobody in it, which also picks up On Hold, vacant On Notice and unfilled Outsourced seats.</p>
+          </div>
+          <div class="hr-sub">
+            <div class="mod-h"><div><h3>Absconding by property, with the manager</h3><p>People who stopped coming rather than resigning. Rows are keyed to where the leaver sat, not where the manager sits - a manager covering three sites has their exits split across those three sites, never lumped onto their own.</p></div></div>
+            <div class="tbl-wrap"><table class="compact"><thead><tr><th>Property · manager</th><th class="r">Left</th><th class="r">Walked out</th><th class="r">Share</th><th class="r">No reason</th></tr></thead><tbody class="hr2-wfab"></tbody></table></div>
+            <p class="mt-note">8 of the 32 rows, as captured.</p>
+          </div>
+          <div class="hr-sub">
+            <div class="mod-h"><div><h3>Of 414 people hired this period</h3><p>63.8% were replacing somebody who left - not adding capacity.</p></div></div>
+            <div class="hr-split" role="img" aria-label="Replacement 264, net new 150, net loss 7"><s style="flex:264"></s><s style="flex:150"></s><s style="flex:7"></s></div>
+            <div class="ck-legend"><span><i class="sw hr-s1"></i>Replacement · 264</span><span><i class="sw hr-s2"></i>Net new · 150</span><span><i class="sw hr-s3"></i>Net loss · 7</span></div>
+            <div class="tbl-wrap"><table class="compact"><thead><tr><th>Property</th><th class="r">Joined</th><th class="r">Exits</th><th class="r">Replacement</th><th class="r">Net new</th><th class="r">Net loss</th></tr></thead>
+              <tbody><tr><td>Rishikesh Luxuria</td><td class="r num">4</td><td class="r num">21</td><td class="r num">2</td><td class="r num">2</td><td class="r num bad">19</td></tr><tr><td>Mussoorie Select</td><td class="r num">15</td><td class="r num">15</td><td class="r num">11</td><td class="r num">4</td><td class="r num bad">4</td></tr><tr><td>Goa Luxuria</td><td class="r num">29</td><td class="r num">28</td><td class="r num">22</td><td class="r num">7</td><td class="r num bad">6</td></tr></tbody></table></div>
+            <p class="mt-note">3 of the 21 rows, as captured.</p>
+          </div>
+          <div class="hr-sub">
+            <div class="mod-h"><div><h3>Offer to join</h3></div></div>
+            <div class="hlp-kpis"><div><small>Offers raised</small><b class="num">85</b></div><div><small>Approved / in flight</small><b class="num">9</b></div><div><small>Joined</small><b class="num ok">63</b></div><div><small>Declined by candidate</small><b class="num">7</b></div><div><small>Rejected internally</small><b class="num">4</b></div></div>
+            <div class="tbl-wrap"><table class="compact"><thead><tr><th>Property</th><th class="r">Raised</th><th class="r">Joined</th><th class="r">Declined</th><th class="r">Rejected</th><th class="r">Pending</th><th class="r">Join rate</th></tr></thead>
+              <tbody><tr><td>Goa Luxuria</td><td class="r num">17</td><td class="r num">13</td><td class="r"><span class="na">-</span></td><td class="r num">2</td><td class="r num">2</td><td class="r num">76.5%</td></tr><tr><td>Jaipur Hostel</td><td class="r num">16</td><td class="r num">12</td><td class="r num">3</td><td class="r"><span class="na">-</span></td><td class="r num">1</td><td class="r num">75%</td></tr><tr><td>Mcleodganj Select</td><td class="r num">9</td><td class="r num">9</td><td class="r"><span class="na">-</span></td><td class="r"><span class="na">-</span></td><td class="r"><span class="na">-</span></td><td class="r num">100%</td></tr></tbody></table></div>
+            <p class="mt-note">3 of the 17 rows, as captured.</p>
+          </div>
+        </div>
+        <div class="hr-dq"><span class="chip good nodot">0</span><b>Employee record has no property</b><span class="mt-note">safe to fix in bulk</span></div>
+      </section>
+      <section class="card panel" aria-labelledby="hrw-in-h">
+        <div class="mod-h"><div><h3 id="hrw-in-h"><svg class="i"><use href="#info"/></svg>Insights</h3><p>Every box below is written from the numbers on the other tabs. Nothing here is an opinion - if a number changes, the sentence changes with it. Showing Apr '26 to Nov '26.</p></div></div>
+        <div class="mt-g3 hr-ins">
+          <div><small>Hire here first</small><p>We are short of 166 people. Almost half of that - 48 - sits in just 3 places.</p><ul><li>Udaipur Verandah: 20 empty of 61 approved (67.2 of 100 filled)</li><li>Goa Luxuria: 15 of 48 (68.8)</li><li>Moustache Luxuria Jim Corbett: 13 of 28 (53.6)</li></ul><p>Filling only those 3 moves the whole group from 77 out of every 100 jobs filled to 83.6 out of 100.</p></div>
+          <div><small>These teams are shrinking</small><ul><li>Business Development - Head Office: 2 joined, 4 left</li><li>Finance - Head Office: 4 joined, 6 left</li><li>Revenue - Head Office: 4 joined, 6 left</li></ul></div>
+          <div><small>New people are leaving too fast</small><p>Left under three months:</p><ul><li>Moustache Luxuria Jim Corbett: 4 of 4</li><li>Gokarna Luxuria: 5 of 5</li><li>Sisodia Bagh: 5 of 5</li><li>Rishikesh Riverside: 6 of 9</li><li>Rishikesh Select Mohanchatti: 11 of 20</li><li>Mcleodganj Select: 11 of 22</li><li>Finance - Head Office: 3 of 6</li></ul></div>
+          <div><small>We cannot measure these places</small><ul><li>Rishikesh Luxuria: 13 working, 21 left, zero approved jobs</li></ul></div>
+          <div><small>These places are doing well</small><p>Business Controller, IT, Engineering, Legal &amp; Compilance (Head Office) and Koksar Luxuria - 100 of 100 filled.</p></div>
+        </div>
+        <p class="mt-note">On live, Overview, Property detail, Hiring &amp; retention and Insights are four tabs of this page; all four are shown here, one below the other.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-wf-classic" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Analytics <span>/</span> Workforce &amp; Attrition: full page</div><h1>Workforce &amp; Attrition</h1><p class="mt-note">The earlier full-page workforce and attrition view, with every table and name list.</p></div>
+      </section>
+      <p class="mt-note">Same page on live: /hr/analytics/workforce?view=classic renders the same tabbed page as Workforce &amp; Attrition (same KPIs and tables).</p>
+      <div data-hr2-clone="hr-wf"></div>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-head" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Analytics <span>/</span> Headcount Analytics</div><h1>Headcount Analytics</h1><p class="mt-note">People on roll by property, department, tenure and employment type. Whole company, not location scoped.</p></div>
+      </section>
+      <div class="hlp-kpis hr-k6 card">
+        <div><small>Total</small><b class="num">882</b><em>all employees</em></div>
+        <div><small>Offered</small><b class="num">9</b><em>awaiting joining</em></div>
+        <div><small>Active</small><b class="num ok">554</b></div>
+        <div><small>On notice</small><b class="num">7</b><em>leaving soon</em></div>
+        <div><small>Left</small><b class="num bad">321</b></div>
+        <div><small>Unassigned mgr</small><b class="num">0</b><em>All linked</em></div>
+      </div>
+      <div class="pp-g12">
+        <section class="card panel" aria-labelledby="hrc-mx-h">
+          <div class="mod-h"><h3 id="hrc-mx-h">Status mix <span class="muted">whole company</span></h3></div>
+          <div class="hr-donut-w"><div class="hr-donut" id="hrc-donut" role="img" aria-label="891 people: Offered 9, Active 554, On Notice 7, Left 321"><span><b class="num">891</b>people</span></div><div class="hr-leg" id="hrc-leg"></div></div>
+        </section>
+        <section class="card panel" aria-labelledby="hrc-td-h">
+          <div class="mod-h"><h3 id="hrc-td-h">Top departments by headcount</h3></div>
+          <div class="hr-bl hr-bl-ax" id="hrc-top"></div>
+        </section>
+      </div>
+      <section class="card panel" aria-labelledby="hrc-f-h">
+        <div class="mod-h"><h3 id="hrc-f-h">Filters <span class="muted">All properties - showing 561 live employee(s).</span></h3></div>
+        <form class="hlp-ctl hr-f" novalidate><label class="fld"><span>Properties</span><select id="hrc-prop"></select></label><label class="fld"><span>Department drill-down</span><select><option>All departments (no drill-down)</option></select></label><button class="btn-solid" type="submit">Apply</button><span class="mt-note">Pick a department to break headcount down by its sub-departments.</span></form>
+        <div class="hlp-kpis hr-k6">
+          <div><small>Total</small><b class="num">882</b><em>filtered</em></div><div><small>Offered</small><b class="num">9</b><em>company-wide only</em></div><div><small>Active</small><b class="num ok">554</b></div><div><small>On notice</small><b class="num">7</b></div><div><small>Left</small><b class="num bad">321</b></div><div><small>Live</small><b class="num">561</b><em>excludes Left</em></div>
+        </div>
+        <div class="mt-g3">
+          <div class="hr-sub"><div class="mod-h"><h3>By department</h3></div><div class="hr-bl hr-scroll" id="hrc-dept"></div></div>
+          <div class="hr-sub"><div class="mod-h"><h3>By property</h3></div><div class="hr-bl hr-scroll" id="hrc-prop-l"></div></div>
+          <div class="hr-sub"><div class="mod-h"><h3>By position / designation</h3></div><div class="hr-bl hr-scroll" id="hrc-des"></div></div>
+          <div class="hr-sub"><div class="mod-h"><h3>Employment type</h3></div><div class="hr-bl" id="hrc-type"></div></div>
+          <div class="hr-sub hr-span2"><div class="mod-h"><div><h3>Age distribution</h3><p>Active employees grouped by age. Coverage: 105/561 have a Date of Birth on record (19%).</p></div></div><div class="hr-bl hr-bl-w" id="hrc-age"></div></div>
+        </div>
+      </section>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-perf" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Analytics <span>/</span> Performance Analytics</div><h1>Performance Analytics</h1><p class="mt-note">Goal results by team, who has goals set, goals waiting for a score, and teams not set up.</p></div>
+      </section>
+      <div class="hlp-kpis hr-k8 card">
+        <div><small>Achievement</small><b class="num">0%</b><em>0/1000 achieved</em></div>
+        <div><small>Goals achieved</small><b class="num ok">0</b></div>
+        <div><small>Goals missed</small><b class="num bad">0</b></div>
+        <div><small>Pending (past)</small><b class="num bad">879</b><em>past months unscored</em></div>
+        <div><small>OKRs achieved</small><b class="num">1%</b><em>7/1000</em></div>
+        <div><small>OKR coverage</small><b class="num">64%</b><em>of active employees</em></div>
+        <div><small>No goals · Nov 26</small><b class="num bad">547</b><em>of 550 active</em></div>
+        <div><small>Unscored · Oct 26</small><b class="num">3</b><em>employees w/ pending</em></div>
+      </div>
+      <div class="hlp-kpis mt-k4 card">
+        <div><small>Low achievers (&lt;25%)</small><b class="num">0</b><em>of 0 scored</em></div>
+        <div><small>High achievers (&gt;=90%)</small><b class="num">0</b></div>
+        <div><small>On PIP</small><b class="num">0</b><em>currently</em></div>
+        <div><small>PIP improve %</small><b class="num">0%</b><em>0 of 0 cleared</em></div>
+      </div>
+      <div class="mt-g3">
+        <section class="card panel"><div class="mod-h"><h3>Low achievers · &lt;25% <span class="muted">(0)</span></h3></div><div class="mt-empty">None</div></section>
+        <section class="card panel"><div class="mod-h"><h3>High achievers · &gt;=90% <span class="muted">(0)</span></h3></div><div class="mt-empty">None yet.</div></section>
+        <section class="card panel"><div class="mod-h"><div><h3>Performance Improvement Plan (PIP)</h3><p>Who's on PIP, who cleared, and how achievement % moved before vs since PIP start.</p></div></div>
+          <div class="hlp-kpis mt-k4 hr-mini"><div><small>On PIP</small><b class="num">0</b></div><div><small>Cleared</small><b class="num ok">0</b></div><div><small>Failed</small><b class="num bad">0</b></div><div><small>Improve rate</small><b class="num">0%</b></div></div></section>
+      </div>
+      <p class="mt-note">The live page also has a "Monthly trend" chart (Achieved, Missed, Pending, Apr 26 to Mar 27); its values are not readable from the page, so it is not drawn here.</p>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-gaps" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Analytics <span>/</span> Tracking Gaps</div><h1>Performance Tracking - gaps</h1><p class="mt-note">People missing objectives, monthly goals, scores, a joining date or a reporting manager.</p></div>
+        <div class="hlp-ctl"><button class="btn-ghost hr-x" type="button" data-x="Export CSV"><svg class="i ic-s"><use href="#down"/></svg>Export CSV</button></div>
+      </section>
+      <div class="hlp-kpis card">
+        <div><small>Live employees</small><b class="num">561</b><em>Active + On Notice + On Leave</em></div>
+        <div><small>No objectives (FY)</small><b class="num bad">311</b></div>
+        <div><small>No goals - Nov 26</small><b class="num bad">559</b></div>
+        <div><small>Unscored past goals</small><b class="num">50</b></div>
+        <div><small>Missing core data</small><b class="num">7</b></div>
+      </div>
+      <section class="card panel" aria-labelledby="hrf-tg-h">
+        <div class="mod-h"><h3 id="hrf-tg-h"><svg class="i"><use href="#tasklist"/></svg>No OKRs <span class="muted">(311)</span></h3></div>
+        <form class="hlp-ctl hr-f" novalidate>
+          <label class="fld"><span>Gap</span><select id="hrf-gap"><option>No OKRs (311)</option><option>No Goals this month (559)</option><option>Unscored past goals (50)</option><option>Missing core data (7)</option></select></label>
+          <label class="fld"><span>Month</span><select><option>Nov 26</option></select></label>
+          <label class="fld grow"><span>Search</span><input type="search" placeholder="Search name / code / manager..."></label>
+          <label class="fld"><span>Location</span><select><option>Gokarna Luxuria</option></select></label>
+          <label class="fld"><span>Department</span><select><option>All departments</option></select></label>
+          <button class="btn-solid" type="submit">Apply</button>
+        </form>
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Employee</th><th>Designation</th><th>Department</th><th>Property</th><th>Manager</th><th></th></tr></thead><tbody id="hrf-tg"></tbody></table></div>
+        <p class="mt-note">No OKRs list for Gokarna Luxuria: 8 of the 28 rows, as captured from the live app.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-reports" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Analytics <span>/</span> Reports</div><h1>Reports</h1><p class="mt-note">A list of HR reports for payroll vendors and auditors, each with filters and an Excel export.</p></div>
+      </section>
+      <section class="card panel">
+        <div class="mt-g2">
+          <a class="hr-rep" href="#hr-matt"><span class="hu-ic"><svg class="i"><use href="#clock"/></svg></span><span><b>Monthly Attendance</b><small>Per-employee PayDays / Present / Absent / Paid Leave / Weekly Off / Half-Day / Comp Weekoff - Lumpsum Attendance Import format used by payroll.</small><em>Open report <svg class="i"><use href="#arrow"/></svg></em></span></a>
+          <a class="hr-rep" href="#hr-exitrep"><span class="hu-ic"><svg class="i"><use href="#ext"/></svg></span><span><b>Monthly Exits</b><small>Total exits by month for the current financial year, broken down by property. Internal transfers excluded. Filter by property/department and export to Excel.</small><em>Open report <svg class="i"><use href="#arrow"/></svg></em></span></a>
+        </div>
+        <p class="mt-note">Need another report? Tell us the columns you want and we'll add it here.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-settings" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Settings <span>/</span> Settings</div><h1>Settings</h1><p class="mt-note">HR setup in one place: departments, sub-departments, goal deadline and links to other settings.</p></div>
+        <div class="hlp-ctl"><button class="btn-solid" type="button" id="hrt-save">Save changes</button></div>
+      </section>
+      <div class="mt-g2 hr-set">
+        <section class="card panel hr-le" data-k="dept"><div class="mod-h"><h3>Departments</h3><span class="chip na nodot hr-n"></span></div><p class="mt-note">Used in employee form and analytics groupings. Editing a name auto-updates every employee, position and onboarding request that used the old name.</p><form class="hr-add"><input type="text" placeholder="e.g. Front Office" aria-label="New department"><button class="btn-solid" type="submit"><svg class="i ic-s"><use href="#plus"/></svg>Add</button></form><ul class="hr-list"></ul></section>
+        <section class="card panel hr-le" data-k="des"><div class="mod-h"><h3>Designations / positions</h3><span class="chip na nodot hr-n"></span></div><p class="mt-note">Editing a name auto-updates every employee, position and onboarding request that used the old name.</p><form class="hr-add"><input type="text" placeholder="e.g. Front Desk Executive" aria-label="New designation"><button class="btn-solid" type="submit"><svg class="i ic-s"><use href="#plus"/></svg>Add</button></form><ul class="hr-list"></ul></section>
+        <section class="card panel" aria-labelledby="hrt-sd-h"><div class="mod-h"><h3 id="hrt-sd-h">Sub-departments</h3><span class="chip na nodot">28 total</span></div><p class="mt-note">Pick a department on the left, then manage the sub-departments under it.</p>
+          <div class="hr-two"><ul class="hr-pick" id="hrt-sdl"></ul><div><form class="hr-add" data-nd="Sub-department editor"><input type="text" id="hrt-sdi" placeholder='New sub-department under "Admin"' aria-label="New sub-department"><button class="btn-solid" type="submit"><svg class="i ic-s"><use href="#plus"/></svg>Add</button></form><ul class="hr-list" id="hrt-sdr"></ul></div></div></section>
+        <section class="card panel" aria-labelledby="hrt-ss-h"><div class="mod-h"><h3 id="hrt-ss-h">Sub-sub-departments</h3><span class="chip na nodot">20 total</span></div><p class="mt-note">A third level under Department &gt; Sub-Department. Pick a parent below, then add leaf items (e.g. Operations &gt; Housekeeping &gt; Room Cleaning).</p>
+          <div class="hlp-ctl"><label class="fld grow"><span>Department</span><select id="hrt-ssd"><option>- pick a Department -</option></select></label><label class="fld grow"><span>Sub-department</span><select disabled><option>- pick a Sub-Department -</option></select></label></div><div class="mt-empty" id="hrt-sse">Pick a Department first.</div></section>
+        <section class="card panel hr-le" data-k="exit"><div class="mod-h"><h3>Exit reasons</h3><span class="chip na nodot hr-n"></span></div><p class="mt-note">Editing a reason auto-updates every employee record that already used the old reason.</p><form class="hr-add"><input type="text" placeholder="e.g. Better opportunity" aria-label="New exit reason"><button class="btn-solid" type="submit"><svg class="i ic-s"><use href="#plus"/></svg>Add</button></form><ul class="hr-list"></ul></section>
+        <section class="card panel hr-le" data-k="sal"><div class="mod-h"><h3>Salary dates</h3><span class="chip na nodot hr-n"></span></div><p class="mt-note">Day-of-month options shown when setting an employee's salary date. Default: 7th, 11th, 15th.</p><form class="hr-add"><input type="number" min="1" max="28" placeholder="e.g. 7" aria-label="New salary date"><button class="btn-solid" type="submit"><svg class="i ic-s"><use href="#plus"/></svg>Add</button></form><ul class="hr-list"></ul>
+          <div class="mod-h hr-gd"><div><h3>Goal-setting deadline</h3><p>Day of the month by which managers must set goals (1-28). The cron auto-locks goals on day deadline+1.</p></div><label class="fld"><span>Day</span><input type="number" min="1" max="28" value="7"></label></div></section>
+      </div>
+      <section class="card panel" aria-labelledby="hrt-ln-h">
+        <div class="mod-h"><h3 id="hrt-ln-h">Other settings</h3></div>
+        <div class="mt-g3 hr-links">
+          <a href="#" data-nd="Properties portal"><b>Properties</b><small>Manage properties (name, code, type, geofence, rooms, facilities) in the dedicated Properties portal. HR employees / payroll / positions read from the same list automatically. Positions per property are still managed under HR &gt; Properties &amp; Positions.</small></a>
+          <a href="#hr-lf"><b>Leave Formations</b><small>Named bundles of annual leave (Earned + Sick) - assign one to each employee from their profile. Override the company default for whole roles or seniority levels.</small></a>
+          <a href="#hr-hol"><b>Statutory Holidays</b><small>Calendar of company holidays for the year - Compulsory (auto-counted) and Optional (employee claims). Each employee can claim up to a yearly cap (default 9) combining both.</small></a>
+          <a href="#hr-salc"><b>Salary Components</b><small>Master list of salary components - earnings (Basic, HRA, etc.) and deductions (PF, ESI, TDS, etc.). Set per-employee amounts in each employee's Salary tab.</small></a>
+          <a href="#hr-doct"><b>Document Templates</b><small>Edit the body of HR letters - Offer, Joining, PIP, Experience, Confirmation, Proof of Employment, Transfer, Appraisal, Pay-Change, Recommendation, Internship, Custom. Use {{variables}} to auto-fill from the employee record.</small></a>
+          <a href="#hr-shifts"><b>Shifts</b><small>Master list of shift timings used across attendance, rosters and punch correction.</small></a>
+          <a href="#" data-nd="Employee app install page"><b>Employee App (PWA) - Install Link</b><small>A shareable page with a QR code + install instructions for the punch app. Send this link to new joiners so they can install the attendance app on their phone in 30 seconds.</small></a>
+        </div>
+      </section>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-import" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Settings <span>/</span> Bulk Import</div><h1>Bulk Employee Import</h1><p class="mt-note">Add many employees at once: download the template, fill it in and upload it.</p></div>
+      </section>
+      <section class="card panel hr-steps hr2-steps">
+        <div><small>Step 1 · Download the sample template</small><p>Includes one example row, dropdowns for Department / Property / Manager / Status, a "Lookups" sheet with the live Settings lists, and a "How to use" sheet.</p><button class="btn-ghost hr-x" type="button" data-x="Sample template"><svg class="i ic-s"><use href="#down"/></svg>Download sample (.xlsx)</button></div>
+        <div><small>Step 2 · Fill the sheet</small><p>Replace the example row with real data, or delete it and add new rows below. Required: <b>Employee Code</b> (e.g. IHPL01234) and <b>Full Name</b>. Save as .xlsx.</p></div>
+        <div><small>Step 3 · Upload</small><p>Existing Employee Codes are <b>updated</b>; new codes are <b>created</b>. No rows are ever deleted by import. Errors and warnings show up below per row.</p><form class="hlp-ctl" id="hrt-imp" novalidate><input type="file" accept=".xlsx" aria-label="Import file"><button class="btn-solid" type="submit">Run import</button></form></div>
+      </section>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-fix" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Settings <span>/</span> Data fix</div><h1>Fix Employee Data Issues</h1><p class="mt-note">Two ways to clean up: (1) Remap the off-list value to an existing Settings entry - applies to all affected employees in one click. (2) Add to Settings - keep the value as-is by adding it to the master list.</p></div>
+      </section>
+      <section class="card panel"><div class="mod-h"><h3><svg class="i"><use href="#wrench"/></svg>Department issues <span class="muted">1 distinct off-list values · 1 employees affected</span></h3></div>
+        <div class="hr-fix"><span class="chip act nodot">- missing -</span><span class="muted">1 employee</span><button class="link hr-lnk" type="button" data-nd="Affected employee list">show list</button><label class="fld"><span>Remap to</span><select id="hrt-remap"></select></label><button class="btn-solid sm" type="button" id="hrt-rm">Remap all 1</button></div></section>
+      <section class="card panel"><div class="mod-h"><h3><svg class="i"><use href="#building"/></svg>Property / location issues</h3></div><div class="mt-empty"><span class="ok">No issues here.</span> All values match Settings.</div></section>
+      <section class="card panel"><div class="mod-h"><div><h3><svg class="i"><use href="#user"/></svg>Active employees with no manager <span class="muted">(2)</span></h3><p>These need to be assigned a manager individually - open Edit on each and pick a Reporting Manager.</p></div></div>
+        <ul class="hr-list hr-short hr2-narrow"><li><span><b class="num">IHPL9002</b> Employee 1</span><button class="btn-ghost sm" type="button" data-nd="Employee edit form">Edit</button></li><li><span><b class="num">IHPL9003</b> Employee 11</span><button class="btn-ghost sm" type="button" data-nd="Employee edit form">Edit</button></li></ul></section>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-hol" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Settings <span>/</span> Holidays</div><h1>Statutory Holidays</h1><p class="mt-note">Set the yearly calendar of statutory holidays that staff can claim as a day off.</p></div>
+        <div class="hlp-ctl"><button class="btn-solid" type="button" data-nd="Add holiday form"><svg class="i ic-s"><use href="#plus"/></svg>Add holiday</button></div>
+      </section>
+      <section class="card panel" aria-labelledby="hrz-ho-h">
+        <div class="mod-h"><div class="hlp-ctl pp-yr hr-yr"><button class="btn-ghost" type="button" data-nd="2025 holiday list">2025</button><span class="chip blue nodot" id="hrz-ho-h">2026</span><button class="btn-ghost" type="button" data-nd="2027 holiday list">2027</button></div>
+          <div class="hlp-ctl"><span class="muted">9 Compulsory · 6 Optional · 15 total</span><button class="btn-ghost" type="button" data-nd="Reset claims confirmation">Reset claims</button></div></div>
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Date</th><th>Day</th><th>Name</th><th>Kind</th><th>Notes</th><th></th></tr></thead><tbody id="hrz-hol"></tbody></table></div>
+      </section>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-shifts" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Settings <span>/</span> Shifts</div><h1>Shifts Catalog</h1><p class="mt-note">Create and edit the shift timings used at the property chosen in the selector.</p></div>
+      </section>
+      <section class="card panel" aria-labelledby="hrz-sh-h">
+        <div class="mod-h"><h3 id="hrz-sh-h"><svg class="i"><use href="#clock"/></svg>Gokarna Luxuria <span class="muted">0 shift(s)</span></h3><div class="hlp-ctl"><label class="fld"><span>Property</span><select><option>Gokarna Luxuria</option></select></label><button class="btn-solid" type="button" data-nd="Add shift form"><svg class="i ic-s"><use href="#plus"/></svg>Add shift</button></div></div>
+        <div class="mt-empty"><i>No shifts yet for this property.</i></div>
+      </section>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-lf" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Settings <span>/</span> Leave Formations</div><h1>Leave Formations</h1><p class="mt-note">Leave rules by staff grade, such as junior, manager or director, with how many people each covers.</p></div>
+        <div class="hlp-ctl"><button class="btn-solid" type="button" data-nd="Add formation form"><svg class="i ic-s"><use href="#plus"/></svg>Add formation</button></div>
+      </section>
+      <section class="card panel"><div class="mt-g2 hr-lf" id="hrz-lf"></div></section>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-salc" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Settings <span>/</span> Salary Components</div><h1>Salary Components</h1><p class="mt-note">The earnings and deductions that make up a salary, such as basic, HRA and PF.</p></div>
+        <div class="hlp-ctl"><button class="btn-solid" type="button" data-nd="Add component form"><svg class="i ic-s"><use href="#plus"/></svg>Add component</button></div>
+      </section>
+      <div class="mt-g2">
+        <section class="card panel"><div class="mod-h"><h3><svg class="i"><use href="#pay"/></svg>Earnings <span class="muted">(6)</span></h3></div><div class="tbl-wrap"><table class="compact"><thead><tr><th class="r">Order</th><th>Name</th><th>Prorated</th><th>Active</th><th>Notes</th><th></th></tr></thead><tbody id="hrv-earn"></tbody></table></div></section>
+        <section class="card panel"><div class="mod-h"><h3><svg class="i"><use href="#wallet"/></svg>Deductions <span class="muted">(6)</span></h3></div><div class="tbl-wrap"><table class="compact"><thead><tr><th class="r">Order</th><th>Name</th><th>Prorated</th><th>Active</th><th>Notes</th><th></th></tr></thead><tbody id="hrv-ded"></tbody></table></div></section>
+      </div>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-doct" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Settings <span>/</span> Document Templates</div><h1>Document Templates</h1><p class="mt-note">Write and edit the letter templates and HR policy handbook pages, with fill-in fields.</p></div>
+      </section>
+      <div class="hr-dt">
+        <section class="card panel"><div class="mod-h"><h3>Templates <span class="muted">(17)</span></h3><button class="btn-solid sm" type="button" data-nd="New template form"><svg class="i ic-s"><use href="#plus"/></svg>New template</button></div><ul class="hr-pick hr-tpl" id="hrv-tpl"></ul></section>
+        <section class="card panel">
+          <form class="pp-form two" id="hrv-ed" novalidate>
+            <label class="fld"><span>Template</span><input type="text" value="Appraisal Letter"><small>Key: appraisal_letter</small></label>
+            <label class="fld"><span>Description (internal)</span><input type="text" value="Annual / cycle appraisal communication."></label>
+            <label class="fld span3"><span>Suggested email subject</span><input type="text" value="Appraisal Letter - {{full_name}}"></label>
+            <label class="fld span3"><span>Body <em>- click or drag {{variables}} from the panel below</em></span><textarea id="hrv-body" rows="9" class="hr-mono">Dear {{full_name}},
+
+We are pleased to inform you that following the recent performance appraisal cycle, your contribution to {{company_legal_name}} ({{company_brand}}) has been recognised.
+
+Your revised annual CTC will be ₹ {{total_ctc_annual}}, effective {{today}}. Your designation continues to be {{designation}}, reporting to {{manager_name}}. A detailed salary breakup is attached.
+
+...
+
+Warm regards,
+HR Team
+{{company_legal_name}}</textarea></label>
+            <div class="span3 hr-vars" id="hrv-vars"><small>Available variables - click a chip to insert at the cursor, or drag it anywhere into the body.</small></div>
+            <div class="pp-act span3"><span class="mt-note">The middle of the letter body was not captured; "..." marks the gap.</span><button class="btn-solid" type="submit">Save template</button></div>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-uniform" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Uniforms</div><h1>Employee Uniform</h1><p class="mt-note">Measure once, order once, hand over once. A uniform is valid for one year from the day it is handed over; leave inside that year and its full value is recovered in full-and-final. Shoes and name tags come from a different vendor and are never on the garment PO.</p></div>
+      </section>
+      <p class="hr2-warn"><svg class="i"><use href="#info"/></svg><span>35 uniform items are missing. They have no cost price, so every purchase-order value and every recovery amount reads ₹0.</span><button class="btn-ghost sm" type="button" data-nd="Item List (global) page">Open the item list <svg class="i ic-s"><use href="#arrow"/></svg></button></p>
+      <section class="card panel" aria-labelledby="hru-st-h">
+        <div class="mod-h"><h3 id="hru-st-h"><svg class="i"><use href="#tasklist"/></svg>The process, in order</h3><span class="muted">6 steps</span></div>
+        <div class="tbl-wrap"><table class="compact hr2-rows"><caption class="hr2-cap">The uniform process, step by step</caption><thead><tr><th class="r">Step</th><th>Step name</th><th>What it is</th><th>Who does it</th><th></th></tr></thead><tbody id="hru-steps"></tbody></table></div>
+      </section>
+      <section class="card panel" aria-labelledby="hru-ms-h">
+        <div class="mod-h"><div><h3 id="hru-ms-h"><svg class="i"><use href="#clip"/></svg>Masters and records</h3><p>Not steps - the places the process reads from, and the registers it writes to.</p></div></div>
+        <div class="mt-g3 hr2-cards" id="hru-cards"></div>
+      </section>
+      <p class="mt-note">The uniform sub-pages (Masters, Items, Measurement, Order Queue, Purchase Orders, Receive &amp; Dispatch, Allotment, Reconciliation, Inventory, Stock Ledger, Requirement, Reports) were not opened in the live capture and are not designed yet. On live they sit in a numbered tab strip on this page (Overview, Setup, Measure &amp; order, Issue, Stock, Checks &amp; reports); the strip is left out because navigation lives in the sidebar.</p>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-lochr" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Location HR</div><h1>Location HR</h1><p class="mt-note">Manage position coverage, weekly offs, daily staffing counts, and new position requests for one property.</p></div>
+      </section>
+      <div class="hr2-hero">
+        <section class="card panel">
+          <span class="chip blue nodot hr2-pc"><svg class="i ic-s"><use href="#building"/></svg>Gokarna Luxuria</span>
+          <div class="hlp-ctl"><button class="btn-solid" type="button" data-nd="Location HR Summary page">Staffing summary</button><button class="btn-ghost" type="button" data-nd="Weekly roster for all departments"><svg class="i ic-s"><use href="#cal"/></svg>Build weekly roster - all departments</button><button class="btn-ghost" type="button" data-nd="Position requests page"><svg class="i ic-s"><use href="#plus"/></svg>Position requests</button></div>
+        </section>
+        <section class="card panel hr2-prop">
+          <small>Property</small><b>Gokarna Luxuria</b><span class="mt-note">Switch via the Location selector in the top bar.</span>
+          <div class="hlp-kpis hr2-k2"><div><small>Sub-depts</small><b class="num">8</b></div><div><small>Scope</small><b>All</b></div></div>
+          <span class="mt-note">Sub-departments are pulled live from Location HR Summary, active employees, and pending onboarding.</span>
+        </section>
+      </div>
+      <div class="hr2-cards hr2-c5" id="hrl-cards"></div>
+      <section class="card panel" aria-labelledby="hrl-sd-h">
+        <div class="mod-h"><div><h3 id="hrl-sd-h"><svg class="i"><use href="#people3"/></svg>Sub-departments</h3><p>Choose exactly where you want to work. Each team has direct weekly and daily roster links.</p></div><span class="chip na nodot">8 sub-depts</span></div>
+        <div class="mt-g3 hr2-sd" id="hrl-sd"></div>
+      </section>
+      <p class="mt-note">Shown for Gokarna Luxuria. With several properties picked in the top-bar Location, live asks you to pick one property first. The Summary, Roster, Reports and Positions sub-pages of Location HR were not designed in this mockup; on live they sit in a tab strip on this page, left out because navigation lives in the sidebar.</p>
+    </main>
