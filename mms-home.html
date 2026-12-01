@@ -2302,6 +2302,12 @@ main#view-hr-onb table th,main#view-hr-onb table td{width:1%}
 .hr2-ico{width:28px;height:28px;border:0;border-radius:7px;background:none;color:var(--muted);display:inline-grid;place-items:center;cursor:pointer;flex:none}
 .hr2-ico:hover{background:var(--surface-2);color:var(--accent-ink)}
 .hr2-ico .i{width:15px;height:15px}
+/* fix60 */
+main#view-hr-onb .hr-dj,main#view-hr-onb .hr-jn{border-radius:999px}
+main#view-hr-onb tbody td:nth-child(8) .hr-s{display:block}
+@media (min-width:1500px){main#view-hr-onb tbody td:nth-child(8) .hr-s{white-space:nowrap}}
+@media (min-width:1600px){main#view-hr-onb table th,main#view-hr-onb table td{padding-left:10px!important;padding-right:10px!important}main#view-hr-onb table th:first-child,main#view-hr-onb table td:first-child{padding-left:16px!important}}
+@media (max-width:1400px){main#view-hr-onb tbody td:nth-child(8) .nm{white-space:normal}main#view-hr-onb tbody td:nth-child(8) .hr-s{display:none}}
 .chip.band-top{color:var(--top-fg);background:var(--top-bg)}
 .okr-panel{gap:16px}
 .okr-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -10306,11 +10312,11 @@ Gokarna Luxuria|12:30:43 pm|1.3 s|13`);
     if(has && !gk && !zero) say(`The ${p[2]} positions at ${p[0]} were not captured; only Gokarna Luxuria rows are in this mockup.`); });
 
   /* ---------- Hiring: Onboarding Request ---------- */
-  const OB = [['Employee 26','Steward','15 Oct 2026','Approved'],['Employee 32','Associate','13 Oct 2026','Joined'],['Employee 37','Associate','13 Oct 2026','Joined']];
+  const OB = [['Employee 26','Steward','15 Oct 2026','Approved','Neha Kulkarni','General Manager'],['Employee 32','Associate','13 Oct 2026','Joined','Arjun Mehta','HR Executive'],['Employee 37','Associate','13 Oct 2026','Joined','Kavya Nair','Housekeeping Manager']];
   const OBE = {Pending:'No pending requests for the chosen property.', Declined:'No declined requests for the chosen property.', Rejected:'No rejected requests for the chosen property.'};
   const drawOb = () => { const s = $('#hrh-obs').value, rows = OB.filter(r => s === 'all' || r[3] === s);
     $('#hrh-obw').hidden = !rows.length; $('#hrh-obe').hidden = !!rows.length; $('#hrh-obe').textContent = OBE[s] || '';
-    $('#hrh-ob').innerHTML = rows.map(r => `<tr>${td(`<span class="nm">${r[0]}</span>`)}${td(r[1])}${td('Operations')}${td('Gokarna Luxuria')}${td(r[2],'num')}${n('₹ ••••••')}${n('₹ ••••••')}${td('Employee 34')}${td(`<span class="chip ${r[3] === 'Joined' ? 'good' : 'blue'}">${r[3]}</span><span class="chip watch nodot">Uniform pending 0/5</span>`)}<td>${r[3] === 'Approved' ? `<span class="hlp-ctl"><button class="btn-ghost sm hr-dj" type="button">Didn't join</button><button class="btn-solid sm hr-jn" type="button"><svg class="i ic-s"><use href="#check"/></svg>Joined</button><button class="hr2-ico" type="button" data-nd="Onboarding edit form" aria-label="Edit request" title="Edit"><svg class="i"><use href="#pen"/></svg></button></span>` : dash}</td></tr>`).join(''); };
+    $('#hrh-ob').innerHTML = rows.map(r => `<tr>${td(`<span class="nm">${r[0]}</span>`)}${td(r[1])}${td('Operations')}${td('Gokarna Luxuria')}${td(r[2],'num')}${n('₹ ••••••')}${n('₹ ••••••')}${td(`<span class="nm" title="${r[5]}">${r[4]}</span><small class="hr-s">${r[5]}</small>`)}${td(`<span class="chip ${r[3] === 'Joined' ? 'good' : 'blue'}">${r[3]}</span><span class="chip watch nodot">Uniform pending 0/5</span>`)}<td>${r[3] === 'Approved' ? `<span class="hlp-ctl"><button class="btn-ghost sm hr-dj" type="button">Didn't join</button><button class="btn-solid sm hr-jn" type="button"><svg class="i ic-s"><use href="#check"/></svg>Joined</button><button class="hr2-ico" type="button" data-nd="Onboarding edit form" aria-label="Edit request" title="Edit"><svg class="i"><use href="#pen"/></svg></button></span>` : dash}</td></tr>`).join(''); };
   if($('#hrh-obs')){ $('#hrh-obs').addEventListener('change', drawOb); drawOb(); }
   on('#hrh-ob', 'click', e => { if(e.target.closest('.hr-jn')) say('Marked as joined in the mockup only - nothing was sent.'); if(e.target.closest('.hr-dj')) say('Marked as did not join in the mockup only - nothing was sent.'); });
 
