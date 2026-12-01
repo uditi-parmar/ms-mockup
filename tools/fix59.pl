@@ -14,7 +14,7 @@ my $i = index($s, $old); die "action buttons not found" if $i < 0; die "not uniq
 substr($s, $i, length $old) = $new;
 my $css = "/* fix59 */\n"
   . "main#view-hr-onb table th{white-space:nowrap!important}\n"
-  . "main#view-hr-onb table th:not(:last-child),main#view-hr-onb table td:not(:last-child){width:1%}\n"
+  . "main#view-hr-onb table th,main#view-hr-onb table td{width:1%}\n"
   . "\@media (min-width:1600px){main#view-hr-onb table th,main#view-hr-onb table td{padding-left:12px!important;padding-right:12px!important}main#view-hr-onb table th:first-child,main#view-hr-onb table td:first-child{padding-left:16px!important}}\n"
   . "\@media (max-width:1400px){main#view-hr-onb table th{letter-spacing:0}main#view-hr-onb .hr-dj,main#view-hr-onb .hr-jn{padding:0 9px;font-size:11.5px}main#view-hr-onb tbody td:last-child > *{gap:4px}}\n"
   . ".hr2-ico{width:28px;height:28px;border:0;border-radius:7px;background:none;color:var(--muted);display:inline-grid;place-items:center;cursor:pointer;flex:none}\n"
