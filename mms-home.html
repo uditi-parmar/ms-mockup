@@ -2083,6 +2083,194 @@ main[id^="view-tk-"] .mod-h:has(.tk-f){flex-wrap:wrap;row-gap:10px}
 .mt-bud input{appearance:textfield;-moz-appearance:textfield}
 .mt-bud input::-webkit-inner-spin-button,.mt-bud input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 }
+/* BD Control Center pages (prefix bdm-; reuse .mtv, .hlp-kpis, .rvm-kp, .rvm-seg, .hr2-lk, .hr-na, .mt-mix, .tbl-wrap, table.compact) */
+#bd-sub .sub2 a{height:auto;min-height:28px;padding:5px 8px;line-height:1.3;white-space:normal}
+.bdmv [hidden]{display:none!important}
+.bdmv .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bdmv .bdm-ctl{align-items:center;flex-wrap:wrap}
+.bdmv .bdm-ctl .fld select,.bdmv .bdm-ctl .fld input{min-width:0}
+.bdmv .bdm-filt{align-items:flex-end}
+.bdmv .bdm-filt .fld select{min-width:140px}
+.bdmv .bdm-dates{align-items:flex-end}
+.bdmv .bdm-dates .fld input{height:36px}
+.bdmv .rvm-seg{flex-wrap:wrap;height:auto;min-height:36px}
+.bdmv .rvm-seg button{min-height:28px;flex:none}
+.bdm-bad,.bdmv .hlp-kpis b.bad{color:var(--act-fg)}
+.bdm-ok,.bdmv .hlp-kpis b.ok{color:var(--good-fg)}
+.bdm-lead{display:flex;flex-direction:column;gap:10px}
+.bdm-kl>a em{font-style:normal;font-size:11.5px;color:var(--muted)}
+.bdm-mon{display:inline-flex;align-items:center;gap:6px}
+.bdm-mon b{font-size:13px;font-weight:600;color:var(--ink);white-space:nowrap}
+.bdm-mon .btn-ghost{height:32px;width:32px;padding:0;justify-content:center}
+.bdm-flip{transform:rotate(180deg)}
+.bdm-up{transform:rotate(-90deg)}
+.bdm-dn{transform:rotate(90deg)}
+.bdm-h4{margin:0 0 8px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.bdm-g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:4px}
+.bdm-g3>div{display:flex;flex-direction:column;gap:6px;min-width:0}
+.bdm-g3 .link{margin-top:6px;align-self:flex-start}
+.bdm-g2b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:22px;margin-top:14px;align-items:start}
+.bdm-mix{gap:9px}
+.bdm-mix>div:not(.tot){grid-template-columns:minmax(0,1fr) auto}
+.bdm-mix>div span{min-width:0;overflow-wrap:anywhere}
+.bdmv .bdm-mini{border-radius:12px;box-shadow:none}
+.bdmv .bdm-mini b{font-size:17px}
+.bdm-na a{padding:7px 8px}
+.bdm-na a>span{display:flex;flex-direction:column;min-width:0}
+.bdm-na a small{margin:0;font-size:11.5px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted)}
+.bdm-na a b.bdm-v{color:var(--accent-ink);font-weight:600}
+.bdm-prog{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:center;margin:12px 0 14px;font-size:12.5px;color:var(--text)}
+.bdm-prog i{grid-column:1/-1;display:block;height:6px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+.bdm-prog s{display:block;height:100%;background:var(--icon-blue)}
+.bdm-list{display:flex;flex-direction:column}
+.bdm-list>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;padding:8px 2px;border-top:1px solid var(--line, var(--border))}
+.bdm-list>div:first-child{border-top:0}
+.bdm-list b{font-size:13px;font-weight:600;color:var(--ink);min-width:0;overflow-wrap:anywhere}
+.bdm-list small{grid-column:1;font-size:11.5px;color:var(--muted)}
+.bdm-list .chip{grid-row:1/span 2;grid-column:2}
+.bdm-list em{font-style:normal;font-size:12px;color:var(--text);grid-column:1/-1}
+.bdm-tw{max-height:420px}
+.bdm-tw.bdm-sh{max-height:300px}
+.bdmv .bdm-tw td{vertical-align:middle}
+.bdmv .bdm-tw td small{display:block;font-size:11.5px;color:var(--muted);font-weight:500}
+.bdmv .bdm-tw td.bdm-cbc,.bdmv .bdm-tw th.bdm-cbc{width:34px}
+.bdmv table.bdm-tm td,.bdmv table.bdm-tm th{text-align:center}
+.bdmv table.bdm-tm td:first-child,.bdmv table.bdm-tm th:first-child{text-align:left}
+.bdmv table.bdm-tm th small{display:block;font-size:10px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted)}
+.bdm-cell{display:inline-flex;flex-direction:column;align-items:center;gap:3px}
+.bdm-cell b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.bdmv tr.bdm-totr td{background:var(--surface-2);font-weight:600}
+.bdmv table.bdm-tot tbody tr:last-child td{background:var(--surface-2);font-weight:700}
+.bdmv .bdm-ho{flex-direction:row;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.bdm-ho>div{min-width:0;flex:1 1 320px}
+.bdm-ho h3{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+/* kanban: columns wrap into rows, each column scrolls on its own */
+.bdm-board{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.bdm-col{display:flex;flex-direction:column;min-width:0;border:1px solid var(--border);border-radius:16px;background:var(--surface-2);padding:8px}
+.bdm-col>header{display:flex;align-items:baseline;gap:8px;padding:2px 4px 8px}
+.bdm-col>header small{white-space:nowrap;flex:none;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.bdm-col>header b{font-size:13px;font-weight:700;color:var(--ink);min-width:0}
+.bdm-col>header .chip{margin-left:auto}
+.bdm-cards{display:flex;flex-direction:column;gap:6px;max-height:430px;overflow-y:auto;padding:1px}
+.bdm-col.drop{outline:2px dashed var(--icon-blue);outline-offset:-2px}
+.bdm-card{display:flex;flex-direction:column;gap:3px;padding:9px 10px;border:1px solid var(--border);border-radius:12px;background:var(--surface);cursor:grab}
+.bdm-card .t{display:flex;gap:6px;align-items:flex-start}
+.bdm-card .t b{flex:1;font-size:12.5px;font-weight:600;color:var(--ink);min-width:0;overflow-wrap:anywhere;line-height:1.35}
+.bdm-card .t .i{width:14px;height:14px;flex:none;color:var(--faint)}
+.bdm-card .t .bdm-star{fill:none;stroke:currentColor;stroke-width:1.8}
+.bdm-card .t .bdm-star.on{color:#d97706;fill:currentColor}
+.bdm-card small{font-size:11.5px;color:var(--muted);overflow-wrap:anywhere}
+.bdm-card .ow{font-size:11.5px;color:var(--text);overflow-wrap:anywhere}
+.bdm-card .ft{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px}
+.bdm-card .ft .chip{padding:2px 8px;font-size:10.5px}
+.bdm-card .ft i{flex:1 1 40px;height:5px;border-radius:99px;background:var(--surface-2);overflow:hidden;min-width:30px}
+.bdm-card .ft i s{display:block;height:100%;background:var(--icon-blue)}
+.bdm-card .ft em{font-style:normal;font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap}
+.bdm-col .mt-empty{padding:14px 8px}
+.bdm-mid{justify-content:center;margin-top:6px}
+.bdm-cbl{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:500;color:var(--text);white-space:nowrap}
+/* hubs */
+.bdm-hub{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.bdm-hub>a{display:flex;flex-direction:column;gap:4px;padding:14px 16px;color:inherit;text-decoration:none;min-width:0}
+.bdm-hub>a:hover{border-color:var(--icon-blue)}
+.bdm-hub>a>.i{width:20px;height:20px;color:var(--icon-blue);margin-bottom:4px}
+.bdm-hub b{font-size:14px;font-weight:700;color:var(--ink)}
+.bdm-hub span{font-size:12.5px;color:var(--text);line-height:1.4}
+.bdm-hub em{display:inline-flex;align-items:center;gap:4px;margin-top:auto;padding-top:6px;font-style:normal;font-size:12px;font-weight:600;color:var(--accent-ink)}
+.bdm-hub em .i{width:14px;height:14px}
+/* analytics */
+.bdm-g21k{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:10px}
+.bdmv .bdm-age{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bdmv .bdm-age .bdm-cap{grid-column:1/-1;padding:8px 14px 0;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.bdmv .bdm-age .bdm-cap+div{border-left:0}
+.bdmv .bdm-in{margin:8px 0 10px;border-radius:12px}
+.bdmv table.bdm-wide th{white-space:normal;vertical-align:bottom}
+.bdmv table.bdm-wide td.bdm-lr{min-width:180px;white-space:normal;font-size:12px}
+.bdm-src{display:inline-block;margin-left:0;padding:1px 6px;border-radius:6px;background:var(--surface-2);font-size:10px;font-weight:600;color:var(--muted);white-space:nowrap}
+/* settings */
+.bdm-pool{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.bdm-pool label{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--border);border-radius:12px;cursor:pointer}
+.bdm-pool label span{display:flex;flex-direction:column;flex:1;min-width:0}
+.bdm-pool b{font-size:13px;font-weight:600;color:var(--ink)}
+.bdm-pool small{font-size:11.5px;color:var(--muted)}
+.bdmv .bdm-n{width:100px}
+.bdm-heads{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin-top:8px}
+.bdm-hd{border:1px solid var(--border);border-radius:12px;padding:10px 12px;min-width:0}
+.bdm-hd>header{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.bdm-hd>header b{font-size:13px;font-weight:700;color:var(--ink)}
+.bdm-hd>header .chip{margin-left:auto}
+.bdm-hd ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:2px}
+.bdm-hd li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;padding:3px 0;font-size:12.5px;color:var(--text)}
+.bdm-hd li.off{opacity:.5}
+.bdm-hd li em{font-style:normal;font-size:11px;font-weight:600;color:var(--faint);font-variant-numeric:tabular-nums;text-align:right}
+.bdm-hd li span{min-width:0;overflow-wrap:anywhere}
+.bdm-hd .link{font-size:11.5px}
+.bdm-hd .mt-empty{padding:10px 0;text-align:left}
+.bdm-hd form{display:flex;gap:6px;margin-top:6px}
+.bdm-hd form input{flex:1;min-width:0;height:30px;padding:0 8px;border:1px solid var(--border);border-radius:8px;background:var(--surface);font:500 12.5px var(--font);color:var(--ink)}
+.bdm-hd form .btn-ghost{height:30px;padding:0 10px}
+.bdmv .bdm-ed input,.bdmv .bdm-ed select{height:30px;padding:0 8px;border:1px solid var(--border);border-radius:8px;background:var(--surface);font:500 12.5px var(--font);color:var(--ink);width:100%;min-width:0}
+.bdmv .bdm-ed input.n{width:80px;text-align:right}
+.bdmv .bdm-ed input.w{min-width:160px}
+.bdmv .bdm-ed td.r{white-space:nowrap}
+.bdmv .bdm-ed .btn-ghost{height:30px;padding:0 10px}
+.bdmv .bdm-ed .bdm-x{width:30px;padding:0;justify-content:center}
+.bdm-intro{margin:0;max-width:1100px}
+.bdm-addf{align-items:flex-end}
+.bdm-addf .fld input{min-width:0;width:150px}
+.bdm-dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;margin:6px 0 0;font-size:12.5px}
+.bdm-dl dt{font-weight:600;color:var(--ink);white-space:nowrap}
+.bdm-dl dd{margin:0;color:var(--text)}
+.bdmv td .bdm-id{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;overflow-wrap:anywhere}
+.bdm-deps{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:10px}
+.bdm-dep{display:flex;flex-direction:column;gap:8px;min-width:0}
+.bdm-dep>header{display:flex;align-items:center;gap:8px}
+.bdm-dep>header h3{margin:0;font-size:14px;font-weight:700;color:var(--ink)}
+.bdm-dep>header .chip{margin-left:auto}
+.bdm-dep dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;margin:0;font-size:12px}
+.bdm-dep dt{color:var(--muted);font-weight:500}
+.bdm-dep dd{margin:0;color:var(--text)}
+.bdm-ap{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 10px;border:1px solid var(--border);border-radius:12px}
+.bdm-ap>b{font-size:13px;font-weight:600;color:var(--ink);margin-right:auto}
+.bdm-ap .btn-ghost{height:28px;padding:0 9px;font-size:12px}
+.bdm-ap.off>b{color:var(--muted)}
+.bdm-dep form{display:flex;gap:6px;flex-wrap:wrap}
+.bdm-dep form select{flex:1 1 150px;min-width:0;height:32px;padding:0 8px;border:1px solid var(--border);border-radius:8px;background:var(--surface);font:500 12.5px var(--font);color:var(--ink)}
+.bdm-dep form select.s{flex:0 1 110px}
+.bdm-dep form .btn-ghost{height:32px}
+.bdm-iq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,1fr);gap:10px;align-items:start}
+.bdm-iq .fld{margin:6px 0}
+.bdm-iq .fld input{height:34px}
+.bdm-secs{display:flex;flex-direction:column;max-height:560px;overflow-y:auto}
+.bdm-secs button{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;text-align:left;font-size:12.5px;font-weight:500;color:var(--text)}
+.bdm-secs button span{flex:1;min-width:0}
+.bdm-secs button em{font-style:normal;font-size:11px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.bdm-secs button:hover{background:var(--surface-2)}
+.bdm-secs button.on{background:var(--pale);color:var(--accent-ink);font-weight:600}
+.bdm-qs{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.bdm-qs button{display:grid;grid-template-columns:24px minmax(0,1fr);gap:2px 8px;padding:7px 8px;border:1px solid var(--border);border-radius:10px;text-align:left}
+.bdm-qs button em{grid-row:1/span 2;font-style:normal;font-size:11px;font-weight:700;color:var(--muted);text-align:right;padding-top:1px}
+.bdm-qs button b{font-size:12.5px;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.bdm-qs button small{font-size:11px;color:var(--muted);font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
+.bdm-qs button.on{border-color:var(--icon-blue);background:var(--pale)}
+.bdm-qs .mt-empty{padding:18px 8px}
+.bdm-qe{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.bdm-qe .fld input,.bdm-qe .fld select{height:36px;width:100%;min-width:0}
+@media (max-width:1440px){
+  .bdm-g3{gap:14px}
+  .bdm-g2b{grid-template-columns:minmax(0,1fr)}
+  .bdm-iq{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+  .bdm-iq>section:last-child{grid-column:1/-1}
+  .bdm-g21k{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:1366px){
+  .bdmv .hlp-kpis.rvm-k6{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bdmv .hlp-kpis.rvm-k6>*:nth-child(4){border-left:0}
+  .bdmv .hlp-kpis.rvm-k6>*:nth-child(n+4){border-top:1px solid var(--border)}
+  .bdm-g3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .bdm-g3>div:first-child{grid-column:1/-1}
+}
+.bdm-pool em.chip{font-style:normal}
 .chip.band-top{color:var(--top-fg);background:var(--top-bg)}
 .okr-panel{gap:16px}
 .okr-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -2533,7 +2721,50 @@ td .mono-nm{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12
           <a href="#rv-settings" data-fv="rv-settings">Property Settings</a>
         </div>
       </div>
-      <a href="#"><svg class="i"><use href="#radar"/></svg>BD Control Center</a>
+      <a href="#bd-overview" class="parent" data-view="bd" aria-expanded="false"><svg class="i"><use href="#radar"/></svg>BD Control Center<svg class="i caret"><use href="#chev"/></svg></a>
+      <div class="subnav" id="bd-sub" aria-label="BD Control Center sections" hidden>
+        <a href="#bd-overview" data-fv="bd-overview">Overview</a>
+        <a href="#bd-pipeline" data-bdpip="1" class="has-dd">Pipeline<svg class="i dd"><use href="#chevd"/></svg></a>
+        <div class="sub2" id="bdpip-sub" hidden>
+          <a href="#bd-pipeline" data-fv="bd-pipeline">Pipeline Kanban</a>
+          <a href="#bd-newlead" data-fv="bd-newlead">New Lead</a>
+          <a href="#bd-idle" data-fv="bd-idle">Stale Leads</a>
+        </div>
+        <a href="#bd-qa" data-bdq="1" class="has-dd">Quality<svg class="i dd"><use href="#chevd"/></svg></a>
+        <div class="sub2" id="bdq-sub" hidden>
+          <a href="#bd-qa" data-fv="bd-qa">Quality Analytics</a>
+          <a href="#bd-qadmin" data-fv="bd-qadmin">Quality Scoring Setup</a>
+        </div>
+        <a href="#bd-brokers" data-bdbr="1" class="has-dd">Brokers<svg class="i dd"><use href="#chevd"/></svg></a>
+        <div class="sub2" id="bdbr-sub" hidden>
+          <a href="#bd-brokers" data-fv="bd-brokers">Brokers</a>
+          <a href="#bd-brlb" data-fv="bd-brlb">Broker Leaderboard</a>
+        </div>
+        <a href="#bd-an" data-bdan="1" class="has-dd">Analytics<svg class="i dd"><use href="#chevd"/></svg></a>
+        <div class="sub2" id="bdan-sub" hidden>
+          <a href="#bd-an" data-fv="bd-an">Analytics</a>
+          <a href="#bd-src" data-fv="bd-src">Source Analytics</a>
+          <a href="#bd-prod" data-fv="bd-prod">Product Analytics</a>
+          <a href="#bd-team" data-fv="bd-team">Team Performance</a>
+        </div>
+        <a href="#bd-tasks" data-bdtt="1" class="has-dd">Tasks &amp; travel<svg class="i dd"><use href="#chevd"/></svg></a>
+        <div class="sub2" id="bdtt-sub" hidden>
+          <a href="#bd-tasks" data-fv="bd-tasks">Tasks</a>
+          <a href="#bd-travel" data-fv="bd-travel">Travel &amp; Visits</a>
+          <a href="#bd-travelnew" data-fv="bd-travelnew">New Travel Plan</a>
+        </div>
+        <a href="#bd-settings" data-bdset="1" class="has-dd">Settings<svg class="i dd"><use href="#chevd"/></svg></a>
+        <div class="sub2" id="bdset-sub" hidden>
+          <a href="#bd-settings" data-fv="bd-settings">BD Settings</a>
+          <a href="#bd-admin" data-fv="bd-admin">BD Admin</a>
+          <a href="#bd-stages" data-fv="bd-stages">Stage Templates</a>
+          <a href="#bd-dues" data-fv="bd-dues">Stage Due Defaults</a>
+          <a href="#bd-meta" data-fv="bd-meta">Meta Lead Filters</a>
+          <a href="#bd-deptap" data-fv="bd-deptap">Department Approvers</a>
+          <a href="#bd-salrole" data-fv="bd-salrole">Salary Role Defaults</a>
+          <a href="#bd-inspq" data-fv="bd-inspq">Inspection Questions</a>
+        </div>
+      </div>
       <a href="#"><svg class="i"><use href="#table"/></svg>B2B CRM</a>
       <a href="#"><svg class="i"><use href="#table2"/></svg>B2C CRM</a>
       <a href="#"><svg class="i"><use href="#building"/></svg>Broker Portal</a>
@@ -6684,6 +6915,475 @@ HR Team
       </section>
     </main>
 
+    <main class="content view mtv bdmv" id="view-bd-overview" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Overview</div><h1>BD Control Center</h1><p class="mt-note">Property acquisition at a glance: pipeline, team pace, approvals and inspections</p></div>
+        <form class="hlp-ctl bdm-ctl" id="bdo-f" novalidate>
+          <div class="pp-seg rvm-seg" id="bdo-seg" role="group" aria-label="View"><button type="button" class="on" aria-pressed="true" data-v="lead">Leadership View</button><button type="button" aria-pressed="false" data-v="desk">My Desk</button></div>
+          <label class="fld"><select id="bdo-per" aria-label="Period"><option>All time</option><option>This financial year</option><option>Last 90 days</option><option>Last 30 days</option></select></label>
+        </form>
+      </section>
+      <div class="hlp-kpis rvm-k6 card hr2-lk bdm-kl">
+        <a href="#bd-pipeline"><small>Open leads</small><b class="num">506</b><em>482 in first stage</em><svg class="i hr2-cv"><use href="#chev"/></svg></a>
+        <a href="#bd-pipeline"><small>New this month</small><b class="num">9</b><em>Fresh intake</em><svg class="i hr2-cv"><use href="#chev"/></svg></a>
+        <a href="#bd-prod"><small>Won YTD</small><b class="num">2</b><em>₹0 signup fee</em><svg class="i hr2-cv"><use href="#chev"/></svg></a>
+        <a href="#bd-brokers"><small>Active brokers</small><b class="num">81</b><em>Broker master</em><svg class="i hr2-cv"><use href="#chev"/></svg></a>
+        <a href="#bd-idle"><small>Stale leads</small><b class="num bdm-bad">417</b><em>Idle over 30 days</em><svg class="i hr2-cv"><use href="#chev"/></svg></a>
+        <a href="#bd-tasks"><small>Pending tasks</small><b class="num">0</b><em>Proposal queues</em><svg class="i hr2-cv"><use href="#chev"/></svg></a>
+      </div>
+      <div class="bdm-lead">
+        <section class="card panel" aria-labelledby="bdo-tm-h">
+          <div class="mod-h"><div><h3 id="bdo-tm-h"><svg class="i"><use href="#users"/></svg>Team measurement matrix <span class="chip watch">1 metric behind pace</span></h3><p class="mt-note">December 2026 · target vs actual, one row per BD. 1 of 27 working days elapsed, so cells are coloured on pace, not on the raw percentage.</p></div>
+            <div class="hlp-ctl bdm-ctl"><div class="bdm-mon"><button class="btn-ghost" type="button" aria-label="Previous month" data-nd="previous month view"><svg class="i bdm-flip"><use href="#chev"/></svg></button><b>Dec 2026</b><button class="btn-ghost" type="button" aria-label="Next month" data-nd="next month view"><svg class="i"><use href="#chev"/></svg></button></div><a class="btn-ghost" href="#bd-team">Full analytics</a></div></div>
+          <div class="tbl-wrap bdm-tw"><table class="compact bdm-tm"><thead></thead><tbody></tbody></table></div>
+          <p class="mt-note">New Leads counts leads each BD created; website enquiries are excluded, since nobody sources those. Qualified Leads counts approvals in this month, credited to the BD who owns the lead. The contract columns count leads marked Won in this month, by product.</p>
+        </section>
+        <section class="card panel" aria-labelledby="bdo-ds-h">
+          <div class="mod-h"><h3 id="bdo-ds-h"><svg class="i"><use href="#chart"/></svg>Department snapshot</h3><span class="chip blue nodot">Pipeline value ₹161.75 Cr</span></div>
+          <div class="bdm-g3">
+            <div><h4 class="bdm-h4">Open pipeline by stage</h4><div class="mt-mix bdm-mix" id="bdo-stage"></div></div>
+            <div><h4 class="bdm-h4">Source mix</h4><div class="mt-mix bdm-mix" id="bdo-src"></div><a class="link" href="#bd-src">Source analytics <svg class="i"><use href="#arrow"/></svg></a></div>
+            <div><h4 class="bdm-h4">Product mix</h4><div class="mt-mix bdm-mix" id="bdo-prod"></div><a class="link" href="#bd-prod">Product analytics <svg class="i"><use href="#arrow"/></svg></a></div>
+          </div>
+          <div class="bdm-g2b">
+            <div><h4 class="bdm-h4">Lead status summary</h4>
+              <div class="hlp-kpis mt-k4 bdm-mini"><div><small>Open</small><b class="num">506</b></div><div><small>Won</small><b class="num bdm-ok">2</b></div><div><small>Lost</small><b class="num bdm-bad">287</b></div><div><small>Paused</small><b class="num">17</b></div></div></div>
+            <div><h4 class="bdm-h4">Team performance leaderboard</h4>
+              <div class="tbl-wrap bdm-tw"><table class="compact"><thead><tr><th>Assigned BD</th><th class="r">Open</th><th class="r">Avg %</th><th class="r">Stale</th></tr></thead><tbody id="bdo-lb"></tbody></table></div></div>
+          </div>
+        </section>
+        <div class="mt-g2">
+          <section class="card panel" aria-labelledby="bdo-al-h">
+            <div class="mod-h"><h3 id="bdo-al-h"><svg class="i"><use href="#bell"/></svg>Alerts &amp; approvals</h3><span class="chip act">419 items</span></div>
+            <div class="hr-na bdm-na">
+              <a href="#bd-idle"><span>Stale leads<small>No movement for 30+ days</small></span><b class="num">417</b><svg class="i"><use href="#chev"/></svg></a>
+              <a href="#bd-tasks"><span>BD Head proposal review<small>Submitted proposals</small></span><b class="num">0</b><svg class="i"><use href="#chev"/></svg></a>
+              <a href="#bd-tasks"><span>Founder proposal review<small>Awaiting founder approval</small></span><b class="num">0</b><svg class="i"><use href="#chev"/></svg></a>
+              <a href="#bd-tasks"><span>Ready to send<small>Approved owner proposals</small></span><b class="num">0</b><svg class="i"><use href="#chev"/></svg></a>
+              <a href="#bd-deptap"><span>Department approvals<small>Lead approvals requested</small></span><b class="num">2</b><svg class="i"><use href="#chev"/></svg></a>
+              <a href="#bd-meta"><span>Meta webhook issues<small>Rejected or failed Meta leads, last 7 days</small></span><b class="num">0</b><svg class="i"><use href="#chev"/></svg></a>
+              <a href="#bd-brlb"><span>Unassigned brokers<small>Active brokers without a relationship BD</small></span><b class="num">0</b><svg class="i"><use href="#chev"/></svg></a>
+              <a href="#bd-meta"><span>Meta lead filters<small>Facebook/Instagram routing</small></span><b class="bdm-v">View</b><svg class="i"><use href="#chev"/></svg></a>
+            </div>
+          </section>
+          <section class="card panel" aria-labelledby="bdo-md-h" id="bdo-desk">
+            <div class="mod-h"><h3 id="bdo-md-h"><svg class="i"><use href="#brief"/></svg>My desk</h3><span class="chip na nodot">0 assigned leads</span></div>
+            <div class="hlp-kpis mt-k4 bdm-mini"><div><small>My open leads</small><b class="num">0</b></div><div><small>Due stages</small><b class="num">0</b></div><div><small>Stale assigned</small><b class="num">0</b></div><div><small>Assigned this week</small><b class="num">0</b></div></div>
+            <div class="bdm-prog"><span>Personal progress · average completion across open assigned leads</span><b class="num">0%</b><i><s style="width:0%"></s></i></div>
+            <h4 class="bdm-h4">Priority leads</h4>
+            <div class="bdm-list" id="bdo-pri"></div>
+          </section>
+        </div>
+        <div class="mt-g2">
+          <section class="card panel" aria-labelledby="bdo-pe-h">
+            <div class="mod-h"><h3 id="bdo-pe-h"><svg class="i"><use href="#wallet"/></svg>Property evaluations</h3><span class="chip na nodot">131 total</span></div>
+            <div class="hlp-kpis mt-k4 bdm-mini"><div><small>Draft</small><b class="num">131</b></div><div><small>Under review</small><b class="num">0</b></div><div><small>Approved</small><b class="num">0</b></div><div><small>On hold</small><b class="num">0</b></div></div>
+            <h4 class="bdm-h4">Recent evaluations</h4>
+            <div class="bdm-list" id="bdo-pe"></div>
+          </section>
+          <section class="card panel" aria-labelledby="bdo-ic-h">
+            <div class="mod-h"><h3 id="bdo-ic-h"><svg class="i"><use href="#clip"/></svg>Inspection checklist</h3><span class="chip na nodot">74 active</span></div>
+            <div class="hlp-kpis rvm-k2 bdm-mini"><div><small>Drafts</small><b class="num">48</b></div><div><small>Submitted</small><b class="num">26</b></div></div>
+            <h4 class="bdm-h4">On-site checklist inspections</h4>
+            <div class="tbl-wrap bdm-tw bdm-sh"><table class="compact"><thead><tr><th>Property</th><th>Lead</th><th class="r">Answered</th><th>Status</th></tr></thead><tbody id="bdo-ic"></tbody></table></div>
+          </section>
+        </div>
+        <section class="card panel bdm-ho" aria-labelledby="bdo-ho-h">
+          <div><h3 id="bdo-ho-h"><svg class="i"><use href="#handover"/></svg>Property handover <span class="chip blue">2 in handover</span></h3><p class="mt-note">Pre-opening gates, asset requirements, inspections and final acceptance. Run by Operations and Transformation; BD signs the Documentation &amp; Legal gate.</p></div>
+          <button class="btn-ghost" type="button" data-nd="Property handover page (Operations module)">Open in Operations <svg class="i ic-s"><use href="#ext"/></svg></button>
+        </section>
+      </div>
+      <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Restructured: on live, the six snapshot cards open one at a time in place; here they are laid out open. The live "Modules" strip and the in-page tab bar are the BD sidebar group. "My Desk" shows only the desk panel. Emails are hidden.</p>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-pipeline" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Pipeline <span>/</span> Pipeline Kanban</div><h1>Pipeline Kanban</h1><p class="mt-note">Property-owner leads by deal stage. Drag a card to another stage to move it.</p></div>
+        <div class="hlp-ctl bdm-ctl"><a class="btn-solid" href="#bd-newlead"><svg class="i ic-s"><use href="#plus"/></svg>New Lead</a></div>
+      </section>
+      <div class="hlp-kpis mt-k4 rvm-kp card">
+        <div><small>Open leads</small><b class="num">506</b></div>
+        <div><small>Won this FY</small><b class="num ok">2</b></div>
+        <div><small>Lost this FY</small><b class="num bad">287</b></div>
+        <div><small>New this month</small><b class="num">9</b></div>
+      </div>
+      <section class="card panel">
+        <form class="hlp-ctl bdm-ctl bdm-filt" id="bdp-f" novalidate>
+          <label class="fld grow"><span>Search</span><input type="search" id="bdp-q" placeholder="Property, city or contact..."></label>
+          <label class="fld"><span>Property</span><select><option>All properties</option></select></label>
+          <label class="fld"><span>BD owner</span><select><option>All owners</option><option>Employee 43</option><option>Employee 54</option><option>Employee 46</option><option>Employee 74</option></select></label>
+          <label class="fld"><span>Source</span><select><option>All sources</option><option>Instagram</option><option>Website</option><option>Facebook</option><option>Broker</option><option>Direct</option><option>Website Inquiry</option><option>Referral</option><option>Google Ads</option></select></label>
+          <label class="fld"><span>Deal type</span><select id="bdp-dt"><option value="">All types</option><option>Max Up</option><option>Fixed Lease</option><option>Franchise</option><option>Management Contract</option><option>Revenue Share</option><option>Only Marketing Support</option><option>Invest in Moustache</option></select></label>
+          <label class="fld"><span>Status</span><select><option>Open</option><option>Won</option><option>Lost</option><option>Paused</option></select></label>
+          <button class="btn-solid" type="submit">Apply</button>
+        </form>
+      </section>
+      <div class="bdm-board" id="bdp-board"></div>
+      <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Shortened: stage New Lead holds 474 cards on live; 16 are shown here. Every card in the other stages is shown. Owner contact names are replaced with made-up names. Search and Deal type filter the cards shown; the other filters are not wired. Drag and drop is shown only as a toast.</p>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-newlead" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Pipeline <span>/</span> New Lead</div><h1>New Lead</h1><p class="mt-note">Add a new property or owner lead to the BD pipeline, with its source, deal type and owner</p></div>
+      </section>
+      <section class="card panel">
+        <div class="mt-empty pp-big"><svg class="i"><use href="#plus"/></svg><b>The New Lead form has not been designed yet</b><span>The live form was not opened, so no fields were captured. It records the property or owner, the lead source, the deal type and the BD owner.</span>
+          <span class="hlp-ctl bdm-mid"><a class="btn-solid" href="#bd-pipeline">Back to Pipeline Kanban</a><a class="btn-ghost" href="#bd-idle">Stale Leads</a></span></div>
+      </section>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-idle" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Pipeline <span>/</span> Stale Leads</div><h1>Stale Leads <span class="chip act">417</span></h1><p class="mt-note">Open leads that have not moved for more than 30 days. Select leads to archive them in bulk.</p></div>
+      </section>
+      <section class="card panel" aria-labelledby="bdi-h">
+        <div class="mod-h"><h3 id="bdi-h"><svg class="i"><use href="#clock"/></svg>Idle leads <span class="chip na nodot">oldest first</span></h3>
+          <div class="hlp-ctl bdm-ctl"><label class="bdm-cbl"><input type="checkbox" id="bdi-all" class="hr-cb"> Select all</label><button class="btn-ghost" type="button" id="bdi-arc" disabled>Archive <span class="num" id="bdi-n">0</span> selected</button></div></div>
+        <div class="tbl-wrap bdm-tw"><table class="compact"><thead><tr><th class="bdm-cbc" aria-label="Select"></th><th>Code</th><th>Property</th><th>Source</th><th>Owner BD</th><th class="r">Days idle</th></tr></thead><tbody id="bdi-body"></tbody></table></div>
+        <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Shortened: 417 leads on live; the 10 oldest were captured. Owner BD shows as an email on live. The 30-day threshold is set in BD Settings.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-qa" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Quality <span>/</span> Quality Analytics</div><h1>Quality Analytics</h1><p class="mt-note">Quality assessments of BD leads: started and submitted, scores, Go / No-go calls and drafts</p></div>
+      </section>
+      <section class="card panel">
+        <div class="mt-empty pp-big"><svg class="i"><use href="#lock"/></svg><b>Only founders and BD leads can view Quality Assessment analytics</b><span>This account does not have that role, so the live page showed only this note.</span>
+          <span class="hlp-ctl bdm-mid"><a class="btn-solid" href="#bd-overview">BD overview</a><a class="btn-ghost" href="#bd-an">Analytics</a></span></div>
+      </section>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-qadmin" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Quality <span>/</span> Quality Scoring Setup</div><h1>Quality Scoring Setup</h1><p class="mt-note">Edit the quality assessment questions, their weights and option scores, and the score bands</p></div>
+      </section>
+      <section class="card panel">
+        <div class="mt-empty pp-big"><svg class="i"><use href="#lock"/></svg><b>Only founders and BD leads can edit the Quality Assessment catalog</b><span>This account does not have that role, so the live page showed only this note.</span>
+          <span class="hlp-ctl bdm-mid"><a class="btn-solid" href="#bd-admin">BD Admin</a><a class="btn-ghost" href="#bd-inspq">Inspection Questions</a></span></div>
+      </section>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-brokers" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Brokers <span>/</span> Brokers</div><h1>Brokers</h1><p class="mt-note">Brokers who refer property deals, with their referral code and status</p></div>
+        <div class="hlp-ctl bdm-ctl"><label class="fld"><select id="bdb-st" aria-label="Status"><option value="">Status · all</option><option value="active">Active</option><option value="inactive">Inactive</option></select></label><button class="btn-solid" type="button" data-nd="Add broker form"><svg class="i ic-s"><use href="#plus"/></svg>Add broker</button></div>
+      </section>
+      <section class="card panel" aria-labelledby="bdb-h">
+        <div class="mod-h"><h3 id="bdb-h"><svg class="i"><use href="#users"/></svg>Brokers <span class="chip na nodot" id="bdb-n">81 brokers</span></h3><a class="link" href="#bd-brlb">Broker leaderboard <svg class="i"><use href="#arrow"/></svg></a></div>
+        <div class="tbl-wrap bdm-tw"><table class="compact"><thead><tr><th>Name</th><th>Contact</th><th>Referral code</th><th>Status</th><th class="r">Leads</th><th class="r">Won</th><th class="r">Conv %</th><th class="r">Actions</th></tr></thead><tbody id="bdb-body"></tbody></table></div>
+        <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Shortened: 81 brokers on live; 10 rows are shown. Broker names (private people) are made up, and their email and phone are hidden. Referral codes follow the live pattern (first four letters of the name and four characters).</p>
+      </section>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-brlb" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Brokers <span>/</span> Broker Leaderboard</div><h1>Broker Leaderboard</h1><p class="mt-note">Each broker's leads submitted, won and lost, conversion, deal value and commission</p></div>
+        <div class="hlp-ctl bdm-ctl"><div class="pp-seg rvm-seg bdm-per" role="group" aria-label="Period"><button type="button" aria-pressed="false">Last 7 days</button><button type="button" aria-pressed="false">Last 15 days</button><button type="button" aria-pressed="false">Last 30 days</button><button type="button" aria-pressed="false">Last 90 days</button><button type="button" aria-pressed="false">This financial year</button><button type="button" class="on" aria-pressed="true">All time</button></div></div>
+      </section>
+      <div class="hlp-kpis rvm-kp card">
+        <div><small>Brokers</small><b class="num">81</b></div>
+        <div><small>Unassigned</small><b class="num">0</b><span>no relationship BD</span></div>
+        <div><small>Broker-sourced won</small><b class="num">0</b></div>
+        <div><small>Won value</small><b class="num">-</b></div>
+        <div><small>Est. commission</small><b class="num">-</b></div>
+      </div>
+      <section class="card panel" aria-labelledby="bdl-h">
+        <div class="mod-h"><h3 id="bdl-h"><svg class="i"><use href="#crown"/></svg>Brokers ranked by won leads</h3></div>
+        <div class="tbl-wrap bdm-tw"><table class="compact"><thead><tr><th>Broker</th><th>Relationship BD</th><th class="r">Submitted</th><th class="r">Open</th><th class="r">Won</th><th class="r">Lost</th><th class="r">Conv %</th><th class="r">Won value</th><th class="r">Est. commission</th><th>Status</th></tr></thead><tbody id="bdl-body"></tbody></table></div>
+        <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Shortened: 81 brokers on live; the first 8 rows were captured. Broker names are made up and contact details hidden. Changing the relationship BD shows a toast only.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-an" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Analytics <span>/</span> Analytics</div><h1>Business Development · Analytics</h1><p class="mt-note">Lead volume, win rate and performance by source, product, team and broker</p></div>
+      </section>
+      <div class="bdm-hub">
+        <a class="card" href="#bd-src"><svg class="i"><use href="#radar"/></svg><b>Source Analytics</b><span>How each lead source performs: volume, win-rate, average deal size.</span><em>Open <svg class="i"><use href="#arrow"/></svg></em></a>
+        <a class="card" href="#bd-prod"><svg class="i"><use href="#building"/></svg><b>Product Analytics</b><span>Deal types (Lease vs Revenue Share vs Management) and their performance.</span><em>Open <svg class="i"><use href="#arrow"/></svg></em></a>
+        <a class="card" href="#bd-team"><svg class="i"><use href="#users"/></svg><b>Team Performance</b><span>Per-BD pipeline, won/lost ratios, and activity throughput.</span><em>Open <svg class="i"><use href="#arrow"/></svg></em></a>
+        <a class="card" href="#bd-brlb"><svg class="i"><use href="#crown"/></svg><b>Broker Leaderboard</b><span>Brokers ranked by deal flow, conversion and brokerage paid.</span><em>Open <svg class="i"><use href="#arrow"/></svg></em></a>
+      </div>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-src" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Analytics <span>/</span> Source Analytics</div><h1>Source Analytics</h1><p class="mt-note">Which lead sources work best: leads, conversion, ageing, pipeline value and why leads are lost</p></div>
+        <form class="hlp-ctl bdm-ctl bdm-dates" novalidate data-msg="Custom dates are not wired in this mockup.">
+          <div class="pp-seg rvm-seg bdm-per" role="group" aria-label="Period"><button type="button" aria-pressed="false">Last 30 days</button><button type="button" aria-pressed="false">Last 90 days</button><button type="button" aria-pressed="false">This financial year</button><button type="button" class="on" aria-pressed="true">All time</button><button type="button" aria-pressed="false">Custom</button></div>
+          <label class="fld"><span>From</span><input type="date"></label><label class="fld"><span>To</span><input type="date"></label><button class="btn-ghost" type="submit">Apply dates</button>
+        </form>
+      </section>
+      <div class="bdm-g21k">
+        <div class="hlp-kpis rvm-kp card">
+          <div><small>Total leads</small><b class="num">812</b></div>
+          <div><small>Open</small><b class="num">506</b></div>
+          <div><small>Won</small><b class="num ok">2</b></div>
+          <div><small>Conversion</small><b class="num">0.7%</b></div>
+          <div><small>Won value</small><b class="num">-</b></div>
+        </div>
+        <div class="hlp-kpis mt-k3 rvm-kp card bdm-age"><div class="bdm-cap">Ageing · days since lead created</div><div><small>&lt; 30 days</small><b class="num">91</b></div><div><small>30 - 60 days</small><b class="num">188</b></div><div><small>60+ days</small><b class="num bad">533</b></div></div>
+      </div>
+      <section class="card panel" aria-labelledby="bds-h">
+        <div class="mod-h"><h3 id="bds-h"><svg class="i"><use href="#table"/></svg>By source</h3><span class="muted">Click a column to sort</span></div>
+        <div class="tbl-wrap bdm-tw"><table class="compact bdm-wide" id="bds-tbl"><thead><tr><th class="rvm-sort" data-k="0">Source</th><th class="r rvm-sort on" data-k="2">Total</th><th class="r rvm-sort" data-k="3">Open</th><th class="r rvm-sort" data-k="4">Won</th><th class="r rvm-sort" data-k="5">Lost</th><th class="r rvm-sort" data-k="6">Conv %</th><th class="r">Age &lt;30</th><th class="r">Age 30-60</th><th class="r">Age 60+</th><th class="r">Avg days to close</th><th class="r">Won value</th><th class="r rvm-sort" data-k="12">Pipeline value</th><th>Top loss reasons</th></tr></thead><tbody id="bds-body"></tbody></table></div>
+        <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Long free-text loss reasons are shortened to their first words. Periods and custom dates are not wired; the figures are for All time.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-prod" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Analytics <span>/</span> Product Analytics</div><h1>Product Analytics</h1><p class="mt-note">Each deal type, such as Max Up or Fixed Lease: volume, conversion, ageing and the BD who leads it</p></div>
+        <form class="hlp-ctl bdm-ctl bdm-dates" novalidate data-msg="Custom dates are not wired in this mockup.">
+          <div class="pp-seg rvm-seg bdm-per" role="group" aria-label="Period"><button type="button" aria-pressed="false">Last 30 days</button><button type="button" aria-pressed="false">Last 90 days</button><button type="button" aria-pressed="false">This financial year</button><button type="button" class="on" aria-pressed="true">All time</button><button type="button" aria-pressed="false">Custom</button></div>
+          <label class="fld"><span>From</span><input type="date"></label><label class="fld"><span>To</span><input type="date"></label><button class="btn-ghost" type="submit">Apply dates</button>
+        </form>
+      </section>
+      <div class="bdm-g21k">
+        <div class="hlp-kpis mt-k4 rvm-kp card">
+          <div><small>Total leads</small><b class="num">812</b></div>
+          <div><small>Won</small><b class="num ok">2</b></div>
+          <div><small>Conversion</small><b class="num">0.7%</b></div>
+          <div><small>Won value</small><b class="num">-</b></div>
+        </div>
+        <div class="hlp-kpis mt-k3 rvm-kp card bdm-age"><div class="bdm-cap">Ageing · days since lead created</div><div><small>&lt; 30 days</small><b class="num">91</b></div><div><small>30 - 60 days</small><b class="num">188</b></div><div><small>60+ days</small><b class="num bad">533</b></div></div>
+      </div>
+      <section class="card panel" aria-labelledby="bdpr-h">
+        <div class="mod-h"><h3 id="bdpr-h"><svg class="i"><use href="#building"/></svg>By product</h3></div>
+        <div class="tbl-wrap bdm-tw"><table class="compact"><thead><tr><th>Product</th><th class="r">Total</th><th class="r">Open</th><th class="r">Won</th><th class="r">Lost</th><th class="r">Conv %</th><th class="r">Age &lt;30</th><th class="r">Age 30-60</th><th class="r">Age 60+</th><th class="r">Avg sign-up fee</th><th class="r">Won value</th><th>Top BD</th></tr></thead><tbody id="bdpr-body"></tbody></table></div>
+        <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>On live each row expands to a breakdown that was not opened, so rows do not expand here. Top BD shows as an email on live.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-team" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Analytics <span>/</span> Team Performance</div><h1>Team Performance</h1><p class="mt-note">Per BD person: targets, pipeline, won and lost, and activity</p></div>
+      </section>
+      <section class="card panel" aria-labelledby="bdt-tm-h">
+        <div class="mod-h"><div><h3 id="bdt-tm-h"><svg class="i"><use href="#users"/></svg>Team measurement matrix</h3><p class="mt-note">Targets are per BD person, per month. 1 of 27 working days elapsed; cells are coloured on pace, not on the raw percentage.</p></div>
+          <div class="bdm-mon"><button class="btn-ghost" type="button" aria-label="Previous month" data-nd="previous month view"><svg class="i bdm-flip"><use href="#chev"/></svg></button><b>Dec 2026</b><button class="btn-ghost" type="button" aria-label="Next month" data-nd="next month view"><svg class="i"><use href="#chev"/></svg></button></div></div>
+        <div class="tbl-wrap bdm-tw"><table class="compact bdm-tm"><thead></thead><tbody></tbody></table></div>
+        <p class="mt-note">New Leads counts leads each BD created; website enquiries are excluded, since nobody sources those. Qualified Leads counts approvals in this month, credited to the BD who owns the lead rather than to whoever made the call. The contract columns count leads marked Won in this month, by product: a lead created in June and won now counts now.</p>
+      </section>
+      <section class="card panel" aria-labelledby="bdt-p-h">
+        <div class="mod-h"><h3 id="bdt-p-h"><svg class="i"><use href="#chart"/></svg>Activity in the period</h3>
+          <form class="hlp-ctl bdm-ctl" novalidate data-msg="Lead type filter is not wired in this mockup.">
+            <div class="pp-seg rvm-seg bdm-per" role="group" aria-label="Period"><button type="button" aria-pressed="false">Today</button><button type="button" aria-pressed="false">Last 7 days</button><button type="button" aria-pressed="false">Last 15 days</button><button type="button" aria-pressed="false">Last 30 days</button><button type="button" aria-pressed="false">Last 90 days</button><button type="button" aria-pressed="false">This financial year</button><button type="button" class="on" aria-pressed="true">All time</button></div>
+            <label class="fld"><select aria-label="Lead type"><option>Lead type · All</option></select></label>
+          </form></div>
+        <div class="hlp-kpis rvm-k6 rvm-kp bdm-in">
+          <div><small>Team size</small><b class="num">2</b></div>
+          <div><small>Total leads</small><b class="num">812</b></div>
+          <div><small>Created (manual)</small><b class="num">623</b></div>
+          <div><small>Actions</small><b class="num">1,000</b></div>
+          <div><small>Won</small><b class="num ok">2</b></div>
+          <div><small>Conversion</small><b class="num">0.7%</b></div>
+        </div>
+        <div class="tbl-wrap bdm-tw"><table class="compact"><thead><tr><th>BD member</th><th class="r">Created</th><th class="r">Actions</th><th class="r">Stages crossed</th><th class="r">Total</th><th class="r">Open</th><th class="r">Won</th><th class="r">Conv %</th><th class="r">Won value</th><th class="r">Stale</th><th class="r">Avg %</th></tr></thead><tbody id="bdt-act"></tbody></table></div>
+        <p class="mt-note">Created: leads this BD created manually in the period (website-form leads excluded). Actions: activities (call, meeting, email, WhatsApp, note, checkpoint) logged by this BD. Stages crossed: checkpoints completed on their leads in the period.</p>
+      </section>
+      <section class="card panel" aria-labelledby="bdt-s-h">
+        <div class="mod-h"><div><h3 id="bdt-s-h"><svg class="i"><use href="#grid"/></svg>Leads by stage · snapshot</h3><p class="mt-note">Current pipeline distribution per BD. Independent of the date range above.</p></div></div>
+        <div class="tbl-wrap bdm-tw"><table class="compact bdm-tot"><thead><tr><th>BD member</th><th class="r">New Lead</th><th class="r">Prospecting</th><th class="r">Deal Discussion</th><th class="r">Contract Signing</th><th class="r">Pre-Live</th><th class="r">Launching</th><th class="r">Total</th></tr></thead><tbody id="bdt-stage"></tbody></table></div>
+      </section>
+      <div class="mt-g2">
+        <section class="card panel" aria-labelledby="bdt-r-h">
+          <div class="mod-h"><div><h3 id="bdt-r-h"><svg class="i"><use href="#clock"/></svg>Last action on lead · how recently</h3><p class="mt-note">Each BD's most recent activity on each of their leads. Buckets on the left mean fresher engagement; "No action yet" means untouched since intake.</p></div></div>
+          <div class="tbl-wrap bdm-tw"><table class="compact bdm-tot"><thead><tr><th>BD member</th><th class="r">≤ 1 day</th><th class="r">2-7 days</th><th class="r">8-15 days</th><th class="r">16-30 days</th><th class="r">&gt; 30 days</th><th class="r">No action yet</th><th class="r">Total</th></tr></thead><tbody id="bdt-rec"></tbody></table></div>
+        </section>
+        <section class="card panel" aria-labelledby="bdt-a-h">
+          <div class="mod-h"><div><h3 id="bdt-a-h"><svg class="i"><use href="#cal"/></svg>Lead ageing · time since created</h3><p class="mt-note">Pure age since the lead was created. Read with the recency table to spot leads that are old and cold.</p></div></div>
+          <div class="tbl-wrap bdm-tw"><table class="compact bdm-tot"><thead><tr><th>BD member</th><th class="r">≤ 7 days</th><th class="r">8-15 days</th><th class="r">16-30 days</th><th class="r">31-60 days</th><th class="r">61-90 days</th><th class="r">&gt; 90 days</th><th class="r">Total</th></tr></thead><tbody id="bdt-age"></tbody></table></div>
+        </section>
+      </div>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-tasks" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Tasks &amp; travel <span>/</span> Tasks</div><h1>Tasks</h1><p class="mt-note">Your inbox of proposals waiting on you</p></div>
+      </section>
+      <section class="card panel">
+        <div class="mt-empty pp-big"><svg class="i"><use href="#lock"/></svg><b>The BD Head queue is visible to BD Lead and Founder only</b><span>This account does not have that role, so the live page showed only this note. The overview shows 0 proposals waiting in each review queue.</span>
+          <span class="hlp-ctl bdm-mid"><a class="btn-solid" href="#bd-overview">BD overview</a><a class="btn-ghost" href="#bd-pipeline">Pipeline Kanban</a></span></div>
+      </section>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-travel" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Tasks &amp; travel <span>/</span> Travel &amp; Visits</div><h1>Travel &amp; Visits</h1><p class="mt-note">BD trips and property visits</p></div>
+        <div class="hlp-ctl bdm-ctl"><a class="btn-solid" href="#bd-travelnew"><svg class="i ic-s"><use href="#plus"/></svg>New Travel Plan</a></div>
+      </section>
+      <section class="card panel">
+        <div class="mt-empty pp-big"><svg class="i"><use href="#lock"/></svg><b>You don't have access to the BD Travel Tracker</b><span>This account does not have access, so the live page showed only this note.</span>
+          <span class="hlp-ctl bdm-mid"><a class="btn-solid" href="#tv-my">My travel requests</a><a class="btn-ghost" href="#bd-overview">BD overview</a></span></div>
+      </section>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-travelnew" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Tasks &amp; travel <span>/</span> New Travel Plan</div><h1>New Travel Plan</h1><p class="mt-note">Plan a new BD trip</p></div>
+      </section>
+      <section class="card panel">
+        <div class="mt-empty pp-big"><svg class="i"><use href="#plane"/></svg><b>The New Travel Plan form has not been designed yet</b><span>The live form was not opened, so no fields were captured. This account also has no access to the BD Travel Tracker.</span>
+          <span class="hlp-ctl bdm-mid"><a class="btn-solid" href="#bd-travel">Back to Travel &amp; Visits</a><a class="btn-ghost" href="#tv-new">General travel request</a></span></div>
+      </section>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-settings" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Settings <span>/</span> BD Settings</div><h1>BD Settings</h1><p class="mt-note">Who is in the round-robin pool, when a lead counts as stale, and the payment heads for each product</p></div>
+      </section>
+      <section class="card panel bdm-ho" aria-labelledby="bdst-ic-h">
+        <div><h3 id="bdst-ic-h"><svg class="i"><use href="#clip"/></svg>Property inspection checklist</h3><p class="mt-note">View, add, edit, remove and reorder the property inspection questions used during BD site visits.</p></div>
+        <a class="btn-ghost" href="#bd-inspq">Open editor <svg class="i ic-s"><use href="#arrow"/></svg></a>
+      </section>
+      <div class="mt-g2">
+        <section class="card panel" aria-labelledby="bdst-rr-h">
+          <div class="mod-h"><div><h3 id="bdst-rr-h"><svg class="i"><use href="#users"/></svg>Round-robin pool</h3><p class="mt-note">New leads created without a BD owner cycle through this pool. Brokers and the website webhook also use it. Anyone not currently Active is skipped.</p></div></div>
+          <div class="bdm-pool">
+            <label><input type="checkbox" class="hr-cb"><span><b>Employee 54</b><small>Active</small></span><em class="chip na nodot">Not in pool</em></label>
+            <label><input type="checkbox" class="hr-cb" checked><span><b>Employee 43</b><small>Active</small></span><em class="chip good">In pool</em></label>
+          </div>
+        </section>
+        <section class="card panel" aria-labelledby="bdst-th-h">
+          <div class="mod-h"><div><h3 id="bdst-th-h"><svg class="i"><use href="#clock"/></svg>Stale-lead threshold</h3><p class="mt-note">Open leads with no activity for this many days are flagged on the Stale Leads page.</p></div></div>
+          <form class="hlp-ctl bdm-ctl" id="bdst-th" novalidate><label class="fld"><span>Days</span><input type="number" min="1" value="30" class="bdm-n"></label><button class="btn-solid" type="submit">Save</button></form>
+        </section>
+      </div>
+      <section class="card panel" aria-labelledby="bdst-ph-h">
+        <div class="mod-h"><div><h3 id="bdst-ph-h"><svg class="i"><use href="#wallet"/></svg>Payment heads</h3><p class="mt-note">Per-product catalogue of payment heads. A new lead is prefilled with the active heads for its product. Renaming a head here does not rewrite history on existing leads.</p></div></div>
+        <div class="bdm-heads" id="bdst-heads"></div>
+      </section>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-admin" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Settings <span>/</span> BD Admin</div><h1>Business Development · Admin</h1><p class="mt-note">One place for every BD setup page</p></div>
+      </section>
+      <div class="bdm-hub">
+        <a class="card" href="#bd-stages"><svg class="i"><use href="#tasklist"/></svg><b>Sources &amp; Products</b><span>Lead sources, deal types and lifecycle stages.</span><em>Open <svg class="i"><use href="#arrow"/></svg></em></a>
+        <a class="card" href="#bd-dues"><svg class="i"><use href="#clock"/></svg><b>Stage Due Defaults</b><span>How long a lead can sit in each stage before going stale.</span><em>Open <svg class="i"><use href="#arrow"/></svg></em></a>
+        <a class="card" href="#bd-meta"><svg class="i"><use href="#zap"/></svg><b>Meta Lead Filters</b><span>Auto-routing rules for Meta-imported leads.</span><em>Open <svg class="i"><use href="#arrow"/></svg></em></a>
+        <a class="card" href="#bd-idle"><svg class="i"><use href="#bell"/></svg><b>Stale Leads</b><span>Leads past their due date that need attention.</span><em>Open <svg class="i"><use href="#arrow"/></svg></em></a>
+        <a class="card" href="#bd-inspq"><svg class="i"><use href="#clip"/></svg><b>Inspection Questions</b><span>Add, edit, remove and reorder property inspection questions.</span><em>Open <svg class="i"><use href="#arrow"/></svg></em></a>
+        <a class="card" href="#bd-deptap"><svg class="i"><use href="#check"/></svg><b>Department Heads</b><span>Configure the primary head and backups for each lead-approval department.</span><em>Open <svg class="i"><use href="#arrow"/></svg></em></a>
+        <a class="card" href="#bd-salrole"><svg class="i"><use href="#brief"/></svg><b>Salary Roles</b><span>Map BD job roles to salary bands for the payroll surface.</span><em>Open <svg class="i"><use href="#arrow"/></svg></em></a>
+        <a class="card" href="#bd-qadmin"><svg class="i"><use href="#gear"/></svg><b>Quality Scoring Setup</b><span>Configure the quality scorecard criteria for lead inspections.</span><em>Open <svg class="i"><use href="#arrow"/></svg></em></a>
+        <a class="card" href="#bd-qa"><svg class="i"><use href="#chart"/></svg><b>Quality Analytics</b><span>Quality scores across leads, brokers and properties.</span><em>Open <svg class="i"><use href="#arrow"/></svg></em></a>
+      </div>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-stages" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Settings <span>/</span> Stage Templates</div><h1>Stage Templates</h1><p class="mt-note">Master list of pipeline stages for each product, who owns each stage and its checklist items</p></div>
+        <div class="hlp-ctl bdm-ctl"><div class="pp-seg rvm-seg" id="bdsg-seg" role="group" aria-label="Product"><button type="button" class="on" aria-pressed="true">Lease</button><button type="button" aria-pressed="false">Franchise</button><button type="button" aria-pressed="false">Management Contract</button><button type="button" aria-pressed="false">MaxUp</button></div></div>
+      </section>
+      <section class="card panel" aria-labelledby="bdsg-h">
+        <div class="mod-h"><h3 id="bdsg-h"><svg class="i"><use href="#tasklist"/></svg><span id="bdsg-p">Lease</span> stages <span class="chip na nodot">8 stages · 35 checklist items</span></h3></div>
+        <div class="tbl-wrap bdm-tw"><table class="compact"><thead><tr><th class="r">#</th><th>Stage name</th><th>Owner</th><th class="r">Items</th><th class="r">Required</th><th>Gate</th><th class="r" aria-label="Actions"></th></tr></thead><tbody id="bdsg-body"></tbody></table></div>
+        <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Only the Lease tab was captured; the other product tabs show the same rows here. Edit items shows a toast.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-dues" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Settings <span>/</span> Stage Due Defaults</div><h1>Stage due-date defaults</h1><p class="mt-note">Default auto-task for each stage: how many days after the stage starts it falls due, its priority and its title</p></div>
+      </section>
+      <section class="card panel" aria-labelledby="bdd-h">
+        <div class="mod-h"><h3 id="bdd-h"><svg class="i"><use href="#clock"/></svg>Stages <span class="chip na nodot">6 stages</span></h3><span class="muted">Leave days blank for no auto-task in that stage. Use {{property}} in the title.</span></div>
+        <div class="tbl-wrap bdm-tw"><table class="compact bdm-ed"><thead><tr><th class="r">Stage</th><th>Name</th><th>Active</th><th>Days after stage start</th><th>Priority</th><th>Task title template</th><th class="r" aria-label="Save"></th></tr></thead><tbody id="bdd-body"></tbody></table></div>
+      </section>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-meta" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Settings <span>/</span> Meta Lead Filters</div><h1>Meta Lead Ads Filters</h1><p class="mt-note">Choose which Meta ad sets, lead forms and ads send leads to the BD pipeline, the B2C CRM or the B2B CRM</p></div>
+      </section>
+      <p class="mt-note bdm-intro">Each row also says which CRM: BD pipeline for a hotel owner offering us a property, B2C CRM for a guest answering a booking campaign, B2B CRM for a travel agent or company enquiring (a New lead, source Meta Ads, given to the next present executive in the round robin). The most specific row wins: an Ad row beats a Lead Form row, which beats an Ad Set, so one ad can be split off to another board without touching the rest of the campaign.</p>
+      <section class="card panel" aria-labelledby="bdm-al-h">
+          <div class="mod-h"><h3 id="bdm-al-h"><svg class="i"><use href="#shield"/></svg>Allowlist <span class="chip na nodot" id="bdmt-n">2 filters</span></h3></div>
+          <form class="hlp-ctl bdm-ctl bdm-addf" id="bdmt-f" novalidate>
+            <label class="fld"><span>Type</span><select id="bdmt-t"><option>Ad Set</option><option>Lead Form</option><option>Ad</option></select></label>
+            <label class="fld"><span>Meta ID *</span><input id="bdmt-id" inputmode="numeric" placeholder="Long number from Meta"></label>
+            <label class="fld"><span>Label (optional)</span><input id="bdmt-l"></label>
+            <label class="fld"><span>Notes (optional)</span><input id="bdmt-no"></label>
+            <label class="fld grow"><span>Send leads to *</span><select id="bdmt-to"><option value="BD pipeline">BD pipeline - a hotel owner offering us a property</option><option value="B2C CRM">B2C CRM - a guest answering a booking campaign</option><option value="B2B CRM">B2B CRM - a travel agent or company enquiring</option></select></label>
+            <button class="btn-solid" type="submit"><svg class="i ic-s"><use href="#plus"/></svg>Add to allowlist</button>
+          </form>
+          <p class="mt-note" id="bdmt-hint">Lands in the BD property-acquisition pipeline as an inbound lead.</p>
+          <div class="tbl-wrap bdm-tw"><table class="compact"><thead><tr><th>Type</th><th>Meta ID</th><th>Label</th><th>Goes to</th><th>Notes</th><th>Added by</th><th class="r" aria-label="Remove"></th></tr></thead><tbody id="bdmt-body"></tbody></table></div>
+      </section>
+      <section class="card panel" aria-labelledby="bdm-ids-h">
+          <div class="mod-h"><h3 id="bdm-ids-h"><svg class="i"><use href="#info"/></svg>Where do I find these IDs?</h3></div>
+          <dl class="bdm-dl">
+            <dt>Ad Set ID</dt><dd>Meta Ads Manager, Ad Sets tab, Customise Columns, enable "Ad set ID", then copy the long number.</dd>
+            <dt>Lead Form ID</dt><dd>Meta Business Suite, All tools, Instant Forms, click a form; the address contains form_id.</dd>
+            <dt>Ad ID</dt><dd>Meta Ads Manager, Ads tab, Customise Columns, enable "Ad ID".</dd>
+          </dl>
+      </section>
+      <section class="card panel" aria-labelledby="bdm-wh-h">
+        <div class="mod-h"><div><h3 id="bdm-wh-h"><svg class="i"><use href="#zap"/></svg>Diagnostics · recent webhook activity</h3><p class="mt-note">Last 100 events received from Meta, including leads the allowlist rejected. If a campaign lead is missing from the CRM and there is no row here, Meta never delivered it (check the webhook subscription or page token).</p></div>
+          <div class="hlp-ctl bdm-ctl"><span class="chip good">100 accepted</span><span class="chip na nodot">0 rejected</span></div></div>
+        <div class="tbl-wrap bdm-tw"><table class="compact"><thead><tr><th>Received</th><th>Outcome</th><th>Went to</th><th>Lead</th><th>Owner</th><th>Meta IDs</th><th>Reason</th></tr></thead><tbody id="bdmt-wh"></tbody></table></div>
+        <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Shortened: 100 events on live (1 Dec back to 23 Nov: 47 Instagram leads to the BD pipeline, 41 Instagram and 12 Facebook leads to the B2B CRM); 8 are shown. Lead owner names and phone numbers are made up or hidden.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-deptap" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Settings <span>/</span> Department Approvers</div><h1>Department Approvers</h1><p class="mt-note">The primary head and backups who approve a lead for each department, when they come in and what they can edit</p></div>
+      </section>
+      <div class="bdm-deps" id="bdda-list"></div>
+      <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Demote, Activate, Deactivate, Make Primary and Remove change only this mockup. The employee picker lists people already shown on this page.</p>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-salrole" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Settings <span>/</span> Salary Role Defaults</div><h1>Salary Role Defaults</h1><p class="mt-note">Default monthly salary and headcount for each role, used to prefill the Salaries tab of a property evaluation</p></div>
+        <div class="hlp-ctl bdm-ctl"><button class="btn-solid" type="button" id="bdsr-add"><svg class="i ic-s"><use href="#plus"/></svg>Add role</button></div>
+      </section>
+      <div class="hlp-kpis mt-k4 rvm-kp card" id="bdsr-k"></div>
+      <section class="card panel" aria-labelledby="bdsr-h">
+        <div class="mod-h"><h3 id="bdsr-h"><svg class="i"><use href="#brief"/></svg>Roles <span class="chip na nodot" id="bdsr-n">31 roles</span></h3>
+          <div class="pp-seg rvm-seg" id="bdsr-seg" role="group" aria-label="Department"><button type="button" class="on" aria-pressed="true" data-d="">All</button><button type="button" aria-pressed="false" data-d="Accommodation">Accommodation</button><button type="button" aria-pressed="false" data-d="F&amp;B">F&amp;B</button><button type="button" aria-pressed="false" data-d="Kitchen">Kitchen</button></div></div>
+        <div class="tbl-wrap bdm-tw"><table class="compact bdm-ed"><thead><tr><th>Department</th><th>Role</th><th class="r">Default salary (₹)</th><th class="r">Headcount</th><th class="r">Order</th><th class="r">Annual cost</th><th>Active</th><th class="r" aria-label="Remove"></th></tr></thead><tbody id="bdsr-body"></tbody></table></div>
+        <p class="mt-note">Annual cost = default salary x headcount x 12. Edits recalculate here and are not saved.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-inspq" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Settings <span>/</span> Inspection Questions</div><h1>Inspection Questions <span class="chip blue nodot">538 questions</span></h1><p class="mt-note">Add, edit, remove and reorder the property inspection questions used during BD site visits</p></div>
+        <div class="hlp-ctl bdm-ctl"><button class="btn-ghost" type="button" data-nd="new question form"><svg class="i ic-s"><use href="#plus"/></svg>Question</button><button class="btn-solid" type="button" id="bdq-save">Save questionnaire</button></div>
+      </section>
+      <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Using the bundled questionnaire. Saving here creates the editable admin copy.</p>
+      <div class="bdm-iq">
+        <section class="card panel" aria-labelledby="bdq-s-h">
+          <div class="mod-h"><h3 id="bdq-s-h"><svg class="i"><use href="#tasklist"/></svg>Sections <span class="chip na nodot">51</span></h3></div>
+          <label class="fld"><input type="search" id="bdq-sq" placeholder="Filter sections..." aria-label="Filter sections"></label>
+          <div class="bdm-secs" id="bdq-secs"></div>
+        </section>
+        <section class="card panel" aria-labelledby="bdq-q-h">
+          <div class="mod-h"><h3 id="bdq-q-h"><svg class="i"><use href="#clip"/></svg><span id="bdq-st">Visit Details</span> <span class="chip na nodot" id="bdq-sn">11 questions</span></h3></div>
+          <div class="bdm-qs" id="bdq-qs"></div>
+        </section>
+        <section class="card panel" aria-labelledby="bdq-e-h">
+          <div class="mod-h"><h3 id="bdq-e-h"><svg class="i"><use href="#pen"/></svg>Question editor</h3><div class="hlp-ctl bdm-ctl"><button class="btn-ghost" type="button" id="bdq-up" aria-label="Move up"><svg class="i bdm-up"><use href="#chev"/></svg></button><button class="btn-ghost" type="button" id="bdq-dn" aria-label="Move down"><svg class="i bdm-dn"><use href="#chev"/></svg></button><button class="btn-ghost" type="button" id="bdq-rm">Remove</button></div></div>
+          <form class="bdm-qe" id="bdq-ed" novalidate>
+            <label class="fld"><span>Question ID</span><input id="bdq-id"></label>
+            <label class="fld"><span>Section</span><input id="bdq-sec"></label>
+            <label class="fld"><span>Question text</span><input id="bdq-tx"></label>
+            <label class="fld"><span>Hint</span><input id="bdq-hint"></label>
+            <label class="fld"><span>Type</span><select id="bdq-ty"><option>text</option><option>textarea</option><option>choice</option><option>number</option><option>photos</option></select></label>
+            <label class="fld"><span>Required</span><select id="bdq-rq"><option>Required</option><option>Optional</option></select></label>
+            <label class="fld"><span>Skip condition</span><input id="bdq-skip" placeholder="None"></label>
+          </form>
+        </section>
+      </div>
+      <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Only the Visit Details questions were captured; other sections show their question count only.</p>
+    </main>
+
 
 
 
@@ -9748,6 +10448,308 @@ Gokarna Luxuria|12:30:43 pm|1.3 s|13`);
   }
 })();
 
+/* ---------- BD Control Center pages, one view per live page (read from the live app, 1 Dec 2026; people masked, lead contacts and brokers made up) ---------- */
+(() => {
+  if(!$('#view-bd-overview')) return;
+  const say = m => { let t = $('#toast'); if(!t){ t = document.createElement('div'); t.id='toast'; t.className='toast'; t.setAttribute('role','status'); document.body.appendChild(t); }
+    t.innerHTML = `<span>${esc(m)}</span>`; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => t.hidden = true, 3500); };
+  const dash = '<span class="na">-</span>';
+  const td = (v, c='') => `<td${c ? ` class="${c}"` : ''}>${v === '' || v == null ? dash : v}</td>`;
+  const n = (v, c='') => td(v === '' || v == null ? '' : v, 'r num' + (c ? ' ' + c : ''));
+  const fill = (sel, html) => document.querySelectorAll(sel).forEach(e => e.innerHTML = html);
+  const fmt = v => Number(v).toLocaleString('en-IN');
+  const views = [...document.querySelectorAll('.bdmv')];
+
+  /* shared: generic "not designed" buttons, data-msg forms, period segments */
+  views.forEach(v => {
+    v.addEventListener('click', e => { const b = e.target.closest('[data-nd]'); if(!b) return; e.preventDefault(); say(`The ${b.dataset.nd} has not been designed yet.`); });
+    v.addEventListener('submit', e => { const f = e.target; if(!f.dataset.msg) return; e.preventDefault(); say(f.dataset.msg); });
+    v.querySelectorAll('.bdm-per').forEach(sg => sg.addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return;
+      sg.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+      if(b.textContent !== 'All time') say('Only the All time figures were captured, so the numbers stay the same.'); }));
+  });
+
+  /* ---------- Team measurement matrix (Overview and Team Performance) ---------- */
+  const pace = (t, cls) => `<span class="chip ${cls}">${t}</span>`;
+  const TM_H = `<tr><th>BD</th><th>Today<small>5 new leads</small></th><th>New leads<small>5/day · 100/mo</small></th><th>Qualified leads<small>2/day · 45/mo</small></th><th>Lease agreement<small>1/mo</small></th><th>Management contracts<small>1/mo</small></th><th>Franchise contracts<small>1/mo</small></th><th>MaxUp contract<small>2/mo</small></th></tr>`;
+  const cell = (v, p) => `<td><span class="bdm-cell"><b>${v}</b>${p || ''}</span></td>`;
+  const z = () => pace('0%', 'na nodot');
+  const TM = [['Employee 43', '4 / 5', ['4 / 100', pace('on pace', 'good')], ['0 / 45', pace('behind by 2', 'act')], '0 / 1', '0 / 1', '0 / 1', '0 / 2'],
+    ['Employee 54', '0 / 5', ['0 / 100', pace('behind by 4', 'act')], ['0 / 45', pace('behind by 2', 'act')], '0 / 1', '0 / 1', '0 / 1', '0 / 2']];
+  const tmRow = (r, tot) => `<tr${tot ? ' class="bdm-totr"' : ''}><td>${r[0]}</td>${cell(r[1])}${cell(r[2][0], r[2][1])}${cell(r[3][0], r[3][1])}${r.slice(4).map(v => cell(v, z())).join('')}</tr>`;
+  document.querySelectorAll('.bdm-tm').forEach(t => { t.tHead.innerHTML = TM_H;
+    t.tBodies[0].innerHTML = TM.map(r => tmRow(r)).join('') + tmRow(['Team total<small>2 people · target x 2</small>', '4 / 10', ['9 / 200', pace('on pace', 'good')], ['0 / 90', pace('behind by 3', 'act')], '0 / 2', '0 / 2', '0 / 2', '0 / 4'], true); });
+
+  /* ---------- Overview ---------- */
+  const mix = (sel, rows) => { const max = Math.max(...rows.map(r => r[1]));
+    fill(sel, rows.map(([k, v]) => `<div><span>${esc(k)}</span><b class="num">${fmt(v)}</b><i class="mt-bar"><s style="width:${Math.max(1, Math.round(v / max * 100))}%"></s></i></div>`).join('')); };
+  mix('#bdo-stage', [['New Lead', 482], ['Prospecting', 13], ['Deal Discussion', 6], ['Contract Signing', 2], ['Pre-Live', 2], ['Launching', 1]]);
+  mix('#bdo-src', [['Instagram', 178], ['Website', 103], ['Facebook', 91], ['Broker', 69], ['Direct', 65]]);
+  mix('#bdo-prod', [['Max Up', 369], ['Fixed Lease', 78], ['Franchise', 43], ['Management Contract', 12], ['Only Marketing Support', 2]]);
+  fill('#bdo-lb', [['Employee 43', 322, '0%', 261], ['Employee 46', 40, '4%', 40], ['Employee 74', 38, '0%', 38], ['Employee 54', 10, '18%', 5]]
+    .map(r => `<tr>${td(r[0])}${n(r[1])}${n(r[2])}${n(r[3], 'bdm-bad')}</tr>`).join(''));
+  fill('#bdo-pri', [['Rishikesh UTR Country Inn', 'LEAD-2609-017 · New Lead'], ['Bangalore 38 Room HSR', 'LEAD-2610-121 · New Lead'], ['Towns End Moti Doongri Road', 'LEAD-2608-007 · Deal Discussion'],
+    ['Rishikesh Hostel - Country Inn Smart Stays', 'LEAD-2610-036 · New Lead'], ['Ananda Greens - Vrindavan', 'LEAD-2609-092 · New Lead']]
+    .map(r => `<div><b>${esc(r[0])}</b><small>${r[1]}</small><span class="chip act">Stale</span></div>`).join(''));
+  fill('#bdo-pe', [['Hotel Mivaante', 'PE-2026-0127', '₹92.29 L'], ['Vrindavan 20 UTR', 'PE-2026-0125', '₹36.16 L'], ['The Badra Kumbhalgarh', 'PE-2026-0129', '₹74.29 L'], ['HHW', 'PE-2026-0131', '₹55.14 L']]
+    .map(r => `<div><b>${esc(r[0])}</b><small>${r[1]} · Location pending</small><span class="chip na">Draft</span><em>ROI 0% · Profit ${r[2]}</em></div>`).join(''));
+  fill('#bdo-ic', [['Hotel Royal Aravali', 'LEAD-2609-124', '0/0', 'Draft'], ['Sariska Tiger Heaven', 'LEAD-2609-172', '0/64', 'Submitted'], ['Kutani Bagh Sariska', 'LEAD-2608-099', '0/64', 'Draft'],
+    ['Tiaraa Lite - A Ganges Retreat', 'LEAD-2609-024', '0/0', 'Submitted'], ['Vanam- Sasan Gir 22', 'LEAD-2608-091', '0/64', 'Draft'], ['Vanam- Sasan Gir 22', 'LEAD-2608-091', '0/64', 'Submitted'],
+    ['Kutani Bagh Sariska', 'LEAD-2608-099', '0/64', 'Submitted'], ['Chances Resort and Casino', 'LEAD-2608-104', '0/64', 'Submitted'], ['Aureva Rajbagh Retreat kukas', 'LEAD-2608-074', '0/64', 'Submitted'],
+    ['Mansarovar - 28', 'LEAD-2608-067', '0/64', 'Draft'], ['Under Construction Kempty Village', 'LEAD-2608-044', '0/64', 'Submitted'], ["BUR'dera - A Boutique Hotel", 'LEAD-2608-058', '0/64', 'Draft'],
+    ['Country Inn', 'LEAD-2608-019', '0/0', 'Draft'], ['Jaipur 55 rooms', 'LEAD-2608-008', '0/64', 'Draft']]
+    .map(r => `<tr>${td(esc(r[0]))}${td(r[1])}${n(r[2])}${td(`<span class="chip ${r[3] === 'Draft' ? 'na' : 'good'}">${r[3]}</span>`)}</tr>`).join(''));
+  const oSeg = $('#bdo-seg');
+  oSeg.addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return;
+    oSeg.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); });
+    const desk = b.dataset.v === 'desk', box = $('#bdo-desk'), pair = box.parentElement;
+    [...document.querySelectorAll('#view-bd-overview .bdm-lead>*'), $('#view-bd-overview .bdm-kl')].forEach(x => x.hidden = desk && x !== pair);
+    [...pair.children].forEach(x => x.hidden = desk && x !== box);
+    pair.classList.toggle('bdm-one', desk); });
+  $('#bdo-per').addEventListener('change', () => say('Only the All time figures were captured, so the numbers stay the same.'));
+
+  /* ---------- Pipeline Kanban ---------- */
+  /* [title, location, contact or broker, isBroker, deal type, % complete, days in stage, starred] */
+  const FL = 'Fixed Lease';
+  const STAGES = [
+    ['New Lead', 474, [['Premium Hostel · Siliguri', 'Siliguri · West Bengal', 'Kabir Sen', 0, 'Franchise', 0, 77], ['Great Himalayan Hikes Homestay Shangarh', 'Kullu · Himachal Pradesh', 'Dev Rana', 0, 'Franchise', 0, 3],
+      ['Under-construction - Jorawar singh gate', 'Rajasthan', 'Rohan Mehra', 1, FL, 5, 119], ['Braj Villa 32 Rooms - Vrindavan', 'Vrindavan', 'Alok Tandon', 0, 'Franchise', 40, 147, 1],
+      ['Motera Stadium - Under construction BTS', 'Ahmedabad · Gujarat', 'Nisha Parekh', 1, FL, 20, 128], ['Auralia - Bhalon Jim Corbett', 'Jim Corbett', 'Karan Bisht', 1, FL, 20, 137],
+      ['Dwarka under construction - 54', 'Dwarka', 'Paresh Vora', 1, FL, 25, 129], ['SG highway under-construction -54', 'Ahmedabad', 'Nisha Parekh', 1, FL, 15, 128],
+      ['Hotel Padmawati Palace', 'Jaipur', 'Vivek Bhandari', 0, 'Max Up', 0, 76], ['Luxury Hotel · Pune', 'Pune · Maharashtra', 'Sahil Deshmukh', 0, 'Franchise', 0, 56],
+      ['Sariska Safari Lodge', 'Sariska · Rajasthan', 'Kamal Rathi', 0, FL, 0, 68], ['CALUX Joia Do Mar Resort', 'North Goa · Goa', 'Vikram Chauhan', 1, FL, 0, 110],
+      ['Premium Hostel · Sonipat', 'Sonipat · Haryana', 'Tarun Malik', 0, 'Invest in Moustache', 0, 98], ['Hotel Trimurti - Ayodhya', 'Ayodhya', 'Rohan Mehra', 1, 'Revenue Share', 0, 97],
+      ["HomeInn Bed'z", 'Agra · Uttar Pradesh', 'Naveen Goel', 0, 'Only Marketing Support', 0, 84], ['Aarav Khanna', '', 'Aarav Khanna', 0, 'Max Up', 0, 3]]],
+    ['Qualify', 11, [['Vythiri Palace - Hotel in Vythiri, Wayanad', 'Old Vythiri · Kerala', 'Sameer Kulkarni', 1, FL, 0, 0], ['Hotel Kadamb Bagh', 'Alwar · Rajasthan', 'Arjun Rathore', 1, FL, 0, 0],
+      ['New UTR - Gurgaon - 36', 'Gurgaon · Haryana', 'Sameer Kulkarni', 1, FL, 0, 13], ['New UTR - Noida - 33', 'Noida · Uttar Pradesh', 'Sameer Kulkarni', 1, FL, 0, 14],
+      ['Viman Nagar MC', 'Pune', 'Tanvi Properties', 1, 'Management Contract', 0, 13], ['Oakwood Hamlet Resort - Shoghi', '', 'Ns2 Holidays', 1, FL, 0, 14],
+      ['BTS Joshimath', 'Joshimath · Uttarakhand', 'Sameer Kulkarni', 1, FL, 0, 0], ['Bhimtal UTR', 'Bhimtal · Uttarakhand', 'Sameer Kulkarni', 1, FL, 0, 0],
+      ['Hotel Royal Aravali', 'Udaipur · Rajasthan', 'Sameer Kulkarni', 1, FL, 0, 68], ['Ananda Greens - Vrindavan', 'Vrindavan · Uttar Pradesh', 'Sameer Kulkarni', 1, 'Franchise', 0, 67],
+      ['Chikkamagaluru UTR - 48', 'Chikkamagaluru · Karnataka', 'Sameer Kulkarni', 1, FL, 0, 17]]],
+    ['Financial Preparation', 8, [['Hotel Skyline Manali', 'Manali · Himachal Pradesh', 'Sameer Kulkarni', 1, FL, 0, 32], ['Nirvana Retreat - Leh', 'Leh · Ladakh', 'Tenzin Norbu', 1, FL, 0, 90],
+      ['Vrindavan 20 UTR', 'Vrindavan · Uttar Pradesh', 'Sameer Kulkarni', 1, FL, 0, 14], ['Woodrock Hotel Manali', 'Manali · Himachal Pradesh', 'Rohan Mehra', 1, FL, 0, 14],
+      ['Country Inn Tarika : South Goa', 'South Goa', 'Siddharth Rao', 1, FL, 20, 98], ['Sector 52 (32)', '', 'Harish Menon', 1, FL, 0, 72],
+      ['Plaz Inn', 'Calangute · Goa', 'Employee 46', 1, FL, 0, 14], ['Aparna Towers Hyd', 'Hyderabad', 'Meera Iyer', 1, FL, 0, 15]]],
+    ['Visits', 2, [['Lawrence Solitaire Resort - Nainital', 'Nainital', 'Karan Bisht', 1, FL, 0, 113], ['Neelams by the Glitz', 'North Goa · Goa', 'Ritu Malhotra', 1, FL, 10, 124]]],
+    ['Panel Approval', 1, [['Kings Abode', 'Ranakpur · Rajasthan', 'Girish Purohit', 0, FL, 10, 115]]],
+    ['Final Negotiation & Agreement', 1, [['Rishikesh UTR Country Inn', 'Rishikesh · Uttarakhand', 'Manav Gill', 1, FL, 0, 31]]],
+    ['Signing', 2, [['Traverse Luxe hostel', 'South Goa · Goa', 'Neel Fernandes', 0, 'Franchise', 80, 124, 1], ['La-Hostel (Zostel) Leh', 'Leh', 'Imran Lone', 0, 'Franchise', 55, 93, 1]]],
+    ['Post-Signing Completion', 1, [['Sisodia Bagh', 'Jaipur · Rajasthan', 'Narayan Real Estate', 1, FL, 100, 48, 1]]]];
+  const DT = {'Max Up': 'blue', 'Fixed Lease': 'good', 'Franchise': 'watch', 'Management Contract': 'na', 'Revenue Share': 'na', 'Only Marketing Support': 'na', 'Invest in Moustache': 'na'};
+  const card = c => `<article class="bdm-card" draggable="true" data-dt="${esc(c[4])}" data-q="${esc((c[0] + ' ' + c[1] + ' ' + c[2]).toLowerCase())}">
+      <div class="t"><b>${esc(c[0])}</b><svg class="i bdm-star${c[7] ? ' on' : ''}" viewBox="0 0 24 24" role="img" aria-label="${c[7] ? 'Starred' : 'Not starred'}"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z"/></svg></div>
+      <small>${c[1] ? esc(c[1]) : '-'}</small>
+      <span class="ow">${c[3] ? `No owner contact · broker ${esc(c[2])}` : esc(c[2])}</span>
+      <div class="ft"><span class="chip ${DT[c[4]] || 'na'} nodot">${esc(c[4])}</span><i title="${c[5]}% of checklist done"><s style="width:${c[5]}%"></s></i><em>${c[5]}% · ${c[6]}d</em></div></article>`;
+  const board = $('#bdp-board');
+  board.innerHTML = STAGES.map((s, i) => `<section class="bdm-col" data-i="${i}" aria-label="Stage ${i + 1}: ${esc(s[0])}"><header><small>Stage ${i + 1}</small><b>${esc(s[0])}</b><span class="chip na nodot num">${s[1]}</span></header>
+      <div class="bdm-cards">${s[2].map(card).join('')}</div><div class="mt-empty" hidden>No card matches.</div></section>`).join('');
+  const kf = () => { const q = $('#bdp-q').value.trim().toLowerCase(), dt = $('#bdp-dt').value;
+    board.querySelectorAll('.bdm-col').forEach(col => { let k = 0;
+      col.querySelectorAll('.bdm-card').forEach(c => { const show = (!q || c.dataset.q.includes(q)) && (!dt || c.dataset.dt === dt); c.hidden = !show; if(show) k++; });
+      col.querySelector('.mt-empty').hidden = k > 0; }); };
+  $('#bdp-q').addEventListener('input', kf);
+  $('#bdp-f').addEventListener('submit', e => { e.preventDefault(); kf(); say('Search and Deal type filter the cards shown; the other filters are not wired.'); });
+  let drag = null;
+  board.addEventListener('dragstart', e => { drag = e.target.closest('.bdm-card'); if(drag) e.dataTransfer.effectAllowed = 'move'; });
+  board.addEventListener('dragover', e => { const col = e.target.closest('.bdm-col'); if(!drag || !col) return; e.preventDefault();
+    board.querySelectorAll('.bdm-col.drop').forEach(x => x !== col && x.classList.remove('drop')); col.classList.add('drop'); });
+  board.addEventListener('dragleave', e => { const col = e.target.closest('.bdm-col'); if(col && !col.contains(e.relatedTarget)) col.classList.remove('drop'); });
+  board.addEventListener('drop', e => { const col = e.target.closest('.bdm-col'); if(!drag || !col) return; e.preventDefault(); col.classList.remove('drop');
+    const from = drag.closest('.bdm-col'); if(from === col) return;
+    col.querySelector('.bdm-cards').prepend(drag);
+    [[from, -1], [col, 1]].forEach(([c, d]) => { const b = c.querySelector('header .chip'); b.textContent = +b.textContent + d; });
+    say(`Moved "${drag.querySelector('b').textContent}" to ${col.querySelector('header b').textContent} (mockup only, not saved).`); drag = null; kf(); });
+  board.addEventListener('click', e => { const c = e.target.closest('.bdm-card'); if(c) say('The lead detail page has not been designed yet.'); });
+
+  /* ---------- Stale Leads ---------- */
+  const IDLE = [['LEAD-2606-002', 'Braj Villa 32 Rooms - Vrindavan', 'Vrindavan', 'Direct', 'Employee 46', 147], ['LEAD-2607-045', 'Under constructing - Barasi Jim Corbett 40', '', 'Broker', 'Employee 46', 139],
+    ['LEAD-2607-011', 'Auralia - Bhalon Jim Corbett', 'Jim Corbett', 'Broker', 'Employee 46', 137], ['LEAD-2607-040', 'Private Villa · Bhimtal', 'Bhimtal · Uttarakhand', 'Website', 'Employee 43', 130],
+    ['LEAD-2606-071', 'Pride hotel Srinagar', 'Srinagar · Delhi', 'Website', 'Employee 43', 130], ['LEAD-2607-058', 'Dwarka under construction - 54', 'Dwarka', 'Broker', 'Employee 46', 129],
+    ['LEAD-2607-067', 'Motera Stadium - Under construction BTS', 'Ahmedabad · Gujarat', 'Broker', 'Employee 46', 128], ['LEAD-2607-055', 'SG highway under-construction -54', 'Ahmedabad', 'Broker', 'Employee 46', 128],
+    ['LEAD-2607-066', 'Lion valley Resort - Sasan Gir 40', 'Sasan Gir', 'Broker', 'Employee 46', 127], ['LEAD-2607-073', 'Synnova Atmsphere - Vadodara', 'Vadodara · Gujarat', 'Broker', 'Employee 46', 127]];
+  fill('#bdi-body', IDLE.map(r => `<tr><td class="bdm-cbc"><input type="checkbox" class="hr-cb" aria-label="Select ${r[0]}"></td>${td(r[0])}${td(`${esc(r[1])}<small>${r[2] ? esc(r[2]) : '-'}</small>`)}${td(r[3])}${td(r[4])}${n(r[5], 'bdm-bad')}</tr>`).join(''));
+  const iSync = () => { const c = [...document.querySelectorAll('#bdi-body .hr-cb')], k = c.filter(x => x.checked).length;
+    $('#bdi-n').textContent = k; $('#bdi-arc').disabled = !k; $('#bdi-all').checked = k === c.length; $('#bdi-all').indeterminate = k > 0 && k < c.length; };
+  $('#bdi-all').addEventListener('change', e => { document.querySelectorAll('#bdi-body .hr-cb').forEach(x => x.checked = e.target.checked); iSync(); });
+  $('#bdi-body').addEventListener('change', iSync);
+  $('#bdi-arc').addEventListener('click', () => say(`Archiving ${$('#bdi-n').textContent} leads is not wired in this mockup.`));
+
+  /* ---------- Brokers and Broker Leaderboard (broker names made up; live order kept) ---------- */
+  const BR = [['Aisha Kapoor', 'AISH-K7Q2', 1, 0], ['Akash Bhatt', 'AKAS-3MZD', 2, 0], ['Advisure Hospitality Consultants', 'ADVI-VWL8', 0, 0], ['Vikram Chauhan', 'VIKR-8TJC', 11, 0],
+    ['Alok Mishra', 'ALOK-P4XN', 2, 0], ['Anuj Kohli', 'ANUJ-6HRB', 0, 0], ['Pooja Saxena', 'POOJ-2LWE', 3, 0], ['Kavita Joshi', 'KAVI-9DFA', 5, 0], ['Rohan Mehra', 'ROHA-5GUV', 16, 0], ['Arvind Shetty', 'ARVI-Q1MS', 0, 0]];
+  const conv = (l, w) => l ? (w / l * 100).toFixed(0) + '%' : '';
+  const bRows = () => { const st = $('#bdb-st').value; const rows = BR.filter(() => st !== 'inactive');
+    $('#bdb-body').innerHTML = rows.map(r => `<tr>${td(`<span class="nm">${esc(r[0])}</span>`)}${td('<span class="na">Hidden</span>')}${td(`<span class="bdm-id">${r[1]}</span>`)}${td('<span class="chip good">Active</span>')}${n(r[2])}${n(r[3])}${n(conv(r[2], r[3]))}<td class="r"><button class="btn-ghost" type="button" data-nd="Edit broker form"><svg class="i ic-s"><use href="#pen"/></svg>Edit</button></td></tr>`).join('')
+      || `<tr><td colspan="8"><div class="mt-empty">No broker has this status.</div></td></tr>`;
+    $('#bdb-n').textContent = st === 'inactive' ? '0 brokers' : '81 brokers'; };
+  $('#bdb-st').addEventListener('change', bRows); bRows();
+  const BDS = ['Employee 43', 'Employee 54', 'Employee 46', 'Employee 74'];
+  const LB = [[0, 1, 0, 0, 1, ''], [1, 2, 0, 0, 2, ''], [2, 0, 0, 0, 0, ''], [3, 11, 3, 0, 8, 'Employee 43'], [4, 2, 0, 0, 2, ''], [5, 0, 0, 0, 0, 'Employee 43'], [6, 3, 3, 0, 0, ''], [7, 5, 3, 0, 1, 'Employee 43']];
+  fill('#bdl-body', LB.map(r => `<tr>${td(esc(BR[r[0]][0]))}<td><select class="bdm-rel" aria-label="Relationship BD for ${esc(BR[r[0]][0])}"><option value="">Select...</option>${BDS.map(b => `<option${b === r[5] ? ' selected' : ''}>${b}</option>`).join('')}</select></td>${n(r[1])}${n(r[2])}${n(r[3])}${n(r[4])}${n('0.0%')}${n('')}${n('')}${td('<span class="chip good">Active</span>')}</tr>`).join(''));
+  $('#bdl-body').addEventListener('change', e => { const s = e.target.closest('.bdm-rel'); if(s) say(`Relationship BD set to ${s.value || 'none'} (mockup only, not saved).`); });
+
+  /* ---------- Source and Product Analytics ---------- */
+  const SRC = [['Broker', 'BROKER', 207, 69, 0, 128, 0.0, 17, 20, 170, '', '', 113.53, 'Reject (22), Property / location unfit (10), no need (8)'],
+    ['Website', 'DIRECT', 189, 103, 0, 82, 0.0, 24, 20, 145, '', '', 3.14, 'Low Standards (5), Not responding (4), test (3)'],
+    ['Instagram', 'PAID_AD · PAID', 185, 178, 1, 5, 16.7, 47, 83, 55, '0d', '', '', 'Owner would not proceed with this property (1), Test (1), call done (1)'],
+    ['Direct', 'DIRECT', 122, 65, 1, 54, 1.8, 3, 4, 115, '0d', '', 45.08, 'no need (29), Reject (4), Test'],
+    ['Facebook', 'PAID_AD · PAID', 91, 91, 0, 0, 0.0, '', 61, 30, '', '', '', ''],
+    ['Website Inquiry', 'WEBSITE', 18, 0, 0, 18, 0.0, '', '', 18, '', '', '', 'Property size and location (1), Not up to brand standards (1), No response from the owner (1)'],
+    ['Referral', 'REFERRAL', 0, 0, 0, 0, 0.0, '', '', '', '', '', '', ''],
+    ['Google Ads', 'PAID_AD · PAID', 0, 0, 0, 0, 0.0, '', '', '', '', '', '', '']];
+  let sk = 2, sd = -1;
+  const sRows = () => { const rows = [...SRC].sort((a, b) => { const x = a[sk] === '' ? -1 : a[sk], y = b[sk] === '' ? -1 : b[sk]; return (typeof x === 'string' ? x.localeCompare(y) : x - y) * sd; });
+    $('#bds-body').innerHTML = rows.map(r => `<tr>${td(`<span class="nm">${r[0]}</span><small><span class="bdm-src">${r[1]}</span></small>`)}${n(r[2])}${n(r[3])}${n(r[4], r[4] ? 'bdm-ok' : '')}${n(r[5])}${n(r[6].toFixed(1) + '%')}${n(r[7])}${n(r[8])}${n(r[9])}${n(r[10])}${n(r[11])}${n(r[12] === '' ? '' : '₹' + r[12].toFixed(2) + ' Cr')}${td(r[13] ? esc(r[13]) : '', 'bdm-lr')}</tr>`).join(''); };
+  sRows();
+  $('#bds-tbl thead').addEventListener('click', e => { const th = e.target.closest('.rvm-sort'); if(!th) return; const k = +th.dataset.k;
+    sd = k === sk ? -sd : (k === 0 ? 1 : -1); sk = k;
+    document.querySelectorAll('#bds-tbl .rvm-sort').forEach(x => { x.classList.toggle('on', x === th); x.classList.toggle('up', x === th && sd === 1); }); sRows(); });
+  fill('#bdpr-body', [['Max Up', 452, 369, 2, 79, '2.5%', 60, 154, 238, 'Employee 43'], ['Fixed Lease', 242, 78, 0, 154, '0.0%', 20, 20, 202, 'Employee 43'], ['Franchise', 73, 43, 0, 27, '0.0%', 7, 9, 57, 'Employee 46'],
+    ['Management Contract', 33, 12, 0, 19, '0.0%', 4, 4, 25, 'Employee 46'], ['Revenue Share', 4, 1, 0, 3, '0.0%', '', '', 4, 'Employee 54'], ['Only Marketing Support', 4, 2, 0, 2, '0.0%', '', 1, 3, 'Employee 46'],
+    ['Invest in Moustache', 4, 1, 0, 3, '0.0%', '', '', 4, 'Employee 46']]
+    .map(r => `<tr>${td(`<span class="nm">${r[0]}</span>`)}${n(r[1])}${n(r[2])}${n(r[3], r[3] ? 'bdm-ok' : '')}${n(r[4])}${n(r[5])}${n(r[6])}${n(r[7])}${n(r[8])}${n('')}${n('')}${td(r[9])}</tr>`).join(''));
+
+  /* ---------- Team Performance ---------- */
+  fill('#bdt-act', [['1', 'Employee 54', 93, 40, 10, 114, 10, 0, '0.0%', 6, '18%'], ['2', 'Employee 43', 99, 482, 109, 389, 322, 0, '0.0%', 261, '0%']]
+    .map(r => `<tr>${td(`<span class="nm"><span class="chip ${r[0] === '1' ? 'watch' : 'na'} nodot">#${r[0]}</span> ${r[1]}</span><small>Active</small>`)}${n(r[2])}${n(r[3])}${n(r[4])}${n(r[5])}${n(r[6])}${n(r[7])}${n(r[8])}${n('')}${n(r[9], 'bdm-bad')}${n(r[10])}</tr>`).join(''));
+  const tot = rows => rows.map(r => `<tr>${td(r[0])}${r.slice(1).map(v => n(fmt(v))).join('')}</tr>`).join('');
+  fill('#bdt-stage', tot([['Employee 54', 73, 20, 19, 0, 1, 1, 114], ['Employee 43', 348, 11, 23, 6, 1, 0, 389], ['Org total', 544, 67, 85, 10, 4, 1, 711]]));
+  fill('#bdt-rec', tot([['Employee 54', 0, 0, 10, 1, 101, 2, 114], ['Employee 43', 1, 0, 10, 1, 77, 300, 389], ['Org total', 1, 0, 21, 2, 338, 349, 711]]));
+  fill('#bdt-age', tot([['Employee 54', 0, 6, 1, 8, 34, 65, 114], ['Employee 43', 46, 12, 3, 160, 101, 67, 389], ['Org total', 46, 18, 4, 168, 183, 292, 711]]));
+
+  /* ---------- BD Settings ---------- */
+  document.querySelectorAll('#view-bd-settings .bdm-pool input').forEach(c => c.addEventListener('change', () => {
+    const chip = c.closest('label').querySelector('.chip'); chip.className = c.checked ? 'chip good' : 'chip na nodot'; chip.textContent = c.checked ? 'In pool' : 'Not in pool';
+    say(`${c.closest('label').querySelector('b').textContent} ${c.checked ? 'added to' : 'removed from'} the round-robin pool (mockup only).`); }));
+  $('#bdst-th').addEventListener('submit', e => { e.preventDefault(); const v = +e.target.querySelector('input').value;
+    say(v >= 1 ? `Stale-lead threshold set to ${v} days (mockup only, not saved).` : 'Enter a number of days of 1 or more.'); });
+  const H10 = ['Signing Fee', 'Refundable Security Deposit', 'Onboarding Fee', 'Marketing Fee', 'Photoshoot', 'Pre-Launch Charges', 'Launch Fee', 'Brand Fee', 'Business Development Fee', 'Others'];
+  const heads = (k) => H10.slice(0, k).map((h, i) => [(i + 1) * 10, h, 1]).concat(k < 10 ? [[100, 'Others', 1]] : []);
+  const HEADS = [['Max Up', heads(10)], ['Fixed Lease', heads(10)], ['Revenue Share', heads(10)], ['Management Contract', heads(10)], ['Franchise', heads(7)], ['Only Marketing Support', []], ['Invest in Moustache', []]];
+  const hRender = () => { $('#bdst-heads').innerHTML = HEADS.map(([p, hs], pi) => `<div class="bdm-hd" data-p="${pi}"><header><b>${esc(p)}</b><span class="chip ${hs.some(h => h[2]) ? 'good' : 'na nodot'}">${hs.filter(h => h[2]).length} active</span></header>
+      ${hs.length ? `<ol>${hs.map((h, i) => `<li class="${h[2] ? '' : 'off'}"><em>${h[0]}</em><span>${esc(h[1])}</span><button class="link" type="button" data-h="${i}">${h[2] ? 'Deactivate' : 'Activate'}</button></li>`).join('')}</ol>` : '<div class="mt-empty">No heads yet.</div>'}
+      <form novalidate><input placeholder="New head label" aria-label="New head label for ${esc(p)}"><button class="btn-ghost" type="submit"><svg class="i ic-s"><use href="#plus"/></svg>Add</button></form></div>`).join(''); };
+  hRender();
+  $('#bdst-heads').addEventListener('click', e => { const b = e.target.closest('[data-h]'); if(!b) return; const h = HEADS[+b.closest('.bdm-hd').dataset.p][1][+b.dataset.h]; h[2] = h[2] ? 0 : 1; hRender(); });
+  $('#bdst-heads').addEventListener('submit', e => { e.preventDefault(); const f = e.target, v = f.querySelector('input').value.trim(); if(!v){ say('Type a head label first.'); return; }
+    const hs = HEADS[+f.closest('.bdm-hd').dataset.p][1]; hs.push([hs.length ? Math.max(...hs.map(h => h[0])) + 10 : 10, v, 1]); hRender(); say(`"${v}" added (mockup only, not saved).`); });
+
+  /* ---------- Stage Templates ---------- */
+  fill('#bdsg-body', [[1, 'New Lead', 'Assigned BD', 7, 7, ''], [2, 'Qualify', 'Employee 80 only', 3, 3, 'qualify'], [3, 'Financial Preparation', 'BD + Revenue', 2, 2, 'evaluation'],
+    [4, 'Visits', 'BD · property inspection report', 2, 0, 'inspection'], [5, 'Panel Approval', 'All departments, blocking', 0, 0, 'panel'], [6, 'Final Negotiation & Agreement', 'BD + Employee 80 · Legal drafts · dept visits', 8, 7, 'visits'],
+    [7, 'Signing', 'BD · signed by founders', 6, 4, ''], [8, 'Post-Signing Completion', 'BD + Finance + Legal', 7, 5, '']]
+    .map(r => `<tr>${n(r[0])}${td(`<span class="nm">${esc(r[1])}</span>`)}${td(esc(r[2]))}${n(r[3])}${n(r[4])}${td(r[5] ? `<span class="chip blue nodot">${r[5]}</span>` : '')}<td class="r"><button class="btn-ghost" type="button" data-nd="stage checklist editor">Edit items</button></td></tr>`).join(''));
+  $('#bdsg-seg').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return;
+    $('#bdsg-seg').querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); $('#bdsg-p').textContent = b.textContent;
+    if(b.textContent !== 'Lease') say(`Only the Lease stages were captured; ${b.textContent} shows the same rows.`); });
+
+  /* ---------- Stage Due Defaults ---------- */
+  const PRI = ['Low', 'Normal', 'High', 'Urgent'];
+  fill('#bdd-body', [[0, 'New Lead', '', 'Normal', 'BD · New Lead for {{property}}'], [1, 'Prospecting', 14, 'Normal', 'BD · Wrap up Prospecting for {{property}}'], [2, 'Deal Discussion', 7, 'Normal', 'BD · Close Deal Discussion for {{property}}'],
+    [3, 'Contract Signing', 5, 'High', 'BD · Sign contract for {{property}}'], [4, 'Pre-Live', 7, 'High', 'BD · Pre-live checklist for {{property}}'], [5, 'Launching', 3, 'Urgent', 'BD · Launch {{property}}']]
+    .map(r => `<tr>${n(r[0])}${td(`<span class="nm">${r[1]}</span>`)}<td><label class="bdm-cbl"><input type="checkbox" class="hr-cb" checked> Active</label></td><td><input class="n" type="number" min="0" value="${r[2]}" placeholder="Blank" aria-label="Days after ${r[1]} starts"></td><td><select aria-label="Priority for ${r[1]}">${PRI.map(p => `<option${p === r[3] ? ' selected' : ''}>${p}</option>`).join('')}</select></td><td><input class="w" value="${esc(r[4])}" aria-label="Task title for ${r[1]}"></td><td class="r"><button class="btn-solid" type="button" data-st="${r[1]}">Save</button></td></tr>`).join(''));
+  $('#bdd-body').addEventListener('click', e => { const b = e.target.closest('[data-st]'); if(b) say(`${b.dataset.st} defaults saved (mockup only, not saved).`); });
+
+  /* ---------- Meta Lead Filters ---------- */
+  const ALLOW = [['Lead Form', '1123107203477526', 'Ranakpur Wedding B2B', 'B2B CRM', '', 'Employee 67', '27/10/2026'], ['Lead Form', '1439628667599984', 'Mohanchatti', 'B2B CRM', '', 'Employee 112', '23/10/2026']];
+  const TO = ['BD pipeline', 'B2C CRM', 'B2B CRM'];
+  const HINT = {'BD pipeline': 'Lands in the BD property-acquisition pipeline as an inbound lead.', 'B2C CRM': 'Lands in the B2C CRM as a guest enquiry.', 'B2B CRM': 'Lands in the B2B CRM as a New lead, source Meta Ads, given to the next present executive in the round robin.'};
+  const aRender = () => { $('#bdmt-body').innerHTML = ALLOW.map((r, i) => `<tr>${td(r[0])}${td(`<span class="bdm-id">${r[1]}</span>`)}${td(esc(r[2]))}<td><span class="chip blue nodot">${r[3]}</span> <button class="link" type="button" data-ch="${i}">Change</button></td>${td(esc(r[4]))}${td(`${r[5]}<small>${r[6]}</small>`)}<td class="r"><button class="btn-ghost" type="button" data-rm="${i}">Remove</button></td></tr>`).join('')
+      || `<tr><td colspan="7"><div class="mt-empty">No filters yet. Meta leads are not routed until one is added.</div></td></tr>`;
+    $('#bdmt-n').textContent = ALLOW.length + (ALLOW.length === 1 ? ' filter' : ' filters'); };
+  aRender();
+  $('#bdmt-to').addEventListener('change', e => $('#bdmt-hint').textContent = HINT[e.target.value]);
+  $('#bdmt-body').addEventListener('click', e => { const c = e.target.closest('[data-ch]'), r = e.target.closest('[data-rm]');
+    if(c){ const row = ALLOW[+c.dataset.ch]; row[3] = TO[(TO.indexOf(row[3]) + 1) % 3]; aRender(); say(`${row[2]} now goes to ${row[3]} (mockup only).`); }
+    if(r){ const row = ALLOW.splice(+r.dataset.rm, 1)[0]; aRender(); say(`${row[2] || row[1]} removed from the allowlist (mockup only).`); } });
+  $('#bdmt-f').addEventListener('submit', e => { e.preventDefault(); const id = $('#bdmt-id').value.trim();
+    if(!/^\d{6,}$/.test(id)){ say('Enter the Meta ID: the long number from Ads Manager or Business Suite.'); $('#bdmt-id').focus(); return; }
+    ALLOW.unshift([$('#bdmt-t').value, id, $('#bdmt-l').value.trim(), $('#bdmt-to').value, $('#bdmt-no').value.trim(), 'You', 'today']); aRender(); e.target.reset(); $('#bdmt-hint').textContent = HINT['BD pipeline']; say('Filter added to the allowlist (mockup only).'); });
+  const nc = '<span class="na">Not captured</span>';
+  fill('#bdmt-wh', [['1 Dec, 11:14 am', 'Instagram', '', '', 'Sneha Arora', 'adset 52562808892311 · form 112310720347', 'B2B lead LD-2026-3025 to Employee 58'],
+    ['1 Dec, 10:43 am', 'Instagram', 'BD pipeline', 'LEAD-2612-007', 'Rakesh Yadav', 'adset 52573445980911 · form 215248215870', ''],
+    ['1 Dec, 10:18 am', 'Instagram', 'BD pipeline', 'LEAD-2612-004', 'Mahesh Gurjar', 'adset 52573445980911 · form 215248215870', ''],
+    ['1 Dec, 12:13 am', 'Instagram', '', '', '', null, 'B2B lead LD-2026-3007'], ['30 Nov, 10:43 pm', 'Facebook', '', '', '', null, 'B2B lead LD-2026-3006'],
+    ['30 Nov, 05:56 pm', 'Instagram', '', '', '', null, 'B2B lead LD-2026-3003'], ['30 Nov, 05:46 pm', 'Instagram', '', '', '', null, 'B2B lead LD-2026-3002'], ['30 Nov, 04:36 pm', 'Instagram', '', '', '', null, 'B2B lead LD-2026-2999']]
+    .map(r => `<tr>${td(`<span class="nm">${r[0]}</span>`)}${td(`<span class="chip good">Accepted</span><small>${r[1]}</small>`)}${td(r[2])}${td(r[3])}${td(r[4] ? esc(r[4]) : (r[5] === null ? nc : ''))}${td(r[5] === null ? nc : `<span class="bdm-id">${r[5]}</span>`)}${td(r[6])}</tr>`).join(''));
+
+  /* ---------- Department Approvers ---------- */
+  const DEP = [['Revenue', 'Before LOI, at projection finalization', 'Can edit revenue numbers on the Property Evaluator.', [['Employee 52', 1, 0], ['Employee 72', 1, 1]]],
+    ['Engineering', 'After LOI, before Final Agreement', 'View access on the entire lead.', [['Employee 76', 1, 1]]],
+    ['Marketing', 'Before LOI', 'Edit access on the Marketing Calculator; view rest.', [['Employee 45', 1, 1]]],
+    ['HR', 'Before LOI', 'Edit access on the Salaries tab; view rest.', [['Employee 79', 1, 1]]],
+    ['B2B', 'Before LOI', 'View access on the entire lead.', [['Employee 45', 1, 1]]],
+    ['Business Controller', '', '', [['Employee 72', 1, 1], ['Employee 71', 0, 1]]],
+    ['Transformation', 'After LOI, before Final Agreement', 'Edit access on the Initial Investment (ROI tab); view rest.', [['Employee 57', 1, 1], ['Employee 44', 0, 1]]],
+    ['Founder', '', '', [['Employee 80', 1, 1], ['Employee 71', 0, 1]]]];
+  const PEOPLE = [...new Set(DEP.flatMap(d => d[3].map(a => a[0])))].sort((a, b) => +a.split(' ')[1] - +b.split(' ')[1]);
+  const dRender = () => { $('#bdda-list').innerHTML = DEP.map((d, di) => `<section class="card panel bdm-dep" data-d="${di}"><header><h3>${esc(d[0])}</h3><span class="chip na nodot">${d[3].length} approver${d[3].length === 1 ? '' : 's'}</span></header>
+      ${d[1] || d[2] ? `<dl>${d[1] ? `<dt>Timing</dt><dd>${esc(d[1])}</dd>` : ''}${d[2] ? `<dt>Access</dt><dd>${esc(d[2])}</dd>` : ''}</dl>` : ''}
+      ${d[3].map((a, ai) => `<div class="bdm-ap${a[2] ? '' : ' off'}" data-a="${ai}"><b>${a[0]}</b>${a[1] ? '<span class="chip blue nodot">Primary</span>' : ''}${a[2] ? '' : '<span class="chip act nodot">Inactive</span>'}
+        ${a[1] ? '<button class="btn-ghost" type="button" data-x="demote">Demote</button>' : '<button class="btn-ghost" type="button" data-x="primary">Make primary</button>'}<button class="btn-ghost" type="button" data-x="act">${a[2] ? 'Deactivate' : 'Activate'}</button><button class="btn-ghost" type="button" data-x="rm">Remove</button></div>`).join('') || '<div class="mt-empty">No approver yet.</div>'}
+      <form novalidate><select aria-label="Employee for ${esc(d[0])}"><option value="">Pick an employee</option>${PEOPLE.map(p => `<option>${p}</option>`).join('')}</select><select class="s" aria-label="Role for ${esc(d[0])}"><option>Primary</option><option>Backup</option></select><button class="btn-ghost" type="submit"><svg class="i ic-s"><use href="#plus"/></svg>Add</button></form></section>`).join(''); };
+  dRender();
+  $('#bdda-list').addEventListener('click', e => { const b = e.target.closest('[data-x]'); if(!b) return; const d = DEP[+b.closest('.bdm-dep').dataset.d], a = d[3][+b.closest('.bdm-ap').dataset.a];
+    if(b.dataset.x === 'demote') a[1] = 0; if(b.dataset.x === 'primary'){ d[3].forEach(x => x[1] = 0); a[1] = 1; } if(b.dataset.x === 'act') a[2] = a[2] ? 0 : 1;
+    if(b.dataset.x === 'rm') d[3].splice(d[3].indexOf(a), 1); dRender(); say(`${d[0]} approvers updated (mockup only, not saved).`); });
+  $('#bdda-list').addEventListener('submit', e => { e.preventDefault(); const f = e.target, d = DEP[+f.closest('.bdm-dep').dataset.d], [p, r] = [...f.querySelectorAll('select')].map(s => s.value);
+    if(!p){ say('Pick an employee first.'); return; } if(d[3].some(a => a[0] === p)){ say(`${p} is already an approver for ${d[0]}.`); return; }
+    if(r === 'Primary') d[3].forEach(x => x[1] = 0); d[3].push([p, r === 'Primary' ? 1 : 0, 1]); dRender(); say(`${p} added to ${d[0]} (mockup only).`); });
+
+  /* ---------- Salary Role Defaults ---------- */
+  const SR = [['Accommodation', 'GM', 100000, 1], ['Accommodation', 'AGM', 75000, 0], ['Accommodation', 'TOM', 50000, 2], ['Accommodation', 'FDM', 35000, 0], ['Accommodation', 'FDE', 30000, 2], ['Accommodation', 'FDA', 25000, 2],
+    ['Accommodation', 'Housekeeping Supervisor', 25000, 1], ['Accommodation', 'Housekeeping', 18000, 6], ['Accommodation', 'Security Guard', 18000, 2], ['Accommodation', 'Driver', 20000, 2], ['Accommodation', 'Sales Manager', 40000, 1], ['Accommodation', 'Gardener', 10000, 1],
+    ['F&B', 'Restaurant Manager (RM)', 35000, 1], ['F&B', 'Sr. Captain', 25000, 1], ['F&B', 'Captain', 20000, 0], ['F&B', 'Sr. Bartender', 25000, 0], ['F&B', 'Junior Bartender', 18000, 1], ['F&B', 'GSA', 16000, 4],
+    ['F&B', 'Store Manager', 25000, 0], ['F&B', 'Banquet Manager', 40000, 1], ['F&B', 'Sales Manager', 40000, 0],
+    ['Kitchen', 'Unit Head Chef', 50000, 1], ['Kitchen', 'Sous Chef', 35000, 1], ['Kitchen', 'CDP', 28000, 1], ['Kitchen', 'DCDP', 24000, 1], ['Kitchen', 'Commi 1', 22000, 0], ['Kitchen', 'Commi 2', 20000, 2],
+    ['Kitchen', 'Commi 3', 16000, 3], ['Kitchen', 'Helper', 14000, 6], ['Kitchen', 'KST', 13000, 3], ['Kitchen', 'Intern JT/IT', 10000, 0]].map((r, i) => [...r, (i < 12 ? (i + 1) * 10 : i < 21 ? 210 + (i - 12) * 10 : 310 + (i - 21) * 10), 1]);
+  let srDept = '';
+  const rupee = v => '₹' + fmt(v);
+  const srK = () => { const a = SR.filter(r => r[6]); const cost = a.reduce((s, r) => s + r[2] * r[3] * 12, 0), hc = a.reduce((s, r) => s + r[3], 0);
+    $('#bdsr-k').innerHTML = `<div><small>Roles</small><b class="num">${SR.length}</b></div><div><small>Default headcount</small><b class="num">${hc}</b></div><div><small>Monthly cost</small><b class="num">${rupee(cost / 12)}</b></div><div><small>Annual cost</small><b class="num">${rupee(cost)}</b></div>`;
+    $('#bdsr-n').textContent = SR.length + ' roles'; };
+  const srRender = () => { $('#bdsr-body').innerHTML = SR.map((r, i) => (srDept && r[0] !== srDept) ? '' : `<tr data-i="${i}"><td><select data-f="0" aria-label="Department">${['Accommodation', 'F&B', 'Kitchen'].map(d => `<option${d === r[0] ? ' selected' : ''}>${esc(d)}</option>`).join('')}</select></td><td><input data-f="1" value="${esc(r[1])}" aria-label="Role"></td><td class="r"><input class="n" data-f="2" type="number" min="0" step="1000" value="${r[2]}" aria-label="Default salary for ${esc(r[1])}"></td><td class="r"><input class="n" data-f="3" type="number" min="0" value="${r[3]}" aria-label="Headcount for ${esc(r[1])}"></td><td class="r"><input class="n" data-f="4" type="number" min="0" value="${r[4]}" aria-label="Order"></td><td class="r num" data-c>${rupee(r[2] * r[3] * 12)}</td><td><label class="bdm-cbl"><input type="checkbox" class="hr-cb" data-f="5"${r[5] ? ' checked' : ''}> Active</label></td><td class="r"><button class="btn-ghost bdm-x" type="button" aria-label="Remove ${esc(r[1])}"><svg class="i ic-s"><use href="#x"/></svg></button></td></tr>`).join(''); srK(); };
+  srRender();
+  $('#bdsr-body').addEventListener('input', e => { const f = e.target.closest('[data-f]'); if(!f) return; const tr = f.closest('tr'), r = SR[+tr.dataset.i], k = +f.dataset.f;
+    r[k] = k === 5 ? (f.checked ? 1 : 0) : (k >= 2 ? Math.max(0, +f.value || 0) : f.value); tr.querySelector('[data-c]').textContent = rupee(r[2] * r[3] * 12); srK(); });
+  $('#bdsr-body').addEventListener('click', e => { const b = e.target.closest('.bdm-x'); if(!b) return; const r = SR.splice(+b.closest('tr').dataset.i, 1)[0]; srRender(); say(`${r[1]} removed (mockup only, not saved).`); });
+  $('#bdsr-add').addEventListener('click', () => { SR.push([srDept || 'Accommodation', '', 0, 1, 999, 1]); srRender(); const ins = document.querySelectorAll('#bdsr-body input[data-f="1"]'); ins[ins.length - 1].focus(); });
+  $('#bdsr-seg').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; srDept = b.dataset.d;
+    $('#bdsr-seg').querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); srRender(); });
+
+  /* ---------- Inspection Questions ---------- */
+  const SECS = [['Visit Details', 11], ['Reception & Lobby', 9], ['Basement', 7], ['Parking', 7], ['Staff Room', 8], ['Guard Cabin', 6], ['HK Store Room', 6], ['Linen Store', 6], ['Clock Room', 6], ['Garden Area', 5],
+    ['Swimming Pool', 29], ['Changing Room', 17], ['Shower Area', 16], ['Common Space', 8], ['Main Entrance & Facade', 9], ['Building Condition', 28], ['Terrace', 16], ['Kitchen', 32], ['Guest Common Washroom', 7],
+    ['Water Storage', 14], ['STP Plant', 4], ['Electrical Meter', 5], ['Hot Water', 10], ['Transformer', 5], ['Lightning Arrestor', 7], ['Diesel Generator', 11], ['Panel & Capacitor', 12], ['Lift', 19], ['Fire Safety', 16],
+    ['CCTV', 11], ['Intercom', 3], ['WiFi', 7], ['Air Conditioners', 14], ['Porch & Security Equipment', 6], ['Electronic Door Locks', 4], ['TV', 11], ['Mini Fridge', 4], ['Exhaust Setup', 5], ['Dorm Rooms', 2],
+    ['Private Rooms', 2], ['Linen', 5], ['Restaurant', 41], ['Buffet Setup', 7], ['Bar Setup', 9], ['F&B Equipment', 7], ['Restaurant Washroom', 17], ['Legal & Compliance', 26], ['Financial', 7], ['Competition', 5],
+    ['Scope of Improvement', 4], ['Final Evaluation', 5]];
+  const VQ = [['bdName', 'BD name?', 'text'], ['propName', 'Property registered name?', 'text'], ['bizModel', 'Business model?', 'choice'], ['location', 'Location / City?', 'text'], ['address', 'Full property address?', 'textarea'],
+    ['propStage', 'Property stage?', 'choice'], ['constAge', 'Construction age?', 'number'], ['totalArea', 'Total area?', 'number'], ['numFloors', 'Number of floors?', 'number'], ['numKeys', 'Number of keys (rooms)?', 'number'],
+    ['exteriorPhotos', 'Upload property exterior photos.', 'photos']];
+  let sec = 0, qi = 0;
+  const secR = () => { const q = $('#bdq-sq').value.trim().toLowerCase();
+    $('#bdq-secs').innerHTML = SECS.map((s, i) => q && !s[0].toLowerCase().includes(q) ? '' : `<button type="button" data-s="${i}" class="${i === sec ? 'on' : ''}"><span>${esc(s[0])}</span><em>${i === 0 ? VQ.length : s[1]}</em></button>`).join('') || '<div class="mt-empty">No section matches.</div>'; };
+  const qR = () => { $('#bdq-st').textContent = SECS[sec][0]; $('#bdq-sn').textContent = (sec === 0 ? VQ.length : SECS[sec][1]) + ' questions';
+    $('#bdq-qs').innerHTML = sec === 0 ? VQ.map((q, i) => `<button type="button" data-q="${i}" class="${i === qi ? 'on' : ''}"><em>${i + 1}</em><b>${esc(q[1])}</b><small>${q[0]} · ${q[2]}</small></button>`).join('')
+      : `<div class="mt-empty">The ${SECS[sec][1]} questions in this section were not captured from the live page.</div>`;
+    const q = sec === 0 && VQ[qi]; ['#bdq-id', '#bdq-sec', '#bdq-tx', '#bdq-hint', '#bdq-skip'].forEach(s => $(s).disabled = !q); ['#bdq-ty', '#bdq-rq', '#bdq-up', '#bdq-dn', '#bdq-rm'].forEach(s => $(s).disabled = !q);
+    $('#bdq-id').value = q ? q[0] : ''; $('#bdq-sec').value = q ? SECS[0][0] : ''; $('#bdq-tx').value = q ? q[1] : ''; $('#bdq-hint').value = ''; $('#bdq-skip').value = '';
+    if(q) $('#bdq-ty').value = q[2]; $('#bdq-rq').value = 'Required'; };
+  secR(); qR();
+  $('#bdq-sq').addEventListener('input', secR);
+  $('#bdq-secs').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if(!b) return; sec = +b.dataset.s; qi = 0; secR(); qR(); });
+  $('#bdq-qs').addEventListener('click', e => { const b = e.target.closest('[data-q]'); if(!b) return; qi = +b.dataset.q; qR(); });
+  $('#bdq-tx').addEventListener('input', e => { if(sec === 0 && VQ[qi]){ VQ[qi][1] = e.target.value; const b = $(`#bdq-qs [data-q="${qi}"] b`); if(b) b.textContent = e.target.value; } });
+  $('#bdq-ty').addEventListener('change', e => { if(sec === 0 && VQ[qi]){ VQ[qi][2] = e.target.value; qR(); } });
+  const mv = d => { const j = qi + d; if(sec !== 0 || j < 0 || j >= VQ.length) return; [VQ[qi], VQ[j]] = [VQ[j], VQ[qi]]; qi = j; qR(); };
+  $('#bdq-up').addEventListener('click', () => mv(-1)); $('#bdq-dn').addEventListener('click', () => mv(1));
+  $('#bdq-rm').addEventListener('click', () => { if(sec !== 0 || !VQ[qi]) return; const q = VQ.splice(qi, 1)[0]; qi = Math.max(0, qi - 1); secR(); qR(); say(`"${q[1]}" removed (mockup only).`); });
+  $('#bdq-ed').addEventListener('submit', e => e.preventDefault());
+  $('#bdq-save').addEventListener('click', () => say('Saving creates the editable admin copy of the questionnaire (not saved in this mockup).'));
+})();
+
 /* ---------- Founder area tabs ---------- */
 document.querySelectorAll('[data-ftab]').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('[data-ftab]').forEach(x => x.setAttribute('aria-selected', x===b));
@@ -9767,13 +10769,14 @@ const TRVVIEWS = {'tv-overview':'view-tv-overview', 'tv-my':'view-tv-my', 'tv-on
 const TKVIEWS = {'tk-overview':'view-tk-overview', 'tk-my':'view-tk-my', 'tk-raised':'view-tk-raised', 'tk-itq':'view-tk-itq', 'tk-prop':'view-tk-prop', 'tk-all':'view-tk-all', 'tk-new':'view-tk-new', 'tk-its':'view-tk-its', 'tk-proj':'view-tk-proj'};
 const OKVIEWS = {'ok-overview':'view-ok-overview', 'ok-team':'view-ok-team', 'ok-corp':'view-ok-corp', 'ok-loc':'view-ok-loc', 'ok-ws':'view-ok-ws'};
 const RVVIEWS = {'rv-overview':'view-rv-overview', 'rv-portfolio':'view-rv-portfolio', 'rv-gmv':'view-rv-gmv', 'rv-mtd':'view-rv-mtd', 'rv-monthly':'view-rv-monthly', 'rv-qtr':'view-rv-qtr', 'rv-year':'view-rv-year', 'rv-chcomp':'view-rv-chcomp', 'rv-varch':'view-rv-varch', 'rv-contrib':'view-rv-contrib', 'rv-extra':'view-rv-extra', 'rv-comp':'view-rv-comp', 'rv-compset':'view-rv-compset', 'rv-unsold':'view-rv-unsold', 'rv-pricing':'view-rv-pricing', 'rv-pr-month':'view-rv-pr-month', 'rv-pr-comp':'view-rv-pr-comp', 'rv-pr-ready':'view-rv-pr-ready', 'rv-pr-log':'view-rv-pr-log', 'rv-fpricing':'view-rv-fpricing', 'rv-shopper':'view-rv-shopper', 'rv-fnb':'view-rv-fnb', 'rv-units':'view-rv-units', 'rv-fnbbud':'view-rv-fnbbud', 'rv-items':'view-rv-items', 'rv-rest':'view-rv-rest', 'rv-bkaudit':'view-rv-bkaudit', 'rv-budget':'view-rv-budget', 'rv-actuals':'view-rv-actuals', 'rv-sync':'view-rv-sync', 'rv-team':'view-rv-team', 'rv-auditlog':'view-rv-auditlog', 'rv-settings':'view-rv-settings'};
-const SECTIONS = [['founder','founder-sub',FVIEWS], ['dash','dash-sub',DVIEWS], ['portal','mp-sub',MVIEWS], ['maint','mt-sub',TVIEWS], ['hr','hr-sub',HVIEWS], ['team','team-sub',TMVIEWS], ['travel','travel-sub',TRVVIEWS], ['tasks','tasks-sub',TKVIEWS], ['okr','okr-sub',OKVIEWS], ['revenue','revenue-sub',RVVIEWS]];
+const BDVIEWS = {'bd-overview':'view-bd-overview', 'bd-pipeline':'view-bd-pipeline', 'bd-newlead':'view-bd-newlead', 'bd-idle':'view-bd-idle', 'bd-qa':'view-bd-qa', 'bd-qadmin':'view-bd-qadmin', 'bd-brokers':'view-bd-brokers', 'bd-brlb':'view-bd-brlb', 'bd-an':'view-bd-an', 'bd-src':'view-bd-src', 'bd-prod':'view-bd-prod', 'bd-team':'view-bd-team', 'bd-tasks':'view-bd-tasks', 'bd-travel':'view-bd-travel', 'bd-travelnew':'view-bd-travelnew', 'bd-settings':'view-bd-settings', 'bd-admin':'view-bd-admin', 'bd-stages':'view-bd-stages', 'bd-dues':'view-bd-dues', 'bd-meta':'view-bd-meta', 'bd-deptap':'view-bd-deptap', 'bd-salrole':'view-bd-salrole', 'bd-inspq':'view-bd-inspq'};
+const SECTIONS = [['founder','founder-sub',FVIEWS], ['dash','dash-sub',DVIEWS], ['portal','mp-sub',MVIEWS], ['maint','mt-sub',TVIEWS], ['hr','hr-sub',HVIEWS], ['team','team-sub',TMVIEWS], ['travel','travel-sub',TRVVIEWS], ['tasks','tasks-sub',TKVIEWS], ['okr','okr-sub',OKVIEWS], ['revenue','revenue-sub',RVVIEWS], ['bd','bd-sub',BDVIEWS]];
 const SUBS = [['pg-sub','[data-pg]',h => h==='perf'||h==='goals'], ['ap-sub','[data-apr]',h => h.startsWith('ap-')],
   ['ctl-sub','[data-ctl]',h => h==='audit-log'||h==='typography'], ['bld-sub','[data-bld]',h => h==='db-feeds'||h==='db-feedbuilder'],
-  ['att-sub','[data-attgrp]',h => ['mp-att','mp-leave','mp-holidays','mp-shifts','mp-reg'].includes(h)], ['pay-sub','[data-paygrp]',h => h==='mp-pay'||h==='mp-tds'], ['prof-sub','[data-prof]',h => ['mp-profile','mp-idcard','mp-password','mp-policy','mp-docs','mp-goals'].includes(h)], ['hlp-sub','[data-hlpgrp]',h => h.startsWith('mt-hlp')], ['mtreq-sub','[data-mtreq]',h => ['mt-requests','mt-approvals','mt-myreq'].includes(h)], ['mtprv-sub','[data-mtprv]',h => ['mt-amcs','mt-lic','mt-prev'].includes(h)], ['mtspd-sub','[data-mtspd]',h => ['mt-spend','mt-spend-full','mt-inv','mt-reports'].includes(h)], ['mpexp-sub','[data-mpexp]',h => ['mp-exp','mp-trlimit'].includes(h)], ['mpast-sub','[data-mpast]',h => ['mp-assets','mp-itreq'].includes(h)], ['mpref-sub','[data-mpref]',h => ['mp-ref','mp-resign'].includes(h)], ['tmmy-sub','[data-tmmy]',h => ['tm-my','tm-tree','tm-org','tm-an'].includes(h)], ['tmatt-sub','[data-tmatt]',h => ['tm-att','tm-leaves','tm-punch','tm-reg'].includes(h)], ['tmreq-sub','[data-tmreq]',h => ['tm-req','tm-exit','tm-payadj','tm-itacc'].includes(h)], ['tmhir-sub','[data-tmhir]',h => ['tm-hire','tm-addemp'].includes(h)], ['hrppl-sub','[data-hrppl]',h => ['hr-emp','hr-pos'].includes(h)], ['hrhir-sub','[data-hrhir]',h => ['hr-onb','hr-forms','hr-openreq','hr-openpos','hr-recruit','hr-letters'].includes(h)], ['hrexi-sub','[data-hrexi]',h => ['hr-resig','hr-exits','hr-exitrep'].includes(h)], ['hratt-sub','[data-hratt]',h => ['hr-att','hr-punch','hr-punchap','hr-leave','hr-compoff','hr-reg','hr-lbal','hr-ledger','hr-rules','hr-matt'].includes(h)], ['hrpay-sub','[data-hrpay]',h => ['hr-tds','hr-tds-classic'].includes(h)], ['hrast-sub','[data-hrast]',h => ['hr-assets','hr-itreq'].includes(h)], ['hran-sub','[data-hran]',h => ['hr-wf','hr-wf-classic','hr-head','hr-perf','hr-gaps','hr-reports'].includes(h)], ['hrset-sub','[data-hrset]',h => ['hr-settings','hr-import','hr-fix','hr-hol','hr-shifts','hr-lf','hr-salc','hr-doct'].includes(h)], ['trvreq-sub','[data-trvreq]',h => ['tv-my','tv-on','tv-hist','tv-new'].includes(h)], ['tktk-sub','[data-tktk]',h => ['tk-my','tk-raised','tk-itq','tk-prop','tk-all','tk-new','tk-its'].includes(h)], ['rvrep-sub','[data-rvrep]',h => ['rv-portfolio','rv-gmv','rv-mtd','rv-monthly','rv-qtr','rv-year','rv-chcomp','rv-varch'].includes(h)], ['rvcon-sub','[data-rvcon]',h => ['rv-contrib','rv-extra','rv-comp','rv-compset'].includes(h)], ['rvpri-sub','[data-rvpri]',h => ['rv-unsold','rv-pricing','rv-pr-month','rv-pr-comp','rv-pr-ready','rv-pr-log','rv-fpricing','rv-shopper'].includes(h)], ['rvfnb-sub','[data-rvfnb]',h => ['rv-fnb','rv-units','rv-fnbbud','rv-items','rv-rest'].includes(h)], ['rvset-sub','[data-rvset]',h => ['rv-budget','rv-actuals','rv-sync','rv-team','rv-auditlog','rv-settings'].includes(h)]];
+  ['att-sub','[data-attgrp]',h => ['mp-att','mp-leave','mp-holidays','mp-shifts','mp-reg'].includes(h)], ['pay-sub','[data-paygrp]',h => h==='mp-pay'||h==='mp-tds'], ['prof-sub','[data-prof]',h => ['mp-profile','mp-idcard','mp-password','mp-policy','mp-docs','mp-goals'].includes(h)], ['hlp-sub','[data-hlpgrp]',h => h.startsWith('mt-hlp')], ['mtreq-sub','[data-mtreq]',h => ['mt-requests','mt-approvals','mt-myreq'].includes(h)], ['mtprv-sub','[data-mtprv]',h => ['mt-amcs','mt-lic','mt-prev'].includes(h)], ['mtspd-sub','[data-mtspd]',h => ['mt-spend','mt-spend-full','mt-inv','mt-reports'].includes(h)], ['mpexp-sub','[data-mpexp]',h => ['mp-exp','mp-trlimit'].includes(h)], ['mpast-sub','[data-mpast]',h => ['mp-assets','mp-itreq'].includes(h)], ['mpref-sub','[data-mpref]',h => ['mp-ref','mp-resign'].includes(h)], ['tmmy-sub','[data-tmmy]',h => ['tm-my','tm-tree','tm-org','tm-an'].includes(h)], ['tmatt-sub','[data-tmatt]',h => ['tm-att','tm-leaves','tm-punch','tm-reg'].includes(h)], ['tmreq-sub','[data-tmreq]',h => ['tm-req','tm-exit','tm-payadj','tm-itacc'].includes(h)], ['tmhir-sub','[data-tmhir]',h => ['tm-hire','tm-addemp'].includes(h)], ['hrppl-sub','[data-hrppl]',h => ['hr-emp','hr-pos'].includes(h)], ['hrhir-sub','[data-hrhir]',h => ['hr-onb','hr-forms','hr-openreq','hr-openpos','hr-recruit','hr-letters'].includes(h)], ['hrexi-sub','[data-hrexi]',h => ['hr-resig','hr-exits','hr-exitrep'].includes(h)], ['hratt-sub','[data-hratt]',h => ['hr-att','hr-punch','hr-punchap','hr-leave','hr-compoff','hr-reg','hr-lbal','hr-ledger','hr-rules','hr-matt'].includes(h)], ['hrpay-sub','[data-hrpay]',h => ['hr-tds','hr-tds-classic'].includes(h)], ['hrast-sub','[data-hrast]',h => ['hr-assets','hr-itreq'].includes(h)], ['hran-sub','[data-hran]',h => ['hr-wf','hr-wf-classic','hr-head','hr-perf','hr-gaps','hr-reports'].includes(h)], ['hrset-sub','[data-hrset]',h => ['hr-settings','hr-import','hr-fix','hr-hol','hr-shifts','hr-lf','hr-salc','hr-doct'].includes(h)], ['trvreq-sub','[data-trvreq]',h => ['tv-my','tv-on','tv-hist','tv-new'].includes(h)], ['tktk-sub','[data-tktk]',h => ['tk-my','tk-raised','tk-itq','tk-prop','tk-all','tk-new','tk-its'].includes(h)], ['rvrep-sub','[data-rvrep]',h => ['rv-portfolio','rv-gmv','rv-mtd','rv-monthly','rv-qtr','rv-year','rv-chcomp','rv-varch'].includes(h)], ['rvcon-sub','[data-rvcon]',h => ['rv-contrib','rv-extra','rv-comp','rv-compset'].includes(h)], ['rvpri-sub','[data-rvpri]',h => ['rv-unsold','rv-pricing','rv-pr-month','rv-pr-comp','rv-pr-ready','rv-pr-log','rv-fpricing','rv-shopper'].includes(h)], ['rvfnb-sub','[data-rvfnb]',h => ['rv-fnb','rv-units','rv-fnbbud','rv-items','rv-rest'].includes(h)], ['rvset-sub','[data-rvset]',h => ['rv-budget','rv-actuals','rv-sync','rv-team','rv-auditlog','rv-settings'].includes(h)], ['bdpip-sub','[data-bdpip]',h => ['bd-pipeline','bd-newlead','bd-idle'].includes(h)], ['bdq-sub','[data-bdq]',h => ['bd-qa','bd-qadmin'].includes(h)], ['bdbr-sub','[data-bdbr]',h => ['bd-brokers','bd-brlb'].includes(h)], ['bdan-sub','[data-bdan]',h => ['bd-an','bd-src','bd-prod','bd-team'].includes(h)], ['bdtt-sub','[data-bdtt]',h => ['bd-tasks','bd-travel','bd-travelnew'].includes(h)], ['bdset-sub','[data-bdset]',h => ['bd-settings','bd-admin','bd-stages','bd-dues','bd-meta','bd-deptap','bd-salrole','bd-inspq'].includes(h)]];
 function route(){
   const h = location.hash.slice(1);
-  const all = Object.assign({}, FVIEWS, DVIEWS, MVIEWS, TVIEWS, HVIEWS, TMVIEWS, TRVVIEWS, TKVIEWS, OKVIEWS, RVVIEWS), inSec = !!all[h];
+  const all = Object.assign({}, FVIEWS, DVIEWS, MVIEWS, TVIEWS, HVIEWS, TMVIEWS, TRVVIEWS, TKVIEWS, OKVIEWS, RVVIEWS, BDVIEWS), inSec = !!all[h];
   $('#view-home').hidden = inSec;
   Object.entries(all).forEach(([k,id]) => $('#'+id).hidden = k !== h);
   SECTIONS.forEach(([v,sub,map]) => { const on = !!map[h]; $('#'+sub).hidden = !on;
@@ -9783,7 +10786,7 @@ function route(){
   const hl = $('.nav a[data-view="home"]');
   hl.classList.toggle('on', !inSec);
   if(!inSec){ hl.setAttribute('aria-current','page'); show(h); } else hl.removeAttribute('aria-current');
-  document.title = Object.assign({}, {...{founder:'MMS Founder Overview', perf:'MMS Performance Analytics', goals:'MMS Goal Window', ezee:'MMS eZee Data', 'audit-log':'MMS Audit Log', typography:'MMS Typography', 'ap-all':'MMS All Approvals', 'ap-salary':'MMS Salary Approval', 'ap-incentive':'MMS Incentive Approval', 'ap-expense':'MMS Expense Approval'}, 'db-overview':'MMS Dashboard Builder', 'db-mine':'MMS My Dashboards', 'db-feeds':'MMS Feeds', 'db-feedbuilder':'MMS Feed Builder', 'db-depts':'MMS Department Homes'}, {'mp-overview':'MMS My Portal', 'mp-profile':'MMS My Profile', 'mp-idcard':'MMS ID card', 'mp-password':'MMS Change password', 'mp-policy':'MMS HR policy', 'mp-docs':'MMS Documents', 'mp-goals':'MMS My Goal', 'mp-pay':'MMS Salary Slips', 'mp-tds':'MMS TDS Declaration', 'mp-att':'MMS My Attendance', 'mp-leave':'MMS Leave Statement', 'mp-holidays':'MMS Holidays', 'mp-shifts':'MMS My Shifts', 'mp-reg':'MMS Regularization', 'mp-exp':'MMS Expense Claims', 'mp-assets':'MMS My Assets', 'mp-ref':'MMS Referrals', 'mt-overview':'MMS Maintenance', 'mt-requests':'MMS Maintenance Requests', 'mt-hlp':'MMS HLP Dashboard', 'mt-hlp-read':'MMS HLP Daily Readings', 'mt-hlp-budget':'MMS HLP Budget', 'mt-prev':'MMS Maintenance Preventive', 'mt-spend':'MMS Maintenance Spend vs Budget', 'hr-overview':'MMS HR Overview', 'hr-emp':'MMS HR Employees', 'hr-pos':'MMS HR Positions', 'hr-onb':'MMS HR Onboarding Request', 'hr-forms':'MMS HR Forms Received', 'hr-openreq':'MMS HR Opening requests', 'hr-openpos':'MMS HR Open Positions', 'hr-recruit':'MMS HR Recruitment Assignment', 'hr-letters':'MMS HR Offer Letter & Templates', 'hr-resig':'MMS HR Resignation Requests', 'hr-exits':'MMS HR Exit Requests', 'hr-exitrep':'MMS HR Exit Report', 'hr-att':'MMS HR Attendance', 'hr-punch':'MMS HR Punch Data', 'hr-punchap':'MMS HR Punch Approvals', 'hr-leave':'MMS HR Leave Requests', 'hr-compoff':'MMS HR Comp-off Claims', 'hr-reg':'MMS HR Regularization', 'hr-lbal':'MMS HR Leave Balance', 'hr-ledger':'MMS HR Comp Off Ledger', 'hr-rules':'MMS HR Attendance Rules', 'hr-matt':'MMS HR Monthly Attendance', 'hr-tds':'MMS HR TDS Dashboard', 'hr-tds-classic':'MMS HR TDS: full page', 'hr-assets':'MMS HR Assets', 'hr-itreq':'MMS HR Request IT Asset', 'hr-wf':'MMS HR Workforce & Attrition', 'hr-wf-classic':'MMS HR Workforce & Attrition: full page', 'hr-head':'MMS HR Headcount Analytics', 'hr-perf':'MMS HR Performance Analytics', 'hr-gaps':'MMS HR Tracking Gaps', 'hr-reports':'MMS HR Reports', 'hr-settings':'MMS HR Settings', 'hr-import':'MMS HR Bulk Import', 'hr-fix':'MMS HR Data fix', 'hr-hol':'MMS HR Holidays', 'hr-shifts':'MMS HR Shifts', 'hr-lf':'MMS HR Leave Formations', 'hr-salc':'MMS HR Salary Components', 'hr-doct':'MMS HR Document Templates', 'hr-uniform':'MMS HR Uniforms', 'hr-lochr':'MMS HR Location HR', 'tm-overview':'MMS Team Overview', 'tm-my':'MMS Team Direct Reports', 'tm-att':'MMS Team Attendance', 'tm-req':'MMS Team My approvals', 'tm-hire':'MMS Team Hiring', 'tv-overview':'MMS Travel Overview', 'tv-my':'MMS Travel My requests', 'tv-on':'MMS Travel On travel', 'tv-hist':'MMS Travel History', 'tv-new':'MMS Travel New request', 'tv-admin':'MMS Travel Booking queue', 'tk-overview':'MMS Tasks Overview', 'tk-my':'MMS Tasks My tickets', 'tk-raised':'MMS Tasks Raised by me', 'tk-itq':'MMS Tasks IT', 'tk-prop':'MMS Tasks My property', 'tk-all':'MMS Tasks All', 'tk-new':'MMS Tasks New ticket', 'tk-its':'MMS Tasks IT Support', 'tk-proj':'MMS Tasks Projects', 'ok-overview':'MMS OKR Overview', 'ok-team':'MMS OKR My team', 'ok-corp':'MMS OKR Corporate team', 'ok-loc':'MMS OKR Location team', 'ok-ws':'MMS OKR Workspace', 'mp-itreq':'MMS IT Requests', 'mp-resign':'MMS Resign', 'mp-trlimit':'MMS Department Travel Limit', 'mt-amcs':'MMS Maintenance AMCs', 'mt-approvals':'MMS Maintenance Approvals', 'mt-inv':'MMS Maintenance Inventory', 'mt-lic':'MMS Maintenance Statutory licences', 'mt-myreq':'MMS Maintenance My Requests', 'mt-reports':'MMS Maintenance Reports', 'mt-spend-full':'MMS Maintenance Spend vs Budget: full page', 'tm-addemp':'MMS Team Add New Employee', 'tm-an':'MMS Team Analytics', 'tm-exit':'MMS Team Employee Exit', 'tm-itacc':'MMS Team IT Access', 'tm-leaves':'MMS Team Leaves', 'tm-org':'MMS Team Org Tree', 'tm-payadj':'MMS Team Payroll Adjustments', 'tm-punch':'MMS Team Punch Approvals', 'tm-reg':'MMS Team Regularization', 'tm-tree':'MMS Team Reporting Tree', 'rv-overview':'MMS Revenue Overview', 'rv-portfolio':'MMS Revenue Portfolio', 'rv-gmv':'MMS Revenue Moustache GMV', 'rv-mtd':'MMS Revenue MTD', 'rv-monthly':'MMS Revenue Monthly', 'rv-qtr':'MMS Revenue Quarterly', 'rv-year':'MMS Revenue Yearly', 'rv-chcomp':'MMS Revenue Channel Comparison', 'rv-varch':'MMS Revenue Variance - Channel', 'rv-contrib':'MMS Revenue Contribution', 'rv-extra':'MMS Revenue Extra Revenue', 'rv-comp':'MMS Revenue Complimentary', 'rv-compset':'MMS Revenue Complimentary Settings', 'rv-unsold':'MMS Revenue Future Unsold', 'rv-pricing':'MMS Revenue Pricing', 'rv-pr-month':'MMS Revenue Month View', 'rv-pr-comp':'MMS Revenue Competitors', 'rv-pr-ready':'MMS Revenue Push Readiness', 'rv-pr-log':'MMS Revenue Push log', 'rv-fpricing':'MMS Revenue Future Pricing', 'rv-shopper':'MMS Revenue Rate Shopper', 'rv-fnb':'MMS Revenue F&B Revenue', 'rv-units':'MMS Revenue Unit Sales', 'rv-fnbbud':'MMS Revenue Daily Budget', 'rv-items':'MMS Revenue Item Sub-categories', 'rv-rest':'MMS Revenue Restaurants', 'rv-bkaudit':'MMS Revenue Booking Audit', 'rv-budget':'MMS Revenue Budget', 'rv-actuals':'MMS Revenue Historical Actuals', 'rv-sync':'MMS Revenue Sync Status', 'rv-team':'MMS Revenue Revenue Team', 'rv-auditlog':'MMS Revenue Audit Log', 'rv-settings':'MMS Revenue Property Settings'})[h] || 'MMS Home Redesign';
+  document.title = Object.assign({}, {...{founder:'MMS Founder Overview', perf:'MMS Performance Analytics', goals:'MMS Goal Window', ezee:'MMS eZee Data', 'audit-log':'MMS Audit Log', typography:'MMS Typography', 'ap-all':'MMS All Approvals', 'ap-salary':'MMS Salary Approval', 'ap-incentive':'MMS Incentive Approval', 'ap-expense':'MMS Expense Approval'}, 'db-overview':'MMS Dashboard Builder', 'db-mine':'MMS My Dashboards', 'db-feeds':'MMS Feeds', 'db-feedbuilder':'MMS Feed Builder', 'db-depts':'MMS Department Homes'}, {'mp-overview':'MMS My Portal', 'mp-profile':'MMS My Profile', 'mp-idcard':'MMS ID card', 'mp-password':'MMS Change password', 'mp-policy':'MMS HR policy', 'mp-docs':'MMS Documents', 'mp-goals':'MMS My Goal', 'mp-pay':'MMS Salary Slips', 'mp-tds':'MMS TDS Declaration', 'mp-att':'MMS My Attendance', 'mp-leave':'MMS Leave Statement', 'mp-holidays':'MMS Holidays', 'mp-shifts':'MMS My Shifts', 'mp-reg':'MMS Regularization', 'mp-exp':'MMS Expense Claims', 'mp-assets':'MMS My Assets', 'mp-ref':'MMS Referrals', 'mt-overview':'MMS Maintenance', 'mt-requests':'MMS Maintenance Requests', 'mt-hlp':'MMS HLP Dashboard', 'mt-hlp-read':'MMS HLP Daily Readings', 'mt-hlp-budget':'MMS HLP Budget', 'mt-prev':'MMS Maintenance Preventive', 'mt-spend':'MMS Maintenance Spend vs Budget', 'hr-overview':'MMS HR Overview', 'hr-emp':'MMS HR Employees', 'hr-pos':'MMS HR Positions', 'hr-onb':'MMS HR Onboarding Request', 'hr-forms':'MMS HR Forms Received', 'hr-openreq':'MMS HR Opening requests', 'hr-openpos':'MMS HR Open Positions', 'hr-recruit':'MMS HR Recruitment Assignment', 'hr-letters':'MMS HR Offer Letter & Templates', 'hr-resig':'MMS HR Resignation Requests', 'hr-exits':'MMS HR Exit Requests', 'hr-exitrep':'MMS HR Exit Report', 'hr-att':'MMS HR Attendance', 'hr-punch':'MMS HR Punch Data', 'hr-punchap':'MMS HR Punch Approvals', 'hr-leave':'MMS HR Leave Requests', 'hr-compoff':'MMS HR Comp-off Claims', 'hr-reg':'MMS HR Regularization', 'hr-lbal':'MMS HR Leave Balance', 'hr-ledger':'MMS HR Comp Off Ledger', 'hr-rules':'MMS HR Attendance Rules', 'hr-matt':'MMS HR Monthly Attendance', 'hr-tds':'MMS HR TDS Dashboard', 'hr-tds-classic':'MMS HR TDS: full page', 'hr-assets':'MMS HR Assets', 'hr-itreq':'MMS HR Request IT Asset', 'hr-wf':'MMS HR Workforce & Attrition', 'hr-wf-classic':'MMS HR Workforce & Attrition: full page', 'hr-head':'MMS HR Headcount Analytics', 'hr-perf':'MMS HR Performance Analytics', 'hr-gaps':'MMS HR Tracking Gaps', 'hr-reports':'MMS HR Reports', 'hr-settings':'MMS HR Settings', 'hr-import':'MMS HR Bulk Import', 'hr-fix':'MMS HR Data fix', 'hr-hol':'MMS HR Holidays', 'hr-shifts':'MMS HR Shifts', 'hr-lf':'MMS HR Leave Formations', 'hr-salc':'MMS HR Salary Components', 'hr-doct':'MMS HR Document Templates', 'hr-uniform':'MMS HR Uniforms', 'hr-lochr':'MMS HR Location HR', 'tm-overview':'MMS Team Overview', 'tm-my':'MMS Team Direct Reports', 'tm-att':'MMS Team Attendance', 'tm-req':'MMS Team My approvals', 'tm-hire':'MMS Team Hiring', 'tv-overview':'MMS Travel Overview', 'tv-my':'MMS Travel My requests', 'tv-on':'MMS Travel On travel', 'tv-hist':'MMS Travel History', 'tv-new':'MMS Travel New request', 'tv-admin':'MMS Travel Booking queue', 'tk-overview':'MMS Tasks Overview', 'tk-my':'MMS Tasks My tickets', 'tk-raised':'MMS Tasks Raised by me', 'tk-itq':'MMS Tasks IT', 'tk-prop':'MMS Tasks My property', 'tk-all':'MMS Tasks All', 'tk-new':'MMS Tasks New ticket', 'tk-its':'MMS Tasks IT Support', 'tk-proj':'MMS Tasks Projects', 'ok-overview':'MMS OKR Overview', 'ok-team':'MMS OKR My team', 'ok-corp':'MMS OKR Corporate team', 'ok-loc':'MMS OKR Location team', 'ok-ws':'MMS OKR Workspace', 'mp-itreq':'MMS IT Requests', 'mp-resign':'MMS Resign', 'mp-trlimit':'MMS Department Travel Limit', 'mt-amcs':'MMS Maintenance AMCs', 'mt-approvals':'MMS Maintenance Approvals', 'mt-inv':'MMS Maintenance Inventory', 'mt-lic':'MMS Maintenance Statutory licences', 'mt-myreq':'MMS Maintenance My Requests', 'mt-reports':'MMS Maintenance Reports', 'mt-spend-full':'MMS Maintenance Spend vs Budget: full page', 'tm-addemp':'MMS Team Add New Employee', 'tm-an':'MMS Team Analytics', 'tm-exit':'MMS Team Employee Exit', 'tm-itacc':'MMS Team IT Access', 'tm-leaves':'MMS Team Leaves', 'tm-org':'MMS Team Org Tree', 'tm-payadj':'MMS Team Payroll Adjustments', 'tm-punch':'MMS Team Punch Approvals', 'tm-reg':'MMS Team Regularization', 'tm-tree':'MMS Team Reporting Tree', 'rv-overview':'MMS Revenue Overview', 'rv-portfolio':'MMS Revenue Portfolio', 'rv-gmv':'MMS Revenue Moustache GMV', 'rv-mtd':'MMS Revenue MTD', 'rv-monthly':'MMS Revenue Monthly', 'rv-qtr':'MMS Revenue Quarterly', 'rv-year':'MMS Revenue Yearly', 'rv-chcomp':'MMS Revenue Channel Comparison', 'rv-varch':'MMS Revenue Variance - Channel', 'rv-contrib':'MMS Revenue Contribution', 'rv-extra':'MMS Revenue Extra Revenue', 'rv-comp':'MMS Revenue Complimentary', 'rv-compset':'MMS Revenue Complimentary Settings', 'rv-unsold':'MMS Revenue Future Unsold', 'rv-pricing':'MMS Revenue Pricing', 'rv-pr-month':'MMS Revenue Month View', 'rv-pr-comp':'MMS Revenue Competitors', 'rv-pr-ready':'MMS Revenue Push Readiness', 'rv-pr-log':'MMS Revenue Push log', 'rv-fpricing':'MMS Revenue Future Pricing', 'rv-shopper':'MMS Revenue Rate Shopper', 'rv-fnb':'MMS Revenue F&B Revenue', 'rv-units':'MMS Revenue Unit Sales', 'rv-fnbbud':'MMS Revenue Daily Budget', 'rv-items':'MMS Revenue Item Sub-categories', 'rv-rest':'MMS Revenue Restaurants', 'rv-bkaudit':'MMS Revenue Booking Audit', 'rv-budget':'MMS Revenue Budget', 'rv-actuals':'MMS Revenue Historical Actuals', 'rv-sync':'MMS Revenue Sync Status', 'rv-team':'MMS Revenue Revenue Team', 'rv-auditlog':'MMS Revenue Audit Log', 'rv-settings':'MMS Revenue Property Settings', 'bd-overview':'MMS BD Overview', 'bd-pipeline':'MMS BD Pipeline Kanban', 'bd-newlead':'MMS BD New Lead', 'bd-idle':'MMS BD Stale Leads', 'bd-qa':'MMS BD Quality Analytics', 'bd-qadmin':'MMS BD Quality Scoring Setup', 'bd-brokers':'MMS BD Brokers', 'bd-brlb':'MMS BD Broker Leaderboard', 'bd-an':'MMS BD Analytics', 'bd-src':'MMS BD Source Analytics', 'bd-prod':'MMS BD Product Analytics', 'bd-team':'MMS BD Team Performance', 'bd-tasks':'MMS BD Tasks', 'bd-travel':'MMS BD Travel & Visits', 'bd-travelnew':'MMS BD New Travel Plan', 'bd-settings':'MMS BD BD Settings', 'bd-admin':'MMS BD BD Admin', 'bd-stages':'MMS BD Stage Templates', 'bd-dues':'MMS BD Stage Due Defaults', 'bd-meta':'MMS BD Meta Lead Filters', 'bd-deptap':'MMS BD Department Approvers', 'bd-salrole':'MMS BD Salary Role Defaults', 'bd-inspq':'MMS BD Inspection Questions'})[h] || 'MMS Home Redesign';
   window.scrollTo(0,0);
 }
 /* ---------- Theme toggle ---------- */

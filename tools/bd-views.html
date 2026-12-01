@@ -1,0 +1,468 @@
+    <main class="content view mtv bdmv" id="view-bd-overview" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Overview</div><h1>BD Control Center</h1><p class="mt-note">Property acquisition at a glance: pipeline, team pace, approvals and inspections</p></div>
+        <form class="hlp-ctl bdm-ctl" id="bdo-f" novalidate>
+          <div class="pp-seg rvm-seg" id="bdo-seg" role="group" aria-label="View"><button type="button" class="on" aria-pressed="true" data-v="lead">Leadership View</button><button type="button" aria-pressed="false" data-v="desk">My Desk</button></div>
+          <label class="fld"><select id="bdo-per" aria-label="Period"><option>All time</option><option>This financial year</option><option>Last 90 days</option><option>Last 30 days</option></select></label>
+        </form>
+      </section>
+      <div class="hlp-kpis rvm-k6 card hr2-lk bdm-kl">
+        <a href="#bd-pipeline"><small>Open leads</small><b class="num">506</b><em>482 in first stage</em><svg class="i hr2-cv"><use href="#chev"/></svg></a>
+        <a href="#bd-pipeline"><small>New this month</small><b class="num">9</b><em>Fresh intake</em><svg class="i hr2-cv"><use href="#chev"/></svg></a>
+        <a href="#bd-prod"><small>Won YTD</small><b class="num">2</b><em>₹0 signup fee</em><svg class="i hr2-cv"><use href="#chev"/></svg></a>
+        <a href="#bd-brokers"><small>Active brokers</small><b class="num">81</b><em>Broker master</em><svg class="i hr2-cv"><use href="#chev"/></svg></a>
+        <a href="#bd-idle"><small>Stale leads</small><b class="num bdm-bad">417</b><em>Idle over 30 days</em><svg class="i hr2-cv"><use href="#chev"/></svg></a>
+        <a href="#bd-tasks"><small>Pending tasks</small><b class="num">0</b><em>Proposal queues</em><svg class="i hr2-cv"><use href="#chev"/></svg></a>
+      </div>
+      <div class="bdm-lead">
+        <section class="card panel" aria-labelledby="bdo-tm-h">
+          <div class="mod-h"><div><h3 id="bdo-tm-h"><svg class="i"><use href="#users"/></svg>Team measurement matrix <span class="chip watch">1 metric behind pace</span></h3><p class="mt-note">December 2026 · target vs actual, one row per BD. 1 of 27 working days elapsed, so cells are coloured on pace, not on the raw percentage.</p></div>
+            <div class="hlp-ctl bdm-ctl"><div class="bdm-mon"><button class="btn-ghost" type="button" aria-label="Previous month" data-nd="previous month view"><svg class="i bdm-flip"><use href="#chev"/></svg></button><b>Dec 2026</b><button class="btn-ghost" type="button" aria-label="Next month" data-nd="next month view"><svg class="i"><use href="#chev"/></svg></button></div><a class="btn-ghost" href="#bd-team">Full analytics</a></div></div>
+          <div class="tbl-wrap bdm-tw"><table class="compact bdm-tm"><thead></thead><tbody></tbody></table></div>
+          <p class="mt-note">New Leads counts leads each BD created; website enquiries are excluded, since nobody sources those. Qualified Leads counts approvals in this month, credited to the BD who owns the lead. The contract columns count leads marked Won in this month, by product.</p>
+        </section>
+        <section class="card panel" aria-labelledby="bdo-ds-h">
+          <div class="mod-h"><h3 id="bdo-ds-h"><svg class="i"><use href="#chart"/></svg>Department snapshot</h3><span class="chip blue nodot">Pipeline value ₹161.75 Cr</span></div>
+          <div class="bdm-g3">
+            <div><h4 class="bdm-h4">Open pipeline by stage</h4><div class="mt-mix bdm-mix" id="bdo-stage"></div></div>
+            <div><h4 class="bdm-h4">Source mix</h4><div class="mt-mix bdm-mix" id="bdo-src"></div><a class="link" href="#bd-src">Source analytics <svg class="i"><use href="#arrow"/></svg></a></div>
+            <div><h4 class="bdm-h4">Product mix</h4><div class="mt-mix bdm-mix" id="bdo-prod"></div><a class="link" href="#bd-prod">Product analytics <svg class="i"><use href="#arrow"/></svg></a></div>
+          </div>
+          <div class="bdm-g2b">
+            <div><h4 class="bdm-h4">Lead status summary</h4>
+              <div class="hlp-kpis mt-k4 bdm-mini"><div><small>Open</small><b class="num">506</b></div><div><small>Won</small><b class="num bdm-ok">2</b></div><div><small>Lost</small><b class="num bdm-bad">287</b></div><div><small>Paused</small><b class="num">17</b></div></div></div>
+            <div><h4 class="bdm-h4">Team performance leaderboard</h4>
+              <div class="tbl-wrap bdm-tw"><table class="compact"><thead><tr><th>Assigned BD</th><th class="r">Open</th><th class="r">Avg %</th><th class="r">Stale</th></tr></thead><tbody id="bdo-lb"></tbody></table></div></div>
+          </div>
+        </section>
+        <div class="mt-g2">
+          <section class="card panel" aria-labelledby="bdo-al-h">
+            <div class="mod-h"><h3 id="bdo-al-h"><svg class="i"><use href="#bell"/></svg>Alerts &amp; approvals</h3><span class="chip act">419 items</span></div>
+            <div class="hr-na bdm-na">
+              <a href="#bd-idle"><span>Stale leads<small>No movement for 30+ days</small></span><b class="num">417</b><svg class="i"><use href="#chev"/></svg></a>
+              <a href="#bd-tasks"><span>BD Head proposal review<small>Submitted proposals</small></span><b class="num">0</b><svg class="i"><use href="#chev"/></svg></a>
+              <a href="#bd-tasks"><span>Founder proposal review<small>Awaiting founder approval</small></span><b class="num">0</b><svg class="i"><use href="#chev"/></svg></a>
+              <a href="#bd-tasks"><span>Ready to send<small>Approved owner proposals</small></span><b class="num">0</b><svg class="i"><use href="#chev"/></svg></a>
+              <a href="#bd-deptap"><span>Department approvals<small>Lead approvals requested</small></span><b class="num">2</b><svg class="i"><use href="#chev"/></svg></a>
+              <a href="#bd-meta"><span>Meta webhook issues<small>Rejected or failed Meta leads, last 7 days</small></span><b class="num">0</b><svg class="i"><use href="#chev"/></svg></a>
+              <a href="#bd-brlb"><span>Unassigned brokers<small>Active brokers without a relationship BD</small></span><b class="num">0</b><svg class="i"><use href="#chev"/></svg></a>
+              <a href="#bd-meta"><span>Meta lead filters<small>Facebook/Instagram routing</small></span><b class="bdm-v">View</b><svg class="i"><use href="#chev"/></svg></a>
+            </div>
+          </section>
+          <section class="card panel" aria-labelledby="bdo-md-h" id="bdo-desk">
+            <div class="mod-h"><h3 id="bdo-md-h"><svg class="i"><use href="#brief"/></svg>My desk</h3><span class="chip na nodot">0 assigned leads</span></div>
+            <div class="hlp-kpis mt-k4 bdm-mini"><div><small>My open leads</small><b class="num">0</b></div><div><small>Due stages</small><b class="num">0</b></div><div><small>Stale assigned</small><b class="num">0</b></div><div><small>Assigned this week</small><b class="num">0</b></div></div>
+            <div class="bdm-prog"><span>Personal progress · average completion across open assigned leads</span><b class="num">0%</b><i><s style="width:0%"></s></i></div>
+            <h4 class="bdm-h4">Priority leads</h4>
+            <div class="bdm-list" id="bdo-pri"></div>
+          </section>
+        </div>
+        <div class="mt-g2">
+          <section class="card panel" aria-labelledby="bdo-pe-h">
+            <div class="mod-h"><h3 id="bdo-pe-h"><svg class="i"><use href="#wallet"/></svg>Property evaluations</h3><span class="chip na nodot">131 total</span></div>
+            <div class="hlp-kpis mt-k4 bdm-mini"><div><small>Draft</small><b class="num">131</b></div><div><small>Under review</small><b class="num">0</b></div><div><small>Approved</small><b class="num">0</b></div><div><small>On hold</small><b class="num">0</b></div></div>
+            <h4 class="bdm-h4">Recent evaluations</h4>
+            <div class="bdm-list" id="bdo-pe"></div>
+          </section>
+          <section class="card panel" aria-labelledby="bdo-ic-h">
+            <div class="mod-h"><h3 id="bdo-ic-h"><svg class="i"><use href="#clip"/></svg>Inspection checklist</h3><span class="chip na nodot">74 active</span></div>
+            <div class="hlp-kpis rvm-k2 bdm-mini"><div><small>Drafts</small><b class="num">48</b></div><div><small>Submitted</small><b class="num">26</b></div></div>
+            <h4 class="bdm-h4">On-site checklist inspections</h4>
+            <div class="tbl-wrap bdm-tw bdm-sh"><table class="compact"><thead><tr><th>Property</th><th>Lead</th><th class="r">Answered</th><th>Status</th></tr></thead><tbody id="bdo-ic"></tbody></table></div>
+          </section>
+        </div>
+        <section class="card panel bdm-ho" aria-labelledby="bdo-ho-h">
+          <div><h3 id="bdo-ho-h"><svg class="i"><use href="#handover"/></svg>Property handover <span class="chip blue">2 in handover</span></h3><p class="mt-note">Pre-opening gates, asset requirements, inspections and final acceptance. Run by Operations and Transformation; BD signs the Documentation &amp; Legal gate.</p></div>
+          <button class="btn-ghost" type="button" data-nd="Property handover page (Operations module)">Open in Operations <svg class="i ic-s"><use href="#ext"/></svg></button>
+        </section>
+      </div>
+      <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Restructured: on live, the six snapshot cards open one at a time in place; here they are laid out open. The live "Modules" strip and the in-page tab bar are the BD sidebar group. "My Desk" shows only the desk panel. Emails are hidden.</p>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-pipeline" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Pipeline <span>/</span> Pipeline Kanban</div><h1>Pipeline Kanban</h1><p class="mt-note">Property-owner leads by deal stage. Drag a card to another stage to move it.</p></div>
+        <div class="hlp-ctl bdm-ctl"><a class="btn-solid" href="#bd-newlead"><svg class="i ic-s"><use href="#plus"/></svg>New Lead</a></div>
+      </section>
+      <div class="hlp-kpis mt-k4 rvm-kp card">
+        <div><small>Open leads</small><b class="num">506</b></div>
+        <div><small>Won this FY</small><b class="num ok">2</b></div>
+        <div><small>Lost this FY</small><b class="num bad">287</b></div>
+        <div><small>New this month</small><b class="num">9</b></div>
+      </div>
+      <section class="card panel">
+        <form class="hlp-ctl bdm-ctl bdm-filt" id="bdp-f" novalidate>
+          <label class="fld grow"><span>Search</span><input type="search" id="bdp-q" placeholder="Property, city or contact..."></label>
+          <label class="fld"><span>Property</span><select><option>All properties</option></select></label>
+          <label class="fld"><span>BD owner</span><select><option>All owners</option><option>Employee 43</option><option>Employee 54</option><option>Employee 46</option><option>Employee 74</option></select></label>
+          <label class="fld"><span>Source</span><select><option>All sources</option><option>Instagram</option><option>Website</option><option>Facebook</option><option>Broker</option><option>Direct</option><option>Website Inquiry</option><option>Referral</option><option>Google Ads</option></select></label>
+          <label class="fld"><span>Deal type</span><select id="bdp-dt"><option value="">All types</option><option>Max Up</option><option>Fixed Lease</option><option>Franchise</option><option>Management Contract</option><option>Revenue Share</option><option>Only Marketing Support</option><option>Invest in Moustache</option></select></label>
+          <label class="fld"><span>Status</span><select><option>Open</option><option>Won</option><option>Lost</option><option>Paused</option></select></label>
+          <button class="btn-solid" type="submit">Apply</button>
+        </form>
+      </section>
+      <div class="bdm-board" id="bdp-board"></div>
+      <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Shortened: stage New Lead holds 474 cards on live; 16 are shown here. Every card in the other stages is shown. Owner contact names are replaced with made-up names. Search and Deal type filter the cards shown; the other filters are not wired. Drag and drop is shown only as a toast.</p>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-newlead" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Pipeline <span>/</span> New Lead</div><h1>New Lead</h1><p class="mt-note">Add a new property or owner lead to the BD pipeline, with its source, deal type and owner</p></div>
+      </section>
+      <section class="card panel">
+        <div class="mt-empty pp-big"><svg class="i"><use href="#plus"/></svg><b>The New Lead form has not been designed yet</b><span>The live form was not opened, so no fields were captured. It records the property or owner, the lead source, the deal type and the BD owner.</span>
+          <span class="hlp-ctl bdm-mid"><a class="btn-solid" href="#bd-pipeline">Back to Pipeline Kanban</a><a class="btn-ghost" href="#bd-idle">Stale Leads</a></span></div>
+      </section>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-idle" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Pipeline <span>/</span> Stale Leads</div><h1>Stale Leads <span class="chip act">417</span></h1><p class="mt-note">Open leads that have not moved for more than 30 days. Select leads to archive them in bulk.</p></div>
+      </section>
+      <section class="card panel" aria-labelledby="bdi-h">
+        <div class="mod-h"><h3 id="bdi-h"><svg class="i"><use href="#clock"/></svg>Idle leads <span class="chip na nodot">oldest first</span></h3>
+          <div class="hlp-ctl bdm-ctl"><label class="bdm-cbl"><input type="checkbox" id="bdi-all" class="hr-cb"> Select all</label><button class="btn-ghost" type="button" id="bdi-arc" disabled>Archive <span class="num" id="bdi-n">0</span> selected</button></div></div>
+        <div class="tbl-wrap bdm-tw"><table class="compact"><thead><tr><th class="bdm-cbc" aria-label="Select"></th><th>Code</th><th>Property</th><th>Source</th><th>Owner BD</th><th class="r">Days idle</th></tr></thead><tbody id="bdi-body"></tbody></table></div>
+        <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Shortened: 417 leads on live; the 10 oldest were captured. Owner BD shows as an email on live. The 30-day threshold is set in BD Settings.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-qa" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Quality <span>/</span> Quality Analytics</div><h1>Quality Analytics</h1><p class="mt-note">Quality assessments of BD leads: started and submitted, scores, Go / No-go calls and drafts</p></div>
+      </section>
+      <section class="card panel">
+        <div class="mt-empty pp-big"><svg class="i"><use href="#lock"/></svg><b>Only founders and BD leads can view Quality Assessment analytics</b><span>This account does not have that role, so the live page showed only this note.</span>
+          <span class="hlp-ctl bdm-mid"><a class="btn-solid" href="#bd-overview">BD overview</a><a class="btn-ghost" href="#bd-an">Analytics</a></span></div>
+      </section>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-qadmin" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Quality <span>/</span> Quality Scoring Setup</div><h1>Quality Scoring Setup</h1><p class="mt-note">Edit the quality assessment questions, their weights and option scores, and the score bands</p></div>
+      </section>
+      <section class="card panel">
+        <div class="mt-empty pp-big"><svg class="i"><use href="#lock"/></svg><b>Only founders and BD leads can edit the Quality Assessment catalog</b><span>This account does not have that role, so the live page showed only this note.</span>
+          <span class="hlp-ctl bdm-mid"><a class="btn-solid" href="#bd-admin">BD Admin</a><a class="btn-ghost" href="#bd-inspq">Inspection Questions</a></span></div>
+      </section>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-brokers" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Brokers <span>/</span> Brokers</div><h1>Brokers</h1><p class="mt-note">Brokers who refer property deals, with their referral code and status</p></div>
+        <div class="hlp-ctl bdm-ctl"><label class="fld"><select id="bdb-st" aria-label="Status"><option value="">Status · all</option><option value="active">Active</option><option value="inactive">Inactive</option></select></label><button class="btn-solid" type="button" data-nd="Add broker form"><svg class="i ic-s"><use href="#plus"/></svg>Add broker</button></div>
+      </section>
+      <section class="card panel" aria-labelledby="bdb-h">
+        <div class="mod-h"><h3 id="bdb-h"><svg class="i"><use href="#users"/></svg>Brokers <span class="chip na nodot" id="bdb-n">81 brokers</span></h3><a class="link" href="#bd-brlb">Broker leaderboard <svg class="i"><use href="#arrow"/></svg></a></div>
+        <div class="tbl-wrap bdm-tw"><table class="compact"><thead><tr><th>Name</th><th>Contact</th><th>Referral code</th><th>Status</th><th class="r">Leads</th><th class="r">Won</th><th class="r">Conv %</th><th class="r">Actions</th></tr></thead><tbody id="bdb-body"></tbody></table></div>
+        <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Shortened: 81 brokers on live; 10 rows are shown. Broker names (private people) are made up, and their email and phone are hidden. Referral codes follow the live pattern (first four letters of the name and four characters).</p>
+      </section>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-brlb" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Brokers <span>/</span> Broker Leaderboard</div><h1>Broker Leaderboard</h1><p class="mt-note">Each broker's leads submitted, won and lost, conversion, deal value and commission</p></div>
+        <div class="hlp-ctl bdm-ctl"><div class="pp-seg rvm-seg bdm-per" role="group" aria-label="Period"><button type="button" aria-pressed="false">Last 7 days</button><button type="button" aria-pressed="false">Last 15 days</button><button type="button" aria-pressed="false">Last 30 days</button><button type="button" aria-pressed="false">Last 90 days</button><button type="button" aria-pressed="false">This financial year</button><button type="button" class="on" aria-pressed="true">All time</button></div></div>
+      </section>
+      <div class="hlp-kpis rvm-kp card">
+        <div><small>Brokers</small><b class="num">81</b></div>
+        <div><small>Unassigned</small><b class="num">0</b><span>no relationship BD</span></div>
+        <div><small>Broker-sourced won</small><b class="num">0</b></div>
+        <div><small>Won value</small><b class="num">-</b></div>
+        <div><small>Est. commission</small><b class="num">-</b></div>
+      </div>
+      <section class="card panel" aria-labelledby="bdl-h">
+        <div class="mod-h"><h3 id="bdl-h"><svg class="i"><use href="#crown"/></svg>Brokers ranked by won leads</h3></div>
+        <div class="tbl-wrap bdm-tw"><table class="compact"><thead><tr><th>Broker</th><th>Relationship BD</th><th class="r">Submitted</th><th class="r">Open</th><th class="r">Won</th><th class="r">Lost</th><th class="r">Conv %</th><th class="r">Won value</th><th class="r">Est. commission</th><th>Status</th></tr></thead><tbody id="bdl-body"></tbody></table></div>
+        <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Shortened: 81 brokers on live; the first 8 rows were captured. Broker names are made up and contact details hidden. Changing the relationship BD shows a toast only.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-an" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Analytics <span>/</span> Analytics</div><h1>Business Development · Analytics</h1><p class="mt-note">Lead volume, win rate and performance by source, product, team and broker</p></div>
+      </section>
+      <div class="bdm-hub">
+        <a class="card" href="#bd-src"><svg class="i"><use href="#radar"/></svg><b>Source Analytics</b><span>How each lead source performs: volume, win-rate, average deal size.</span><em>Open <svg class="i"><use href="#arrow"/></svg></em></a>
+        <a class="card" href="#bd-prod"><svg class="i"><use href="#building"/></svg><b>Product Analytics</b><span>Deal types (Lease vs Revenue Share vs Management) and their performance.</span><em>Open <svg class="i"><use href="#arrow"/></svg></em></a>
+        <a class="card" href="#bd-team"><svg class="i"><use href="#users"/></svg><b>Team Performance</b><span>Per-BD pipeline, won/lost ratios, and activity throughput.</span><em>Open <svg class="i"><use href="#arrow"/></svg></em></a>
+        <a class="card" href="#bd-brlb"><svg class="i"><use href="#crown"/></svg><b>Broker Leaderboard</b><span>Brokers ranked by deal flow, conversion and brokerage paid.</span><em>Open <svg class="i"><use href="#arrow"/></svg></em></a>
+      </div>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-src" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Analytics <span>/</span> Source Analytics</div><h1>Source Analytics</h1><p class="mt-note">Which lead sources work best: leads, conversion, ageing, pipeline value and why leads are lost</p></div>
+        <form class="hlp-ctl bdm-ctl bdm-dates" novalidate data-msg="Custom dates are not wired in this mockup.">
+          <div class="pp-seg rvm-seg bdm-per" role="group" aria-label="Period"><button type="button" aria-pressed="false">Last 30 days</button><button type="button" aria-pressed="false">Last 90 days</button><button type="button" aria-pressed="false">This financial year</button><button type="button" class="on" aria-pressed="true">All time</button><button type="button" aria-pressed="false">Custom</button></div>
+          <label class="fld"><span>From</span><input type="date"></label><label class="fld"><span>To</span><input type="date"></label><button class="btn-ghost" type="submit">Apply dates</button>
+        </form>
+      </section>
+      <div class="bdm-g21k">
+        <div class="hlp-kpis rvm-kp card">
+          <div><small>Total leads</small><b class="num">812</b></div>
+          <div><small>Open</small><b class="num">506</b></div>
+          <div><small>Won</small><b class="num ok">2</b></div>
+          <div><small>Conversion</small><b class="num">0.7%</b></div>
+          <div><small>Won value</small><b class="num">-</b></div>
+        </div>
+        <div class="hlp-kpis mt-k3 rvm-kp card bdm-age"><div class="bdm-cap">Ageing · days since lead created</div><div><small>&lt; 30 days</small><b class="num">91</b></div><div><small>30 - 60 days</small><b class="num">188</b></div><div><small>60+ days</small><b class="num bad">533</b></div></div>
+      </div>
+      <section class="card panel" aria-labelledby="bds-h">
+        <div class="mod-h"><h3 id="bds-h"><svg class="i"><use href="#table"/></svg>By source</h3><span class="muted">Click a column to sort</span></div>
+        <div class="tbl-wrap bdm-tw"><table class="compact bdm-wide" id="bds-tbl"><thead><tr><th class="rvm-sort" data-k="0">Source</th><th class="r rvm-sort on" data-k="2">Total</th><th class="r rvm-sort" data-k="3">Open</th><th class="r rvm-sort" data-k="4">Won</th><th class="r rvm-sort" data-k="5">Lost</th><th class="r rvm-sort" data-k="6">Conv %</th><th class="r">Age &lt;30</th><th class="r">Age 30-60</th><th class="r">Age 60+</th><th class="r">Avg days to close</th><th class="r">Won value</th><th class="r rvm-sort" data-k="12">Pipeline value</th><th>Top loss reasons</th></tr></thead><tbody id="bds-body"></tbody></table></div>
+        <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Long free-text loss reasons are shortened to their first words. Periods and custom dates are not wired; the figures are for All time.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-prod" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Analytics <span>/</span> Product Analytics</div><h1>Product Analytics</h1><p class="mt-note">Each deal type, such as Max Up or Fixed Lease: volume, conversion, ageing and the BD who leads it</p></div>
+        <form class="hlp-ctl bdm-ctl bdm-dates" novalidate data-msg="Custom dates are not wired in this mockup.">
+          <div class="pp-seg rvm-seg bdm-per" role="group" aria-label="Period"><button type="button" aria-pressed="false">Last 30 days</button><button type="button" aria-pressed="false">Last 90 days</button><button type="button" aria-pressed="false">This financial year</button><button type="button" class="on" aria-pressed="true">All time</button><button type="button" aria-pressed="false">Custom</button></div>
+          <label class="fld"><span>From</span><input type="date"></label><label class="fld"><span>To</span><input type="date"></label><button class="btn-ghost" type="submit">Apply dates</button>
+        </form>
+      </section>
+      <div class="bdm-g21k">
+        <div class="hlp-kpis mt-k4 rvm-kp card">
+          <div><small>Total leads</small><b class="num">812</b></div>
+          <div><small>Won</small><b class="num ok">2</b></div>
+          <div><small>Conversion</small><b class="num">0.7%</b></div>
+          <div><small>Won value</small><b class="num">-</b></div>
+        </div>
+        <div class="hlp-kpis mt-k3 rvm-kp card bdm-age"><div class="bdm-cap">Ageing · days since lead created</div><div><small>&lt; 30 days</small><b class="num">91</b></div><div><small>30 - 60 days</small><b class="num">188</b></div><div><small>60+ days</small><b class="num bad">533</b></div></div>
+      </div>
+      <section class="card panel" aria-labelledby="bdpr-h">
+        <div class="mod-h"><h3 id="bdpr-h"><svg class="i"><use href="#building"/></svg>By product</h3></div>
+        <div class="tbl-wrap bdm-tw"><table class="compact"><thead><tr><th>Product</th><th class="r">Total</th><th class="r">Open</th><th class="r">Won</th><th class="r">Lost</th><th class="r">Conv %</th><th class="r">Age &lt;30</th><th class="r">Age 30-60</th><th class="r">Age 60+</th><th class="r">Avg sign-up fee</th><th class="r">Won value</th><th>Top BD</th></tr></thead><tbody id="bdpr-body"></tbody></table></div>
+        <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>On live each row expands to a breakdown that was not opened, so rows do not expand here. Top BD shows as an email on live.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-team" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Analytics <span>/</span> Team Performance</div><h1>Team Performance</h1><p class="mt-note">Per BD person: targets, pipeline, won and lost, and activity</p></div>
+      </section>
+      <section class="card panel" aria-labelledby="bdt-tm-h">
+        <div class="mod-h"><div><h3 id="bdt-tm-h"><svg class="i"><use href="#users"/></svg>Team measurement matrix</h3><p class="mt-note">Targets are per BD person, per month. 1 of 27 working days elapsed; cells are coloured on pace, not on the raw percentage.</p></div>
+          <div class="bdm-mon"><button class="btn-ghost" type="button" aria-label="Previous month" data-nd="previous month view"><svg class="i bdm-flip"><use href="#chev"/></svg></button><b>Dec 2026</b><button class="btn-ghost" type="button" aria-label="Next month" data-nd="next month view"><svg class="i"><use href="#chev"/></svg></button></div></div>
+        <div class="tbl-wrap bdm-tw"><table class="compact bdm-tm"><thead></thead><tbody></tbody></table></div>
+        <p class="mt-note">New Leads counts leads each BD created; website enquiries are excluded, since nobody sources those. Qualified Leads counts approvals in this month, credited to the BD who owns the lead rather than to whoever made the call. The contract columns count leads marked Won in this month, by product: a lead created in June and won now counts now.</p>
+      </section>
+      <section class="card panel" aria-labelledby="bdt-p-h">
+        <div class="mod-h"><h3 id="bdt-p-h"><svg class="i"><use href="#chart"/></svg>Activity in the period</h3>
+          <form class="hlp-ctl bdm-ctl" novalidate data-msg="Lead type filter is not wired in this mockup.">
+            <div class="pp-seg rvm-seg bdm-per" role="group" aria-label="Period"><button type="button" aria-pressed="false">Today</button><button type="button" aria-pressed="false">Last 7 days</button><button type="button" aria-pressed="false">Last 15 days</button><button type="button" aria-pressed="false">Last 30 days</button><button type="button" aria-pressed="false">Last 90 days</button><button type="button" aria-pressed="false">This financial year</button><button type="button" class="on" aria-pressed="true">All time</button></div>
+            <label class="fld"><select aria-label="Lead type"><option>Lead type · All</option></select></label>
+          </form></div>
+        <div class="hlp-kpis rvm-k6 rvm-kp bdm-in">
+          <div><small>Team size</small><b class="num">2</b></div>
+          <div><small>Total leads</small><b class="num">812</b></div>
+          <div><small>Created (manual)</small><b class="num">623</b></div>
+          <div><small>Actions</small><b class="num">1,000</b></div>
+          <div><small>Won</small><b class="num ok">2</b></div>
+          <div><small>Conversion</small><b class="num">0.7%</b></div>
+        </div>
+        <div class="tbl-wrap bdm-tw"><table class="compact"><thead><tr><th>BD member</th><th class="r">Created</th><th class="r">Actions</th><th class="r">Stages crossed</th><th class="r">Total</th><th class="r">Open</th><th class="r">Won</th><th class="r">Conv %</th><th class="r">Won value</th><th class="r">Stale</th><th class="r">Avg %</th></tr></thead><tbody id="bdt-act"></tbody></table></div>
+        <p class="mt-note">Created: leads this BD created manually in the period (website-form leads excluded). Actions: activities (call, meeting, email, WhatsApp, note, checkpoint) logged by this BD. Stages crossed: checkpoints completed on their leads in the period.</p>
+      </section>
+      <section class="card panel" aria-labelledby="bdt-s-h">
+        <div class="mod-h"><div><h3 id="bdt-s-h"><svg class="i"><use href="#grid"/></svg>Leads by stage · snapshot</h3><p class="mt-note">Current pipeline distribution per BD. Independent of the date range above.</p></div></div>
+        <div class="tbl-wrap bdm-tw"><table class="compact bdm-tot"><thead><tr><th>BD member</th><th class="r">New Lead</th><th class="r">Prospecting</th><th class="r">Deal Discussion</th><th class="r">Contract Signing</th><th class="r">Pre-Live</th><th class="r">Launching</th><th class="r">Total</th></tr></thead><tbody id="bdt-stage"></tbody></table></div>
+      </section>
+      <div class="mt-g2">
+        <section class="card panel" aria-labelledby="bdt-r-h">
+          <div class="mod-h"><div><h3 id="bdt-r-h"><svg class="i"><use href="#clock"/></svg>Last action on lead · how recently</h3><p class="mt-note">Each BD's most recent activity on each of their leads. Buckets on the left mean fresher engagement; "No action yet" means untouched since intake.</p></div></div>
+          <div class="tbl-wrap bdm-tw"><table class="compact bdm-tot"><thead><tr><th>BD member</th><th class="r">≤ 1 day</th><th class="r">2-7 days</th><th class="r">8-15 days</th><th class="r">16-30 days</th><th class="r">&gt; 30 days</th><th class="r">No action yet</th><th class="r">Total</th></tr></thead><tbody id="bdt-rec"></tbody></table></div>
+        </section>
+        <section class="card panel" aria-labelledby="bdt-a-h">
+          <div class="mod-h"><div><h3 id="bdt-a-h"><svg class="i"><use href="#cal"/></svg>Lead ageing · time since created</h3><p class="mt-note">Pure age since the lead was created. Read with the recency table to spot leads that are old and cold.</p></div></div>
+          <div class="tbl-wrap bdm-tw"><table class="compact bdm-tot"><thead><tr><th>BD member</th><th class="r">≤ 7 days</th><th class="r">8-15 days</th><th class="r">16-30 days</th><th class="r">31-60 days</th><th class="r">61-90 days</th><th class="r">&gt; 90 days</th><th class="r">Total</th></tr></thead><tbody id="bdt-age"></tbody></table></div>
+        </section>
+      </div>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-tasks" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Tasks &amp; travel <span>/</span> Tasks</div><h1>Tasks</h1><p class="mt-note">Your inbox of proposals waiting on you</p></div>
+      </section>
+      <section class="card panel">
+        <div class="mt-empty pp-big"><svg class="i"><use href="#lock"/></svg><b>The BD Head queue is visible to BD Lead and Founder only</b><span>This account does not have that role, so the live page showed only this note. The overview shows 0 proposals waiting in each review queue.</span>
+          <span class="hlp-ctl bdm-mid"><a class="btn-solid" href="#bd-overview">BD overview</a><a class="btn-ghost" href="#bd-pipeline">Pipeline Kanban</a></span></div>
+      </section>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-travel" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Tasks &amp; travel <span>/</span> Travel &amp; Visits</div><h1>Travel &amp; Visits</h1><p class="mt-note">BD trips and property visits</p></div>
+        <div class="hlp-ctl bdm-ctl"><a class="btn-solid" href="#bd-travelnew"><svg class="i ic-s"><use href="#plus"/></svg>New Travel Plan</a></div>
+      </section>
+      <section class="card panel">
+        <div class="mt-empty pp-big"><svg class="i"><use href="#lock"/></svg><b>You don't have access to the BD Travel Tracker</b><span>This account does not have access, so the live page showed only this note.</span>
+          <span class="hlp-ctl bdm-mid"><a class="btn-solid" href="#tv-my">My travel requests</a><a class="btn-ghost" href="#bd-overview">BD overview</a></span></div>
+      </section>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-travelnew" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Tasks &amp; travel <span>/</span> New Travel Plan</div><h1>New Travel Plan</h1><p class="mt-note">Plan a new BD trip</p></div>
+      </section>
+      <section class="card panel">
+        <div class="mt-empty pp-big"><svg class="i"><use href="#plane"/></svg><b>The New Travel Plan form has not been designed yet</b><span>The live form was not opened, so no fields were captured. This account also has no access to the BD Travel Tracker.</span>
+          <span class="hlp-ctl bdm-mid"><a class="btn-solid" href="#bd-travel">Back to Travel &amp; Visits</a><a class="btn-ghost" href="#tv-new">General travel request</a></span></div>
+      </section>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-settings" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Settings <span>/</span> BD Settings</div><h1>BD Settings</h1><p class="mt-note">Who is in the round-robin pool, when a lead counts as stale, and the payment heads for each product</p></div>
+      </section>
+      <section class="card panel bdm-ho" aria-labelledby="bdst-ic-h">
+        <div><h3 id="bdst-ic-h"><svg class="i"><use href="#clip"/></svg>Property inspection checklist</h3><p class="mt-note">View, add, edit, remove and reorder the property inspection questions used during BD site visits.</p></div>
+        <a class="btn-ghost" href="#bd-inspq">Open editor <svg class="i ic-s"><use href="#arrow"/></svg></a>
+      </section>
+      <div class="mt-g2">
+        <section class="card panel" aria-labelledby="bdst-rr-h">
+          <div class="mod-h"><div><h3 id="bdst-rr-h"><svg class="i"><use href="#users"/></svg>Round-robin pool</h3><p class="mt-note">New leads created without a BD owner cycle through this pool. Brokers and the website webhook also use it. Anyone not currently Active is skipped.</p></div></div>
+          <div class="bdm-pool">
+            <label><input type="checkbox" class="hr-cb"><span><b>Employee 54</b><small>Active</small></span><em class="chip na nodot">Not in pool</em></label>
+            <label><input type="checkbox" class="hr-cb" checked><span><b>Employee 43</b><small>Active</small></span><em class="chip good">In pool</em></label>
+          </div>
+        </section>
+        <section class="card panel" aria-labelledby="bdst-th-h">
+          <div class="mod-h"><div><h3 id="bdst-th-h"><svg class="i"><use href="#clock"/></svg>Stale-lead threshold</h3><p class="mt-note">Open leads with no activity for this many days are flagged on the Stale Leads page.</p></div></div>
+          <form class="hlp-ctl bdm-ctl" id="bdst-th" novalidate><label class="fld"><span>Days</span><input type="number" min="1" value="30" class="bdm-n"></label><button class="btn-solid" type="submit">Save</button></form>
+        </section>
+      </div>
+      <section class="card panel" aria-labelledby="bdst-ph-h">
+        <div class="mod-h"><div><h3 id="bdst-ph-h"><svg class="i"><use href="#wallet"/></svg>Payment heads</h3><p class="mt-note">Per-product catalogue of payment heads. A new lead is prefilled with the active heads for its product. Renaming a head here does not rewrite history on existing leads.</p></div></div>
+        <div class="bdm-heads" id="bdst-heads"></div>
+      </section>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-admin" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Settings <span>/</span> BD Admin</div><h1>Business Development · Admin</h1><p class="mt-note">One place for every BD setup page</p></div>
+      </section>
+      <div class="bdm-hub">
+        <a class="card" href="#bd-stages"><svg class="i"><use href="#tasklist"/></svg><b>Sources &amp; Products</b><span>Lead sources, deal types and lifecycle stages.</span><em>Open <svg class="i"><use href="#arrow"/></svg></em></a>
+        <a class="card" href="#bd-dues"><svg class="i"><use href="#clock"/></svg><b>Stage Due Defaults</b><span>How long a lead can sit in each stage before going stale.</span><em>Open <svg class="i"><use href="#arrow"/></svg></em></a>
+        <a class="card" href="#bd-meta"><svg class="i"><use href="#zap"/></svg><b>Meta Lead Filters</b><span>Auto-routing rules for Meta-imported leads.</span><em>Open <svg class="i"><use href="#arrow"/></svg></em></a>
+        <a class="card" href="#bd-idle"><svg class="i"><use href="#bell"/></svg><b>Stale Leads</b><span>Leads past their due date that need attention.</span><em>Open <svg class="i"><use href="#arrow"/></svg></em></a>
+        <a class="card" href="#bd-inspq"><svg class="i"><use href="#clip"/></svg><b>Inspection Questions</b><span>Add, edit, remove and reorder property inspection questions.</span><em>Open <svg class="i"><use href="#arrow"/></svg></em></a>
+        <a class="card" href="#bd-deptap"><svg class="i"><use href="#check"/></svg><b>Department Heads</b><span>Configure the primary head and backups for each lead-approval department.</span><em>Open <svg class="i"><use href="#arrow"/></svg></em></a>
+        <a class="card" href="#bd-salrole"><svg class="i"><use href="#brief"/></svg><b>Salary Roles</b><span>Map BD job roles to salary bands for the payroll surface.</span><em>Open <svg class="i"><use href="#arrow"/></svg></em></a>
+        <a class="card" href="#bd-qadmin"><svg class="i"><use href="#gear"/></svg><b>Quality Scoring Setup</b><span>Configure the quality scorecard criteria for lead inspections.</span><em>Open <svg class="i"><use href="#arrow"/></svg></em></a>
+        <a class="card" href="#bd-qa"><svg class="i"><use href="#chart"/></svg><b>Quality Analytics</b><span>Quality scores across leads, brokers and properties.</span><em>Open <svg class="i"><use href="#arrow"/></svg></em></a>
+      </div>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-stages" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Settings <span>/</span> Stage Templates</div><h1>Stage Templates</h1><p class="mt-note">Master list of pipeline stages for each product, who owns each stage and its checklist items</p></div>
+        <div class="hlp-ctl bdm-ctl"><div class="pp-seg rvm-seg" id="bdsg-seg" role="group" aria-label="Product"><button type="button" class="on" aria-pressed="true">Lease</button><button type="button" aria-pressed="false">Franchise</button><button type="button" aria-pressed="false">Management Contract</button><button type="button" aria-pressed="false">MaxUp</button></div></div>
+      </section>
+      <section class="card panel" aria-labelledby="bdsg-h">
+        <div class="mod-h"><h3 id="bdsg-h"><svg class="i"><use href="#tasklist"/></svg><span id="bdsg-p">Lease</span> stages <span class="chip na nodot">8 stages · 35 checklist items</span></h3></div>
+        <div class="tbl-wrap bdm-tw"><table class="compact"><thead><tr><th class="r">#</th><th>Stage name</th><th>Owner</th><th class="r">Items</th><th class="r">Required</th><th>Gate</th><th class="r" aria-label="Actions"></th></tr></thead><tbody id="bdsg-body"></tbody></table></div>
+        <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Only the Lease tab was captured; the other product tabs show the same rows here. Edit items shows a toast.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-dues" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Settings <span>/</span> Stage Due Defaults</div><h1>Stage due-date defaults</h1><p class="mt-note">Default auto-task for each stage: how many days after the stage starts it falls due, its priority and its title</p></div>
+      </section>
+      <section class="card panel" aria-labelledby="bdd-h">
+        <div class="mod-h"><h3 id="bdd-h"><svg class="i"><use href="#clock"/></svg>Stages <span class="chip na nodot">6 stages</span></h3><span class="muted">Leave days blank for no auto-task in that stage. Use {{property}} in the title.</span></div>
+        <div class="tbl-wrap bdm-tw"><table class="compact bdm-ed"><thead><tr><th class="r">Stage</th><th>Name</th><th>Active</th><th>Days after stage start</th><th>Priority</th><th>Task title template</th><th class="r" aria-label="Save"></th></tr></thead><tbody id="bdd-body"></tbody></table></div>
+      </section>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-meta" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Settings <span>/</span> Meta Lead Filters</div><h1>Meta Lead Ads Filters</h1><p class="mt-note">Choose which Meta ad sets, lead forms and ads send leads to the BD pipeline, the B2C CRM or the B2B CRM</p></div>
+      </section>
+      <p class="mt-note bdm-intro">Each row also says which CRM: BD pipeline for a hotel owner offering us a property, B2C CRM for a guest answering a booking campaign, B2B CRM for a travel agent or company enquiring (a New lead, source Meta Ads, given to the next present executive in the round robin). The most specific row wins: an Ad row beats a Lead Form row, which beats an Ad Set, so one ad can be split off to another board without touching the rest of the campaign.</p>
+      <section class="card panel" aria-labelledby="bdm-al-h">
+          <div class="mod-h"><h3 id="bdm-al-h"><svg class="i"><use href="#shield"/></svg>Allowlist <span class="chip na nodot" id="bdmt-n">2 filters</span></h3></div>
+          <form class="hlp-ctl bdm-ctl bdm-addf" id="bdmt-f" novalidate>
+            <label class="fld"><span>Type</span><select id="bdmt-t"><option>Ad Set</option><option>Lead Form</option><option>Ad</option></select></label>
+            <label class="fld"><span>Meta ID *</span><input id="bdmt-id" inputmode="numeric" placeholder="Long number from Meta"></label>
+            <label class="fld"><span>Label (optional)</span><input id="bdmt-l"></label>
+            <label class="fld"><span>Notes (optional)</span><input id="bdmt-no"></label>
+            <label class="fld grow"><span>Send leads to *</span><select id="bdmt-to"><option value="BD pipeline">BD pipeline - a hotel owner offering us a property</option><option value="B2C CRM">B2C CRM - a guest answering a booking campaign</option><option value="B2B CRM">B2B CRM - a travel agent or company enquiring</option></select></label>
+            <button class="btn-solid" type="submit"><svg class="i ic-s"><use href="#plus"/></svg>Add to allowlist</button>
+          </form>
+          <p class="mt-note" id="bdmt-hint">Lands in the BD property-acquisition pipeline as an inbound lead.</p>
+          <div class="tbl-wrap bdm-tw"><table class="compact"><thead><tr><th>Type</th><th>Meta ID</th><th>Label</th><th>Goes to</th><th>Notes</th><th>Added by</th><th class="r" aria-label="Remove"></th></tr></thead><tbody id="bdmt-body"></tbody></table></div>
+      </section>
+      <section class="card panel" aria-labelledby="bdm-ids-h">
+          <div class="mod-h"><h3 id="bdm-ids-h"><svg class="i"><use href="#info"/></svg>Where do I find these IDs?</h3></div>
+          <dl class="bdm-dl">
+            <dt>Ad Set ID</dt><dd>Meta Ads Manager, Ad Sets tab, Customise Columns, enable "Ad set ID", then copy the long number.</dd>
+            <dt>Lead Form ID</dt><dd>Meta Business Suite, All tools, Instant Forms, click a form; the address contains form_id.</dd>
+            <dt>Ad ID</dt><dd>Meta Ads Manager, Ads tab, Customise Columns, enable "Ad ID".</dd>
+          </dl>
+      </section>
+      <section class="card panel" aria-labelledby="bdm-wh-h">
+        <div class="mod-h"><div><h3 id="bdm-wh-h"><svg class="i"><use href="#zap"/></svg>Diagnostics · recent webhook activity</h3><p class="mt-note">Last 100 events received from Meta, including leads the allowlist rejected. If a campaign lead is missing from the CRM and there is no row here, Meta never delivered it (check the webhook subscription or page token).</p></div>
+          <div class="hlp-ctl bdm-ctl"><span class="chip good">100 accepted</span><span class="chip na nodot">0 rejected</span></div></div>
+        <div class="tbl-wrap bdm-tw"><table class="compact"><thead><tr><th>Received</th><th>Outcome</th><th>Went to</th><th>Lead</th><th>Owner</th><th>Meta IDs</th><th>Reason</th></tr></thead><tbody id="bdmt-wh"></tbody></table></div>
+        <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Shortened: 100 events on live (1 Dec back to 23 Nov: 47 Instagram leads to the BD pipeline, 41 Instagram and 12 Facebook leads to the B2B CRM); 8 are shown. Lead owner names and phone numbers are made up or hidden.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-deptap" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Settings <span>/</span> Department Approvers</div><h1>Department Approvers</h1><p class="mt-note">The primary head and backups who approve a lead for each department, when they come in and what they can edit</p></div>
+      </section>
+      <div class="bdm-deps" id="bdda-list"></div>
+      <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Demote, Activate, Deactivate, Make Primary and Remove change only this mockup. The employee picker lists people already shown on this page.</p>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-salrole" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Settings <span>/</span> Salary Role Defaults</div><h1>Salary Role Defaults</h1><p class="mt-note">Default monthly salary and headcount for each role, used to prefill the Salaries tab of a property evaluation</p></div>
+        <div class="hlp-ctl bdm-ctl"><button class="btn-solid" type="button" id="bdsr-add"><svg class="i ic-s"><use href="#plus"/></svg>Add role</button></div>
+      </section>
+      <div class="hlp-kpis mt-k4 rvm-kp card" id="bdsr-k"></div>
+      <section class="card panel" aria-labelledby="bdsr-h">
+        <div class="mod-h"><h3 id="bdsr-h"><svg class="i"><use href="#brief"/></svg>Roles <span class="chip na nodot" id="bdsr-n">31 roles</span></h3>
+          <div class="pp-seg rvm-seg" id="bdsr-seg" role="group" aria-label="Department"><button type="button" class="on" aria-pressed="true" data-d="">All</button><button type="button" aria-pressed="false" data-d="Accommodation">Accommodation</button><button type="button" aria-pressed="false" data-d="F&amp;B">F&amp;B</button><button type="button" aria-pressed="false" data-d="Kitchen">Kitchen</button></div></div>
+        <div class="tbl-wrap bdm-tw"><table class="compact bdm-ed"><thead><tr><th>Department</th><th>Role</th><th class="r">Default salary (₹)</th><th class="r">Headcount</th><th class="r">Order</th><th class="r">Annual cost</th><th>Active</th><th class="r" aria-label="Remove"></th></tr></thead><tbody id="bdsr-body"></tbody></table></div>
+        <p class="mt-note">Annual cost = default salary x headcount x 12. Edits recalculate here and are not saved.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv bdmv" id="view-bd-inspq" hidden>
+      <section class="f-head">
+        <div><div class="crumb">BD Control Center <span>/</span> Settings <span>/</span> Inspection Questions</div><h1>Inspection Questions <span class="chip blue nodot">538 questions</span></h1><p class="mt-note">Add, edit, remove and reorder the property inspection questions used during BD site visits</p></div>
+        <div class="hlp-ctl bdm-ctl"><button class="btn-ghost" type="button" data-nd="new question form"><svg class="i ic-s"><use href="#plus"/></svg>Question</button><button class="btn-solid" type="button" id="bdq-save">Save questionnaire</button></div>
+      </section>
+      <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Using the bundled questionnaire. Saving here creates the editable admin copy.</p>
+      <div class="bdm-iq">
+        <section class="card panel" aria-labelledby="bdq-s-h">
+          <div class="mod-h"><h3 id="bdq-s-h"><svg class="i"><use href="#tasklist"/></svg>Sections <span class="chip na nodot">51</span></h3></div>
+          <label class="fld"><input type="search" id="bdq-sq" placeholder="Filter sections..." aria-label="Filter sections"></label>
+          <div class="bdm-secs" id="bdq-secs"></div>
+        </section>
+        <section class="card panel" aria-labelledby="bdq-q-h">
+          <div class="mod-h"><h3 id="bdq-q-h"><svg class="i"><use href="#clip"/></svg><span id="bdq-st">Visit Details</span> <span class="chip na nodot" id="bdq-sn">11 questions</span></h3></div>
+          <div class="bdm-qs" id="bdq-qs"></div>
+        </section>
+        <section class="card panel" aria-labelledby="bdq-e-h">
+          <div class="mod-h"><h3 id="bdq-e-h"><svg class="i"><use href="#pen"/></svg>Question editor</h3><div class="hlp-ctl bdm-ctl"><button class="btn-ghost" type="button" id="bdq-up" aria-label="Move up"><svg class="i bdm-up"><use href="#chev"/></svg></button><button class="btn-ghost" type="button" id="bdq-dn" aria-label="Move down"><svg class="i bdm-dn"><use href="#chev"/></svg></button><button class="btn-ghost" type="button" id="bdq-rm">Remove</button></div></div>
+          <form class="bdm-qe" id="bdq-ed" novalidate>
+            <label class="fld"><span>Question ID</span><input id="bdq-id"></label>
+            <label class="fld"><span>Section</span><input id="bdq-sec"></label>
+            <label class="fld"><span>Question text</span><input id="bdq-tx"></label>
+            <label class="fld"><span>Hint</span><input id="bdq-hint"></label>
+            <label class="fld"><span>Type</span><select id="bdq-ty"><option>text</option><option>textarea</option><option>choice</option><option>number</option><option>photos</option></select></label>
+            <label class="fld"><span>Required</span><select id="bdq-rq"><option>Required</option><option>Optional</option></select></label>
+            <label class="fld"><span>Skip condition</span><input id="bdq-skip" placeholder="None"></label>
+          </form>
+        </section>
+      </div>
+      <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Only the Visit Details questions were captured; other sections show their question count only.</p>
+    </main>
