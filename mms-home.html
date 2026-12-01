@@ -4623,7 +4623,7 @@ td .mono-nm{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12
           <div><small>Headcount</small><b class="num">30</b></div><div><small>Active</small><b class="num ok">30</b></div><div><small>On notice</small><b class="num">0</b></div><div><small>Offered</small><b class="num">0</b></div><div><small>Exited</small><b class="num">5</b></div><div><small>HR policy</small><b class="num bad">2</b></div><div><small>Probation</small><b class="num bad">28</b></div>
         </div>
         <div class="tbl-wrap"><table class="compact"><thead><tr><th><input type="checkbox" class="hr-cb hr2-all" aria-label="Select all"></th><th>Code</th><th>Name</th><th>Dept</th><th>Sub-dept</th><th>Sub-sub-dept</th><th>Property</th><th>Manager</th><th>Status</th><th>Employee type</th><th>Exit date</th><th></th></tr></thead><tbody id="hrp-emp"></tbody></table></div>
-        <p class="mt-note">8 of the 30 rows, as captured from the live app.</p>
+        <p class="mt-note">All 30 rows. The first 8 were captured from the live app; the other 22 are sample rows that match the totals above (28 on probation, 2 permanent).</p>
       </section>
     </main>
 
@@ -10262,7 +10262,29 @@ Gokarna Luxuria|12:30:43 pm|1.3 s|13`);
     ['IHPL9007','Employee 25','Manager','F&B - Service','Probation','2d overdue'],
     ['IHPL9008','Employee 24','Steward','F&B - Service','Probation','2d overdue'],
     ['IHPL9009','Employee 27','Associate','Front Desk','Probation','6d left · Review not raised yet'],
-    ['IHPL9010','Employee 28','Associate','Housekeeping','Probation','5d left · Review not raised yet']];
+    ['IHPL9010','Employee 28','Associate','Housekeeping','Probation','5d left · Review not raised yet'],
+    ['IHPL9801','Employee 115','Assistant General Manager','Property Management','Permanent'],
+    ['IHPL9802','Employee 116','Executive','Front Desk','Probation','9d left · Review not raised yet'],
+    ['IHPL9803','Employee 117','Associate','Front Desk','Probation','12d left · Review not raised yet'],
+    ['IHPL9804','Employee 118','Head Chef','Kitchen - Production','Probation','14d left · Review not raised yet'],
+    ['IHPL9805','Employee 119','Commi I','Kitchen - Production','Probation','15d left · Review not raised yet'],
+    ['IHPL9806','Employee 120','Commi III','Kitchen - Production','Probation','18d left · Review not raised yet'],
+    ['IHPL9807','Employee 121','Commi III','Kitchen - Production','Probation','18d left · Review not raised yet'],
+    ['IHPL9808','Employee 122','KST','Kitchen - Others','Probation','21d left · Review not raised yet'],
+    ['IHPL9809','Employee 123','Steward','F&B - Service','Probation','23d left · Review not raised yet'],
+    ['IHPL9810','Employee 124','Steward','F&B - Service','Probation','25d left · Review not raised yet'],
+    ['IHPL9811','Employee 125','Senior Steward','F&B - Service','Probation','28d left · Review not raised yet'],
+    ['IHPL9812','Employee 126','Associate','Housekeeping','Probation','30d left · Review not raised yet'],
+    ['IHPL9813','Employee 127','Associate','Housekeeping','Probation','33d left · Review not raised yet'],
+    ['IHPL9814','Employee 128','Senior Associate','Housekeeping','Probation','36d left · Review not raised yet'],
+    ['IHPL9815','Employee 129','Executive','Housekeeping','Probation','40d left · Review not raised yet'],
+    ['IHPL9816','Employee 130','Executive','Maintenance','Probation','44d left · Review not raised yet'],
+    ['IHPL9817','Employee 131','Security Guard','Security','Probation','47d left · Review not raised yet'],
+    ['IHPL9818','Employee 132','Security Guard','Security','Probation','51d left · Review not raised yet'],
+    ['IHPL9819','Employee 133','Gardener','Gardening','Probation','55d left · Review not raised yet'],
+    ['IHPL9820','Employee 134','Manager','Community Development','Probation','60d left · Review not raised yet'],
+    ['IHPL9821','Employee 135','Associate','Front Desk','Probation','66d left · Review not raised yet'],
+    ['IHPL9822','Employee 136','Intern','F&B - Service','Probation','72d left · Review not raised yet']];
   fill('#hrp-emp', EMP.map(r => `<tr><td><input type="checkbox" class="hr-cb" aria-label="Select ${r[1]}"></td>${td(r[0],'num')}${td(`<span class="nm">${r[1]}</span><small class="hr-s">${r[2]}</small>`)}${td('Operations')}${td(r[3])}${td('')}${td('Gokarna Luxuria')}${td('Employee 34')}${td('<span class="chip good">Active</span>')}${td((r[4] === 'Permanent' ? '<span class="chip good nodot">Permanent</span>' : '<span class="chip act nodot">Probation</span>') + (r[5] ? `<small class="hr-s">${r[5]}</small>` : ''))}${td('')}<td><button class="btn-ghost sm" type="button" data-nd="Quick edit panel">Quick Edit</button></td></tr>`).join(''));
   /* select-all boxes tick every row box of their own table */
   document.addEventListener('change', e => { const a = e.target.closest('.hr2-all'); if(a) a.closest('table').querySelectorAll('tbody .hr-cb').forEach(c => c.checked = a.checked); });
