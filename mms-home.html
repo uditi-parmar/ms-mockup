@@ -2294,6 +2294,14 @@ main#view-hr-onb table td{vertical-align:middle}
 main#view-hr-onb tbody td:nth-child(9),main#view-hr-onb tbody td:last-child,main#view-hr-onb tbody td:nth-child(5){white-space:nowrap!important}
 main#view-hr-onb tbody td:nth-child(9) .chip{display:flex;width:max-content;margin:3px 0}
 main#view-hr-onb tbody td:last-child > *{display:inline-flex;flex-wrap:nowrap;align-items:center;gap:6px;vertical-align:middle}
+/* fix59 */
+main#view-hr-onb table th{white-space:nowrap!important}
+main#view-hr-onb table th:not(:last-child),main#view-hr-onb table td:not(:last-child){width:1%}
+@media (min-width:1600px){main#view-hr-onb table th,main#view-hr-onb table td{padding-left:12px!important;padding-right:12px!important}main#view-hr-onb table th:first-child,main#view-hr-onb table td:first-child{padding-left:16px!important}}
+@media (max-width:1400px){main#view-hr-onb table th{letter-spacing:0}main#view-hr-onb .hr-dj,main#view-hr-onb .hr-jn{padding:0 9px;font-size:11.5px}main#view-hr-onb tbody td:last-child > *{gap:4px}}
+.hr2-ico{width:28px;height:28px;border:0;border-radius:7px;background:none;color:var(--muted);display:inline-grid;place-items:center;cursor:pointer;flex:none}
+.hr2-ico:hover{background:var(--surface-2);color:var(--accent-ink)}
+.hr2-ico .i{width:15px;height:15px}
 .chip.band-top{color:var(--top-fg);background:var(--top-bg)}
 .okr-panel{gap:16px}
 .okr-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -10302,7 +10310,7 @@ Gokarna Luxuria|12:30:43 pm|1.3 s|13`);
   const OBE = {Pending:'No pending requests for the chosen property.', Declined:'No declined requests for the chosen property.', Rejected:'No rejected requests for the chosen property.'};
   const drawOb = () => { const s = $('#hrh-obs').value, rows = OB.filter(r => s === 'all' || r[3] === s);
     $('#hrh-obw').hidden = !rows.length; $('#hrh-obe').hidden = !!rows.length; $('#hrh-obe').textContent = OBE[s] || '';
-    $('#hrh-ob').innerHTML = rows.map(r => `<tr>${td(`<span class="nm">${r[0]}</span>`)}${td(r[1])}${td('Operations')}${td('Gokarna Luxuria')}${td(r[2],'num')}${n('₹ ••••••')}${n('₹ ••••••')}${td('Employee 34')}${td(`<span class="chip ${r[3] === 'Joined' ? 'good' : 'blue'}">${r[3]}</span><span class="chip watch nodot">Uniform pending 0/5</span>`)}<td>${r[3] === 'Approved' ? `<span class="hlp-ctl"><button class="btn-ghost sm" type="button" data-nd="Onboarding edit form" aria-label="Edit"><svg class="i ic-s"><use href="#pen"/></svg></button><button class="btn-ghost sm hr-dj" type="button">Didn't join</button><button class="btn-solid sm hr-jn" type="button"><svg class="i ic-s"><use href="#check"/></svg>Joined</button></span>` : dash}</td></tr>`).join(''); };
+    $('#hrh-ob').innerHTML = rows.map(r => `<tr>${td(`<span class="nm">${r[0]}</span>`)}${td(r[1])}${td('Operations')}${td('Gokarna Luxuria')}${td(r[2],'num')}${n('₹ ••••••')}${n('₹ ••••••')}${td('Employee 34')}${td(`<span class="chip ${r[3] === 'Joined' ? 'good' : 'blue'}">${r[3]}</span><span class="chip watch nodot">Uniform pending 0/5</span>`)}<td>${r[3] === 'Approved' ? `<span class="hlp-ctl"><button class="btn-ghost sm hr-dj" type="button">Didn't join</button><button class="btn-solid sm hr-jn" type="button"><svg class="i ic-s"><use href="#check"/></svg>Joined</button><button class="hr2-ico" type="button" data-nd="Onboarding edit form" aria-label="Edit request" title="Edit"><svg class="i"><use href="#pen"/></svg></button></span>` : dash}</td></tr>`).join(''); };
   if($('#hrh-obs')){ $('#hrh-obs').addEventListener('change', drawOb); drawOb(); }
   on('#hrh-ob', 'click', e => { if(e.target.closest('.hr-jn')) say('Marked as joined in the mockup only - nothing was sent.'); if(e.target.closest('.hr-dj')) say('Marked as did not join in the mockup only - nothing was sent.'); });
 
