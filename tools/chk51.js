@@ -65,7 +65,15 @@ const scan = () => {
     }
     return t.getBoundingClientRect().right > root.getBoundingClientRect().right + 1 ? 'spill ' + th(t) : null;
   }).filter(Boolean);
-  return { hits: [...new Set(hits)], clip: [...new Set(clip)].filter(c => !c.startsWith('#okw-h')), wide };
+  // controls or text sticking out past the right edge of their card
+  const spill = [];
+  for (const e of (root ? root.querySelectorAll('input,select,button,a,label,h2,h3,p,span,b') : [])) {
+    if (!e.offsetParent || e.closest('table')) continue;
+    const card = e.closest('.card,section'); if (!card) continue;
+    const r = e.getBoundingClientRect(), cr = card.getBoundingClientRect();
+    if (r.width > 0 && r.right > cr.right + 1 && getComputedStyle(card).overflowX === 'visible') spill.push(`${label(e)} "${(e.textContent || e.value || '').trim().slice(0, 20)}" +${Math.round(r.right - cr.right)}px`);
+  }
+  return { hits: [...new Set(hits)], clip: [...new Set(clip)].filter(c => !c.startsWith('#okw-h')), wide: [...wide, ...[...new Set(spill)].slice(0, 4).map(s => 'SPILL ' + s)] };
 };
 (async () => {
   const b = await chromium.launch();

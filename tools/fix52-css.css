@@ -1,0 +1,56 @@
+/* fix52: tables fit the page width on screens narrower than 1600px (1536, 1440, 1366, 1280) */
+@media (max-width:1599px){
+main.view table th{white-space:normal !important;overflow-wrap:normal;word-break:normal;letter-spacing:.03em;font-size:9.5px}
+main.view table:not(.mt-log) th,main.view table:not(.mt-log) td{padding-left:6px !important;padding-right:6px !important}
+main.view table:not(.mt-log) th:first-child,main.view table:not(.mt-log) td:first-child{padding-left:12px !important}
+main.view table td:not(.num):not(.r):not(.c){white-space:normal !important;overflow-wrap:normal;word-break:normal}
+main.view table td .chip{white-space:nowrap}
+main.view table td.num .rvm-x{display:block;font-size:10px;line-height:1.2}
+/* very wide grids (16+ columns): smaller numbers */
+main.view table:has(tr > :nth-child(16)) td,main.view table:has(tr > :nth-child(16)) th{font-size:10.5px !important;padding-left:4px !important;padding-right:4px !important}
+main.view table:has(tr > :nth-child(16)) td:first-child{min-width:0 !important;max-width:96px}
+/* Tasks: title column */
+.tk-t td.tk-tt{min-width:200px;max-width:320px}
+.tk-t td.tk-w{min-width:80px}
+/* Maintenance requests: status chip may wrap */
+#view-mt-requests table .chip{white-space:normal;text-align:center}
+/* HLP daily log: smaller day dots */
+.mt-log th,.mt-log td{padding:5px 1px}
+.mt-d{width:20px;height:20px}
+.mt-d .i{width:10px;height:10px}
+/* HLP budget: tighter month cells */
+main.view table.mt-bud td{white-space:normal !important}
+.mt-bud td.pr{width:auto;min-width:0}
+.mt-bud input{width:36px;padding:0 3px}
+.mt-bud .cell{font-size:10.5px}.mt-bud .cell small{font-size:10px}
+/* Revenue pricing grid inputs (they carry an inline width) */
+.rvm-grid input{width:48px;padding:0 3px}
+#view-rv-pr-month .rvm-grid input{width:48px !important;padding:0 3px}
+.rvm-grid tbody td:first-child,.rvm-grid td[rowspan]{min-width:96px}
+}
+@media (max-width:1400px){
+main.view table td{font-size:11.5px}
+main.view table:not(.mt-log) th,main.view table:not(.mt-log) td{padding-left:4px !important;padding-right:4px !important}
+main.view table:has(tr > :nth-child(16)) td,main.view table:has(tr > :nth-child(16)) th{font-size:10px !important;padding-left:2px !important;padding-right:2px !important}
+main.view table:has(tr > :nth-child(20)) td,main.view table:has(tr > :nth-child(20)) th{font-size:9.5px !important}
+main.view .card:has(table tr > :nth-child(16)) .tbl-wrap,main.view .card:has(table.mt-bud) .tbl-wrap{margin-left:-10px;margin-right:-10px}
+.mt-d{width:18px;height:18px}
+.rvm-grid input{width:42px}
+#view-rv-pr-month .rvm-grid input{width:42px !important}
+main.view table.mt-bud th,main.view table.mt-bud td{padding-left:3px !important;padding-right:3px !important}
+.mt-bud .cell{font-size:10px}.mt-bud .cell small{font-size:9px}
+.mt-bud input{width:34px}
+}
+/* Home quick-action tiles: three per row before they run under the right column */
+@media (max-width:1420px){.tiles{flex-wrap:wrap}.tile{flex-basis:30%}}
+/* Rows of controls wrap instead of running out of their card */
+@media (max-width:1599px){
+.card.day .pills,.dh-ctl{flex-wrap:wrap}
+.hr-donut-w,.rvm-donut{flex-wrap:wrap;justify-content:center}
+main[id^="view-tk-"] .mod-h:has(.tk-f){flex-wrap:wrap;row-gap:10px}
+.mtv .tk-f{flex-wrap:wrap;row-gap:8px}
+.mtv .tk-f .fld.grow{min-width:200px}
+/* small number boxes: no spinner, so the value is not cut off */
+.mt-bud input{appearance:textfield;-moz-appearance:textfield}
+.mt-bud input::-webkit-inner-spin-button,.mt-bud input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+}
