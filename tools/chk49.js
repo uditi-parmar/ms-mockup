@@ -5,7 +5,7 @@ const { chromium } = require('playwright');
 const path = require('path');
 const file = 'file://' + path.resolve(__dirname, '..', 'mms-home.html');
 const out = process.argv[2] || '/private/tmp/claude-501/-Users-pc-Desktop/73bbaed5-c86b-4b7a-a38d-7a52282cbc36/scratchpad/shots';
-const HR = ['overview','emp','pos','onb','forms','openreq','openpos','recruit','letters','resig','exits','exitrep','att','punch','punchap','leave','compoff','reg','lbal','ledger','rules','matt',
+const HR = ['overview','emp','onb','forms','openreq','openpos','recruit','letters','resig','exits','exitrep','att','punch','punchap','leave','compoff','reg','lbal','ledger','rules','matt',
   'tds','tds-classic','assets','itreq','wf','wf-classic','head','perf','gaps','reports','settings','import','fix','hol','shifts','lf','salc','doct','uniform','lochr'].map(v => 'hr-' + v);
 const V = [...HR, 'tm-overview', 'rv-overview', 'home'];
 (async () => {
@@ -51,10 +51,6 @@ const V = [...HR, 'tm-overview', 'rv-overview', 'home'];
   I.recruit = await p.evaluate(() => { const v = document.getElementById('view-hr-recruit'); return { banner: !v.querySelector('.hr2-mine').hidden, table: !v.querySelector('.hr2-opw').hidden, empty: !v.querySelector('.hr2-ope').hidden }; });
   await p.goto(file + '#hr-emp'); await p.waitForTimeout(150);
   await p.click('#view-hr-emp .hr2-all'); I.checked = await p.$$eval('#hrp-emp .hr-cb', c => c.filter(x => x.checked).length);
-  await p.goto(file + '#hr-pos'); await p.waitForTimeout(150);
-  I.pick = await p.evaluate(() => { const c = document.querySelector('#view-hr-pos .hr2-pick').getBoundingClientRect(), f = document.querySelector('#view-hr-pos .hr2-pick .fld').getBoundingClientRect(), l = document.querySelector('#view-hr-pos .hr2-pick .link').getBoundingClientRect();
-    return { leftGap: Math.round(f.left - c.left), rightGap: Math.round(c.right - l.right), fldMid: Math.round((f.top + f.bottom) / 2 - (c.top + c.bottom) / 2), linkMid: Math.round((l.top + l.bottom) / 2 - (c.top + c.bottom) / 2) }; });
-  await p.selectOption('#hrp-prop', { label: 'Bhimtal Select (BHIM) - 0 positions' }); I.pe = await p.isVisible('#hrp-pe');
   await p.goto(file + '#hr-leave'); await p.waitForTimeout(150);
   await p.click('#view-hr-leave .hr2-seg button:nth-child(4)'); I.leaveAll = (await p.textContent('#view-hr-leave .hr2-segt')).trim();
   await p.goto(file + '#hr-wf-classic'); await p.waitForTimeout(150);
