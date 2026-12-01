@@ -73,7 +73,12 @@ const scan = () => {
     const r = e.getBoundingClientRect(), cr = card.getBoundingClientRect();
     if (r.width > 0 && r.right > cr.right + 1 && getComputedStyle(card).overflowX === 'visible') spill.push(`${label(e)} "${(e.textContent || e.value || '').trim().slice(0, 20)}" +${Math.round(r.right - cr.right)}px`);
   }
-  return { hits: [...new Set(hits)], clip: [...new Set(clip)].filter(c => !c.startsWith('#okw-h')), wide: [...wide, ...[...new Set(spill)].slice(0, 4).map(s => 'SPILL ' + s)] };
+  // tables that scroll vertically inside their own box (all rows should show; the page scrolls instead)
+  const vs = [...(root ? root.querySelectorAll('table') : [])].filter(t => t.offsetParent).map(t => {
+    for (let e = t.parentElement; e && e !== root; e = e.parentElement) { const s = getComputedStyle(e);
+      if (/auto|scroll|hidden/.test(s.overflowY) && e.scrollHeight > e.clientHeight + 2) return `VSCROLL ${th(t)}: ${e.scrollHeight}>${e.clientHeight}`; }
+    return null; }).filter(Boolean);
+  return { hits: [...new Set(hits)], clip: [...new Set(clip)].filter(c => !c.startsWith('#okw-h')), wide: [...wide, ...new Set(vs), ...[...new Set(spill)].slice(0, 4).map(s => 'SPILL ' + s)] };
 };
 (async () => {
   const b = await chromium.launch();
