@@ -2535,6 +2535,18 @@ table.xr-m{table-layout:auto;width:100%}
 .xr-m tbody th,.xr-m tfoot th{text-transform:none;letter-spacing:0;font-size:12.5px;color:var(--ink);background:none;font-weight:600;text-align:left;white-space:nowrap}
 /* fix67 */
 #hrl-lb td.hr2-ic{width:1%;white-space:nowrap;padding-top:2px !important;padding-bottom:2px !important}
+/* fix68 */
+.as-tabs{display:flex;gap:4px;margin:-4px 0 14px;border-bottom:1px solid var(--border)}
+.as-tabs button{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;margin-bottom:-1px;border-bottom:2px solid transparent;font-size:13.5px;font-weight:600;color:var(--muted);cursor:pointer}
+.as-tabs button:hover{color:var(--ink)}
+.as-tabs button.on{color:var(--accent-ink);border-bottom-color:var(--accent)}
+.as-tabs button:focus-visible{outline:2px solid var(--icon-blue);outline-offset:-2px}
+.as-n{min-width:22px;height:20px;padding:0 7px;border-radius:999px;background:var(--surface-2);font:700 11px/20px var(--font);text-align:center;color:var(--muted)}
+.as-tabs button.on .as-n{background:var(--pale);color:var(--accent-ink)}
+.as-ic{align-self:flex-end;padding-bottom:9px;font-size:12.5px}
+#as-ib td.hr2-ic{width:1%;padding-top:2px !important;padding-bottom:2px !important}
+#as-ib .hr2-ico{font-size:18px;line-height:1}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .chip.band-top{color:var(--top-fg);background:var(--top-bg)}
 .okr-panel{gap:16px}
 .okr-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -5190,22 +5202,21 @@ td .mono-nm{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12
         <div><div class="crumb">HR <span>/</span> Assets <span>/</span> Assets</div><h1>Asset Tracking</h1><p class="mt-note">Issue, return and track laptops, badges and other items given to employees, with stock. Gokarna Luxuria.</p></div>
         <div class="hlp-ctl"><button class="btn-ghost" type="button" data-nd="Categories editor">Categories</button><button class="btn-ghost" type="button" data-nd="Add to inventory form"><svg class="i ic-s"><use href="#plus"/></svg>Add to inventory</button><button class="btn-solid" type="button" data-nd="Issue to employee form"><svg class="i ic-s"><use href="#plus"/></svg>Issue to employee</button></div>
       </section>
-      <div class="hlp-kpis card"><div><small>In inventory</small><b class="num">2</b></div><div><small>Available</small><b class="num ok">0</b></div><div><small>Issued</small><b class="num">2</b></div><div><small>Lost / damaged</small><b class="num bad">0</b></div><div><small>Open assignments</small><b class="num">0</b></div></div>
-      <section class="card panel" aria-labelledby="hrs-as-h">
-        <div class="mod-h"><h3 id="hrs-as-h"><svg class="i"><use href="#people3"/></svg>Assignments</h3></div>
-        <form class="hlp-ctl hr-f" novalidate><label class="fld"><span>Category</span><select><option>All categories</option></select></label><label class="fld"><span>Employee</span><select><option>All employees</option></select></label><label class="fld"><span>Show</span><select><option>Currently issued</option></select></label><button class="btn-solid" type="submit">Apply</button></form>
-        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Employee</th><th>Employee ID</th><th>Location</th><th>Category</th><th>Item</th><th class="r">Qty</th><th>Issued</th><th>Returned</th><th>Action</th></tr></thead>
-          <tbody><tr><td colspan="9"><div class="mt-empty">No assignments for the chosen property.</div></td></tr></tbody></table></div>
-      </section>
-      <section class="card panel" aria-labelledby="hrs-in-h">
-        <div class="mod-h"><h3 id="hrs-in-h"><svg class="i"><use href="#clip"/></svg>Inventory</h3></div>
-        <form class="hlp-ctl hr-f" novalidate><label class="fld"><span>Category</span><select><option>All categories</option></select></label><button class="btn-solid" type="submit">Apply</button></form>
-        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Tag</th><th>Category</th><th>Brand / model</th><th>Serial</th><th>Property</th><th>Status</th><th class="r">Value</th><th></th></tr></thead>
-          <tbody>
-            <tr><td class="num">IHPL-MOB-24</td><td>Mobile Smartphone</td><td>Samsung Galaxy M07 5G SM-M075F/DS</td><td class="num">R9ZL60GVHDD</td><td><span class="na">-</span></td><td><span class="chip blue">Issued</span></td><td class="r num">₹16,999</td><td><button class="btn-ghost sm" type="button" data-nd="Item menu">More</button></td></tr>
-            <tr><td class="num">IHPL-SIM-42</td><td>SIM Card</td><td>Airtel (number hidden)</td><td>Postpaid</td><td><span class="na">-</span></td><td><span class="chip blue">Issued</span></td><td class="r"><span class="na">-</span></td><td><button class="btn-ghost sm" type="button" data-nd="Item menu">More</button></td></tr>
-          </tbody></table></div>
-        <p class="mt-note">On live, Assignments and Inventory are two tabs of one card; both are shown here.</p>
+      <div class="hlp-kpis card"><div><small>In inventory</small><b class="num" id="as-k-inv">13</b></div><div><small>Available</small><b class="num ok" id="as-k-av">3</b></div><div><small>Issued</small><b class="num" id="as-k-is">8</b></div><div><small>Lost / damaged</small><b class="num bad" id="as-k-ld">2</b></div><div><small>Open assignments</small><b class="num" id="as-k-open">8</b></div></div>
+      <section class="card panel as-card" aria-label="Assets">
+        <div class="as-tabs" role="tablist" aria-label="Assets view">
+          <button type="button" role="tab" id="as-t-asg" data-astab="asg" aria-controls="as-p-asg" aria-selected="true" class="on">Assignments <span class="as-n" id="as-n-asg"></span></button>
+          <button type="button" role="tab" id="as-t-inv" data-astab="inv" aria-controls="as-p-inv" aria-selected="false" tabindex="-1">Inventory <span class="as-n" id="as-n-inv"></span></button>
+        </div>
+        <div id="as-p-asg" role="tabpanel" aria-labelledby="as-t-asg">
+          <form class="hlp-ctl hr-f" novalidate><label class="fld"><span>Category</span><select id="as-cat"></select></label><label class="fld"><span>Employee</span><select id="as-emp"></select></label><label class="fld"><span>Show</span><select id="as-show"><option>Currently issued</option><option>Returned</option><option>All</option></select></label></form>
+          <div class="tbl-wrap"><table class="compact"><thead><tr><th>Employee</th><th>Employee ID</th><th>Location</th><th>Category</th><th>Item</th><th class="r">Qty</th><th>Issued</th><th>Returned</th><th>Action</th></tr></thead><tbody id="as-ab"></tbody></table></div>
+        </div>
+        <div id="as-p-inv" role="tabpanel" aria-labelledby="as-t-inv" hidden>
+          <form class="hlp-ctl hr-f" novalidate><label class="fld"><span>Category</span><select id="as-icat"></select></label><span class="muted as-ic" id="as-ic"></span></form>
+          <div class="tbl-wrap"><table class="compact"><thead><tr><th>Tag</th><th>Category</th><th>Brand / model</th><th>Serial</th><th>Property</th><th>Status</th><th class="r">Value</th><th><span class="vh">Actions</span></th></tr></thead><tbody id="as-ib"></tbody></table></div>
+        </div>
+        <p class="mt-note">Sample data. On live, Gokarna Luxuria has the first two inventory items (IHPL-MOB-24, IHPL-SIM-42) and no assignments yet. Names and employee IDs are made up.</p>
       </section>
     </main>
 
@@ -11400,6 +11411,79 @@ Gokarna Luxuria|12:30:43 pm|1.3 s|13`);
     const lines = [['Month', ...PROPS, 'Total'].map(q).join(','), ...MONTHS.map(m => [m, ...PROPS.map((p, i) => M[m] ? M[m][i] : 0), rowTot(m)].join(',')), ['Total', ...PROPS.map((p, i) => colTot(i)), GRAND].join(',')];
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([lines.join('\n')], {type:'text/csv'})); a.download = 'monthly-exits-FY2026-27.csv';
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); say('Downloaded monthly-exits-FY2026-27.csv.'); });
+  render();
+})();
+
+/* ---------- fix68: HR / Assets / Assets: Assignments and Inventory as two tabs, with sample data ---------- */
+(() => {
+  const V = document.getElementById('view-hr-assets'); if(!V) return;
+  const $ = s => V.querySelector(s), $$ = s => [...V.querySelectorAll(s)];
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const say = m => { let t = document.getElementById('toast'); if(!t){ t = document.createElement('div'); t.id='toast'; t.className='toast'; t.setAttribute('role','status'); document.body.appendChild(t); }
+    t.innerHTML = `<span>${esc(m)}</span>`; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => t.hidden = true, 3500); };
+  const dash = '<span class="na">-</span>';
+  const P = 'Gokarna Luxuria';
+  // Inventory: [tag, category, brand / model, serial, property, status, value]. The first two rows are the live items; the rest are sample items.
+  const INV = [
+    ['IHPL-MOB-24','Mobile Smartphone','Samsung Galaxy M07 5G SM-M075F/DS','R9ZL60GVHDD','','Issued',16999],
+    ['IHPL-SIM-42','SIM Card','Airtel (number hidden)','Postpaid','','Issued',0],
+    ['IHPL-LAP-31','Laptop','Lenovo ThinkPad E14 Gen 5','PF4KX2ZT',P,'Issued',58400],
+    ['IHPL-LAP-36','Laptop','HP 250 G9','5CD3301QWE',P,'Available',38990],
+    ['IHPL-TAB-07','Tablet','Samsung Galaxy Tab A9','R83WA0K7TBN',P,'Issued',14999],
+    ['IHPL-MOB-29','Mobile Smartphone','Redmi 13C 5G','86131307284551',P,'Issued',10499],
+    ['IHPL-SIM-47','SIM Card','Jio (number hidden)','Prepaid',P,'Available',0],
+    ['IHPL-BDG-112','ID Badge','RFID access card','BDG-0112',P,'Issued',150],
+    ['IHPL-BDG-118','ID Badge','RFID access card','BDG-0118',P,'Lost',150],
+    ['IHPL-RAD-03','Walkie-talkie','Motorola TLKR T82','1H0234567',P,'Issued',6200],
+    ['IHPL-RAD-04','Walkie-talkie','Motorola TLKR T82','1H0234568',P,'Damaged',6200],
+    ['IHPL-PRN-02','Printer','Epson EcoTank L3250','X8NV004512',P,'Available',13499],
+    ['IHPL-POS-01','POS terminal','Pine Labs Plutus Smart','PL24A0981',P,'Issued',22000]];
+  // Assignments: [employee, employee ID, tag, issued, returned ('' = still with them), returned as]. Made-up names and IDs.
+  const ASG = [
+    ['Rahul Desai','IHPL9501','IHPL-MOB-24','12 Sep 2026',''],
+    ['Rahul Desai','IHPL9501','IHPL-SIM-42','12 Sep 2026',''],
+    ['Meghna Kulkarni','IHPL9502','IHPL-LAP-31','03 Jul 2026',''],
+    ['Suresh Gowda','IHPL9503','IHPL-TAB-07','18 Oct 2026',''],
+    ['Anil Hegde','IHPL9504','IHPL-MOB-29','02 Aug 2026',''],
+    ['Pooja Shetty','IHPL9505','IHPL-BDG-112','01 Nov 2026',''],
+    ['Kiran Naik','IHPL9506','IHPL-RAD-03','21 Oct 2026',''],
+    ['Divya Bhat','IHPL9507','IHPL-POS-01','05 Jun 2026',''],
+    ['Kiran Naik','IHPL9506','IHPL-RAD-04','21 Oct 2026','14 Nov 2026','Damaged'],
+    ['Manjunath Rao','IHPL9508','IHPL-BDG-118','10 Aug 2026','28 Oct 2026','Lost'],
+    ['Sneha Pai','IHPL9509','IHPL-LAP-36','04 Apr 2026','30 Sep 2026','Returned'],
+    ['Vinay Kamath','IHPL9510','IHPL-SIM-47','15 May 2026','31 Aug 2026','Returned']];
+  const item = tag => INV.find(i => i[0] === tag);
+  const ST = {Issued:'blue', Available:'good', Lost:'act', Damaged:'watch'};
+  const st = {tab:'asg', cat:'All categories', emp:'All employees', show:'Currently issued', icat:'All categories'};
+  const cats = ['All categories', ...new Set(INV.map(i => i[1]))];
+  const opt = (a, v) => a.map(o => `<option${o === v ? ' selected' : ''}>${esc(o)}</option>`).join('');
+  $('#as-cat').innerHTML = opt(cats, st.cat); $('#as-icat').innerHTML = opt(cats, st.icat);
+  $('#as-emp').innerHTML = opt(['All employees', ...new Set(ASG.map(a => a[0]))], st.emp);
+  const kpis = () => { const c = s => INV.filter(i => i[5] === s).length;
+    $('#as-k-inv').textContent = INV.length; $('#as-k-av').textContent = c('Available'); $('#as-k-is').textContent = c('Issued');
+    $('#as-k-ld').textContent = c('Lost') + c('Damaged'); $('#as-k-open').textContent = ASG.filter(a => !a[4]).length; };
+  const render = () => {
+    $$('[data-astab]').forEach(b => { const on = b.dataset.astab === st.tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1; });
+    $('#as-p-asg').hidden = st.tab !== 'asg'; $('#as-p-inv').hidden = st.tab !== 'inv';
+    $('#as-n-asg').textContent = ASG.length; $('#as-n-inv').textContent = INV.length;
+    const rows = ASG.map((a, i) => [a, i]).filter(([a]) => { const it = item(a[2]);
+      return (st.cat === 'All categories' || it[1] === st.cat) && (st.emp === 'All employees' || a[0] === st.emp) && (st.show === 'All' || (st.show === 'Currently issued' ? !a[4] : !!a[4])); });
+    $('#as-ab').innerHTML = rows.length ? rows.map(([a, i]) => { const it = item(a[2]);
+      return `<tr><td><span class="nm">${esc(a[0])}</span></td><td class="num">${a[1]}</td><td>${P}</td><td>${esc(it[1])}</td><td>${esc(it[2])}<small class="hr-s">${it[0]}</small></td><td class="r num">1</td><td class="num">${a[3]}</td>
+        <td>${a[4] ? `<span class="num">${a[4]}</span>${a[5] && a[5] !== 'Returned' ? ` <span class="chip ${ST[a[5]]} nodot">${a[5]}</span>` : ''}` : dash}</td>
+        <td>${a[4] ? dash : `<button class="btn-ghost sm" type="button" data-asret="${i}">Return</button>`}</td></tr>`; }).join('')
+      : `<tr><td colspan="9"><div class="mt-empty">No assignments match these filters.</div></td></tr>`;
+    const inv = INV.filter(i => st.icat === 'All categories' || i[1] === st.icat);
+    $('#as-ib').innerHTML = inv.map(i => `<tr><td class="num">${i[0]}</td><td>${esc(i[1])}</td><td>${esc(i[2])}</td><td class="num">${esc(i[3])}</td><td>${i[4] ? esc(i[4]) : dash}</td><td><span class="chip ${ST[i[5]]} nodot">${i[5]}</span></td><td class="r num">${i[6] ? '₹' + i[6].toLocaleString('en-IN') : dash}</td>
+      <td class="hr2-ic"><button class="hr2-ico" type="button" data-nd="Item menu" aria-label="More actions for ${i[0]}" title="More">⋯</button></td></tr>`).join('');
+    $('#as-ic').textContent = `${inv.length} item${inv.length === 1 ? '' : 's'} · ₹${inv.reduce((s, i) => s + i[6], 0).toLocaleString('en-IN')} total value`;
+    kpis(); };
+  V.addEventListener('click', e => {
+    const t = e.target.closest('[data-astab]'); if(t){ st.tab = t.dataset.astab; render(); t.focus(); return; }
+    const r = e.target.closest('[data-asret]'); if(r){ const a = ASG[+r.dataset.asret], it = item(a[2]); a[4] = '02 Dec 2026'; a[5] = 'Returned'; it[5] = 'Available'; render(); say(`${it[0]} (${it[2]}) returned by ${a[0]}. It is back in inventory as Available.`); }
+  });
+  V.addEventListener('keydown', e => { const t = e.target.closest('[data-astab]'); if(!t || !/Arrow(Left|Right)/.test(e.key)) return; e.preventDefault(); st.tab = st.tab === 'asg' ? 'inv' : 'asg'; render(); $(`[data-astab="${st.tab}"]`).focus(); });
+  V.addEventListener('change', e => { const id = e.target.id; if(id === 'as-cat') st.cat = e.target.value; else if(id === 'as-emp') st.emp = e.target.value; else if(id === 'as-show') st.show = e.target.value; else if(id === 'as-icat') st.icat = e.target.value; else return; render(); });
   render();
 })();
 
