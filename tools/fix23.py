@@ -71,7 +71,7 @@ html = anchor + '''
           </section>
         </div>
       </div>
-      <p class="fine">To update any of these details, please contact HR (shraddha@moustachescapes.com).</p>'''
+      <p class="fine">To update any of these details, please contact HR (hr@example.com).</p>'''
 rep(anchor, html)
 
 js = r'''

@@ -3940,7 +3940,7 @@ td .mono-nm{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12
             <div><dt>Aadhaar</dt><dd class="nul">-</dd></div>
             <div><dt>Blood group</dt><dd>B+</dd></div>
             <div><dt>Work email</dt><dd class="nul">-</dd></div>
-            <div><dt>Personal email</dt><dd>uditiparmar18@gmail.com</dd></div>
+            <div><dt>Personal email</dt><dd>uditi.personal@example.com</dd></div>
             <div><dt>Phone</dt><dd>81XXXXXX94</dd></div>
             <div><dt>Address</dt><dd class="nul">-</dd></div>
           </dl>
@@ -3956,7 +3956,7 @@ td .mono-nm{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12
             <div><dt>Employment type</dt><dd>Full Time</dd></div>
             <div><dt>Date of joining</dt><dd>2026-11-23</dd></div>
             <div><dt>Status</dt><dd>Active</dd></div>
-            <div><dt>Reporting manager</dt><dd>Devanshu Ojha · devanshu@moustachescapes.com</dd></div>
+            <div><dt>Reporting manager</dt><dd>Devanshu Ojha · manager@example.com</dd></div>
             <div><dt>Off-site attendance</dt><dd>No (geofenced only)</dd></div>
           </dl>
         </section>
@@ -4059,7 +4059,7 @@ td .mono-nm{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12
           </section>
         </div>
       </div>
-      <p class="fine">To update any of these details, please contact HR (shraddha@moustachescapes.com).</p>
+      <p class="fine">To update any of these details, please contact HR (hr@example.com).</p>
     </main>
     <main class="content view" id="view-mp-idcard" hidden></main>
     <main class="content view" id="view-mp-password" hidden></main>
@@ -8049,16 +8049,16 @@ $('#ach-low').innerHTML = [['Kavish Rathore','Operations','1%','act'],['Chandra 
 $('#ach-high').innerHTML = [['Garvit Gupta','Marketing','100%','band-top'],['Sheik Sohel','Operations','100%','band-top'],['Devanshu Ojha','Sales - B2C','100%','band-top']].map(achRow).join('');
 
 /* ---------- Goal window: employee hierarchy ---------- */
-const ORG = {n:'Abhishek Khandelwal', e:'abhi@moustachescapes.com', reports:8, kids:[
-  {n:'Aditya Singh Ranawat', e:'aditya@moustachescapes.com', reports:3, kids:[
+const ORG = {n:'Abhishek Khandelwal', e:'user01@example.com', reports:8, kids:[
+  {n:'Aditya Singh Ranawat', e:'user02@example.com', reports:3, kids:[
     {n:'Akhil Sharma'},
-    {n:'Mohammad Owais', e:'owais@moustachescapes.com', reports:8, kids:null},
-    {n:'Sahaj Bhatia', e:'sahaj@moustachescapes.com', reports:3, kids:null}]},
-  {n:'Chandra Prakash', e:'cpyadav@moustachescapes.com', reports:1, kids:[{n:'Akhlesh Kumar Raigar'}]},
-  {n:'Jaral Patel', e:'jaral@moustachescapes.com'},
+    {n:'Mohammad Owais', e:'user03@example.com', reports:8, kids:null},
+    {n:'Sahaj Bhatia', e:'user04@example.com', reports:3, kids:null}]},
+  {n:'Chandra Prakash', e:'user05@example.com', reports:1, kids:[{n:'Akhlesh Kumar Raigar'}]},
+  {n:'Jaral Patel', e:'user06@example.com'},
   {n:'Pareedhi Ghiya'},
   {n:'Prabhjot Singh'},
-  {n:'Rahul Hada', e:'rahul.hada@moustachescapes.com', reports:1, kids:null}]};
+  {n:'Rahul Hada', e:'user07@example.com', reports:1, kids:null}]};
 let uid = 0;
 (function tag(node, parent){ node.id = 'p'+(uid++); node.parent = parent; node.goal = 'closed'; node.score = 'open'; node.goalDef = true; node.scoreDef = true;
   node.open = node.kids !== null && !!node.kids; (node.kids||[]).forEach(k => tag(k, node)); })(ORG, null);
@@ -8148,24 +8148,24 @@ $('#ez-fin').addEventListener('submit', e => { e.preventDefault(); const m = $('
 
 /* ---------- Control: Audit log ---------- */
 const AUD = [
-  ['1:43:17 pm','SALARY_REVEALED','ihpl0940@no-email.internal',{bulk:false,basis:'self',field:'salary structure',source:'salary_structure',record_id:'953cb235-fae4-4201-b301-77d24d8b1372',subject_employee_id:'953cb235-fae4-4201-b301-77d24d8b1372'}],
-  ['1:33:17 pm','EMPLOYEE_UPDATED','ihpl1197@no-email.internal',{kind:'password_rule_update'}],
-  ['1:22:45 pm','EMPLOYEE_UPDATED','arvindnegi883@gmail.com',{kind:'password_rule_update'}],
-  ['1:21:01 pm','EMPLOYEE_UPDATED','ihpl1487@no-email.internal',{kind:'password_rule_update'}],
-  ['1:19:48 pm','EMPLOYEE_UPDATED','shivamnegi@moustachescapes.com',{kind:'password_rule_update'}],
-  ['1:16:37 pm','SALARY_DOCUMENT_ISSUED','harshita@moustachescapes.com',{basis:'calculator - figures supplied by the caller',document:'salary-structure-pdf',record_id:null,ctc_monthly:21843,employee_code:null,employee_name:null,subject_employee_id:null}],
-  ['1:16:21 pm','SALARY_DOCUMENT_ISSUED','harshita@moustachescapes.com',{basis:'calculator - figures supplied by the caller',document:'salary-structure-pdf',record_id:null,ctc_monthly:21842,employee_code:null,employee_name:null,subject_employee_id:null}],
-  ['1:02:32 pm','SALARY_REVEALED','ihpl0943@no-email.internal',{bulk:false,basis:'self',field:'salary structure',source:'salary_structure',record_id:'5f3bf5fe-6270-4b05-91e2-41f2853122d0',subject_employee_id:'5f3bf5fe-6270-4b05-91e2-41f2853122d0'}],
-  ['1:01:47 pm','EMPLOYEE_UPDATED','ihpl0943@no-email.internal',{kind:'password_rule_update'}],
-  ['12:40:05 pm','EMPLOYEE_UPDATED','kuldeeprawat365@gmail.com',{kind:'password_rule_update'}],
-  ['12:38:59 pm','ASSET_ASSIGNED','dadarsuraj2000@gmail.com',{asset_id:'1851d0cc-4835-49b7-b966-548d598a50f4'}],
-  ['12:38:58 pm','ASSET_CREATED','dadarsuraj2000@gmail.com',{tag:'IHPL-SIM-53',asset_id:'1851d0cc-4835-49b7-b966-548d598a50f4'}],
-  ['12:29:55 pm','EMPLOYEE_UPDATED','ss5691369@gmail.com',{kind:'password_rule_update'}],
-  ['12:20:32 pm','EMPLOYEE_UPDATED','abhi@moustachescapes.com',{kind:'password_rule_update'}],
-  ['12:19:33 pm','ASSET_ASSIGNED','dadarsuraj2000@gmail.com',{quantity:2,assignee_name:'Moustache Luxuria Jim Corbett',assignment_id:'4b22d4a9-9ce8-41d1-8281-2cf1cb78e5c1',bulk_asset_id:'b6ef60dd-ef90-46f0-aab7-2fe557496b3d'}],
-  ['12:19:05 pm','ASSET_CREATED','dadarsuraj2000@gmail.com',{quantity:2,category_id:'1784a323-7984-45ad-aa94-265613e9753f',bulk_asset_id:'b6ef60dd-ef90-46f0-aab7-2fe557496b3d'}],
-  ['12:19:05 pm','ASSET_CREATED','dadarsuraj2000@gmail.com',{name:'USB Wi-Fi Adapter',tracking_type:'bulk',asset_category_id:'1784a323-7984-45ad-aa94-265613e9753f'}],
-  ['12:13:41 pm','ASSET_ASSIGNED','dadarsuraj2000@gmail.com',{quantity:2,assignee_name:'Moustache Luxuria Jim Corbett',assignment_id:'970d4297-d001-4a44-9c8f-5c3992725775',bulk_asset_id:'e73b38d6-7607-474a-9094-2e943514faa9'}],
+  ['1:43:17 pm','SALARY_REVEALED','emp01@no-email.internal',{bulk:false,basis:'self',field:'salary structure',source:'salary_structure',record_id:'953cb235-fae4-4201-b301-77d24d8b1372',subject_employee_id:'953cb235-fae4-4201-b301-77d24d8b1372'}],
+  ['1:33:17 pm','EMPLOYEE_UPDATED','emp02@no-email.internal',{kind:'password_rule_update'}],
+  ['1:22:45 pm','EMPLOYEE_UPDATED','user10@example.com',{kind:'password_rule_update'}],
+  ['1:21:01 pm','EMPLOYEE_UPDATED','emp03@no-email.internal',{kind:'password_rule_update'}],
+  ['1:19:48 pm','EMPLOYEE_UPDATED','user08@example.com',{kind:'password_rule_update'}],
+  ['1:16:37 pm','SALARY_DOCUMENT_ISSUED','user09@example.com',{basis:'calculator - figures supplied by the caller',document:'salary-structure-pdf',record_id:null,ctc_monthly:21843,employee_code:null,employee_name:null,subject_employee_id:null}],
+  ['1:16:21 pm','SALARY_DOCUMENT_ISSUED','user09@example.com',{basis:'calculator - figures supplied by the caller',document:'salary-structure-pdf',record_id:null,ctc_monthly:21842,employee_code:null,employee_name:null,subject_employee_id:null}],
+  ['1:02:32 pm','SALARY_REVEALED','emp04@no-email.internal',{bulk:false,basis:'self',field:'salary structure',source:'salary_structure',record_id:'5f3bf5fe-6270-4b05-91e2-41f2853122d0',subject_employee_id:'5f3bf5fe-6270-4b05-91e2-41f2853122d0'}],
+  ['1:01:47 pm','EMPLOYEE_UPDATED','emp04@no-email.internal',{kind:'password_rule_update'}],
+  ['12:40:05 pm','EMPLOYEE_UPDATED','user11@example.com',{kind:'password_rule_update'}],
+  ['12:38:59 pm','ASSET_ASSIGNED','user12@example.com',{asset_id:'1851d0cc-4835-49b7-b966-548d598a50f4'}],
+  ['12:38:58 pm','ASSET_CREATED','user12@example.com',{tag:'IHPL-SIM-53',asset_id:'1851d0cc-4835-49b7-b966-548d598a50f4'}],
+  ['12:29:55 pm','EMPLOYEE_UPDATED','user13@example.com',{kind:'password_rule_update'}],
+  ['12:20:32 pm','EMPLOYEE_UPDATED','user01@example.com',{kind:'password_rule_update'}],
+  ['12:19:33 pm','ASSET_ASSIGNED','user12@example.com',{quantity:2,assignee_name:'Moustache Luxuria Jim Corbett',assignment_id:'4b22d4a9-9ce8-41d1-8281-2cf1cb78e5c1',bulk_asset_id:'b6ef60dd-ef90-46f0-aab7-2fe557496b3d'}],
+  ['12:19:05 pm','ASSET_CREATED','user12@example.com',{quantity:2,category_id:'1784a323-7984-45ad-aa94-265613e9753f',bulk_asset_id:'b6ef60dd-ef90-46f0-aab7-2fe557496b3d'}],
+  ['12:19:05 pm','ASSET_CREATED','user12@example.com',{name:'USB Wi-Fi Adapter',tracking_type:'bulk',asset_category_id:'1784a323-7984-45ad-aa94-265613e9753f'}],
+  ['12:13:41 pm','ASSET_ASSIGNED','user12@example.com',{quantity:2,assignee_name:'Moustache Luxuria Jim Corbett',assignment_id:'970d4297-d001-4a44-9c8f-5c3992725775',bulk_asset_id:'e73b38d6-7607-474a-9094-2e943514faa9'}],
 ];
 const actLabel = a => a.toLowerCase().replace(/_/g,' ').replace(/^\w/, c => c.toUpperCase());
 const actGroup = a => a.split('_')[0];
