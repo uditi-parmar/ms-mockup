@@ -2642,6 +2642,10 @@ html{zoom:.9}
 .v2-menu a{display:block;padding:8px 10px;border-radius:8px;font-size:13px;font-weight:500;color:var(--ink);text-decoration:none;white-space:nowrap}
 .v2-menu a:hover{background:var(--surface-2)}
 .v2-menu a.on{background:var(--pale);color:var(--accent-ink);font-weight:600}
+/* v2-04 */
+.subnav .sub2{display:none !important}
+.subnav a.has-dd .dd{display:none}
+.subnav a.has-dd.pg-open{background:var(--side-active);color:#fff;font-weight:600}
 .chip.band-top{color:var(--top-fg);background:var(--top-bg)}
 .okr-panel{gap:16px}
 .okr-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -11909,9 +11913,9 @@ Gokarna Luxuria|12:30:43 pm|1.3 s|13`);
   addEventListener('hashchange', () => setTimeout(go, 0)); setTimeout(go, 0);
 })();
 
-/* ---------- v2-01: HR area pages as tabs (second version) ---------- */
+/* ---------- v2-01 + v2-04: every sidebar dropdown group as one item, its pages as tabs ---------- */
 (() => {
-  const side = document.getElementById('hr-sub'); if(!side) return; const sideTm = document.getElementById('tmhir-sub');
+  const side = document.querySelector('.nav'); if(!side) return;
   const bar = document.createElement('nav'); bar.className = 'v2-tabs';
   const close = () => { const m = bar.querySelector('.v2-menu'), b = bar.querySelector('.v2-more > button'); if(m) m.hidden = true; if(b) b.setAttribute('aria-expanded', 'false'); };
   const fit = () => { const row = bar.querySelector('.v2-row'); if(!row) return; const more = bar.querySelector('.v2-more'), menu = bar.querySelector('.v2-menu');
@@ -11922,12 +11926,12 @@ Gokarna Luxuria|12:30:43 pm|1.3 s|13`);
     links.slice(cut).forEach(a => menu.appendChild(a));
     const btn = more.querySelector('button'), act = menu.querySelector('a.on');
     btn.classList.toggle('on', !!act); btn.querySelector('span').textContent = act ? act.textContent : 'More'; };
-  const render = () => { const h = location.hash.slice(1), a = side.querySelector(`.sub2 a[data-fv="${CSS.escape(h)}"]`) || (sideTm && sideTm.querySelector(`a[data-fv="${CSS.escape(h)}"]`));
+  const render = () => { const h = location.hash.slice(1), a = side.querySelector(`.subnav .sub2 a[data-fv="${CSS.escape(h)}"]`);
     if(!a){ bar.remove(); return; }
-    const sub = a.closest('.sub2'), head = sub.previousElementSibling, items = [...sub.querySelectorAll('a[data-fv]')];
+    const sub = a.closest('.sub2'), head = sub.previousElementSibling, items = [...sub.querySelectorAll('a')];
     const view = document.querySelector('main.view:not([hidden])'); if(!view) return;
     bar.setAttribute('aria-label', `${head.textContent.trim()} pages`);
-    bar.innerHTML = `<div class="v2-row">${items.map(i => { const on = i.dataset.fv === h; return `<a href="#${i.dataset.fv}"${on ? ' class="on" aria-current="page"' : ''}>${i.innerHTML}</a>`; }).join('')}</div>`
+    bar.innerHTML = `<div class="v2-row">${items.map(i => { const on = !!i.dataset.fv && i.dataset.fv === h; return `<a href="${i.getAttribute('href')}"${on ? ' class="on" aria-current="page"' : ''}>${i.innerHTML}</a>`; }).join('')}</div>`
       + `<div class="v2-more" hidden><button type="button" aria-haspopup="true" aria-expanded="false"><span>More</span><svg class="i"><use href="#chevd"/></svg></button><div class="v2-menu" hidden></div></div>`;
     const fh = view.querySelector(":scope > .f-head"); if(fh){ let top = view.querySelector(":scope > .v2-top"); if(!top){ top = document.createElement("div"); top.className = "v2-top"; fh.before(top); const cr = fh.querySelector(".crumb"); if(cr) top.appendChild(cr); } top.appendChild(bar); } else view.prepend(bar); setTopH(); fit(); };
   const setTopH = () => { const t = document.querySelector('.main > .top'); if(t) document.documentElement.style.setProperty('--top-h', t.offsetHeight + 'px'); };
