@@ -1,0 +1,40 @@
+/* fix62: Offer Letter & Templates, side list of letter types */
+.card.ol-wrap{display:grid;grid-template-columns:232px minmax(0,1fr);padding:0;overflow:hidden}
+.ol-nav{padding:14px 10px;border-right:1px solid var(--border);background:var(--surface-2)}
+.ol-ng + .ol-ng{margin-top:14px}
+.ol-ng p{margin:0 0 4px;padding:0 10px;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ol-nav button{display:flex;align-items:center;gap:8px;width:100%;min-height:36px;padding:6px 10px;border-radius:9px;font-size:13px;font-weight:500;color:var(--ink);text-align:left;cursor:pointer}
+.ol-nav button span{flex:1;min-width:0}
+.ol-nav button:hover{background:var(--surface)}
+.ol-nav button.on{background:var(--surface);color:var(--accent-ink);font-weight:700;box-shadow:inset 3px 0 0 var(--accent),0 1px 2px rgba(15,23,42,.06)}
+.ol-nav button:focus-visible{outline:2px solid var(--icon-blue);outline-offset:-2px}
+.ol-nav em{flex:none;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--pale);color:var(--accent-ink);font:700 11px/20px var(--font);text-align:center;font-style:normal}
+.ol-main{min-width:0;padding:18px 20px 20px}
+.ol-hd{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:12px 20px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.ol-hd > div:first-child{flex:1 1 320px;min-width:0}
+.ol-who{margin:0 0 2px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.ol-hd h2{margin:0;font-size:19px}
+.ol-hd .muted{margin:4px 0 0;font-size:12.5px;line-height:1.45}
+.ol-hda{display:flex;flex-wrap:wrap;gap:8px}
+.ol-hda .btn-ghost,.ol-hda .btn-solid{height:36px;gap:6px}
+.ol-sec{margin-top:18px}
+.ol-sech{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
+.ol-sech h4,.ol-libh{margin:0;font-size:14px}
+.ol-libh{margin-bottom:10px}
+.ol-sech h4 .muted{font-weight:500}
+.ol-sv{display:inline-flex;padding:3px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2)}
+.ol-sv button{height:28px;padding:0 12px;border-radius:7px;font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap;cursor:pointer}
+.ol-sv button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(15,23,42,.1)}
+.ol-ip{margin:0 0 12px}
+.ol-edh{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 16px}
+.ol-edh > div{min-width:0}
+.ol-tplf{min-width:220px}
+.ol-tplf select{height:36px}
+.ol-tplf span{color:var(--ink);font-weight:600}
+.ol-up{padding:14px;border:1px solid var(--border);border-radius:12px}
+.ol-up .ol-upf{margin:0}
+.ol-open{align-self:flex-start;margin-top:auto;gap:4px}
+.ol-ed{margin:0}
+@media (max-width:1400px){.card.ol-wrap{grid-template-columns:200px minmax(0,1fr)}.ol-main{padding:16px}}
+@media (max-width:900px){.card.ol-wrap{grid-template-columns:minmax(0,1fr)}.ol-nav{border-right:0;border-bottom:1px solid var(--border)}}
+@media (max-width:1500px){.ol-ed:has(.ol-prev){grid-template-columns:minmax(0,1fr)}}
