@@ -30,7 +30,7 @@ const V = [...HR, 'mt-hlp', 'mp-reg', 'db-feedbuilder', 'home'];
   await p.goto(file + '#hr-recruit'); await p.waitForTimeout(200);
   const mine = await p.isVisible('#view-hr-recruit .hr2-ope');
   await p.goto(file + '#hr-letters'); await p.waitForTimeout(200);
-  await p.click('#view-hr-letters [data-nd="Offer letter form"]'); const t1 = await toast();
+  await p.click('#view-hr-letters [data-ola="new"]'); const t1 = (await p.isVisible('#view-hr-letters .ol-form')) ? 'form open' : 'no form';
   await p.goto(file + '#hr-emp'); await p.waitForTimeout(200);
   await p.click('#view-hr-emp form.hr-f button[type=submit]'); const t2 = await toast();
   await p.click('#view-hr-emp .hr2-all'); const checked = await p.$$eval('#hrp-emp .hr-cb', c => c.filter(x => x.checked).length);

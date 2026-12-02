@@ -41,7 +41,7 @@ const V = [...HR, 'tm-overview', 'rv-overview', 'home'];
   { const [t, h] = await go('#hro-seats a', 1); I.links['seat link ' + t] = h; }
   // sidebar groups
   await p.goto(file + '#hr-matt'); await p.waitForTimeout(200);
-  I.nav = await p.evaluate(() => ({ att: !document.getElementById('hratt-sub').hidden, ppl: !document.getElementById('hrppl-sub').hidden, items: document.querySelectorAll('#hr-sub a[data-fv]').length,
+  I.nav = await p.evaluate(() => ({ att: !document.getElementById('hratt-sub').hidden, ppl: !document.getElementById('hrppl-sub') && !!document.querySelector('#hr-sub > a[data-fv="hr-emp"]'), items: document.querySelectorAll('#hr-sub a[data-fv]').length,
     matt: document.querySelectorAll('#view-hr-matt tbody tr').length, ids: [...document.querySelectorAll('[id]')].map(e => e.id).filter((x, i, a) => a.indexOf(x) !== i) }));
   // interactions
   const toast = async () => (await p.textContent('#toast')).trim();
