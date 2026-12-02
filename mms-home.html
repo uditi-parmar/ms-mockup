@@ -2547,6 +2547,29 @@ table.xr-m{table-layout:auto;width:100%}
 #as-ib td.hr2-ic{width:1%;padding-top:2px !important;padding-bottom:2px !important}
 #as-ib .hr2-ico{font-size:18px;line-height:1}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* fix70: HR areas */
+.ha-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.ha-c{display:flex;flex-direction:column;gap:12px;padding:14px;border:1px solid var(--border);border-radius:12px;min-width:0}
+.ha-h{display:flex;gap:10px;align-items:flex-start}
+.ha-h > .i{flex:none;width:30px;height:30px;padding:7px;border-radius:9px;background:var(--pale);color:var(--accent-ink)}
+.ha-h h4{margin:0;font-size:14.5px}
+.ha-h h4 a{color:var(--ink);text-decoration:none}
+.ha-h h4 a:hover{color:var(--accent-ink);text-decoration:underline}
+.ha-h p{margin:2px 0 0;font-size:12px;line-height:1.45;color:var(--muted)}
+.ha-ss{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ha-s{min-width:0}
+.ha-s p{margin:0 0 6px;font-size:11px;font-weight:700;color:var(--muted)}
+.ha-r{display:grid;grid-template-columns:minmax(0,1fr) minmax(40px,90px) auto;align-items:center;gap:6px;font-size:11.5px;margin-bottom:4px}
+.ha-r span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ha-r i{height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden}
+.ha-r i b{display:block;height:100%;border-radius:3px;background:var(--icon-blue)}
+.ha-r em{font-style:normal;font-weight:600;min-width:30px;text-align:right}
+.ha-note{margin:0;font-size:12px;color:var(--muted)}
+.ha-p{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.ha-p small{width:100%;font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.ha-p a{text-decoration:none;padding:3px 9px;border:1px solid var(--border);border-radius:999px;font-size:12px;font-weight:500;color:var(--ink)}
+.ha-p a:hover{background:var(--surface-2);color:var(--accent-ink)}
+@media (max-width:1400px){.ha-ss{grid-template-columns:1fr}}
 .chip.band-top{color:var(--top-fg);background:var(--top-bg)}
 .okr-panel{gap:16px}
 .okr-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -4845,6 +4868,11 @@ td .mono-nm{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12
           </div>
         </section>
       </div>
+      <section class="card panel" aria-labelledby="hro-ar-h">
+        <div class="mod-h"><h3 id="hro-ar-h"><svg class="i"><use href="#grid"/></svg>HR areas</h3><span class="muted">Every HR page, grouped the same way as the sidebar</span></div>
+        <div class="ha-g" id="hro-areas"></div>
+        <p class="mt-note">Live MS has a second row of tabs here (Employees &amp; positions, Hiring &amp; onboarding, ...) whose pages differ from the top menus. In this design the sidebar is the only menu, and these cards link to the same pages it lists. Figures are from live, all properties, 2 Dec 2026.</p>
+      </section>
       <section class="card panel" aria-labelledby="hro-ip-h">
         <div class="mod-h"><h3 id="hro-ip-h">Incomplete profiles <span class="muted" id="hro-ip-n"></span></h3><div class="hro-ip-act"><div class="seg sm" id="hro-ip-f" role="group" aria-label="Filter by what is missing"><button type="button" aria-pressed="true" data-f="">All</button><button type="button" aria-pressed="false" data-f="KYC">KYC</button><button type="button" aria-pressed="false" data-f="Bank">Bank</button><button type="button" aria-pressed="false" data-f="Docs">Documents</button><button type="button" aria-pressed="false" data-f="Contact">Contact</button></div><button class="btn-ghost sm" type="button" id="hro-ip-all">Remind all</button></div></div>
         <div class="tbl-wrap"><table class="compact hr2-rows hro-ip"><thead><tr><th>Employee</th><th>Property</th><th>Department</th><th>Missing</th><th>Profile</th><th>Joined</th><th></th></tr></thead><tbody id="hro-ip"></tbody></table></div>
@@ -11485,6 +11513,36 @@ Gokarna Luxuria|12:30:43 pm|1.3 s|13`);
   V.addEventListener('keydown', e => { const t = e.target.closest('[data-astab]'); if(!t || !/Arrow(Left|Right)/.test(e.key)) return; e.preventDefault(); st.tab = st.tab === 'asg' ? 'inv' : 'asg'; render(); $(`[data-astab="${st.tab}"]`).focus(); });
   V.addEventListener('change', e => { const id = e.target.id; if(id === 'as-cat') st.cat = e.target.value; else if(id === 'as-emp') st.emp = e.target.value; else if(id === 'as-show') st.show = e.target.value; else if(id === 'as-icat') st.icat = e.target.value; else return; render(); });
   render();
+})();
+
+/* ---------- fix70: HR Overview "HR areas": one card per sidebar area (replaces live's second tab strip) ---------- */
+(() => {
+  const box = document.getElementById('hro-areas'); if(!box) return;
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  // Pages per area come straight from the HR sidebar, so the cards and the sidebar always list the same pages.
+  const side = document.getElementById('hr-sub');
+  const pagesOf = label => { if(!side) return [];
+    const head = [...side.children].find(a => a.matches('a') && a.textContent.replace(/\s+/g, ' ').trim() === label); if(!head) return [];
+    if(head.dataset.fv) return [[head.getAttribute('href'), head.textContent.trim()]];
+    const sub = head.nextElementSibling; return sub ? [...sub.querySelectorAll('a[data-fv]')].map(a => [a.getAttribute('href'), a.textContent.trim()]) : []; };
+  // Headline figures from the matching tab on live HR Overview (2 Dec 2026, all properties).
+  const AREAS = [
+    {l:'Employees', ic:'users', d:'Who works where, and how full each property is.', s:[['Headcount by department', [['Operations',486],['Sales - B2C',11],['Marketing',10]], ''], ['Seat fill, lowest', [['Moustache Luxuria Jim Corbett',55],['Udaipur Verandah',70],['Mussoorie Select',70]], '%']]},
+    {l:'Hiring & onboarding', ic:'plus', d:'From opening a position to the first day, plus offer and appointment letters.', s:[['Onboarding requests by outcome (93)', [['Joined',74],['Approved',12],['Declined',8]], '%'], ['Oldest open seats', [['Rishikesh Select',103],['Kings Abode Ranakpur',83],['Jawai Luxuria',75]], 'd']]},
+    {l:'Exits & F&F', ic:'arrow', d:'Resignations, manager-raised exits and full-and-final settlement.', s:[['Exit reasons, last 5 months (172)', [['Absconded',49],['Better opportunity',15],['Personal reasons',14]], '%'], ['Most exits, last 5 months', [['Goa Luxuria',23],['Head Office',18],['Mcleodganj Select',17]], '']]},
+    {l:'Attendance & leave', ic:'cal', d:'Attendance, punches, leave, regularization and shift rules.', s:[['Pending approvals (98)', [['Regularizations',38],['Comp-off claims',34],['Leave requests',26]], ''], ['Checked in today, lowest', [['Jaipur Hostel',38],['Rishikesh Select Mohanchatti',38],['Udaipur Luxuria',50]], '%']]},
+    {l:'Payroll', ic:'pay', d:'Tax deducted at source: who has chosen the old or new regime.', s:[], note:'No summary on live; this login sees access denied.'},
+    {l:'Assets', ic:'clip', d:'Laptops, phones, badges and other items issued to staff.', s:[['Asset status (563)', [['Issued',79],['Available',11],['Damaged',4]], '%'], ['Most common items', [['Chargers',92],['Computer mice',80],['Business laptops',79]], '']]},
+    {l:'Analytics', ic:'chart', d:'Workforce, attrition, headcount and performance, plus reports for payroll vendors and auditors.', s:[]},
+    {l:'Settings', ic:'gear', d:'Holidays, leave formations, shifts, salary components, templates and categories.', s:[]},
+    {l:'Uniforms', ic:'brief', d:'Measure, order, hand over. One year of validity per uniform.', s:[['Allotment lines (183)', [['Pending allotment',93],['Allotted',7]], '%'], ['Uniform sets by stage (100)', [['Raw',78],['Readymade ready',16],['Assigned',3]], '%']]},
+    {l:'Location HR', ic:'building', d:'Per-property staffing, weekly and daily rosters, and position requests.', s:[]}];
+  const bars = ([t, rows, u]) => { const max = Math.max(...rows.map(r => r[1])) || 1;
+    return `<div class="ha-s"><p>${esc(t)}</p>${rows.map(([n, v]) => `<div class="ha-r"><span title="${esc(n)}">${esc(n)}</span><i><b style="width:${Math.max(4, Math.round(v / (u === '%' ? 100 : max) * 100))}%"></b></i><em class="num">${v}${u}</em></div>`).join('')}</div>`; };
+  box.innerHTML = AREAS.map(a => { const pg = pagesOf(a.l); const first = pg[0];
+    return `<article class="ha-c"><div class="ha-h"><svg class="i" aria-hidden="true"><use href="#${a.ic}"/></svg><div><h4>${first ? `<a href="${first[0]}">${esc(a.l)}</a>` : esc(a.l)}</h4><p>${esc(a.d)}</p></div></div>
+      ${a.s.length ? `<div class="ha-ss">${a.s.map(bars).join('')}</div>` : a.note ? `<p class="ha-note">${esc(a.note)}</p>` : ''}
+      <div class="ha-p"><small>${pg.length} page${pg.length === 1 ? '' : 's'}</small>${pg.map(([h, t]) => `<a href="${h}">${esc(t)}</a>`).join('')}</div></article>`; }).join('');
 })();
 
 /* ---------- Founder area tabs ---------- */
