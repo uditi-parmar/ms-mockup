@@ -1,0 +1,56 @@
+/* fix72: new HR pages */
+.cp-f{align-items:flex-end}
+.cp-chk{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:500;padding-bottom:9px}
+.cp-board{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:12px}
+.cp-col{min-width:0;padding:8px;border-radius:12px;background:var(--surface-2)}
+.cp-ch{display:flex;justify-content:space-between;align-items:center;margin:2px 4px 8px;font-size:12.5px}
+.cp-ch span{min-width:22px;height:20px;padding:0 6px;border-radius:999px;background:var(--surface);font:700 11px/20px var(--font);text-align:center}
+.cp-card{display:flex;flex-direction:column;gap:4px;padding:10px;margin-bottom:8px;border:1px solid var(--border);border-radius:10px;background:var(--surface);font-size:12px;min-width:0}
+.cp-card p{margin:0;overflow-wrap:anywhere}
+.cp-card .chip{align-self:flex-start}
+.cp-n{font-weight:700;text-align:left;font-size:13px}
+.cp-ft{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-top:4px}
+.cp-ft select{height:28px;padding:0 6px;border:1px solid var(--border);border-radius:8px;background:var(--surface);font:500 12px var(--font);color:var(--ink);max-width:100%}
+.cp-e{margin:6px 4px;font-size:12px;color:var(--muted)}
+@media (max-width:1500px){.cp-board{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.of-empty{margin-top:12px}
+.sc-g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px;align-items:start}
+@media (max-width:1366px){.sc-g{grid-template-columns:minmax(0,1fr)}}
+.sc-mode{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:0 0 12px;font-size:13px}
+.sc-mode > span{font-size:12px;font-weight:600;color:var(--muted)}
+.sc-mode label{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.sc-f{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.sc-f .fld span{color:var(--ink);font-weight:600}
+.sc-f .fld em{font-style:normal;font-weight:500;font-size:11px;color:var(--muted);margin-left:4px}
+.sc-f .fld small{font-size:11px;color:var(--muted)}
+.sc-f input[readonly]{background:var(--surface-2)}
+.sc-rules{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--surface-2);font-size:12px;line-height:1.5}
+.sc-rules p{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 6px}
+.sc-rules ul{margin:0;padding-left:18px}
+.sc-t{margin-bottom:10px}
+.sc-t tr.sc-tot td{font-weight:700;border-top:1px solid var(--border)}
+.sc-net{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;padding:12px 14px;border-radius:12px;background:var(--pale)}
+.sc-net span{font-size:13px;font-weight:600}
+.sc-net b{font-size:22px;color:var(--accent-ink)}
+.sc-net small{font-size:12px;color:var(--muted)}
+.sc-offer{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px}
+.sc-offer p{margin:0 0 10px}
+.sc-offer .hlp-ctl{align-items:flex-end}
+.rf-seg,.uw-seg{flex-wrap:wrap;height:auto}
+.rf-a{display:inline-flex;gap:12px}
+.ha-fr{display:grid;grid-template-columns:110px minmax(0,1fr) 36px 44px;align-items:center;gap:10px;margin-bottom:8px;font-size:12.5px}
+.ha-fr i{height:10px;border-radius:5px;background:var(--surface-2);overflow:hidden}
+.ha-fr i b{display:block;height:100%;background:var(--icon-blue);border-radius:5px}
+.ha-fr em{font-style:normal;font-weight:700;text-align:right}
+.ha-fr small{color:var(--muted);text-align:right}
+.ha-om{margin-top:16px}
+.ia-nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px}
+.ia-nav button{height:32px;padding:0 12px;border:1px solid var(--border);border-radius:999px;font-size:12px;font-weight:600;color:var(--ink);background:var(--surface);cursor:pointer}
+.ia-nav button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.uw-step{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 2px;font-size:12.5px;color:var(--muted)}
+.um-tabs{flex-wrap:wrap}
+.um-d{border:1px solid var(--border);border-radius:10px;margin-bottom:8px}
+.um-d summary{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 12px;cursor:pointer;font-size:13px}
+.um-d summary .um-n{margin-left:auto;font-size:12px;color:var(--muted)}
+.um-d .tbl-wrap,.um-d .mt-note{margin:0 12px 10px}
+.um-t th small{display:block;font-weight:500;text-transform:none;letter-spacing:0}

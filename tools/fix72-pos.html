@@ -1,0 +1,20 @@
+    <main class="content view mtv hr2v" id="view-hr-pos" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> People <span>/</span> Positions</div><h1>Properties &amp; Positions</h1><p class="mt-note">Properties and their staff positions, punch-in location radius, and position sync from Excel.</p></div>
+        <div class="hlp-ctl"><button class="btn-ghost hr-x" type="button" id="hrp-dl" data-x="Download"><svg class="i ic-s"><use href="#down"/></svg>Download "Gokarna Luxuria"</button><button class="btn-ghost" type="button" data-nd="Sync from Excel screen"><svg class="i ic-s"><use href="#table"/></svg>Sync from Excel</button></div>
+      </section>
+      <section class="card panel hr2-pick" aria-label="Property picker">
+        <label class="fld"><span>Property</span><select id="hrp-prop"></select></label>
+        <a class="link" href="#" data-nd="Properties portal">Manage properties <svg class="i"><use href="#arrow"/></svg></a>
+      </section>
+      <section class="card panel hr2-ph">
+        <div class="hr2-phl"><b id="hrp-pname">Gokarna Luxuria</b><span class="chip blue nodot" id="hrp-pcode" hidden></span><span class="muted" id="hrp-pcity"></span></div>
+        <span class="hlp-ctl"><button class="btn-ghost" type="button" data-nd="Edit property form"><svg class="i ic-s"><use href="#pen"/></svg>Edit property</button><button class="btn-solid" type="button" data-nd="New position form"><svg class="i ic-s"><use href="#plus"/></svg>Position</button></span>
+      </section>
+      <section class="card panel" aria-labelledby="hrp-po-h">
+        <div class="mod-h"><h3 id="hrp-po-h"><svg class="i"><use href="#file"/></svg>Positions <span class="muted" id="hrp-pn">(40)</span></h3></div>
+        <div class="tbl-wrap" id="hrp-ptw"><table class="compact"><thead><tr><th>Job code</th><th>Designation</th><th>Department</th><th>Status</th><th>Linked employee / candidate</th><th></th></tr></thead><tbody id="hrp-pos"></tbody></table></div>
+        <div class="mt-empty" id="hrp-pe" hidden>No positions yet - click "+ Position" above.</div>
+        <p class="mt-note" id="hrp-pnote">8 of the 40 rows, as captured from the live app. Punch-in location radius is not shown on this live page (probably inside Edit property).</p>
+      </section>
+    </main>

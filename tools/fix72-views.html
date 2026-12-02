@@ -1,0 +1,181 @@
+
+    <main class="content view mtv hr2v" id="view-hr-cand" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Hiring &amp; onboarding <span>/</span> Candidate Pipeline</div><h1>Candidates</h1><p class="mt-note">Applicants by stage, per property. Change a card's stage to move it along.</p></div>
+        <div class="hlp-ctl"><button class="btn-solid" type="button" data-nd="New candidate form"><svg class="i ic-s"><use href="#plus"/></svg>New candidate</button></div>
+      </section>
+      <section class="card panel">
+        <div class="hlp-ctl hr-f cp-f"><label class="fld grow"><span>Search</span><input type="search" id="cp-q" placeholder="Search name / phone / role..."></label><label class="fld"><span>Property</span><select id="cp-prop"><option>All properties</option></select></label><label class="cp-chk"><input type="checkbox" class="hr-cb" id="cp-rej"> Show rejected / withdrawn</label></div>
+        <div class="cp-board" id="cp-board"></div>
+        <p class="mt-note">Names and phone numbers are made up; stages, sources, roles and days in stage are as on live (7 referral applicants, all in Applied).</p>
+      </section>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-offers" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Hiring &amp; onboarding <span>/</span> Offers Register</div><h1>Offers Register</h1><p class="mt-note">Saved offers, letters and acceptance.</p></div>
+        <div class="hlp-ctl"><button class="btn-solid" type="button" data-nd="New offer form"><svg class="i ic-s"><use href="#plus"/></svg>New offer</button></div>
+      </section>
+      <section class="card panel">
+        <div class="pp-seg hr2-seg" role="group" aria-label="Offer status"><button type="button" class="on">All</button><button type="button">Draft</button><button type="button">Sent</button><button type="button">Accepted</button><button type="button">Declined</button><button type="button">Joined</button></div>
+        <div class="mt-empty of-empty">No offers yet. Click <button class="link hr-lnk" type="button" data-nd="New offer form">+ New offer</button> to create the first one.</div>
+      </section>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-calc" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Hiring &amp; onboarding <span>/</span> Salary &amp; Offer Calculator</div><h1>Salary Calculator</h1><p class="mt-note">Work out the salary structure from a CTC or a cash-in-hand figure, and print a one-page offer breakup.</p></div>
+        <div class="hlp-ctl"><button class="btn-ghost hr-x" type="button" data-x="Excel"><svg class="i ic-s"><use href="#down"/></svg>Excel</button><button class="btn-ghost hr-x" type="button" data-x="PDF"><svg class="i ic-s"><use href="#down"/></svg>PDF</button></div>
+      </section>
+      <div class="sc-g">
+        <section class="card panel" aria-labelledby="sc-in-h">
+          <div class="mod-h"><h3 id="sc-in-h"><svg class="i"><use href="#pen"/></svg>Inputs</h3></div>
+          <div class="sc-mode" role="radiogroup" aria-label="Calculate from"><span>Calculate from</span><label><input type="radio" name="sc-m" value="ctc" checked> Total CTC</label><label><input type="radio" name="sc-m" value="net"> Cash in Hand</label></div>
+          <div class="sc-f">
+            <label class="fld"><span>Total CTC (monthly) <em id="sc-ctc-t">Input</em></span><input type="number" id="sc-ctc" value="30000" min="0" step="500"><small id="sc-ctc-a"></small></label>
+            <label class="fld"><span>Cash in Hand (monthly) <em id="sc-net-t">Derived</em></span><input type="number" id="sc-net" min="0" step="500" readonly><small>Net after deductions</small></label>
+            <label class="fld"><span>Basic % of Gross</span><input type="number" id="sc-basic" value="50" min="0" max="100"></label>
+            <label class="fld"><span>HRA % of Basic</span><input type="number" id="sc-hra" value="50" min="0" max="100"></label>
+            <label class="fld"><span>PF applicable</span><select id="sc-pf"><option>Yes</option><option>No</option></select></label>
+            <label class="fld"><span>ESI</span><select id="sc-esi"><option>Auto</option><option>Not applicable</option></select></label>
+            <label class="fld"><span>Gratuity provision</span><select id="sc-gr"><option>No</option><option>Yes</option></select></label>
+            <label class="fld"><span>Conveyance (₹/month)</span><input type="number" id="sc-conv" value="0" min="0"></label>
+            <label class="fld"><span>Professional Tax</span><select id="sc-pt"><option>Not applicable</option><option>Applicable</option></select></label>
+            <label class="fld"><span>Labour Welfare Fund, employee (₹/month)</span><input type="number" id="sc-lwfe" placeholder="-" min="0"></label>
+          </div>
+          <div class="sc-rules"><p><b>Rules applied</b> <span id="sc-flags"></span></p><ul>
+            <li>Basic = Basic % of Gross · HRA = HRA % of Basic · Other Allowances = the balance (never below zero)</li>
+            <li>PF = 12% of Basic, capped at ₹3,000/month each side</li>
+            <li>ESI only while Basic ≤ ₹21,000, charged on Basic: employer 3.25%, employee 0.75%</li>
+            <li>CTC = Gross + Employer PF + Employer ESI. Gratuity is a provision and is not in CTC.</li>
+            <li>Professional Tax (when Applicable) = ₹200/month if Gross is ₹25,000 or more, else nil</li>
+            <li>Cash in Hand = Gross − Employee PF − Employee ESI − Professional Tax − LWF. Income tax (TDS) is not deducted here.</li></ul></div>
+        </section>
+        <section class="card panel" aria-labelledby="sc-out-h">
+          <div class="mod-h"><h3 id="sc-out-h"><svg class="i"><use href="#table"/></svg>Structure breakup</h3></div>
+          <div class="tbl-wrap"><table class="compact sc-t"><thead><tr><th>Earnings (slip)</th><th>%</th><th class="r">Monthly</th><th class="r">Annual</th></tr></thead><tbody id="sc-earn"></tbody></table></div>
+          <div class="tbl-wrap"><table class="compact sc-t"><thead><tr><th>Employer costs (CTC, not on slip)</th><th>%</th><th class="r">Monthly</th><th class="r">Annual</th></tr></thead><tbody id="sc-emp"></tbody></table></div>
+          <div class="tbl-wrap"><table class="compact sc-t"><thead><tr><th>Deductions (slip)</th><th>%</th><th class="r">Monthly</th><th class="r">Annual</th></tr></thead><tbody id="sc-ded"></tbody></table></div>
+          <div class="sc-net"><span>Net In Hand</span><b class="num" id="sc-nm"></b><small id="sc-na"></small><small>Per month, at full attendance.</small></div>
+          <div class="sc-offer"><p><b>Generate candidate offer</b> Add the candidate's name (and optionally a designation and location) to print a clean one-page breakup.</p>
+            <div class="hlp-ctl"><label class="fld"><span>Candidate name</span><input type="text" id="sc-cn" placeholder="e.g. Riya Kapoor"></label><label class="fld"><span>Designation (optional)</span><input type="text" placeholder="e.g. Front Office Executive"></label><label class="fld"><span>Location (optional)</span><input type="text" placeholder="e.g. Jaipur"></label><button class="btn-solid" type="button" id="sc-print">Print candidate offer <svg class="i ic-s"><use href="#arrow"/></svg></button></div></div>
+        </section>
+      </div>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-refs" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Hiring &amp; onboarding <span>/</span> Referrals</div><h1>Referrals</h1><p class="mt-note">Staff referrals and bonus tracking.</p></div>
+      </section>
+      <section class="card panel">
+        <div class="pp-seg hr2-seg rf-seg" role="group" aria-label="Referral status"><button type="button" class="on" data-rf="All">All</button><button type="button" data-rf="Submitted">Submitted · 7</button><button type="button" data-rf="Joined">Joined</button><button type="button" data-rf="Bonus Created">Bonus Created</button><button type="button" data-rf="Closed">Closed</button></div>
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Candidate</th><th>Referred by</th><th>Pipeline</th><th>Status</th><th>Bonus</th><th>Action</th></tr></thead><tbody id="rf-b"></tbody></table></div>
+        <p class="mt-note">Names, phone numbers and employee codes are made up; roles, properties and statuses are as on live.</p>
+      </section>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-bgv" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Hiring &amp; onboarding <span>/</span> Background Verification</div><h1>Background Verification</h1><p class="mt-note">Verification checks started from a candidate.</p></div>
+      </section>
+      <section class="card panel">
+        <div class="pp-seg hr2-seg" role="group" aria-label="Check status"><button type="button" class="on">All</button><button type="button">Pending</button><button type="button">In Progress</button><button type="button">Cleared</button><button type="button">Failed</button></div>
+        <div class="mt-empty">No BGV checks yet. Open a candidate and start their verification. <a class="link" href="#hr-cand">Candidate Pipeline <svg class="i"><use href="#arrow"/></svg></a></div>
+      </section>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-hiran" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Hiring &amp; onboarding <span>/</span> Hiring Analytics</div><h1>Hiring Analytics</h1><p class="mt-note">All properties.</p></div>
+      </section>
+      <div class="hlp-kpis mt-k4 card"><div><small>Live candidates</small><b class="num">7</b><em>not yet joined / rejected</em></div><div><small>Offers made</small><b class="num">0</b><em>0 sent · avg 0.0d to accept</em></div><div><small>Acceptance rate</small><b class="num">-</b><em>0 accepted · 0 declined</em></div><div><small>Open positions</small><b class="num">155</b><em>0 hires exited &lt;90d</em></div></div>
+      <div class="mt-g2">
+        <section class="card panel" aria-labelledby="ha-fu-h">
+          <div class="mod-h"><h3 id="ha-fu-h"><svg class="i"><use href="#chart"/></svg>Funnel <span class="muted">applications reaching each stage</span></h3></div>
+          <div class="ha-fun" id="ha-fun"></div>
+          <p class="mt-note">Percentages are stage-to-stage conversion. Counts include candidates who have since moved on.</p>
+        </section>
+        <section class="card panel" aria-labelledby="ha-ds-h">
+          <div class="mod-h"><h3 id="ha-ds-h"><svg class="i"><use href="#clock"/></svg>Average days in stage</h3></div>
+          <div class="tbl-wrap"><table class="compact"><thead><tr><th>Stage</th><th class="r">Average</th></tr></thead><tbody><tr><td>Applied</td><td class="r num">85.0d</td></tr><tr><td>Shortlisted</td><td class="r num">0.0d</td></tr><tr><td>Interviewed</td><td class="r num">0.0d</td></tr><tr><td>Selected</td><td class="r num">0.0d</td></tr><tr><td>Offered</td><td class="r num">0.0d</td></tr></tbody></table></div>
+        </section>
+      </div>
+      <div class="mt-g2">
+        <section class="card panel" aria-labelledby="ha-sq-h">
+          <div class="mod-h"><h3 id="ha-sq-h"><svg class="i"><use href="#users"/></svg>Source quality</h3></div>
+          <div class="tbl-wrap"><table class="compact"><thead><tr><th>Source</th><th class="r">Applications</th><th class="r">Joined</th><th class="r">Conversion</th></tr></thead><tbody><tr><td>Referral</td><td class="r num">7</td><td class="r num">0</td><td class="r num">0%</td></tr></tbody></table></div>
+          <div class="mod-h ha-om"><h3><svg class="i"><use href="#cal"/></svg>Offers by month</h3></div>
+          <div class="mt-empty">No offers yet.</div>
+        </section>
+        <section class="card panel" aria-labelledby="ha-lo-h">
+          <div class="mod-h"><h3 id="ha-lo-h"><svg class="i"><use href="#building"/></svg>Longest-open positions</h3><a class="link" href="#hr-openpos">Open Positions <svg class="i"><use href="#arrow"/></svg></a></div>
+          <div class="tbl-wrap"><table class="compact"><thead><tr><th>Role</th><th>Property</th><th>Status</th><th class="r">Open for</th></tr></thead><tbody id="ha-lo"></tbody></table></div>
+        </section>
+      </div>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-itacc" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Assets &amp; documents <span>/</span> IT Access</div><h1>IT Access Grants</h1><p class="mt-note">Who has been given which software or system access, and what was revoked.</p></div>
+      </section>
+      <section class="card panel ia-nav" aria-label="IT sections">
+        <button type="button" class="on">Access &amp; requests</button><button type="button" data-nd="Asset register">Asset register</button><button type="button" data-nd="Software licences page">Software licences</button><button type="button" data-nd="IT settings">Settings</button><button type="button" data-nd="Pending asset requests page">Pending Asset Requests</button><button type="button" data-nd="Offboarding revoke page">Offboarding: Revoke Access</button><button type="button" data-nd="Software catalog">Software Catalog</button><button type="button" data-nd="Access types editor">Manage Access Types</button><button type="button" data-nd="IT ticket categories">IT Ticket Issue Categories</button>
+      </section>
+      <div class="hlp-kpis mt-k3 card"><div><small>Active grants</small><b class="num">0</b><em>0 employees</em></div><div><small>Revoked (history)</small><b class="num">2</b><em>closed access</em></div><div><small>Catalog entries</small><b class="num">105</b><em>manage in Catalog</em></div></div>
+      <section class="card panel" aria-labelledby="ia-g-h">
+        <div class="mod-h"><h3 id="ia-g-h"><svg class="i"><use href="#lock"/></svg>Grants</h3><button class="btn-solid" type="button" data-nd="Grant access form"><svg class="i ic-s"><use href="#plus"/></svg>Grant access</button></div>
+        <form class="hlp-ctl hr-f" novalidate><label class="fld"><span>Employee</span><select><option>All employees</option></select></label><label class="fld"><span>Access type</span><select><option>All access types</option></select></label><label class="fld"><span>Show</span><select><option>Open only</option><option>Revoked</option><option>All</option></select></label><button class="btn-ghost" type="reset">Reset filters</button></form>
+        <div class="mt-empty">No grants matching the current filters.</div>
+      </section>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-uwait" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Uniforms <span>/</span> Who is waiting</div><h1>Uniform Allotment</h1><p class="mt-note">Step 5 of 6. Still to be handed over, longest wait first. Gokarna Luxuria (one property at a time).</p></div>
+        <div class="hlp-ctl"><a class="btn-ghost" href="#hr-uniform">Inventory <svg class="i ic-s"><use href="#arrow"/></svg></a><a class="btn-ghost" href="#hr-uniform">Requirement <svg class="i ic-s"><use href="#arrow"/></svg></a></div>
+      </section>
+      <div class="hlp-kpis mt-k4 card"><div><small>Waiting for a uniform · all properties</small><b class="num bad">32</b><em>226 pieces outstanding · 5 not yet joined</em></div><div><small>Longest wait</small><b class="num">97d</b></div><div><small>Pieces held</small><b class="num">12</b><em>some at other properties</em></div><div><small>Un-returned uniform value · Gokarna Luxuria</small><b class="num" id="uw-val"></b><em>recoverable if every holder exited</em></div></div>
+      <section class="card panel" aria-labelledby="uw-h">
+        <div class="mod-h"><h3 id="uw-h"><svg class="i"><use href="#brief"/></svg>Allotments <span class="muted" id="uw-k"></span></h3></div>
+        <div class="hlp-ctl hr-f"><label class="fld grow"><span>Search employees</span><input type="search" id="uw-q" placeholder="Search employees"></label><div class="pp-seg hr2-seg uw-seg" role="group" aria-label="Show"><button type="button" class="on" data-uw="All">All</button><button type="button" data-uw="Pending">Pending only</button><button type="button" data-uw="Allotted">Allotted only</button></div></div>
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Employee</th><th>Designation</th><th>Joined</th><th class="r">Pieces</th><th class="r">Waiting</th><th>Status</th><th class="r">Value</th><th>Valid till</th></tr></thead><tbody id="uw-b"></tbody></table></div>
+        <p class="mt-note">Allotments are raised automatically when a hire with "Uniform required" ticked is marked joined. Full value is recovered in full and final inside the 12-month validity; nothing after it lapses. Sample rows with made-up names (live had none for the property it was showing).</p>
+      </section>
+      <div class="uw-step"><a class="link" href="#hr-upo">← Step 4: Receive &amp; Dispatch</a><span>Step 5 of 6</span><a class="link" href="#hr-uniform">Step 6: Reconciliation →</a></div>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-upo" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Uniforms <span>/</span> Purchase Orders</div><h1>Uniform purchase orders</h1><p class="mt-note">Step 3 of 6. PO awaited, and orders with the vendor. Gokarna Luxuria.</p></div>
+        <div class="hlp-ctl"><button class="btn-solid" type="button" data-nd="New purchase order form"><svg class="i ic-s"><use href="#plus"/></svg>New purchase order</button></div>
+      </section>
+      <section class="card panel">
+        <div class="mt-empty">No purchase order at Gokarna Luxuria yet. 146 measured people are waiting. <a class="link" href="#hr-uniform">Go to the order queue <svg class="i"><use href="#arrow"/></svg></a></div>
+      </section>
+      <div class="uw-step"><a class="link" href="#hr-uniform">← Step 2: Order Queue</a><span>Step 3 of 6</span><a class="link" href="#hr-uwait">Step 4: Receive &amp; Dispatch →</a></div>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-umast" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Uniforms <span>/</span> Uniform Masters</div><h1>Uniform Masters</h1><p class="mt-note">Designations, components and how many garments each role gets.</p></div>
+      </section>
+      <section class="card panel">
+        <div class="as-tabs um-tabs" role="tablist" aria-label="Masters">
+          <button type="button" role="tab" data-nd="Designations master">Designations</button><button type="button" role="tab" data-nd="Categories master">Categories</button><button type="button" role="tab" data-nd="Components master">Components</button><button type="button" role="tab" aria-selected="true" class="on">Element counts</button><button type="button" role="tab" data-nd="Vendors master">Vendors</button><button type="button" role="tab" data-nd="Materials master">Materials</button><button type="button" role="tab" data-nd="Sizes master">Sizes</button><button type="button" role="tab" data-nd="Property brands master">Property brands</button><button type="button" role="tab" data-nd="Alias mapper">Alias mapper</button><button type="button" role="tab" data-nd="Reference page">Reference</button>
+        </div>
+        <p class="mt-note">A count is master data, set once per designation, never per person. A plain number is the category default from Components (Qty/set); bold means this designation overrides it. A dash means the garment is not issued to that role.</p>
+        <div class="um-g" id="um-g"></div>
+      </section>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-audit" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Analytics &amp; reports <span>/</span> Internal Audits</div><h1>Internal Audits</h1><p class="mt-note">Property audits with pass, fail and not-applicable counts.</p></div>
+        <div class="hlp-ctl"><button class="btn-ghost" type="button" data-nd="Action points page">Action points</button><button class="btn-ghost" type="button" data-nd="Risk audits page">Risk audits</button><button class="btn-ghost" type="button" data-nd="Audit dashboard">Dashboard</button><button class="btn-solid" type="button" data-nd="New audit form"><svg class="i ic-s"><use href="#plus"/></svg>Start new audit</button></div>
+      </section>
+      <section class="card panel" aria-labelledby="au-h">
+        <div class="mod-h"><h3 id="au-h"><svg class="i"><use href="#audit"/></svg>Recent audits <span class="muted">(10)</span></h3></div>
+        <div class="tbl-wrap"><table class="compact"><thead><tr><th>Property</th><th>Date</th><th>Auditor</th><th>Status</th><th class="r">Score</th><th class="r">Pass</th><th class="r">Fail</th><th class="r">NA</th><th class="r">Pending</th><th></th></tr></thead><tbody id="au-b"></tbody></table></div>
+        <p class="mt-note">Properties, dates, statuses and scores are as on live; the auditor's name is made up.</p>
+      </section>
+    </main>
