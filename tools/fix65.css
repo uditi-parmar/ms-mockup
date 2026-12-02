@@ -1,0 +1,15 @@
+/* fix65: Exit Report */
+.card.panel.xr-f{display:flex;flex-direction:row;flex-wrap:wrap;align-items:flex-end;gap:16px 24px;padding:14px 18px}
+.xr-f .fld{flex:0 0 260px;min-width:0}
+.xr-f select{height:38px}
+.xr-je td{vertical-align:middle}
+.xr-ty{white-space:nowrap}
+.xr-nw{white-space:nowrap}
+table.xr-m{table-layout:auto;width:100%}
+.xr-m th,.xr-m td{padding-left:4px !important;padding-right:4px !important}
+.xr-m th:first-child,.xr-m td:first-child{padding-left:10px !important;white-space:nowrap;text-align:left}
+.xr-m thead th.xr-v{height:168px;vertical-align:bottom;padding-bottom:8px !important;text-align:center}
+.xr-m thead th.xr-v span{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;font-size:11.5px;line-height:1.1;text-align:left}
+.xr-m td.r{text-align:center}
+.xr-m .xr-t{font-weight:700;background:var(--surface-2)}
+.xr-m tfoot th,.xr-m tfoot td{font-weight:700;border-top:2px solid var(--border)}
