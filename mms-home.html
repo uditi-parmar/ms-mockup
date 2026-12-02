@@ -2533,6 +2533,8 @@ table.xr-m{table-layout:auto;width:100%}
 .xr-m th,.xr-m td{padding-left:8px !important;padding-right:8px !important}
 .xr-m thead th{white-space:nowrap}
 .xr-m tbody th,.xr-m tfoot th{text-transform:none;letter-spacing:0;font-size:12.5px;color:var(--ink);background:none;font-weight:600;text-align:left;white-space:nowrap}
+/* fix67 */
+#hrl-lb td.hr2-ic{width:1%;white-space:nowrap;padding-top:2px !important;padding-bottom:2px !important}
 .chip.band-top{color:var(--top-fg);background:var(--top-bg)}
 .okr-panel{gap:16px}
 .okr-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -10615,7 +10617,7 @@ Gokarna Luxuria|12:30:43 pm|1.3 s|13`);
     ['Employee 13','IHPL9014','PL 7','8.03','','8.03','+2.58','-1','9.61','0 / 0'],['Employee 14','INT058','No Policy Set','7','-1','6','+3','-1','8','1 / 1'],
     ['Employee 15','IHPL9015','PL 7','7.99','','7.99','+3.59','-2','9.58','0 / 0'],['Employee 17','INT088','0 Leaves','0','','0','+2','','2','0 / 0'],
     ['Employee 18','IHPL9016','PL 14','5.1','-2','3.1','+3.17','-2','4.27','1 / 1'],['Employee 19','IHPL9017','PL 21']];
-  fill('#hrl-lb', LB.map(r => `<tr>${td(`<span class="nm">${r[0]}</span><small class="hr-s">${r[1]} · Gokarna Luxuria</small>`)}${td(`<button class="link hr-lnk" type="button" data-nd="Leave policy panel">${r[2]}</button>`)}${r.length > 3 ? n(r[3]) + n(r[4], r[4] ? 'bad' : '') + n(r[5]) + n(r[6],'ok') + n(r[7], r[7] ? 'bad' : '') + n(r[8],'n') + n(r[9]) : `<td colspan="7"><span class="chip act nodot">Missing - no leave balance on file</span></td>`}${td('<span class="chip good">Active</span>')}<td><button class="btn-ghost sm" type="button" data-nd="Leave balance editor">Edit</button></td></tr>`).join(''));
+  fill('#hrl-lb', LB.map(r => `<tr>${td(`<span class="nm">${r[0]}</span><small class="hr-s">${r[1]} · Gokarna Luxuria</small>`)}${td(`<button class="link hr-lnk" type="button" data-nd="Leave policy panel">${r[2]}</button>`)}${r.length > 3 ? n(r[3]) + n(r[4], r[4] ? 'bad' : '') + n(r[5]) + n(r[6],'ok') + n(r[7], r[7] ? 'bad' : '') + n(r[8],'n') + n(r[9]) : `<td colspan="7"><span class="chip act nodot">Missing - no leave balance on file</span></td>`}${td('<span class="chip good">Active</span>')}<td class="hr2-ic"><button class="hr2-ico" type="button" data-nd="Leave balance editor" aria-label="Edit leave balance for ${r[0]}" title="Edit"><svg class="i"><use href="#pen"/></svg></button></td></tr>`).join(''));
 
   /* ---------- Analytics: Workforce & Attrition (the full-page variant is a copy, built below) ---------- */
   const WF = [['Moustache Luxuria Jim Corbett','Lease',28,15,-13,'53.6%',3,15,4,'133.3%',4,'',73],['Rishikesh Select Mohanchatti','Lease',33,21,-12,'63.6%',22,35,20,'90.9%',11,1,58],
