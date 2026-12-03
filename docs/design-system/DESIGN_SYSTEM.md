@@ -184,6 +184,8 @@ Measured by `tools/ds-lint.js` on 3 Dec 2026:
 
 ## 9. Change log
 
+- **3 Dec 2026 (HR, match live):** no box inside a page scrolls on its own: lists (`.hr-scroll`, `.hr-list`, `.hr-pick`), BD card columns and side panels grow with their content (text editors excepted). New shared bits: grouped section links `.ia-sec` / `.ia-grp` (IT Access), roster shift pills `.lr-s` (m / e / n / off / ns / add), 24-hour coverage strip `.lr-hrs`, form grid `.lr-form`, paper-form grid `.us-g`. All colours and sizes are tokens.
+
 - **3 Dec 2026 (HR hiring):** `.pp-seg` also takes links (`a` / `a.on`), used as the page switch for Candidates, Offers and Add New Employee; checkboxes in `.pp-chk` are square in every form (no inherited field padding); Edit employee popup reuses the `.dre` dialog.
 
 - **3 Dec 2026 (HR):** shared in-table dropdown `.tbl-sel`; HR Overview chart tooltip lines stay on one line.
