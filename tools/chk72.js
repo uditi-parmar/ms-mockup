@@ -38,7 +38,7 @@ const out = process.argv[2];
     await p.goto(file + '#hr-umast'); await p.waitForTimeout(150); s.um = [await p.$$eval('.um-d', x => x.length), await p.$$eval('.um-t tbody tr', x => x.length)];
     await p.goto(file + '#hr-audit'); await p.waitForTimeout(150); s.au = await p.$$eval('#au-b tr', x => x.length);
     await p.goto(file + '#hr-hiran'); await p.waitForTimeout(150); s.ha = [await p.$$eval('.ha-fr', x => x.length), await p.$$eval('#ha-lo tr', x => x.length)];
-    await p.goto(file + '#hr-itacc'); await p.waitForTimeout(150); await p.click('.ia-nav [data-nd="Asset register"]'); s.ia = await toast();
+    await p.goto(file + '#hr-itacc'); await p.waitForTimeout(150); await p.click('#view-hr-itacc [data-nd="Asset register"]'); s.ia = await toast();
     await p.goto(file + '#hr-offers'); await p.waitForTimeout(150); await p.click('#view-hr-offers .hr2-seg button:nth-child(3)'); s.of = await p.$eval('#view-hr-offers .hr2-seg .on', x => x.textContent);
     // Positions page removed in fix79
     //     await p.goto(file + '#hr-pos'); await p.waitForTimeout(150); s.pos = [await p.$$eval('#hrp-pos tr', x => x.length), await p.textContent('#view-hr-pos .crumb')];
