@@ -107,6 +107,7 @@ Use the shared class. Do not write a page-level copy.
 | Tables | `.tbl-wrap > table` (`table.compact` for dense), `th`, `td`, `.r` (right align), `.num` | `--table-head-*`, `--table-cell-*`, `--table-pad-x`, `--table-pad-y`, `--table-compact-pad-y`, `--table-line`, `--table-row-hover`, `--table-radius` |
 | Buttons | `.btn-solid` (primary), `.btn-ghost` (secondary), `.sm` (small), `.link` (text button), `.hr2-ico` (icon button) | `--btn-h`, `--btn-pad-x`, `--btn-radius`, `--btn-size`, `--btn-weight`, `--btn-solid-*`, `--btn-ghost-*` |
 | Dropdowns / selects | `.fld > select` (native select with the shared chevron) | `--control-*` |
+| In-table dropdowns | `.tbl-sel` (compact select inside a table cell, e.g. Employee type) | `--control-*` |
 | Input fields | `.fld > input`, `.fld > textarea` | `--control-h`, `--control-pad-x`, `--control-radius`, `--control-line`, `--control-bg`, `--control-fg`, `--control-size` |
 | Search bars | `.fld > input[type=search]`; the header search is `.top .search` | `--control-*` |
 | Filters | a `.hlp-ctl` row of `.fld` controls, optional `.btn-solid` Apply | `--control-*`, `--label-*` |
@@ -182,6 +183,8 @@ Measured by `tools/ds-lint.js` on 3 Dec 2026:
 - **Page-scoped rules:** 162 rules start with `#view-…`.
 
 ## 9. Change log
+
+- **3 Dec 2026 (HR):** shared in-table dropdown `.tbl-sel`; HR Overview chart tooltip lines stay on one line.
 
 - **3 Dec 2026 (Founder):** shared date field `.dp` with calendar button; horizontal bar chart value labels and tooltip; expandable card table (FY breakdown); tree table with aligned guide lines and header bulk actions. Tables show all rows.
 
