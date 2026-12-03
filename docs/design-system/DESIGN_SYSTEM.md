@@ -184,6 +184,8 @@ Measured by `tools/ds-lint.js` on 3 Dec 2026:
 
 ## 9. Change log
 
+- **3 Dec 2026 (tab numbers):** page-strip tabs (`.hr-subrow`) show the page name only; the 2.1 / 3.1 / 4.1 numbers and the `.hr-subrow .num` rule are removed.
+
 - **3 Dec 2026 (Workforce pages as live):** `.wfi-g` lays out the Workforce Insights tables in a 3-column grid (2 columns at 1400px and below). `.wf-pick` is the centred empty state for Property detail when Location is All properties. The Exits & Resignations page is removed (not on live).
 
 - **3 Dec 2026 (HR follow-up):** `.hr-subrow` is the page strip under a header when one tab holds several pages (Workforce & Attrition, the 5 Uniforms sections). IT Access uses a 3-step explainer `.ia-how` and link cards `.ia-other` (the earlier `.ia-sec` / `.ia-grp` are removed). Location HR overview: `.lh-g` layout, `.lh-bar` fill bar, `.lh-att` attention list. `.tip-i` is a small info icon with a hover note.
