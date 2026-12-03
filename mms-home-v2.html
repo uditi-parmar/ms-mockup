@@ -2731,6 +2731,31 @@ html{zoom:.9}
 .tbl-sel:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 #hro-wrap .tip>*{white-space:nowrap}
 main#view-hr-emp table.hrp-emp-t th{white-space:nowrap!important}
+/* fix80: segmented page switch as links; square checkboxes in forms; aligned Open Positions tiles; Edit employee popup; New offer tiles */
+.pp-seg a{display:inline-flex;align-items:center;justify-content:center;flex:1;padding:0 14px;border-radius:var(--r-8);font-size:var(--fs-13);font-weight:var(--fw-semibold);color:var(--muted);text-decoration:none;white-space:nowrap}
+.pp-seg a:hover{color:var(--ink)}
+.pp-seg a.on{background:var(--accent);color:var(--on-accent)}
+.pp-seg button[role=tab]{white-space:nowrap}
+.pp-chk input{padding:0;border-radius:var(--r-4)}
+.tm-uni{align-items:flex-start;padding:10px 12px;border:1px solid var(--border);border-radius:var(--r-10)}
+.tm-uni input{margin-top:1px}
+.tm-uni span{display:flex;flex-direction:column;gap:2px}
+.tm-uni b{font-weight:var(--fw-semibold);color:var(--ink)}
+.tm-uni small{font-size:var(--fs-12);color:var(--muted)}
+.mtv [data-ap][hidden]{display:none}
+.hr-k2row .hlp-kpis>div{justify-content:space-between}
+.hr-k2row .hlp-kpis small{line-height:1.25}
+.op-alt{display:flex;flex-direction:column;gap:14px}
+.op-alt[hidden]{display:none}
+.op-gh{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:var(--fs-12);font-weight:var(--fw-semibold);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.op-gh .muted{text-transform:none;letter-spacing:0}
+.hrp-qe{width:min(720px,94vw)}
+.hrp-qe .fld small{font-size:var(--fs-11);line-height:1.35}
+.hrp-qe .fld select{height:36px;width:100%;border-radius:var(--r-8)}
+.hrp-qe .he-sp{flex:1}
+.hr-newf{display:flex;flex-direction:column;gap:10px}
+.pp-form .grow2{grid-column:span 2}
+.on-k{grid-template-columns:repeat(5,minmax(0,1fr));border-radius:var(--r-12)}
 .chip.band-top{color:var(--top-fg);background:var(--top-bg)}
 .okr-panel{gap:16px}
 .okr-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
@@ -3012,10 +3037,12 @@ td .mono-nm{font-family:var(--font-mono);font-size:var(--fs-12);font-weight:var(
           <a href="#hr-onb" data-fv="hr-onb">Onboarding Request</a>
           <a href="#hr-forms" data-fv="hr-forms">Forms Received</a>
           <a href="#hr-cand" data-fv="hr-cand">Candidate Pipeline</a>
+          <a href="#hr-cnew" data-fv="hr-cnew" data-tabof="hr-cand">New candidate</a>
+          <a href="#hr-bgv" data-fv="hr-bgv" data-tabof="hr-cand">Background Verification</a>
+          <a href="#hr-refs" data-fv="hr-refs" data-tabof="hr-cand">Referrals</a>
           <a href="#hr-offers" data-fv="hr-offers">Offers Register</a>
-          <a href="#hr-calc" data-fv="hr-calc">Salary &amp; Offer Calculator</a>
-          <a href="#hr-refs" data-fv="hr-refs">Referrals</a>
-          <a href="#hr-bgv" data-fv="hr-bgv">Background Verification</a>
+          <a href="#hr-onew" data-fv="hr-onew" data-tabof="hr-offers">New offer</a>
+          <a href="#hr-calc" data-fv="hr-calc" data-tabof="hr-offers">Salary &amp; Offer Calculator</a>
           <a href="#hr-hiran" data-fv="hr-hiran">Hiring Analytics</a>
           <a href="#hr-letters" data-fv="hr-letters">Offer Letter &amp; Templates</a>
         </div>
@@ -5078,6 +5105,41 @@ td .mono-nm{font-family:var(--font-mono);font-size:var(--fs-12);font-weight:var(
         <div class="tbl-wrap"><table class="compact hrp-emp-t"><thead><tr><th><input type="checkbox" class="hr-cb hr2-all" aria-label="Select all"></th><th>Code</th><th>Name</th><th>Dept</th><th>Sub-dept</th><th>Sub-sub-dept</th><th>Property</th><th>Manager</th><th>Status</th><th>Employee type</th><th>Exit date</th><th></th></tr></thead><tbody id="hrp-emp"></tbody></table></div>
         <p class="mt-note">All 30 rows. The first 8 were captured from the live app; the other 22 are sample rows that match the totals above (28 on probation, 2 permanent).</p>
       </section>
+    
+      <dialog class="hlp-photo dre hrp-qe" id="hrp-qe" aria-labelledby="hrp-qe-t">
+        <form method="dialog" id="hrp-qe-f" novalidate>
+          <div class="hp-h"><b id="hrp-qe-t">Edit employee</b><button type="button" class="hrp-qe-x" aria-label="Close"><svg class="i"><use href="#x"/></svg></button></div>
+          <div class="dre-body">
+            <p class="dre-intro">Designation, Department, Sub-Department and Property must come from the Settings lists. To add a new value, go to Settings first.</p>
+            <div class="dre-row two">
+              <label class="fld"><span>Employee code</span><input type="text" id="qe-code" readonly><small>Only the HR Head can change an employee code.</small></label>
+              <label class="fld"><span>Full name</span><input type="text" id="qe-name"></label>
+              <label class="fld"><span>Designation</span><select id="qe-des"></select></label>
+              <label class="fld"><span>Department</span><select id="qe-dept"><option>Admin</option><option>Business Controller</option><option>Business Development</option><option>Corporate F&amp;B</option><option>Engineering</option><option>Finance</option><option>Human Resources</option><option>Internal Audit</option><option>IT</option><option>Legal &amp; Compilance</option><option>Management</option><option>Marketing</option><option>Operations</option><option>Revenue</option><option>Sales - B2B</option><option>Sales - B2C</option><option>Transformation</option></select></label>
+              <label class="fld"><span>Sub-department</span><select id="qe-sub"></select></label>
+              <label class="fld"><span>Property</span><select id="qe-prop"><option>Gokarna Luxuria</option><option>Goa Luxuria</option><option>Head Office</option><option>Jaipur Hostel</option><option>Jawai Luxuria</option><option>Kings Abode Ranakpur</option><option>Mussoorie Select</option><option>Nainital Select</option><option>Udaipur Verandah</option></select></label>
+              <label class="fld"><span>Reporting manager</span><select id="qe-mgr"><option>Employee 34</option><option>Employee 12</option><option>Employee 7</option></select></label>
+              <label class="fld"><span>Work email</span><input type="email" id="qe-wmail" placeholder="name@example.com"></label>
+              <label class="fld"><span>Personal email</span><input type="email" placeholder="name@example.com"></label>
+              <label class="fld"><span>Phone</span><input type="tel" placeholder="98xxxxxx10"></label>
+              <label class="fld"><span>Account holder name</span><input type="text" placeholder="Leave blank to keep what is saved"></label>
+              <label class="fld"><span>Account number</span><input type="text" inputmode="numeric" placeholder="Leave blank to keep what is saved"></label>
+              <label class="fld"><span>IFSC code</span><input type="text" placeholder="Leave blank to keep what is saved"></label>
+              <label class="fld"><span>Date of birth</span><input type="date"></label>
+              <label class="fld"><span>Date of joining</span><input type="date" id="qe-doj"></label>
+              <label class="fld"><span>Employee type</span><select><option>Full Time</option><option>Part Time</option><option>Intern</option></select></label>
+              <label class="fld"><span>Status</span><select id="qe-st"><option>Active</option><option>On notice</option><option>Exited</option></select></label>
+              <label class="fld"><span>Probation</span><select id="qe-prob"><option>Probation</option><option>Permanent</option></select><small>New hires start Probation automatically. Moving to Permanent is manual: nothing does it for you once 90 days pass. Leaving it as Probation is how you extend it.</small></label>
+              <label class="fld"><span>Leave band</span><select><option>PL 21</option><option>PL 14</option><option>PL 7</option></select><small>Annual paid-leave entitlement band (PL 7 / 14 / 21).</small></label>
+              <label class="fld"><span>Week-off rule</span><select><option>- auto by unit -</option><option>Corporate</option><option>Property</option></select><small>Leave blank to auto-set: Corporate for Head Office/Delhi Cowork, Property otherwise.</small></label>
+              <label class="fld"><span>Performance improvement plan</span><select><option>- Not on PIP -</option><option>On PIP</option></select></label>
+            </div>
+            <label class="fld"><span>Notes</span><textarea rows="2"></textarea></label>
+            <div class="fld"><span>Supporting documents</span><div class="tm-up"><label class="btn-ghost sm">Upload file<input type="file" class="tm-file" hidden></label><small>PDF / image / docx · max 25 MB each.</small></div></div>
+          </div>
+          <div class="he-foot"><button type="button" class="btn-ghost hrp-qe-pw">Punch password</button><span class="he-sp"></span><button type="button" class="btn-ghost hrp-qe-x">Cancel</button><button class="btn-solid" value="save">Save</button></div>
+        </form>
+      </dialog>
     </main>
 
 
@@ -5131,7 +5193,7 @@ td .mono-nm{font-family:var(--font-mono);font-size:var(--fs-12);font-weight:var(
       </div>
       <section class="card panel" aria-labelledby="hrh-op-h">
         <div class="mod-h"><h3 id="hrh-op-h"><svg class="i"><use href="#brief"/></svg>Positions</h3>
-          <div class="pp-seg hr2-seg" role="group" aria-label="View"><button type="button" class="on">List</button><button type="button" data-msg="Only the List view was captured from the live app.">By Department</button><button type="button" data-msg="Only the List view was captured from the live app.">By Location</button><button type="button" data-msg="Only the List view was captured from the live app.">By Ageing</button></div></div>
+          <div class="pp-seg hr2-seg op-vw" role="group" aria-label="View"><button type="button" class="on" data-v="list">List</button><button type="button" data-v="dept">By Department</button><button type="button" data-v="loc">By Location</button><button type="button" data-v="age">By Ageing</button></div></div>
         <form class="hlp-ctl hr-f" novalidate>
           <label class="fld"><span>Location</span><select><option>Gokarna Luxuria</option></select></label>
           <label class="fld"><span>Reason</span><select><option>All reasons</option></select></label>
@@ -5143,6 +5205,7 @@ td .mono-nm{font-family:var(--font-mono);font-size:var(--fs-12);font-weight:var(
         </form>
         <p class="hr-ban hr2-mine" hidden><svg class="i"><use href="#info"/></svg><span>Showing only positions assigned to you. <a class="link" href="#hr-openpos">See all open positions.</a></span></p>
         <div class="tbl-wrap hr2-opw"><table class="compact"><thead><tr><th><input type="checkbox" class="hr-cb hr2-all" aria-label="Select all (9 filtered)"></th><th>Property</th><th>Designation</th><th>Department</th><th>Reason</th><th>Priority</th><th>Currently held by</th><th>Last working day</th><th>Reserved candidate</th><th>Recruiter</th></tr></thead><tbody id="hrh-op"></tbody></table></div>
+        <div class="op-alt" hidden></div>
         <div class="mt-empty hr2-ope" hidden>No open positions match the filters.</div>
         <p class="mt-note hr2-opnote">8 of the 9 Gokarna Luxuria rows, as captured from the live app.</p>
       </section>
@@ -5775,7 +5838,7 @@ HR Team
     <main class="content view mtv hr2v" id="view-hr-cand" hidden>
       <section class="f-head">
         <div><div class="crumb">HR <span>/</span> Hiring &amp; onboarding <span>/</span> Candidate Pipeline</div><h1>Candidates</h1><p class="mt-note">Applicants by stage, per property. Change a card's stage to move it along.</p></div>
-        <div class="hlp-ctl"><button class="btn-solid" type="button" data-nd="New candidate form"><svg class="i ic-s"><use href="#plus"/></svg>New candidate</button></div>
+        <div class="hlp-ctl"><nav class="pp-seg hr-subt" aria-label="Candidates pages"><a href="#hr-cand" class="on" aria-current="page">Candidates</a><a href="#hr-cnew">New</a><a href="#hr-bgv">BGV</a><a href="#hr-refs">Referrals</a></nav><a class="btn-solid" href="#hr-cnew"><svg class="i ic-s"><use href="#plus"/></svg>New candidate</a></div>
       </section>
       <section class="card panel">
         <div class="hlp-ctl hr-f cp-f"><label class="fld grow"><span>Search</span><input type="search" id="cp-q" placeholder="Search name / phone / role..."></label><label class="fld"><span>Property</span><select id="cp-prop"><option>All properties</option></select></label><label class="cp-chk"><input type="checkbox" class="hr-cb" id="cp-rej"> Show rejected / withdrawn</label></div>
@@ -5784,28 +5847,99 @@ HR Team
       </section>
     </main>
 
+    <main class="content view mtv hr2v" id="view-hr-cnew" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Hiring &amp; onboarding <span>/</span> New candidate</div><h1>New Candidate</h1><p class="mt-note">If the phone/email already exists, the application is added to that candidate instead of creating a duplicate.</p></div>
+        <div class="hlp-ctl"><nav class="pp-seg hr-subt" aria-label="Candidates pages"><a href="#hr-cand">Candidates</a><a href="#hr-cnew" class="on" aria-current="page">New</a><a href="#hr-bgv">BGV</a><a href="#hr-refs">Referrals</a></nav></div>
+      </section>
+      <form class="hr-newf" data-msg="Candidate added to the Applied column (mockup only, not saved)." novalidate>
+        <section class="card panel" aria-labelledby="cn-p-h">
+          <div class="mod-h"><h3 id="cn-p-h"><svg class="i"><use href="#user"/></svg>Person</h3></div>
+          <div class="pp-form">
+            <label class="fld"><span>Full name *</span><input type="text" placeholder="e.g. Priya Verma" required></label>
+            <label class="fld"><span>Phone</span><input type="tel" placeholder="98xxxxxx10"></label>
+            <label class="fld"><span>Email</span><input type="email"></label>
+            <label class="fld"><span>City</span><input type="text" placeholder="e.g. Jaipur"></label>
+            <label class="fld"><span>Source</span><select><option>Walk-in</option><option>Referral</option><option>Job portal</option><option>Agency</option><option>Social media</option><option>Other</option></select></label>
+            <label class="fld"><span>Expected salary (₹/month)</span><input type="number" min="0"></label>
+            <label class="fld"><span>Current employer</span><input type="text"></label>
+            <label class="fld grow2"><span>Notes</span><input type="text" placeholder="anything from the first conversation"></label>
+          </div>
+        </section>
+        <section class="card panel" aria-labelledby="cn-a-h">
+          <div class="mod-h"><h3 id="cn-a-h"><svg class="i"><use href="#brief"/></svg>Applying for</h3></div>
+          <div class="pp-form">
+            <label class="fld"><span>Designation</span><input type="text" placeholder="e.g. Front Office Executive"></label>
+            <label class="fld"><span>Department</span><input type="text" placeholder="e.g. Front Office"></label>
+            <label class="fld"><span>Property</span><input type="text" placeholder="e.g. Moustache Jaipur"></label>
+          </div>
+        </section>
+        <div class="pp-act"><a class="btn-ghost" href="#hr-cand">Cancel</a><button class="btn-solid" type="submit">Add to pipeline <svg class="i ic-s"><use href="#arrow"/></svg></button></div>
+      </form>
+    </main>
+
+    <main class="content view mtv hr2v" id="view-hr-onew" hidden>
+      <section class="f-head">
+        <div><div class="crumb">HR <span>/</span> Hiring &amp; onboarding <span>/</span> New offer</div><h1>New Offer</h1><p class="mt-note">Type the candidate's details and the CTC; the structure below works itself out.</p></div>
+        <div class="hlp-ctl"><nav class="pp-seg hr-subt" aria-label="Offers pages"><a href="#hr-offers">Offers</a><a href="#hr-onew" class="on" aria-current="page">New</a><a href="#hr-calc">Salary Calculator</a></nav></div>
+      </section>
+      <form class="hr-newf" id="on-f" data-msg="Draft offer created (mockup only, not saved)." novalidate>
+        <section class="card panel" aria-labelledby="on-c-h">
+          <div class="mod-h"><h3 id="on-c-h"><svg class="i"><use href="#user"/></svg>Candidate</h3></div>
+          <div class="pp-form">
+            <label class="fld"><span>Full name *</span><input type="text" placeholder="e.g. Rohit Sharma" required></label>
+            <label class="fld"><span>Email</span><input type="email" placeholder="for sending the offer"></label>
+            <label class="fld"><span>Phone</span><input type="tel" placeholder="98xxxxxx10"></label>
+            <label class="fld"><span>Designation</span><input type="text" placeholder="e.g. Front Office Executive"></label>
+            <label class="fld"><span>Department</span><input type="text" placeholder="e.g. Front Office"></label>
+            <label class="fld"><span>Property / location</span><input type="text" placeholder="e.g. Moustache Jaipur"></label>
+            <label class="fld"><span>Expected joining date</span><input type="date"></label>
+            <label class="fld grow2"><span>Notes (internal)</span><input type="text" placeholder="anything worth remembering about this offer"></label>
+          </div>
+        </section>
+        <section class="card panel" aria-labelledby="on-p-h">
+          <div class="mod-h"><h3 id="on-p-h"><svg class="i"><use href="#table"/></svg>Compensation</h3></div>
+          <div class="pp-form">
+            <label class="fld"><span>Total CTC (₹ / month) *</span><input type="number" id="on-ctc" value="24750" min="0" step="250"></label>
+            <label class="fld"><span>Basic % of gross</span><input type="number" id="on-basic" value="50" min="0" max="100"></label>
+            <label class="fld"><span>HRA % of basic</span><input type="number" id="on-hra" value="50" min="0" max="100"></label>
+            <label class="fld"><span>PF applicable?</span><select id="on-pf"><option>Yes</option><option>No</option></select></label>
+            <label class="fld"><span>ESI</span><select id="on-esi"><option>Auto</option><option>Not applicable</option></select></label>
+            <label class="fld"><span>Gratuity provision?</span><select><option>No</option><option>Yes</option></select></label>
+            <label class="fld"><span>Conveyance (₹ / month)</span><input type="number" id="on-conv" value="0" min="0"></label>
+            <label class="fld"><span>Professional tax</span><select id="on-pt"><option>Not applicable</option><option>Applicable</option></select></label>
+            <label class="fld"><span>Labour welfare fund (₹ / month)</span><input type="number" id="on-lwf" value="0" min="0"></label>
+          </div>
+          <div class="hlp-kpis on-k"><div><small>Basic</small><b class="num" id="on-b"></b></div><div><small>HRA</small><b class="num" id="on-h"></b></div><div><small>Other allow.</small><b class="num" id="on-o"></b></div><div><small>Gross pay</small><b class="num" id="on-g"></b></div><div><small>Deductions</small><b class="num" id="on-d"></b></div></div>
+          <div class="sc-net"><span>Net in hand (monthly)</span><b class="num" id="on-net"></b><small id="on-flags"></small></div>
+          <p class="mt-note">Same rules as the Salary Calculator. Need to work backwards from a target in-hand figure? Use the <a class="link" href="#hr-calc">Salary Calculator</a> first, then enter the resulting CTC here.</p>
+        </section>
+        <div class="pp-act"><a class="btn-ghost" href="#hr-offers">Cancel</a><button class="btn-solid" type="submit">Create draft offer <svg class="i ic-s"><use href="#arrow"/></svg></button></div>
+      </form>
+    </main>
+
     <main class="content view mtv hr2v" id="view-hr-offers" hidden>
       <section class="f-head">
         <div><div class="crumb">HR <span>/</span> Hiring &amp; onboarding <span>/</span> Offers Register</div><h1>Offers Register</h1><p class="mt-note">Saved offers, letters and acceptance.</p></div>
-        <div class="hlp-ctl"><button class="btn-solid" type="button" data-nd="New offer form"><svg class="i ic-s"><use href="#plus"/></svg>New offer</button></div>
+        <div class="hlp-ctl"><nav class="pp-seg hr-subt" aria-label="Offers pages"><a href="#hr-offers" class="on" aria-current="page">Offers</a><a href="#hr-onew">New</a><a href="#hr-calc">Salary Calculator</a></nav><a class="btn-solid" href="#hr-onew"><svg class="i ic-s"><use href="#plus"/></svg>New offer</a></div>
       </section>
       <section class="card panel">
         <div class="pp-seg hr2-seg" role="group" aria-label="Offer status"><button type="button" class="on">All</button><button type="button">Draft</button><button type="button">Sent</button><button type="button">Accepted</button><button type="button">Declined</button><button type="button">Joined</button></div>
-        <div class="mt-empty of-empty">No offers yet. Click <button class="link hr-lnk" type="button" data-nd="New offer form">+ New offer</button> to create the first one.</div>
+        <div class="mt-empty of-empty">No offers yet. Click <a class="link" href="#hr-onew">+ New offer</a> to create the first one.</div>
       </section>
     </main>
 
     <main class="content view mtv hr2v" id="view-hr-calc" hidden>
       <section class="f-head">
         <div><div class="crumb">HR <span>/</span> Hiring &amp; onboarding <span>/</span> Salary &amp; Offer Calculator</div><h1>Salary Calculator</h1><p class="mt-note">Work out the salary structure from a CTC or a cash-in-hand figure, and print a one-page offer breakup.</p></div>
-        <div class="hlp-ctl"><button class="btn-ghost hr-x" type="button" data-x="Excel"><svg class="i ic-s"><use href="#down"/></svg>Excel</button><button class="btn-ghost hr-x" type="button" data-x="PDF"><svg class="i ic-s"><use href="#down"/></svg>PDF</button></div>
+        <div class="hlp-ctl"><nav class="pp-seg hr-subt" aria-label="Offers pages"><a href="#hr-offers">Offers</a><a href="#hr-onew">New</a><a href="#hr-calc" class="on" aria-current="page">Salary Calculator</a></nav><button class="btn-ghost hr-x" type="button" data-x="Excel"><svg class="i ic-s"><use href="#down"/></svg>Excel</button><button class="btn-ghost hr-x" type="button" data-x="PDF"><svg class="i ic-s"><use href="#down"/></svg>PDF</button></div>
       </section>
       <div class="sc-g">
         <section class="card panel" aria-labelledby="sc-in-h">
           <div class="mod-h"><h3 id="sc-in-h"><svg class="i"><use href="#pen"/></svg>Inputs</h3></div>
           <div class="sc-mode" role="radiogroup" aria-label="Calculate from"><span>Calculate from</span><label><input type="radio" name="sc-m" value="ctc" checked> Total CTC</label><label><input type="radio" name="sc-m" value="net"> Cash in Hand</label></div>
           <div class="sc-f">
-            <label class="fld"><span>Total CTC (monthly) <em id="sc-ctc-t">Input</em></span><input type="number" id="sc-ctc" value="30000" min="0" step="500"><small id="sc-ctc-a"></small></label>
+            <label class="fld"><span>Total CTC (monthly) <em id="sc-ctc-t">Input</em></span><input type="number" id="sc-ctc" value="24750" min="0" step="250"><small id="sc-ctc-a"></small></label>
             <label class="fld"><span>Cash in Hand (monthly) <em id="sc-net-t">Derived</em></span><input type="number" id="sc-net" min="0" step="500" readonly><small>Net after deductions</small></label>
             <label class="fld"><span>Basic % of Gross</span><input type="number" id="sc-basic" value="50" min="0" max="100"></label>
             <label class="fld"><span>HRA % of Basic</span><input type="number" id="sc-hra" value="50" min="0" max="100"></label>
@@ -5839,6 +5973,7 @@ HR Team
     <main class="content view mtv hr2v" id="view-hr-refs" hidden>
       <section class="f-head">
         <div><div class="crumb">HR <span>/</span> Hiring &amp; onboarding <span>/</span> Referrals</div><h1>Referrals</h1><p class="mt-note">Staff referrals and bonus tracking.</p></div>
+        <div class="hlp-ctl"><nav class="pp-seg hr-subt" aria-label="Candidates pages"><a href="#hr-cand">Candidates</a><a href="#hr-cnew">New</a><a href="#hr-bgv">BGV</a><a href="#hr-refs" class="on" aria-current="page">Referrals</a></nav></div>
       </section>
       <section class="card panel">
         <div class="pp-seg hr2-seg rf-seg" role="group" aria-label="Referral status"><button type="button" class="on" data-rf="All">All</button><button type="button" data-rf="Submitted">Submitted · 7</button><button type="button" data-rf="Joined">Joined</button><button type="button" data-rf="Bonus Created">Bonus Created</button><button type="button" data-rf="Closed">Closed</button></div>
@@ -5850,6 +5985,7 @@ HR Team
     <main class="content view mtv hr2v" id="view-hr-bgv" hidden>
       <section class="f-head">
         <div><div class="crumb">HR <span>/</span> Hiring &amp; onboarding <span>/</span> Background Verification</div><h1>Background Verification</h1><p class="mt-note">Verification checks started from a candidate.</p></div>
+        <div class="hlp-ctl"><nav class="pp-seg hr-subt" aria-label="Candidates pages"><a href="#hr-cand">Candidates</a><a href="#hr-cnew">New</a><a href="#hr-bgv" class="on" aria-current="page">BGV</a><a href="#hr-refs">Referrals</a></nav></div>
       </section>
       <section class="card panel">
         <div class="pp-seg hr2-seg" role="group" aria-label="Check status"><button type="button" class="on">All</button><button type="button">Pending</button><button type="button">In Progress</button><button type="button">Cleared</button><button type="button">Failed</button></div>
@@ -6227,13 +6363,31 @@ HR Team
     <main class="content view mtv" id="view-tm-addemp" hidden>
       <section class="f-head">
         <div><div class="crumb">HR <span>/</span> Hiring &amp; onboarding <span>/</span> Add New Employee</div><h1>Add new employee</h1><p class="mt-note">Hiring, opened on the new-onboarding form: add a direct hire against an open position.</p></div>
+        <div class="hlp-ctl"><div class="pp-seg ae-seg" role="tablist" aria-label="Hiring"><button type="button" role="tab" data-ap="pos" aria-selected="false">+ New Position</button><button type="button" role="tab" data-ap="onb" class="on" aria-selected="true">+ New Onboarding</button><button type="button" role="tab" data-ap="req" aria-selected="false">My Requests</button><button type="button" role="tab" data-ap="ap" aria-selected="false">Approvals</button></div></div>
       </section>
-      <section class="card panel" aria-labelledby="tmh-ob-h">
+      <section class="card panel" data-ap="pos" hidden aria-labelledby="tma-np-h">
+        <div class="mod-h"><div><h3 id="tma-np-h"><svg class="i"><use href="#brief"/></svg>New position request</h3><p>For a new role in any department within your purview. Approval climbs every level of your manager chain up to a Founder.</p></div></div>
+        <form class="pp-form tm-f4 tm-f" data-msg="Submitting for approval is not wired in this mockup." novalidate>
+          <label class="fld"><span>Property</span><select><option>Gokarna Luxuria</option></select></label>
+          <label class="fld"><span>Department *</span><select><option>- select -</option><option>Admin</option><option>Business Controller</option><option>Business Development</option><option>Corporate F&amp;B</option><option>Engineering</option><option>Finance</option><option>Human Resources</option><option>Internal Audit</option><option>IT</option><option>Legal &amp; Compilance</option><option>Management</option><option>Marketing</option><option>Operations</option><option>Revenue</option><option>Sales - B2B</option><option>Sales - B2C</option><option>Transformation</option></select></label>
+          <label class="fld"><span>Sub-department</span><select disabled><option>-</option></select></label>
+          <label class="fld"><span>Designation *</span><input type="text" placeholder="e.g. Front Office Executive"></label>
+          <label class="fld"><span>Salary budget - min (₹/mo)</span><input type="number" min="0"></label>
+          <label class="fld"><span>Salary budget - max (₹/mo)</span><input type="number" min="0"></label>
+          <label class="fld"><span>Urgency</span><select><option>Normal</option><option>High</option></select></label>
+          <label class="fld"><span>Expected joining date</span><input type="date"></label>
+          <label class="fld span3"><span>Job description / justification</span><textarea rows="3" placeholder="Why this role is needed, key responsibilities..."></textarea></label>
+          <div class="fld span3"><span>Attach JD file (optional)</span><div class="tm-up"><label class="btn-ghost sm">Choose file<input type="file" class="tm-file" hidden></label><small>No file chosen</small></div></div>
+          <div class="pp-act span3"><button class="btn-solid" type="submit">Submit for approval</button></div>
+        </form>
+      </section>
+      <section class="card panel" aria-labelledby="tmh-ob-h" data-ap="onb">
         <div class="mod-h"><div><h3 id="tmh-ob-h"><svg class="i"><use href="#user"/></svg>New employee onboarding</h3><p>Add a direct hire against an open position.</p></div></div>
         <form class="pp-form tm-f4 tm-f" data-msg="Submitting to HR Ops is not wired in this mockup." novalidate>
           <label class="fld"><span>Property / location</span><select><option>- all locations -</option></select></label>
           <label class="fld"><span>Open position *</span><select><option>- select an open position -</option></select></label>
-          <label class="fld"><span>Employee type *</span><select><option>Temporary (Temp code)</option></select></label>
+          <label class="fld"><span>Employee type *</span><select><option>Temporary (Temp code)</option><option>Permanent (IHPL code)</option></select></label>
+          <label class="fld"><span>Salary structure type *</span><select><option>- pick one -</option><option>IHPL: payroll in MS; intern = flat, no PF/ESI</option><option>Management Contract: flat, no PF/ESI; pay sheet emailed to HR</option><option>Invoice Payroll: flat, no PF/ESI; vendor invoice to Finance</option></select></label>
           <label class="fld"><span>Candidate full name *</span><input type="text"></label>
           <label class="fld"><span>Designation</span><input type="text" placeholder="Pick an open position first" readonly></label>
           <label class="fld"><span>Phone</span><input type="tel"></label>
@@ -6243,15 +6397,15 @@ HR Team
           <label class="fld"><span>Date of birth</span><input type="date"></label>
           <label class="fld"><span>CTC (₹ / month) *</span><input type="number" min="0" placeholder="e.g. 25000"></label>
           <label class="fld"><span>In hand (₹ / month) *</span><input type="number" min="0" placeholder="e.g. 22000"></label>
-          <label class="fld"><span>Salary date (day of month)</span><select><option>-</option></select></label>
+          <label class="fld"><span>Salary date (day of month)</span><select><option>-</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option></select></label>
           <label class="fld"><span>Notice period</span><input type="text" placeholder="e.g. 30 days"></label>
-          <label class="fld"><span>Staff food</span><select><option>-</option></select></label>
+          <label class="fld"><span>Staff food</span><select><option>-</option><option>Meals on Duty</option><option>All Meals</option><option>No Meals</option></select></label>
           <div class="fld"><span>Staff accommodation</span><label class="pp-chk tm-chk"><input type="checkbox">Provided</label></div>
           <label class="fld"><span>Aadhaar number</span><input type="text" inputmode="numeric" placeholder="12-digit Aadhaar"></label>
           <label class="fld"><span>UAN number</span><input type="text" inputmode="numeric" placeholder="12-digit UAN (leave blank if first job)"></label>
           <label class="fld"><span>Reporting manager</span><select><option>- defaults to you -</option></select></label>
-          <label class="fld"><span>Bank details</span><input type="text"></label>
-          <label class="fld tm-s3"><span>Notes</span><input type="text"></label>
+          <label class="fld span3"><span>Bank details</span><textarea rows="2" placeholder="Account holder, bank, A/c no., IFSC"></textarea></label>
+          <label class="fld span3"><span>Notes</span><textarea rows="2"></textarea></label>
           <div class="fld span3"><span>Documents</span>
             <div class="tm-docs">
               <div><b>Aadhaar card - front *</b><button class="btn-ghost sm" type="button" data-nd="Document upload">Upload</button></div>
@@ -6263,9 +6417,20 @@ HR Team
             </div>
           </div>
           <div class="fld span3"><span>Other documents</span><div class="tm-up"><button class="btn-ghost sm" type="button" data-nd="Add document dialog"><svg class="i ic-s"><use href="#plus"/></svg>Add document</button><small>Optional. .jpg, .png, .webp or .pdf. Give it a clear name before uploading - it's shown to HR exactly as typed.</small></div></div>
-          <div class="fld span3"><span>Uniform</span><label class="pp-chk tm-chk"><input type="checkbox">Uniform required - tick if this role is issued a stitched uniform. Measurements are taken now and go to the tailor.</label></div>
+          <div class="fld span3"><label class="pp-chk tm-chk tm-uni"><input type="checkbox"><span><b>Uniform required</b><small>Tick if this role is issued a stitched uniform. Measurements are taken now and go to the tailor.</small></span></label></div>
           <div class="pp-act span3"><button class="btn-solid" type="submit">Submit to HR Ops</button></div>
         </form>
+      </section>
+      <section class="card panel" data-ap="req" hidden aria-labelledby="tma-my-h">
+        <div class="mod-h"><h3 id="tma-my-h"><svg class="i"><use href="#tasklist"/></svg>My requests</h3></div>
+        <div class="mt-g2">
+          <div class="hr-sub"><div class="mod-h"><h3>Position requests</h3></div><div class="mt-empty">None yet.</div></div>
+          <div class="hr-sub"><div class="mod-h"><h3>Onboarding requests</h3></div><div class="mt-empty">None yet.</div></div>
+        </div>
+      </section>
+      <section class="card panel" data-ap="ap" hidden aria-labelledby="tma-ap-h">
+        <div class="mod-h"><h3 id="tma-ap-h"><svg class="i"><use href="#check"/></svg>Approvals</h3></div>
+        <div class="mt-empty">Nothing awaiting your approval.</div>
       </section>
     </main>
 
@@ -10901,7 +11066,7 @@ Gokarna Luxuria|12:30:43 pm|1.3 s|13`);
     ['IHPL9820','Employee 134','Manager','Community Development','Probation','60d left · Review not raised yet'],
     ['IHPL9821','Employee 135','Associate','Front Desk','Probation','66d left · Review not raised yet'],
     ['IHPL9822','Employee 136','Intern','F&B - Service','Probation','72d left · Review not raised yet']];
-  fill('#hrp-emp', EMP.map(r => `<tr><td><input type="checkbox" class="hr-cb" aria-label="Select ${r[1]}"></td>${td(r[0],'num')}${td(`<span class="nm">${r[1]}</span><small class="hr-s">${r[2]}</small>`)}${td('Operations')}${td(r[3])}${td('')}${td('Gokarna Luxuria')}${td('Employee 34')}${td('<span class="chip good">Active</span>')}${td(`<select class="tbl-sel hrp-type" aria-label="Employee type of ${r[1]}">${['Permanent','Probation'].map(o => `<option${o === r[4] ? ' selected' : ''}>${o}</option>`).join('')}</select>` + (r[5] ? `<small class="hr-s">${r[5]}</small>` : ''))}${td('')}<td><button class="btn-ghost sm" type="button" data-nd="Quick edit panel">Quick Edit</button></td></tr>`).join(''));
+  fill('#hrp-emp', EMP.map(r => `<tr><td><input type="checkbox" class="hr-cb" aria-label="Select ${r[1]}"></td>${td(r[0],'num')}${td(`<span class="nm">${r[1]}</span><small class="hr-s">${r[2]}</small>`)}${td('Operations')}${td(r[3])}${td('')}${td('Gokarna Luxuria')}${td('Employee 34')}${td('<span class="chip good">Active</span>')}${td(`<select class="tbl-sel hrp-type" aria-label="Employee type of ${r[1]}">${['Permanent','Probation'].map(o => `<option${o === r[4] ? ' selected' : ''}>${o}</option>`).join('')}</select>` + (r[5] ? `<small class="hr-s">${r[5]}</small>` : ''))}${td('')}<td><button class="btn-ghost sm hrp-qe-b" type="button" aria-haspopup="dialog">Quick Edit</button></td></tr>`).join(''));
   /* fix79: employee type is edited in the row */
   on('#hrp-emp', 'change', e => { const t = e.target.closest('.hrp-type'); if(!t) return; const tr = t.closest('tr'); say(`${tr.querySelector('.nm').textContent} set to ${t.value} (mockup only, not saved).`); });
   /* select-all boxes tick every row box of their own table */
@@ -11242,7 +11407,7 @@ Gokarna Luxuria|12:30:43 pm|1.3 s|13`);
 
   /* ---------- Shared light interactions (after the copies, so they cover them too) ---------- */
   document.querySelectorAll('[id^="view-hr-"]').forEach(v => {
-    v.addEventListener('submit', e => { const f = e.target; if(f.id === 'hrs-itf' || f.id === 'hrv-ed' || f.id === 'hrt-imp' || f.classList.contains('hr-add') && !f.dataset.nd) return;
+    v.addEventListener('submit', e => { const f = e.target; if(f.id === 'hrs-itf' || f.id === 'hrp-qe-f' || f.id === 'hrv-ed' || f.id === 'hrt-imp' || f.classList.contains('hr-add') && !f.dataset.nd) return;
       e.preventDefault(); say(f.dataset.nd ? `The ${f.dataset.nd} has not been designed yet.` : f.dataset.msg || 'Filters applied.'); });
     v.addEventListener('click', e => {
       const sb = e.target.closest('.hr2-seg button');
@@ -12096,10 +12261,10 @@ Gokarna Luxuria|12:30:43 pm|1.3 s|13`);
     btn.classList.toggle('on', !!act); btn.querySelector('span').textContent = act ? act.textContent : 'More'; };
   const render = () => { const h = location.hash.slice(1), a = side.querySelector(`.subnav .sub2 a[data-fv="${CSS.escape(h)}"]`);
     if(!a){ bar.remove(); return; }
-    const sub = a.closest('.sub2'), head = sub.previousElementSibling, items = [...sub.querySelectorAll('a')];
+    const sub = a.closest('.sub2'), head = sub.previousElementSibling, items = [...sub.querySelectorAll('a:not([data-tabof])')];
     const view = document.querySelector('main.view:not([hidden])'); if(!view) return;
     bar.setAttribute('aria-label', `${head.textContent.trim()} pages`);
-    bar.innerHTML = `<div class="v2-row">${items.map(i => { const on = !!i.dataset.fv && i.dataset.fv === h; return `<a href="${i.getAttribute('href')}"${on ? ' class="on" aria-current="page"' : ''}>${i.innerHTML}</a>`; }).join('')}</div>`
+    bar.innerHTML = `<div class="v2-row">${items.map(i => { const on = !!i.dataset.fv && (i.dataset.fv === h || i.dataset.fv === a.dataset.tabof); return `<a href="${i.getAttribute('href')}"${on ? ' class="on" aria-current="page"' : ''}>${i.innerHTML}</a>`; }).join('')}</div>`
       + `<div class="v2-more" hidden><button type="button" aria-haspopup="true" aria-expanded="false"><span>More</span><svg class="i"><use href="#chevd"/></svg></button><div class="v2-menu" hidden></div></div>`;
     const fh = view.querySelector(":scope > .f-head"); if(fh){ let top = view.querySelector(":scope > .v2-top"); if(!top){ top = document.createElement("div"); top.className = "v2-top"; fh.before(top); const cr = fh.querySelector(".crumb"); if(cr) top.appendChild(cr); } top.appendChild(bar); } else view.prepend(bar); setTopH(); fit(); };
   const setTopH = () => { const t = document.querySelector('.main > .top'); if(t) document.documentElement.style.setProperty('--top-h', t.offsetHeight + 'px'); };
@@ -12118,6 +12283,76 @@ document.addEventListener('click', e => { const b = e.target.closest('.fy-tg'); 
 document.addEventListener('click', e => { const b = e.target.closest('.dp-btn'); if(!b) return; e.preventDefault(); const i = b.parentElement.querySelector('input');
   try { i.showPicker(); } catch(err) { i.focus(); } });
 
+/* ---------- fix80: Edit employee popup, Add New Employee tabs, Open Positions views, New offer structure ---------- */
+(() => {
+  const say = MS.toast, esc = MS.esc;
+  /* Edit employee */
+  const qe = document.getElementById('hrp-qe'); let row = null;
+  const uniq = sel => [...new Set([...document.querySelectorAll(sel)].map(e => e.textContent.trim()).filter(Boolean))];
+  const fillSel = (id, list, v) => { const el = document.getElementById(id); el.innerHTML = list.map(o => `<option${o === v ? ' selected' : ''}>${esc(o)}</option>`).join(''); };
+  const setSel = (id, v) => { const el = document.getElementById(id); const o = [...el.options].find(x => x.text === v); if(o) el.value = o.value; };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.hrp-qe-b');
+    if(b && qe){ row = b.closest('tr'); const c = row.cells;
+      const name = row.querySelector('.nm').textContent, des = c[2].querySelector('.hr-s').textContent;
+      document.getElementById('qe-code').value = c[1].textContent.trim(); document.getElementById('qe-name').value = name;
+      fillSel('qe-des', uniq('#hrp-emp td:nth-child(3) .hr-s'), des); fillSel('qe-sub', uniq('#hrp-emp td:nth-child(5)'), c[4].textContent.trim());
+      setSel('qe-dept', c[3].textContent.trim()); setSel('qe-prop', c[6].textContent.trim()); setSel('qe-mgr', c[7].textContent.trim());
+      setSel('qe-prob', row.querySelector('.hrp-type').value); document.getElementById('hrp-qe-t').textContent = 'Edit employee: ' + name;
+      qe.showModal(); return; }
+    if(e.target.closest('.hrp-qe-x')) qe.close();
+    if(e.target.closest('.hrp-qe-pw')) say('Punch password reset is not wired in this mockup.');
+  });
+  if(qe){ qe.addEventListener('click', e => { if(e.target === qe) qe.close(); });
+    document.getElementById('hrp-qe-f').addEventListener('submit', e => { e.preventDefault(); qe.close(); if(!row) return; const c = row.cells;
+      row.querySelector('.nm').textContent = document.getElementById('qe-name').value; c[2].querySelector('.hr-s').textContent = document.getElementById('qe-des').value;
+      c[3].textContent = document.getElementById('qe-dept').value; c[4].textContent = document.getElementById('qe-sub').value; c[6].textContent = document.getElementById('qe-prop').value; c[7].textContent = document.getElementById('qe-mgr').value;
+      row.querySelector('.hrp-type').value = document.getElementById('qe-prob').value;
+      say(`${document.getElementById('qe-name').value} updated (mockup only, not saved).`); }); }
+
+  /* Add New Employee tabs */
+  document.addEventListener('click', e => { const b = e.target.closest('.ae-seg button'); if(!b) return; const v = b.closest('main');
+    b.parentElement.querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-selected', String(x === b)); });
+    v.querySelectorAll('section[data-ap]').forEach(p => p.hidden = p.dataset.ap !== b.dataset.ap); });
+
+  /* Open Positions views. Vacant-since as on live (Gokarna Luxuria, read 3 Dec 2026). */
+  const SINCE = {'Associate':['29 Sep',64], 'Commi I':['31 May',186], 'Commi II':['31 May',186], 'Commi III':['31 May',186], 'Executive':['31 May',186], 'Head Chef':['31 May',186]};
+  const NOTE = {list:'8 of the 9 Gokarna Luxuria rows, as captured from the live app.', dept:'Grouped by department, as on live. Understaffed means the department has open seats.',
+    loc:'Grouped by property, as on live.', age:'Oldest vacancy first. Vacant-since dates as on live; the Security Guard seat has no date on live.'};
+  document.addEventListener('click', e => { const b = e.target.closest('.op-vw button'); if(!b) return; const v = b.closest('main'); if(v.id === 'view-hr-recruit') return;
+    const list = v.querySelector('.hr2-opw'), alt = v.querySelector('.op-alt'), k = b.dataset.v, note = v.querySelector('.hr2-opnote');
+    if(note) note.textContent = NOTE[k];
+    if(k === 'list'){ list.hidden = false; alt.hidden = true; return; }
+    const head = list.querySelector('thead').outerHTML, rows = [...list.querySelectorAll('tbody tr')];
+    const des = r => r.cells[2].textContent.trim(), tbl = (h, trs) => `<div class="tbl-wrap"><table class="compact">${h}<tbody>${trs.join('')}</tbody></table></div>`;
+    if(k === 'age'){
+      const h = head.replace('<th>Currently held by</th>', '<th>Vacant since</th><th>Currently held by</th>').replace(' hr2-all', '');
+      const sorted = rows.slice().sort((x, y) => ((SINCE[des(y)] || [0,-1])[1]) - ((SINCE[des(x)] || [0,-1])[1]));
+      alt.innerHTML = tbl(h, sorted.map(r => { const c = r.cloneNode(true), d = SINCE[des(r)]; const td = document.createElement('td'); td.className = 'num';
+        td.innerHTML = d ? `${d[0]} · <b class="${d[1] > 90 ? 'bad' : ''}">${d[1]}d</b>` : '<span class="na">-</span>'; c.insertBefore(td, c.cells[6]); return c.outerHTML; }));
+    } else {
+      const key = k === 'dept' ? 3 : 1, groups = {};
+      rows.forEach(r => { const g = r.cells[key].textContent.trim(); (groups[g] = groups[g] || []).push(r.outerHTML); });
+      alt.innerHTML = Object.keys(groups).sort().map(g => `<div><h4 class="op-gh">${esc(g)}${k === 'dept' ? ' <span class="chip watch nodot">Understaffed</span>' : ''}<span class="muted">· ${groups[g].length} open</span></h4>${tbl(head.replace(' hr2-all', ''), groups[g])}</div>`).join('');
+    }
+    list.hidden = true; alt.hidden = false; });
+
+  /* New offer: structure from a CTC, same rules as the Salary Calculator */
+  const f = document.getElementById('on-f');
+  if(f){ const IN = n => '₹ ' + Math.round(n).toLocaleString('en-IN'), val = id => +document.getElementById(id).value || 0;
+    const calc = () => { const bp = val('on-basic') / 100, hp = val('on-hra') / 100, pfOn = document.getElementById('on-pf').value === 'Yes', esiAuto = document.getElementById('on-esi').value === 'Auto',
+        conv = val('on-conv'), ptOn = document.getElementById('on-pt').value === 'Applicable', lwf = val('on-lwf');
+      const parts = G => { const basic = Math.round(G * bp), hra = Math.round(basic * hp), other = Math.max(0, Math.round(G) - basic - hra - conv);
+        const pf = pfOn ? Math.min(3000, Math.round(basic * 0.12)) : 0, esi = esiAuto && basic <= 21000, eEsi = esi ? Math.round(basic * 0.0325) : 0, wEsi = esi ? Math.round(basic * 0.0075) : 0;
+        const gross = basic + hra + conv + other, pt = ptOn && gross >= 25000 ? 200 : 0;
+        return {basic, hra, other, gross, esi, ded: pf + wEsi + pt + lwf, ctc: gross + pf + eEsi, net: gross - pf - wEsi - pt - lwf}; };
+      const target = val('on-ctc'); let lo = 0, hi = target * 2 + 1000; for(let i = 0; i < 60; i++){ const m = (lo + hi) / 2; parts(m).ctc < target ? lo = m : hi = m; }
+      const r = parts(Math.round((lo + hi) / 2)), set = (id, v) => document.getElementById(id).textContent = IN(v);
+      set('on-b', r.basic); set('on-h', r.hra); set('on-o', r.other); set('on-g', r.gross); set('on-d', r.ded); set('on-net', r.net);
+      document.getElementById('on-flags').textContent = (r.esi ? 'ESI charged' : 'No ESI') + (r.ctc !== target ? ' · CTC off by ₹' + Math.abs(r.ctc - target) + ' (rounding)' : ''); };
+    f.addEventListener('input', calc); f.addEventListener('change', calc); calc(); }
+})();
+
 /* ---------- Founder area tabs ---------- */
 document.querySelectorAll('[data-ftab]').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('[data-ftab]').forEach(x => x.setAttribute('aria-selected', x===b));
@@ -12131,7 +12366,7 @@ const FVIEWS = {founder:'view-founder', perf:'view-perf', goals:'view-goals', ez
 const DVIEWS = {'db-overview':'view-db-overview', 'db-mine':'view-db-mine', 'db-feeds':'view-db-feeds', 'db-feedbuilder':'view-db-feedbuilder', 'db-depts':'view-db-depts'};
 const MVIEWS = {'mp-leave':'view-mp-leave', 'mp-holidays':'view-mp-holidays', 'mp-shifts':'view-mp-shifts', 'mp-reg':'view-mp-reg', 'mp-tds':'view-mp-tds', 'mp-overview':'view-mp-overview', 'mp-profile':'view-mp-profile', 'mp-idcard':'view-mp-idcard', 'mp-password':'view-mp-password', 'mp-policy':'view-mp-policy', 'mp-docs':'view-mp-docs', 'mp-goals':'view-mp-goals', 'mp-pay':'view-mp-pay', 'mp-att':'view-mp-att', 'mp-exp':'view-mp-exp', 'mp-trlimit':'view-mp-trlimit', 'mp-assets':'view-mp-assets', 'mp-itreq':'view-mp-itreq', 'mp-ref':'view-mp-ref', 'mp-resign':'view-mp-resign'};
 const TVIEWS = {'mt-overview':'view-mt-overview', 'mt-requests':'view-mt-requests', 'mt-approvals':'view-mt-approvals', 'mt-myreq':'view-mt-myreq', 'mt-hlp':'view-mt-hlp', 'mt-hlp-read':'view-mt-hlp-read', 'mt-hlp-budget':'view-mt-hlp-budget', 'mt-prev':'view-mt-prev', 'mt-amcs':'view-mt-amcs', 'mt-lic':'view-mt-lic', 'mt-spend':'view-mt-spend', 'mt-spend-full':'view-mt-spend-full', 'mt-inv':'view-mt-inv', 'mt-reports':'view-mt-reports'};
-const HVIEWS = {'hr-overview':'view-hr-overview', 'hr-cand':'view-hr-cand', 'hr-offers':'view-hr-offers', 'hr-calc':'view-hr-calc', 'hr-refs':'view-hr-refs', 'hr-bgv':'view-hr-bgv', 'hr-hiran':'view-hr-hiran', 'hr-itacc':'view-hr-itacc', 'hr-uwait':'view-hr-uwait', 'hr-upo':'view-hr-upo', 'hr-umast':'view-hr-umast', 'hr-audit':'view-hr-audit', 'hr-addemp':'view-tm-addemp', 'hr-d-appoint':'view-hr-letters', 'hr-d-custom':'view-hr-letters', 'hr-d-exp':'view-hr-letters', 'hr-d-intern':'view-hr-letters', 'hr-d-offer':'view-hr-letters', 'hr-d-templates':'view-hr-letters', 'hr-d-transfer':'view-hr-letters', 'hr-l-appoint':'view-hr-letters', 'hr-l-custom':'view-hr-letters', 'hr-l-exp':'view-hr-letters', 'hr-l-intern':'view-hr-letters', 'hr-l-offer':'view-hr-letters', 'hr-l-templates':'view-hr-letters', 'hr-l-transfer':'view-hr-letters', 'hr-wf-emp':'view-hr-wf', 'hr-wf-hire':'view-hr-wf', 'hr-wf-ins':'view-hr-wf', 'hr-wf-prop':'view-hr-wf', 'hr-emp':'view-hr-emp', 'hr-onb':'view-hr-onb', 'hr-forms':'view-hr-forms', 'hr-openreq':'view-hr-openreq', 'hr-openpos':'view-hr-openpos', 'hr-recruit':'view-hr-recruit', 'hr-letters':'view-hr-letters', 'hr-resig':'view-hr-resig', 'hr-exits':'view-hr-exits', 'hr-exitrep':'view-hr-exitrep', 'hr-att':'view-hr-att', 'hr-punch':'view-hr-punch', 'hr-punchap':'view-hr-punchap', 'hr-leave':'view-hr-leave', 'hr-compoff':'view-hr-compoff', 'hr-reg':'view-hr-reg', 'hr-lbal':'view-hr-lbal', 'hr-ledger':'view-hr-ledger', 'hr-rules':'view-hr-rules', 'hr-matt':'view-hr-matt', 'hr-tds':'view-hr-tds', 'hr-tds-classic':'view-hr-tds-classic', 'hr-assets':'view-hr-assets', 'hr-itreq':'view-hr-itreq', 'hr-wf':'view-hr-wf', 'hr-wf-classic':'view-hr-wf-classic', 'hr-head':'view-hr-head', 'hr-perf':'view-hr-perf', 'hr-gaps':'view-hr-gaps', 'hr-reports':'view-hr-reports', 'hr-settings':'view-hr-settings', 'hr-import':'view-hr-import', 'hr-fix':'view-hr-fix', 'hr-hol':'view-hr-hol', 'hr-shifts':'view-hr-shifts', 'hr-lf':'view-hr-lf', 'hr-salc':'view-hr-salc', 'hr-doct':'view-hr-doct', 'hr-uniform':'view-hr-uniform', 'hr-lochr':'view-hr-lochr'};
+const HVIEWS = {'hr-overview':'view-hr-overview', 'hr-cand':'view-hr-cand', 'hr-cnew':'view-hr-cnew', 'hr-onew':'view-hr-onew', 'hr-offers':'view-hr-offers', 'hr-calc':'view-hr-calc', 'hr-refs':'view-hr-refs', 'hr-bgv':'view-hr-bgv', 'hr-hiran':'view-hr-hiran', 'hr-itacc':'view-hr-itacc', 'hr-uwait':'view-hr-uwait', 'hr-upo':'view-hr-upo', 'hr-umast':'view-hr-umast', 'hr-audit':'view-hr-audit', 'hr-addemp':'view-tm-addemp', 'hr-d-appoint':'view-hr-letters', 'hr-d-custom':'view-hr-letters', 'hr-d-exp':'view-hr-letters', 'hr-d-intern':'view-hr-letters', 'hr-d-offer':'view-hr-letters', 'hr-d-templates':'view-hr-letters', 'hr-d-transfer':'view-hr-letters', 'hr-l-appoint':'view-hr-letters', 'hr-l-custom':'view-hr-letters', 'hr-l-exp':'view-hr-letters', 'hr-l-intern':'view-hr-letters', 'hr-l-offer':'view-hr-letters', 'hr-l-templates':'view-hr-letters', 'hr-l-transfer':'view-hr-letters', 'hr-wf-emp':'view-hr-wf', 'hr-wf-hire':'view-hr-wf', 'hr-wf-ins':'view-hr-wf', 'hr-wf-prop':'view-hr-wf', 'hr-emp':'view-hr-emp', 'hr-onb':'view-hr-onb', 'hr-forms':'view-hr-forms', 'hr-openreq':'view-hr-openreq', 'hr-openpos':'view-hr-openpos', 'hr-recruit':'view-hr-recruit', 'hr-letters':'view-hr-letters', 'hr-resig':'view-hr-resig', 'hr-exits':'view-hr-exits', 'hr-exitrep':'view-hr-exitrep', 'hr-att':'view-hr-att', 'hr-punch':'view-hr-punch', 'hr-punchap':'view-hr-punchap', 'hr-leave':'view-hr-leave', 'hr-compoff':'view-hr-compoff', 'hr-reg':'view-hr-reg', 'hr-lbal':'view-hr-lbal', 'hr-ledger':'view-hr-ledger', 'hr-rules':'view-hr-rules', 'hr-matt':'view-hr-matt', 'hr-tds':'view-hr-tds', 'hr-tds-classic':'view-hr-tds-classic', 'hr-assets':'view-hr-assets', 'hr-itreq':'view-hr-itreq', 'hr-wf':'view-hr-wf', 'hr-wf-classic':'view-hr-wf-classic', 'hr-head':'view-hr-head', 'hr-perf':'view-hr-perf', 'hr-gaps':'view-hr-gaps', 'hr-reports':'view-hr-reports', 'hr-settings':'view-hr-settings', 'hr-import':'view-hr-import', 'hr-fix':'view-hr-fix', 'hr-hol':'view-hr-hol', 'hr-shifts':'view-hr-shifts', 'hr-lf':'view-hr-lf', 'hr-salc':'view-hr-salc', 'hr-doct':'view-hr-doct', 'hr-uniform':'view-hr-uniform', 'hr-lochr':'view-hr-lochr'};
 const TMVIEWS = {'tm-overview':'view-tm-overview', 'tm-my':'view-tm-my', 'tm-tree':'view-tm-tree', 'tm-org':'view-tm-org', 'tm-an':'view-tm-an', 'tm-att':'view-tm-att', 'tm-leaves':'view-tm-leaves', 'tm-punch':'view-tm-punch', 'tm-reg':'view-tm-reg', 'tm-req':'view-tm-req', 'tm-exit':'view-tm-exit', 'tm-payadj':'view-tm-payadj', 'tm-itacc':'view-tm-itacc', 'tm-hire':'view-tm-hire', 'tm-addemp':'view-tm-addemp'};
 const TRVVIEWS = {'tv-overview':'view-tv-overview', 'tv-my':'view-tv-my', 'tv-on':'view-tv-on', 'tv-hist':'view-tv-hist', 'tv-new':'view-tv-new', 'tv-admin':'view-tv-admin'};
 const TKVIEWS = {'tk-overview':'view-tk-overview', 'tk-my':'view-tk-my', 'tk-raised':'view-tk-raised', 'tk-itq':'view-tk-itq', 'tk-prop':'view-tk-prop', 'tk-all':'view-tk-all', 'tk-new':'view-tk-new', 'tk-its':'view-tk-its', 'tk-proj':'view-tk-proj'};
@@ -12141,7 +12376,7 @@ const BDVIEWS = {'bd-overview':'view-bd-overview', 'bd-pipeline':'view-bd-pipeli
 const SECTIONS = [['founder','founder-sub',FVIEWS], ['dash','dash-sub',DVIEWS], ['portal','mp-sub',MVIEWS], ['maint','mt-sub',TVIEWS], ['hr','hr-sub',HVIEWS], ['team','team-sub',TMVIEWS], ['travel','travel-sub',TRVVIEWS], ['tasks','tasks-sub',TKVIEWS], ['okr','okr-sub',OKVIEWS], ['revenue','revenue-sub',RVVIEWS], ['bd','bd-sub',BDVIEWS]];
 const SUBS = [['pg-sub','[data-pg]',h => h==='perf'||h==='goals'], ['ap-sub','[data-apr]',h => h.startsWith('ap-')],
   ['ctl-sub','[data-ctl]',h => h==='audit-log'||h==='typography'], ['bld-sub','[data-bld]',h => h==='db-feeds'||h==='db-feedbuilder'],
-  ['att-sub','[data-attgrp]',h => ['mp-att','mp-leave','mp-holidays','mp-shifts','mp-reg'].includes(h)], ['pay-sub','[data-paygrp]',h => h==='mp-pay'||h==='mp-tds'], ['prof-sub','[data-prof]',h => ['mp-profile','mp-idcard','mp-password','mp-policy','mp-docs','mp-goals'].includes(h)], ['hlp-sub','[data-hlpgrp]',h => h.startsWith('mt-hlp')], ['mtreq-sub','[data-mtreq]',h => ['mt-requests','mt-approvals','mt-myreq'].includes(h)], ['mtprv-sub','[data-mtprv]',h => ['mt-amcs','mt-lic','mt-prev'].includes(h)], ['mtspd-sub','[data-mtspd]',h => ['mt-spend','mt-spend-full','mt-inv','mt-reports'].includes(h)], ['mpexp-sub','[data-mpexp]',h => ['mp-exp','mp-trlimit'].includes(h)], ['mpast-sub','[data-mpast]',h => ['mp-assets','mp-itreq'].includes(h)], ['mpref-sub','[data-mpref]',h => ['mp-ref','mp-resign'].includes(h)], ['tmmy-sub','[data-tmmy]',h => ['tm-my','tm-tree','tm-org','tm-an'].includes(h)], ['tmatt-sub','[data-tmatt]',h => ['tm-att','tm-leaves','tm-punch','tm-reg'].includes(h)], ['tmreq-sub','[data-tmreq]',h => ['tm-req','tm-exit','tm-payadj','tm-itacc'].includes(h)], ['tmhir-sub','[data-tmhir]',h => ['tm-hire','tm-addemp'].includes(h)], ['hrppl-sub','[data-hrppl]',h => ['hr-wf-emp','hr-emp','hr-import'].includes(h)], ['hrhir-sub','[data-hrhir]',h => ['hr-addemp','hr-openreq','hr-openpos','hr-recruit','hr-onb','hr-forms','hr-cand','hr-offers','hr-calc','hr-refs','hr-bgv','hr-hiran','hr-letters','hr-l-offer','hr-l-appoint','hr-l-intern','hr-l-exp','hr-l-transfer','hr-l-custom','hr-l-templates'].includes(h)], ['hrexi-sub','[data-hrexi]',h => ['hr-resig','hr-exits','hr-exitrep'].includes(h)], ['hratt-sub','[data-hratt]',h => ['hr-att','hr-punch','hr-punchap','hr-leave','hr-lbal','hr-reg','hr-compoff','hr-ledger','hr-rules'].includes(h)], ['hrpay-sub','[data-hrpay]',h => ['hr-tds','hr-tds-classic'].includes(h)], ['hruni-sub','[data-hruni]',h => ['hr-uniform','hr-uwait','hr-upo','hr-umast'].includes(h)], ['hrast-sub','[data-hrast]',h => ['hr-assets','hr-itreq','hr-itacc','hr-d-offer','hr-d-appoint','hr-d-intern','hr-d-exp','hr-d-transfer','hr-d-custom','hr-d-templates'].includes(h)], ['hran-sub','[data-hran]',h => ['hr-wf','hr-wf-prop','hr-wf-hire','hr-wf-ins','hr-wf-classic','hr-perf','hr-gaps','hr-head','hr-reports','hr-matt','hr-audit'].includes(h)], ['hrset-sub','[data-hrset]',h => ['hr-settings','hr-fix','hr-hol','hr-shifts','hr-lf','hr-salc','hr-doct'].includes(h)], ['trvreq-sub','[data-trvreq]',h => ['tv-my','tv-on','tv-hist','tv-new'].includes(h)], ['tktk-sub','[data-tktk]',h => ['tk-my','tk-raised','tk-itq','tk-prop','tk-all','tk-new','tk-its'].includes(h)], ['rvrep-sub','[data-rvrep]',h => ['rv-portfolio','rv-gmv','rv-mtd','rv-monthly','rv-qtr','rv-year','rv-chcomp','rv-varch'].includes(h)], ['rvcon-sub','[data-rvcon]',h => ['rv-contrib','rv-extra','rv-comp','rv-compset'].includes(h)], ['rvpri-sub','[data-rvpri]',h => ['rv-unsold','rv-pricing','rv-pr-month','rv-pr-comp','rv-pr-ready','rv-pr-log','rv-fpricing','rv-shopper'].includes(h)], ['rvfnb-sub','[data-rvfnb]',h => ['rv-fnb','rv-units','rv-fnbbud','rv-items','rv-rest'].includes(h)], ['rvset-sub','[data-rvset]',h => ['rv-budget','rv-actuals','rv-sync','rv-team','rv-auditlog','rv-settings'].includes(h)], ['bdpip-sub','[data-bdpip]',h => ['bd-pipeline','bd-newlead','bd-idle'].includes(h)], ['bdq-sub','[data-bdq]',h => ['bd-qa','bd-qadmin'].includes(h)], ['bdbr-sub','[data-bdbr]',h => ['bd-brokers','bd-brlb'].includes(h)], ['bdan-sub','[data-bdan]',h => ['bd-an','bd-src','bd-prod','bd-team'].includes(h)], ['bdtt-sub','[data-bdtt]',h => ['bd-tasks','bd-travel','bd-travelnew'].includes(h)], ['bdset-sub','[data-bdset]',h => ['bd-settings','bd-admin','bd-stages','bd-dues','bd-meta','bd-deptap','bd-salrole','bd-inspq'].includes(h)]];
+  ['att-sub','[data-attgrp]',h => ['mp-att','mp-leave','mp-holidays','mp-shifts','mp-reg'].includes(h)], ['pay-sub','[data-paygrp]',h => h==='mp-pay'||h==='mp-tds'], ['prof-sub','[data-prof]',h => ['mp-profile','mp-idcard','mp-password','mp-policy','mp-docs','mp-goals'].includes(h)], ['hlp-sub','[data-hlpgrp]',h => h.startsWith('mt-hlp')], ['mtreq-sub','[data-mtreq]',h => ['mt-requests','mt-approvals','mt-myreq'].includes(h)], ['mtprv-sub','[data-mtprv]',h => ['mt-amcs','mt-lic','mt-prev'].includes(h)], ['mtspd-sub','[data-mtspd]',h => ['mt-spend','mt-spend-full','mt-inv','mt-reports'].includes(h)], ['mpexp-sub','[data-mpexp]',h => ['mp-exp','mp-trlimit'].includes(h)], ['mpast-sub','[data-mpast]',h => ['mp-assets','mp-itreq'].includes(h)], ['mpref-sub','[data-mpref]',h => ['mp-ref','mp-resign'].includes(h)], ['tmmy-sub','[data-tmmy]',h => ['tm-my','tm-tree','tm-org','tm-an'].includes(h)], ['tmatt-sub','[data-tmatt]',h => ['tm-att','tm-leaves','tm-punch','tm-reg'].includes(h)], ['tmreq-sub','[data-tmreq]',h => ['tm-req','tm-exit','tm-payadj','tm-itacc'].includes(h)], ['tmhir-sub','[data-tmhir]',h => ['tm-hire','tm-addemp'].includes(h)], ['hrppl-sub','[data-hrppl]',h => ['hr-wf-emp','hr-emp','hr-import'].includes(h)], ['hrhir-sub','[data-hrhir]',h => ['hr-addemp','hr-openreq','hr-openpos','hr-recruit','hr-onb','hr-forms','hr-cand','hr-cnew','hr-offers','hr-onew','hr-calc','hr-refs','hr-bgv','hr-hiran','hr-letters','hr-l-offer','hr-l-appoint','hr-l-intern','hr-l-exp','hr-l-transfer','hr-l-custom','hr-l-templates'].includes(h)], ['hrexi-sub','[data-hrexi]',h => ['hr-resig','hr-exits','hr-exitrep'].includes(h)], ['hratt-sub','[data-hratt]',h => ['hr-att','hr-punch','hr-punchap','hr-leave','hr-lbal','hr-reg','hr-compoff','hr-ledger','hr-rules'].includes(h)], ['hrpay-sub','[data-hrpay]',h => ['hr-tds','hr-tds-classic'].includes(h)], ['hruni-sub','[data-hruni]',h => ['hr-uniform','hr-uwait','hr-upo','hr-umast'].includes(h)], ['hrast-sub','[data-hrast]',h => ['hr-assets','hr-itreq','hr-itacc','hr-d-offer','hr-d-appoint','hr-d-intern','hr-d-exp','hr-d-transfer','hr-d-custom','hr-d-templates'].includes(h)], ['hran-sub','[data-hran]',h => ['hr-wf','hr-wf-prop','hr-wf-hire','hr-wf-ins','hr-wf-classic','hr-perf','hr-gaps','hr-head','hr-reports','hr-matt','hr-audit'].includes(h)], ['hrset-sub','[data-hrset]',h => ['hr-settings','hr-fix','hr-hol','hr-shifts','hr-lf','hr-salc','hr-doct'].includes(h)], ['trvreq-sub','[data-trvreq]',h => ['tv-my','tv-on','tv-hist','tv-new'].includes(h)], ['tktk-sub','[data-tktk]',h => ['tk-my','tk-raised','tk-itq','tk-prop','tk-all','tk-new','tk-its'].includes(h)], ['rvrep-sub','[data-rvrep]',h => ['rv-portfolio','rv-gmv','rv-mtd','rv-monthly','rv-qtr','rv-year','rv-chcomp','rv-varch'].includes(h)], ['rvcon-sub','[data-rvcon]',h => ['rv-contrib','rv-extra','rv-comp','rv-compset'].includes(h)], ['rvpri-sub','[data-rvpri]',h => ['rv-unsold','rv-pricing','rv-pr-month','rv-pr-comp','rv-pr-ready','rv-pr-log','rv-fpricing','rv-shopper'].includes(h)], ['rvfnb-sub','[data-rvfnb]',h => ['rv-fnb','rv-units','rv-fnbbud','rv-items','rv-rest'].includes(h)], ['rvset-sub','[data-rvset]',h => ['rv-budget','rv-actuals','rv-sync','rv-team','rv-auditlog','rv-settings'].includes(h)], ['bdpip-sub','[data-bdpip]',h => ['bd-pipeline','bd-newlead','bd-idle'].includes(h)], ['bdq-sub','[data-bdq]',h => ['bd-qa','bd-qadmin'].includes(h)], ['bdbr-sub','[data-bdbr]',h => ['bd-brokers','bd-brlb'].includes(h)], ['bdan-sub','[data-bdan]',h => ['bd-an','bd-src','bd-prod','bd-team'].includes(h)], ['bdtt-sub','[data-bdtt]',h => ['bd-tasks','bd-travel','bd-travelnew'].includes(h)], ['bdset-sub','[data-bdset]',h => ['bd-settings','bd-admin','bd-stages','bd-dues','bd-meta','bd-deptap','bd-salrole','bd-inspq'].includes(h)]];
 function route(){
   const h = location.hash.slice(1);
   const all = Object.assign({}, FVIEWS, DVIEWS, MVIEWS, TVIEWS, HVIEWS, TMVIEWS, TRVVIEWS, TKVIEWS, OKVIEWS, RVVIEWS, BDVIEWS), inSec = !!all[h];
@@ -12154,7 +12389,7 @@ function route(){
   const hl = $('.nav a[data-view="home"]');
   hl.classList.toggle('on', !inSec);
   if(!inSec){ hl.setAttribute('aria-current','page'); show(h); } else hl.removeAttribute('aria-current');
-  document.title = Object.assign({}, {...{founder:'MMS Founder Overview', perf:'MMS Performance Analytics', goals:'MMS Goal Window', ezee:'MMS eZee Data', 'audit-log':'MMS Audit Log', typography:'MMS Typography', 'ap-all':'MMS All Approvals', 'ap-salary':'MMS Salary Approval', 'ap-incentive':'MMS Incentive Approval', 'ap-expense':'MMS Expense Approval'}, 'db-overview':'MMS Dashboard Builder', 'db-mine':'MMS My Dashboards', 'db-feeds':'MMS Feeds', 'db-feedbuilder':'MMS Feed Builder', 'db-depts':'MMS Department Homes'}, {'mp-overview':'MMS My Portal', 'mp-profile':'MMS My Profile', 'mp-idcard':'MMS ID card', 'mp-password':'MMS Change password', 'mp-policy':'MMS HR policy', 'mp-docs':'MMS Documents', 'mp-goals':'MMS My Goal', 'mp-pay':'MMS Salary Slips', 'mp-tds':'MMS TDS Declaration', 'mp-att':'MMS My Attendance', 'mp-leave':'MMS Leave Statement', 'mp-holidays':'MMS Holidays', 'mp-shifts':'MMS My Shifts', 'mp-reg':'MMS Regularization', 'mp-exp':'MMS Expense Claims', 'mp-assets':'MMS My Assets', 'mp-ref':'MMS Referrals', 'mt-overview':'MMS Maintenance', 'mt-requests':'MMS Maintenance Requests', 'mt-hlp':'MMS HLP Dashboard', 'mt-hlp-read':'MMS HLP Daily Readings', 'mt-hlp-budget':'MMS HLP Budget', 'mt-prev':'MMS Maintenance Preventive', 'mt-spend':'MMS Maintenance Spend vs Budget', 'hr-overview':'MMS HR Overview', 'hr-emp':'MMS HR Employees', 'hr-d-appoint':'MMS HR Appointment', 'hr-d-custom':'MMS HR Custom Letters', 'hr-d-exp':'MMS HR Experience', 'hr-d-intern':'MMS HR Internship', 'hr-d-offer':'MMS HR Offer of Employment', 'hr-d-templates':'MMS HR Letter Templates', 'hr-d-transfer':'MMS HR Transfer & Designation', 'hr-l-appoint':'MMS HR Appointment', 'hr-l-custom':'MMS HR Custom Letters', 'hr-l-exp':'MMS HR Experience', 'hr-l-intern':'MMS HR Internship', 'hr-l-offer':'MMS HR Offer of Employment', 'hr-l-templates':'MMS HR Letter Templates', 'hr-l-transfer':'MMS HR Transfer & Designation', 'hr-wf-emp':'MMS HR Workforce analytics', 'hr-wf-hire':'MMS HR Workforce Hiring & retention', 'hr-wf-ins':'MMS HR Workforce Insights', 'hr-wf-prop':'MMS HR Workforce Property detail', 'hr-addemp':'MMS HR Add New Employee', 'hr-audit':'MMS HR Internal Audits', 'hr-bgv':'MMS HR Background Verification', 'hr-calc':'MMS HR Salary Calculator', 'hr-cand':'MMS HR Candidate Pipeline', 'hr-hiran':'MMS HR Hiring Analytics', 'hr-itacc':'MMS HR IT Access Grants', 'hr-offers':'MMS HR Offers Register', 'hr-refs':'MMS HR Referrals', 'hr-umast':'MMS HR Uniform Masters', 'hr-upo':'MMS HR Uniform Purchase Orders', 'hr-uwait':'MMS HR Uniform Allotment', 'hr-onb':'MMS HR Onboarding Request', 'hr-forms':'MMS HR Forms Received', 'hr-openreq':'MMS HR Opening requests', 'hr-openpos':'MMS HR Open Positions', 'hr-recruit':'MMS HR Recruitment Assignment', 'hr-letters':'MMS HR Offer Letter & Templates', 'hr-resig':'MMS HR Resignation Requests', 'hr-exits':'MMS HR Exit Requests', 'hr-exitrep':'MMS HR Exit Report', 'hr-att':'MMS HR Attendance', 'hr-punch':'MMS HR Punch Data', 'hr-punchap':'MMS HR Punch Approvals', 'hr-leave':'MMS HR Leave Requests', 'hr-compoff':'MMS HR Comp-off Claims', 'hr-reg':'MMS HR Regularization', 'hr-lbal':'MMS HR Leave Balance', 'hr-ledger':'MMS HR Comp Off Ledger', 'hr-rules':'MMS HR Attendance Rules', 'hr-matt':'MMS HR Monthly Attendance', 'hr-tds':'MMS HR TDS Dashboard', 'hr-tds-classic':'MMS HR TDS: full page', 'hr-assets':'MMS HR Assets', 'hr-itreq':'MMS HR Request IT Asset', 'hr-wf':'MMS HR Workforce & Attrition', 'hr-wf-classic':'MMS HR Workforce & Attrition: full page', 'hr-head':'MMS HR Headcount Analytics', 'hr-perf':'MMS HR Performance Analytics', 'hr-gaps':'MMS HR Tracking Gaps', 'hr-reports':'MMS HR Reports', 'hr-settings':'MMS HR Settings', 'hr-import':'MMS HR Bulk Import', 'hr-fix':'MMS HR Data fix', 'hr-hol':'MMS HR Holidays', 'hr-shifts':'MMS HR Shifts', 'hr-lf':'MMS HR Leave Formations', 'hr-salc':'MMS HR Salary Components', 'hr-doct':'MMS HR Document Templates', 'hr-uniform':'MMS HR Uniforms', 'hr-lochr':'MMS HR Location HR', 'tm-overview':'MMS Team Overview', 'tm-my':'MMS Team Direct Reports', 'tm-att':'MMS Team Attendance', 'tm-req':'MMS Team My approvals', 'tm-hire':'MMS Team Hiring', 'tv-overview':'MMS Travel Overview', 'tv-my':'MMS Travel My requests', 'tv-on':'MMS Travel On travel', 'tv-hist':'MMS Travel History', 'tv-new':'MMS Travel New request', 'tv-admin':'MMS Travel Booking queue', 'tk-overview':'MMS Tasks Overview', 'tk-my':'MMS Tasks My tickets', 'tk-raised':'MMS Tasks Raised by me', 'tk-itq':'MMS Tasks IT', 'tk-prop':'MMS Tasks My property', 'tk-all':'MMS Tasks All', 'tk-new':'MMS Tasks New ticket', 'tk-its':'MMS Tasks IT Support', 'tk-proj':'MMS Tasks Projects', 'ok-overview':'MMS OKR Overview', 'ok-team':'MMS OKR My team', 'ok-corp':'MMS OKR Corporate team', 'ok-loc':'MMS OKR Location team', 'ok-ws':'MMS OKR Workspace', 'mp-itreq':'MMS IT Requests', 'mp-resign':'MMS Resign', 'mp-trlimit':'MMS Department Travel Limit', 'mt-amcs':'MMS Maintenance AMCs', 'mt-approvals':'MMS Maintenance Approvals', 'mt-inv':'MMS Maintenance Inventory', 'mt-lic':'MMS Maintenance Statutory licences', 'mt-myreq':'MMS Maintenance My Requests', 'mt-reports':'MMS Maintenance Reports', 'mt-spend-full':'MMS Maintenance Spend vs Budget: full page', 'tm-addemp':'MMS Team Add New Employee', 'tm-an':'MMS Team Analytics', 'tm-exit':'MMS Team Employee Exit', 'tm-itacc':'MMS Team IT Access', 'tm-leaves':'MMS Team Leaves', 'tm-org':'MMS Team Org Tree', 'tm-payadj':'MMS Team Payroll Adjustments', 'tm-punch':'MMS Team Punch Approvals', 'tm-reg':'MMS Team Regularization', 'tm-tree':'MMS Team Reporting Tree', 'rv-overview':'MMS Revenue Overview', 'rv-portfolio':'MMS Revenue Portfolio', 'rv-gmv':'MMS Revenue Moustache GMV', 'rv-mtd':'MMS Revenue MTD', 'rv-monthly':'MMS Revenue Monthly', 'rv-qtr':'MMS Revenue Quarterly', 'rv-year':'MMS Revenue Yearly', 'rv-chcomp':'MMS Revenue Channel Comparison', 'rv-varch':'MMS Revenue Variance - Channel', 'rv-contrib':'MMS Revenue Contribution', 'rv-extra':'MMS Revenue Extra Revenue', 'rv-comp':'MMS Revenue Complimentary', 'rv-compset':'MMS Revenue Complimentary Settings', 'rv-unsold':'MMS Revenue Future Unsold', 'rv-pricing':'MMS Revenue Pricing', 'rv-pr-month':'MMS Revenue Month View', 'rv-pr-comp':'MMS Revenue Competitors', 'rv-pr-ready':'MMS Revenue Push Readiness', 'rv-pr-log':'MMS Revenue Push log', 'rv-fpricing':'MMS Revenue Future Pricing', 'rv-shopper':'MMS Revenue Rate Shopper', 'rv-fnb':'MMS Revenue F&B Revenue', 'rv-units':'MMS Revenue Unit Sales', 'rv-fnbbud':'MMS Revenue Daily Budget', 'rv-items':'MMS Revenue Item Sub-categories', 'rv-rest':'MMS Revenue Restaurants', 'rv-bkaudit':'MMS Revenue Booking Audit', 'rv-budget':'MMS Revenue Budget', 'rv-actuals':'MMS Revenue Historical Actuals', 'rv-sync':'MMS Revenue Sync Status', 'rv-team':'MMS Revenue Revenue Team', 'rv-auditlog':'MMS Revenue Audit Log', 'rv-settings':'MMS Revenue Property Settings', 'bd-overview':'MMS BD Overview', 'bd-pipeline':'MMS BD Pipeline Kanban', 'bd-newlead':'MMS BD New Lead', 'bd-idle':'MMS BD Stale Leads', 'bd-qa':'MMS BD Quality Analytics', 'bd-qadmin':'MMS BD Quality Scoring Setup', 'bd-brokers':'MMS BD Brokers', 'bd-brlb':'MMS BD Broker Leaderboard', 'bd-an':'MMS BD Analytics', 'bd-src':'MMS BD Source Analytics', 'bd-prod':'MMS BD Product Analytics', 'bd-team':'MMS BD Team Performance', 'bd-tasks':'MMS BD Tasks', 'bd-travel':'MMS BD Travel & Visits', 'bd-travelnew':'MMS BD New Travel Plan', 'bd-settings':'MMS BD BD Settings', 'bd-admin':'MMS BD BD Admin', 'bd-stages':'MMS BD Stage Templates', 'bd-dues':'MMS BD Stage Due Defaults', 'bd-meta':'MMS BD Meta Lead Filters', 'bd-deptap':'MMS BD Department Approvers', 'bd-salrole':'MMS BD Salary Role Defaults', 'bd-inspq':'MMS BD Inspection Questions'})[h] || 'MMS Home Redesign';
+  document.title = Object.assign({}, {...{founder:'MMS Founder Overview', perf:'MMS Performance Analytics', goals:'MMS Goal Window', ezee:'MMS eZee Data', 'audit-log':'MMS Audit Log', typography:'MMS Typography', 'ap-all':'MMS All Approvals', 'ap-salary':'MMS Salary Approval', 'ap-incentive':'MMS Incentive Approval', 'ap-expense':'MMS Expense Approval'}, 'db-overview':'MMS Dashboard Builder', 'db-mine':'MMS My Dashboards', 'db-feeds':'MMS Feeds', 'db-feedbuilder':'MMS Feed Builder', 'db-depts':'MMS Department Homes'}, {'mp-overview':'MMS My Portal', 'mp-profile':'MMS My Profile', 'mp-idcard':'MMS ID card', 'mp-password':'MMS Change password', 'mp-policy':'MMS HR policy', 'mp-docs':'MMS Documents', 'mp-goals':'MMS My Goal', 'mp-pay':'MMS Salary Slips', 'mp-tds':'MMS TDS Declaration', 'mp-att':'MMS My Attendance', 'mp-leave':'MMS Leave Statement', 'mp-holidays':'MMS Holidays', 'mp-shifts':'MMS My Shifts', 'mp-reg':'MMS Regularization', 'mp-exp':'MMS Expense Claims', 'mp-assets':'MMS My Assets', 'mp-ref':'MMS Referrals', 'mt-overview':'MMS Maintenance', 'mt-requests':'MMS Maintenance Requests', 'mt-hlp':'MMS HLP Dashboard', 'mt-hlp-read':'MMS HLP Daily Readings', 'mt-hlp-budget':'MMS HLP Budget', 'mt-prev':'MMS Maintenance Preventive', 'mt-spend':'MMS Maintenance Spend vs Budget', 'hr-overview':'MMS HR Overview', 'hr-emp':'MMS HR Employees', 'hr-d-appoint':'MMS HR Appointment', 'hr-d-custom':'MMS HR Custom Letters', 'hr-d-exp':'MMS HR Experience', 'hr-d-intern':'MMS HR Internship', 'hr-d-offer':'MMS HR Offer of Employment', 'hr-d-templates':'MMS HR Letter Templates', 'hr-d-transfer':'MMS HR Transfer & Designation', 'hr-l-appoint':'MMS HR Appointment', 'hr-l-custom':'MMS HR Custom Letters', 'hr-l-exp':'MMS HR Experience', 'hr-l-intern':'MMS HR Internship', 'hr-l-offer':'MMS HR Offer of Employment', 'hr-l-templates':'MMS HR Letter Templates', 'hr-l-transfer':'MMS HR Transfer & Designation', 'hr-wf-emp':'MMS HR Workforce analytics', 'hr-wf-hire':'MMS HR Workforce Hiring & retention', 'hr-wf-ins':'MMS HR Workforce Insights', 'hr-wf-prop':'MMS HR Workforce Property detail', 'hr-addemp':'MMS HR Add New Employee', 'hr-audit':'MMS HR Internal Audits', 'hr-bgv':'MMS HR Background Verification', 'hr-calc':'MMS HR Salary Calculator', 'hr-cand':'MMS HR Candidate Pipeline', 'hr-cnew':'MMS New Candidate', 'hr-onew':'MMS New Offer', 'hr-hiran':'MMS HR Hiring Analytics', 'hr-itacc':'MMS HR IT Access Grants', 'hr-offers':'MMS HR Offers Register', 'hr-refs':'MMS HR Referrals', 'hr-umast':'MMS HR Uniform Masters', 'hr-upo':'MMS HR Uniform Purchase Orders', 'hr-uwait':'MMS HR Uniform Allotment', 'hr-onb':'MMS HR Onboarding Request', 'hr-forms':'MMS HR Forms Received', 'hr-openreq':'MMS HR Opening requests', 'hr-openpos':'MMS HR Open Positions', 'hr-recruit':'MMS HR Recruitment Assignment', 'hr-letters':'MMS HR Offer Letter & Templates', 'hr-resig':'MMS HR Resignation Requests', 'hr-exits':'MMS HR Exit Requests', 'hr-exitrep':'MMS HR Exit Report', 'hr-att':'MMS HR Attendance', 'hr-punch':'MMS HR Punch Data', 'hr-punchap':'MMS HR Punch Approvals', 'hr-leave':'MMS HR Leave Requests', 'hr-compoff':'MMS HR Comp-off Claims', 'hr-reg':'MMS HR Regularization', 'hr-lbal':'MMS HR Leave Balance', 'hr-ledger':'MMS HR Comp Off Ledger', 'hr-rules':'MMS HR Attendance Rules', 'hr-matt':'MMS HR Monthly Attendance', 'hr-tds':'MMS HR TDS Dashboard', 'hr-tds-classic':'MMS HR TDS: full page', 'hr-assets':'MMS HR Assets', 'hr-itreq':'MMS HR Request IT Asset', 'hr-wf':'MMS HR Workforce & Attrition', 'hr-wf-classic':'MMS HR Workforce & Attrition: full page', 'hr-head':'MMS HR Headcount Analytics', 'hr-perf':'MMS HR Performance Analytics', 'hr-gaps':'MMS HR Tracking Gaps', 'hr-reports':'MMS HR Reports', 'hr-settings':'MMS HR Settings', 'hr-import':'MMS HR Bulk Import', 'hr-fix':'MMS HR Data fix', 'hr-hol':'MMS HR Holidays', 'hr-shifts':'MMS HR Shifts', 'hr-lf':'MMS HR Leave Formations', 'hr-salc':'MMS HR Salary Components', 'hr-doct':'MMS HR Document Templates', 'hr-uniform':'MMS HR Uniforms', 'hr-lochr':'MMS HR Location HR', 'tm-overview':'MMS Team Overview', 'tm-my':'MMS Team Direct Reports', 'tm-att':'MMS Team Attendance', 'tm-req':'MMS Team My approvals', 'tm-hire':'MMS Team Hiring', 'tv-overview':'MMS Travel Overview', 'tv-my':'MMS Travel My requests', 'tv-on':'MMS Travel On travel', 'tv-hist':'MMS Travel History', 'tv-new':'MMS Travel New request', 'tv-admin':'MMS Travel Booking queue', 'tk-overview':'MMS Tasks Overview', 'tk-my':'MMS Tasks My tickets', 'tk-raised':'MMS Tasks Raised by me', 'tk-itq':'MMS Tasks IT', 'tk-prop':'MMS Tasks My property', 'tk-all':'MMS Tasks All', 'tk-new':'MMS Tasks New ticket', 'tk-its':'MMS Tasks IT Support', 'tk-proj':'MMS Tasks Projects', 'ok-overview':'MMS OKR Overview', 'ok-team':'MMS OKR My team', 'ok-corp':'MMS OKR Corporate team', 'ok-loc':'MMS OKR Location team', 'ok-ws':'MMS OKR Workspace', 'mp-itreq':'MMS IT Requests', 'mp-resign':'MMS Resign', 'mp-trlimit':'MMS Department Travel Limit', 'mt-amcs':'MMS Maintenance AMCs', 'mt-approvals':'MMS Maintenance Approvals', 'mt-inv':'MMS Maintenance Inventory', 'mt-lic':'MMS Maintenance Statutory licences', 'mt-myreq':'MMS Maintenance My Requests', 'mt-reports':'MMS Maintenance Reports', 'mt-spend-full':'MMS Maintenance Spend vs Budget: full page', 'tm-addemp':'MMS Team Add New Employee', 'tm-an':'MMS Team Analytics', 'tm-exit':'MMS Team Employee Exit', 'tm-itacc':'MMS Team IT Access', 'tm-leaves':'MMS Team Leaves', 'tm-org':'MMS Team Org Tree', 'tm-payadj':'MMS Team Payroll Adjustments', 'tm-punch':'MMS Team Punch Approvals', 'tm-reg':'MMS Team Regularization', 'tm-tree':'MMS Team Reporting Tree', 'rv-overview':'MMS Revenue Overview', 'rv-portfolio':'MMS Revenue Portfolio', 'rv-gmv':'MMS Revenue Moustache GMV', 'rv-mtd':'MMS Revenue MTD', 'rv-monthly':'MMS Revenue Monthly', 'rv-qtr':'MMS Revenue Quarterly', 'rv-year':'MMS Revenue Yearly', 'rv-chcomp':'MMS Revenue Channel Comparison', 'rv-varch':'MMS Revenue Variance - Channel', 'rv-contrib':'MMS Revenue Contribution', 'rv-extra':'MMS Revenue Extra Revenue', 'rv-comp':'MMS Revenue Complimentary', 'rv-compset':'MMS Revenue Complimentary Settings', 'rv-unsold':'MMS Revenue Future Unsold', 'rv-pricing':'MMS Revenue Pricing', 'rv-pr-month':'MMS Revenue Month View', 'rv-pr-comp':'MMS Revenue Competitors', 'rv-pr-ready':'MMS Revenue Push Readiness', 'rv-pr-log':'MMS Revenue Push log', 'rv-fpricing':'MMS Revenue Future Pricing', 'rv-shopper':'MMS Revenue Rate Shopper', 'rv-fnb':'MMS Revenue F&B Revenue', 'rv-units':'MMS Revenue Unit Sales', 'rv-fnbbud':'MMS Revenue Daily Budget', 'rv-items':'MMS Revenue Item Sub-categories', 'rv-rest':'MMS Revenue Restaurants', 'rv-bkaudit':'MMS Revenue Booking Audit', 'rv-budget':'MMS Revenue Budget', 'rv-actuals':'MMS Revenue Historical Actuals', 'rv-sync':'MMS Revenue Sync Status', 'rv-team':'MMS Revenue Revenue Team', 'rv-auditlog':'MMS Revenue Audit Log', 'rv-settings':'MMS Revenue Property Settings', 'bd-overview':'MMS BD Overview', 'bd-pipeline':'MMS BD Pipeline Kanban', 'bd-newlead':'MMS BD New Lead', 'bd-idle':'MMS BD Stale Leads', 'bd-qa':'MMS BD Quality Analytics', 'bd-qadmin':'MMS BD Quality Scoring Setup', 'bd-brokers':'MMS BD Brokers', 'bd-brlb':'MMS BD Broker Leaderboard', 'bd-an':'MMS BD Analytics', 'bd-src':'MMS BD Source Analytics', 'bd-prod':'MMS BD Product Analytics', 'bd-team':'MMS BD Team Performance', 'bd-tasks':'MMS BD Tasks', 'bd-travel':'MMS BD Travel & Visits', 'bd-travelnew':'MMS BD New Travel Plan', 'bd-settings':'MMS BD BD Settings', 'bd-admin':'MMS BD BD Admin', 'bd-stages':'MMS BD Stage Templates', 'bd-dues':'MMS BD Stage Due Defaults', 'bd-meta':'MMS BD Meta Lead Filters', 'bd-deptap':'MMS BD Department Approvers', 'bd-salrole':'MMS BD Salary Role Defaults', 'bd-inspq':'MMS BD Inspection Questions'})[h] || 'MMS Home Redesign';
   window.scrollTo(0,0);
 }
 /* ---------- Theme toggle ---------- */

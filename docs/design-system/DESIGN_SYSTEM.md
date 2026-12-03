@@ -184,6 +184,8 @@ Measured by `tools/ds-lint.js` on 3 Dec 2026:
 
 ## 9. Change log
 
+- **3 Dec 2026 (HR hiring):** `.pp-seg` also takes links (`a` / `a.on`), used as the page switch for Candidates, Offers and Add New Employee; checkboxes in `.pp-chk` are square in every form (no inherited field padding); Edit employee popup reuses the `.dre` dialog.
+
 - **3 Dec 2026 (HR):** shared in-table dropdown `.tbl-sel`; HR Overview chart tooltip lines stay on one line.
 
 - **3 Dec 2026 (Founder):** shared date field `.dp` with calendar button; horizontal bar chart value labels and tooltip; expandable card table (FY breakdown); tree table with aligned guide lines and header bulk actions. Tables show all rows.

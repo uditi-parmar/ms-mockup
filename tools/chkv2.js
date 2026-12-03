@@ -10,7 +10,7 @@ const widths = process.argv.slice(3).map(Number); if (!widths.length) widths.pus
   for (const W of widths) {
     const p = await b.newPage({ viewport: { width: W, height: 900 } }); p.on('pageerror', e => errs.push(W + ' ' + e.message));
     await p.goto(file + '#home'); await p.waitForTimeout(300);
-    const groups = await p.$$eval('.subnav .sub2', s => s.map(x => ({ id: x.id, mod: x.closest('.subnav').id, items: [...x.querySelectorAll('a')].map(a => ({ h: a.getAttribute('href'), fv: a.dataset.fv || null })) })));
+    const groups = await p.$$eval('.subnav .sub2', s => s.map(x => ({ id: x.id, mod: x.closest('.subnav').id, items: [...x.querySelectorAll('a:not([data-tabof])')].map(a => ({ h: a.getAttribute('href'), fv: a.dataset.fv || null })) })));
     const bad = []; let n = 0;
     const state = sub => p.evaluate(sub => { const v = [...document.querySelectorAll('main.view')].filter(m => !m.hidden); const head = document.getElementById(sub).previousElementSibling;
       const on = [...document.querySelectorAll('.v2-tabs a.on')].map(a => a.getAttribute('href'));

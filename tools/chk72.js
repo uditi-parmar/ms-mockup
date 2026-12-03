@@ -40,7 +40,8 @@ const out = process.argv[2];
     await p.goto(file + '#hr-hiran'); await p.waitForTimeout(150); s.ha = [await p.$$eval('.ha-fr', x => x.length), await p.$$eval('#ha-lo tr', x => x.length)];
     await p.goto(file + '#hr-itacc'); await p.waitForTimeout(150); await p.click('.ia-nav [data-nd="Asset register"]'); s.ia = await toast();
     await p.goto(file + '#hr-offers'); await p.waitForTimeout(150); await p.click('#view-hr-offers .hr2-seg button:nth-child(3)'); s.of = await p.$eval('#view-hr-offers .hr2-seg .on', x => x.textContent);
-    await p.goto(file + '#hr-pos'); await p.waitForTimeout(150); s.pos = [await p.$$eval('#hrp-pos tr', x => x.length), await p.textContent('#view-hr-pos .crumb')];
+    // Positions page removed in fix79
+    //     await p.goto(file + '#hr-pos'); await p.waitForTimeout(150); s.pos = [await p.$$eval('#hrp-pos tr', x => x.length), await p.textContent('#view-hr-pos .crumb')];
     await p.goto(file + '#hr-addemp'); await p.waitForTimeout(150); s.addemp = await p.evaluate(() => [!document.getElementById('view-tm-addemp').hidden, !document.getElementById('hr-sub').hidden, document.getElementById('team-sub').hidden]);
     await p.goto(file + '#tm-addemp'); await p.waitForTimeout(150); s.tmAddemp = await p.evaluate(() => [!document.getElementById('view-tm-addemp').hidden, !document.getElementById('team-sub').hidden]);
     console.log(W, JSON.stringify({ items: items.length, bad, groups, s }));
