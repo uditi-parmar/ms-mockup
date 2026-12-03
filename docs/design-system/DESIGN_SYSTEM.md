@@ -1,0 +1,184 @@
+# Moustache Management System: Global UI Design System
+
+This is the single source of truth for how MS looks. Read it before any UI change, and update it in the same change whenever a token or a shared component changes.
+
+- **Scope:** the MS redesign mockup, `mms-home.html` and `mms-home-v2.html` (kept identical). It is one HTML file: one `<style>` block, the page markup, one `<script>` block.
+- **Theme:** the approved Moustache blue theme (navy sidebar `#111c30`, accent `#173566`, action blue `#2563eb`). Do not introduce a new theme or a new accent without approval. Direction: premium, minimal.
+- **Rule:** a global look is changed in ONE place (a token or a shared rule), never page by page.
+
+## 1. How the styling is organised
+
+| Layer | Where | Change it when |
+|---|---|---|
+| Theme tokens (colours, card shadow, font family) | the first three blocks of `<style>`: `:root`, the `prefers-color-scheme: dark` copy, and `:root[data-theme="dark"]` | a colour or the font changes. Light and dark values live side by side; change both dark copies together. |
+| Design tokens (type scale, weights, radius, shadows, charts, component tokens) | the `DESIGN TOKENS` block right after the theme blocks | sizes, weights, corner radius, table / button / field / card / chart styling change globally |
+| Shared component rules | plain class rules such as `th`, `td`, `.btn-solid`, `.fld`, `.card`, `.chip`, `.v2-tabs` | a component's structure or behaviour changes |
+| Page rules | rules scoped with `#view-…` or a module prefix (`.hr-…`, `.rv-…`, `.bd-…`, `.ol-…`) | only that page needs it. They must use tokens, never raw values. |
+| Shared script helpers | `window.MS` at the top of `<script>` (`MS.toast`, `MS.esc`), `combo()` for bar + line charts | behaviour shared by pages |
+
+Changing a token changes every page that uses it. Example: `--table-cell-size` is read by the one `td` rule that every table uses.
+
+## 2. Colour system
+
+All colours are tokens. Light value first, dark value second.
+
+### Brand and action
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `--accent` | `#173566` | `#2f5bb0` | primary brand blue: solid buttons, selected sidebar item, active tab underline |
+| `--accent-ink` | `#173566` | `#9dbcf5` | accent used as text or outline (ghost buttons, links, selected tab text) |
+| `--on-accent` | `#ffffff` | `#ffffff` | text and icons on accent or dark fills |
+| `--icon-blue` | `#2563eb` | `#7aa7ff` | action blue: icons, focus rings, primary chart series |
+| `--accent-hover` | `#132a57` | same | hover / pressed accent |
+| `--accent-line` | `#bfd0ea` | same | soft accent border |
+| `--pale` | `#eff5ff` | `#1a2a4a` | selected / highlighted background, info chip |
+
+### Backgrounds, surfaces, borders
+| Token | Light | Dark | Use |
+|---|---|---|---|
+| `--bg` | `#ffffff` | `#0b1220` | page background |
+| `--surface` | `#ffffff` | `#111a2e` | cards, fields, menus |
+| `--surface-2` | `#f8fafc` | `#16213a` | table header, row hover, tab bar band, segmented control track |
+| `--border` | `#e2e8f0` | `#24324d` | card, field and table outline |
+| `--border-strong` | `#cbd5e1` | same | checkbox and stronger control outline |
+| `--line` | `#f1f5f9` | `#1c2840` | row dividers inside a table or card |
+| `--white` | `#fff` | same | fixed white (checkbox face, letter paper) |
+
+### Sidebar
+`--side` `#111c30` (background), `--side-2` `#22314b` (hover / group), `--side-line` `#33435e`, `--side-text` `#e2e8f0`, `--side-label` `#8592a8` (section labels), `--side-active` `#173566` (selected item).
+
+### Text
+| Token | Light | Use |
+|---|---|---|
+| `--heading` | `#0b192c` | page titles |
+| `--ink` | `#0f172a` | primary text, table cells, field values |
+| `--ink-2` | `#1e293b` | strong secondary text |
+| `--text` | `#334155` | body text |
+| `--sub` | `#475569` | secondary text |
+| `--muted` | `#64748b` | labels, helper text, table headers |
+| `--faint` | `#94a3b8` | placeholders, disabled text |
+
+### Status
+| Meaning | Text token | Background token | Chip class |
+|---|---|---|---|
+| Success | `--good-fg` `#047857` (`--ok` `#059669` for numbers) | `--good-bg` `#ecfdf5` | `.chip.good` |
+| Warning | `--watch-fg` `#b45309` | `--watch-bg` `#fffbeb` | `.chip.watch` |
+| Error / needs action | `--act-fg` `#be123c` (`--danger` `#e33d3d` for destructive buttons) | `--act-bg` `#fff1f2` | `.chip.act` |
+| Information | `--accent-ink` | `--pale` | `.chip.blue` |
+| Neutral / not applicable | `--na-fg` `#64748b` | `--na-bg` `#f1f5f9` | `.chip.na` |
+
+Other status pairs in use: `--alert-*` (approval queue banner), `--miss-*` (missing data), `--hos-*`, `--top-*`, `--sel-*`.
+
+### States
+- **Hover:** rows and menu items use `--surface-2`; accent fills use `--accent-hover`.
+- **Active / selected:** sidebar item `--side-active` with white text; tabs `--accent-ink` text with a 2px `--accent` underline; segmented controls `--surface` face on a `--surface-2` track (or `--accent` fill with `--on-accent` text for `.pp-seg`).
+- **Focus:** 2px outline in `--accent-ink` (global `:focus-visible`), `--icon-blue` on fields.
+- **Disabled:** opacity `.45` to `.5`, `cursor: not-allowed`.
+
+## 3. Typography
+
+- **Font family:** `--font`, currently Poppins with system fallbacks. `--font-mono` for codes and ids. Change the family here only.
+- **Type scale tokens:** `--fs-<px>` (for example `--fs-12`, `--fs-12-5`). Every font size in the CSS uses one. To scale a size everywhere, change its token.
+- **Weights:** `--fw-regular` 400, `--fw-medium` 500, `--fw-semibold` 600, `--fw-bold` 700, `--fw-extrabold` 800.
+
+| Role | Size | Weight | Token / rule |
+|---|---|---|---|
+| Page title (h1) | 24 | 800 | `--page-title-size`, `--page-title-weight` (`.f-head h1`) |
+| Card / section title | 15 to 16 | 600 to 700 | `.mod-h h3` |
+| Body | 13 to 14 | 500 | `body`, `--fs-13`, `--fs-14` |
+| Table header | 10, uppercase, .06em tracking | 600 | `--table-head-size`, `--table-head-weight` |
+| Table cell | 13 | 400 to 500 | `--table-cell-size` |
+| Form label | 12 | 500 | `--label-size`, `--label-weight`, `--label-fg` |
+| Helper / note text | 12 | 500 | `--helper-size`, `--helper-fg` (`.mt-note`) |
+| KPI value | 18 | 600 | `.hlp-kpis b` |
+| KPI label | 10, uppercase | 600 | `.hlp-kpis small` |
+| Chip | 11 | 600 | `--chip-size`, `--chip-weight` |
+| Button | 12 | 600 | `--btn-size`, `--btn-weight` |
+| Sidebar item | 14 (sub-items 13 and 12) | 500 (600 selected) | `.nav a`, `.subnav a` |
+
+Numbers use `.num` (tabular figures).
+
+## 4. Components
+
+Use the shared class. Do not write a page-level copy.
+
+| Component | Shared class / helper | Tokens that control it |
+|---|---|---|
+| Tables | `.tbl-wrap > table` (`table.compact` for dense), `th`, `td`, `.r` (right align), `.num` | `--table-head-*`, `--table-cell-*`, `--table-pad-x`, `--table-pad-y`, `--table-compact-pad-y`, `--table-line`, `--table-row-hover`, `--table-radius` |
+| Buttons | `.btn-solid` (primary), `.btn-ghost` (secondary), `.sm` (small), `.link` (text button), `.hr2-ico` (icon button) | `--btn-h`, `--btn-pad-x`, `--btn-radius`, `--btn-size`, `--btn-weight`, `--btn-solid-*`, `--btn-ghost-*` |
+| Dropdowns / selects | `.fld > select` (native select with the shared chevron) | `--control-*` |
+| Input fields | `.fld > input`, `.fld > textarea` | `--control-h`, `--control-pad-x`, `--control-radius`, `--control-line`, `--control-bg`, `--control-fg`, `--control-size` |
+| Search bars | `.fld > input[type=search]`; the header search is `.top .search` | `--control-*` |
+| Filters | a `.hlp-ctl` row of `.fld` controls, optional `.btn-solid` Apply | `--control-*`, `--label-*` |
+| Date pickers | native `input[type=date]` / `[type=month]` inside `.fld` | `--control-*` |
+| Cards | `.card` (surface), `.card.panel` (padded section), `.mod-h` (card header row) | `--card-*`, `--panel-pad`, `--panel-radius` |
+| KPI strips | `.hlp-kpis` (+ `.mt-k3`, `.mt-k4`, `.hr-k6`, `.hr-k7` for column count) | type scale |
+| Graphs / charts | `combo(wrap, cfg)` for bar + line; SVG parts use `.grid`, `.ax`, `.mx`, series classes | `--chart-grid`, `--chart-guide`, `--chart-axis`, `--chart-1` (primary series), `--chart-2` (secondary), `--chart-3`, `--chart-neg`, `--cat-1` to `--cat-6` (category colours) |
+| Status badges | `.chip` + `.good` / `.watch` / `.act` / `.blue` / `.na`, `.nodot` to hide the dot | `--chip-*`, status colour tokens |
+| Tabs | page tabs under the title: `.v2-tabs` (built automatically from the sidebar groups, with a More menu); in-card tabs: `.as-tabs`; segmented switches: `.seg`, `.pp-seg` | accent tokens, `--surface-2` |
+| Modals / dialogs | `.scrim` + `.drawer` (side drawer), `.dre` (dialog) | `--shadow-modal`, `--surface`, `--border` |
+| Sidebar | `.side`, `.nav a`, `.subnav a` (one item per group; group pages are tabs) | `--side-*` |
+| Navigation menus | `.v2-menu` (More menu), `.hr-pick` (pick list) | `--shadow-menu`, `--surface`, `--border` |
+| Pagination | not used: tables show all rows and the page scrolls (no inner table scrolling) | - |
+| Tooltips | `.tip` (chart tooltip), native `title` for icon buttons | `--surface`, `--border` |
+| Toast notifications | `MS.toast('message')`, styled by `.toast` | `--r-12`, `--on-accent` |
+| Empty states | `.mt-empty` | `--empty-pad`, `--empty-size`, `--empty-fg` |
+| Loading states | not present in the mockup (static data). When added, use one shared `.skeleton` class driven by `--surface-2`; do not add per-page spinners. | - |
+| Notes / helper text | `.mt-note` | `--helper-*` |
+
+## 5. Layout and spacing
+
+- **App shell:** sidebar 244px + fluid content. The whole app renders at 90% (`html{zoom:.9}`) with no maximum width.
+- **Header:** sticky, 48px min height. Page tabs (`.v2-tabs`) stick directly under it, 48px tall.
+- **Page padding:** 16px on small screens, 32px from 900px wide (`.content`, `.top`).
+- **Section spacing:** 20px between sections of a page (`.content` gap); 14px between blocks inside a panel.
+- **Component spacing:** the spacing scale in use is 2, 4, 6, 8, 10, 12, 14, 16, 20, 24. Prefer 8, 12 and 16.
+- **Grid:** `.mt-g2` (two equal columns), `.mt-g21` (2 : 1), KPI strips as equal columns; all collapse to one column on narrow screens.
+- **Border radius:** `--r-8` controls inside tables, `--r-10` fields, `--r-12` tables and tiles, `--r-16` cards, `--r-24` panels, `--r-pill` buttons and chips, `--r-round` avatars and dots.
+- **Shadows:** `--shadow` (cards, off in dark), `--shadow-xs` (segmented control face), `--shadow-menu` (menus), `--shadow-pop` (popovers), `--shadow-modal` (dialogs).
+- **Dividers:** 1px `--border` around components, 1px `--line` between rows.
+- **Responsive behaviour:** designed for 1280 to 1600px wide. Tables must fit with no sideways scroll at 1600, 1536, 1440, 1366 and 1280. No inner vertical table scrolling. Text must not overlap; controls must not spill out of their card. Breakpoints in use: 1360, 1100 (sidebar hides), 900, 720.
+
+## 6. Rules for changing the UI
+
+1. Decide whether the request is global or page-specific.
+2. Global: change the token or the shared rule listed above. Do not touch individual pages.
+3. Page-specific: change that page's rule, still using tokens.
+4. Never add a raw px font size, numeric font weight, px radius or new hex colour to the CSS. Add or reuse a token.
+5. Never copy a component's rule for one page. Extend the shared class or add a variant class.
+6. Update this document in the same change.
+7. Verify (section 7).
+
+Examples:
+- "Change the font to a more modern font": change `--font` (and the Google Fonts link in `<head>`).
+- "Make all tables more compact": lower `--table-pad-y`, `--table-compact-pad-y`, `--table-head-pad-y`.
+- "Change the graph colours": change `--chart-1`, `--chart-2`, `--chart-3`, `--chart-neg`, `--cat-*`.
+- "Make all dropdowns cleaner": change `--control-*` or the one `.fld select` rule.
+- "Rounder buttons / squarer buttons": change `--btn-radius`.
+
+## 7. Verifying a change
+
+Run from the repo root with the bundled Node (`.tooling/node/bin/node`):
+
+- `node tools/ds-lint.js mms-home.html --max` fails if raw font sizes, weights, radii, JS colour literals or toast copies come back.
+- `node tools/ds-snap.js mms-home.html out.json` hashes a screenshot of every page (light, plus a dark sample); `node tools/ds-snap.js --diff before.json after.json` lists the pages that changed. A token change should change every page that uses it and no others.
+- `node tools/chk51.js <width>` scans every page for overlap, clipped text, wide tables and inner scrolling. `node tools/chkv2.js mms-home.html` clicks every tab.
+- Keep `mms-home.html` and `mms-home-v2.html` identical unless told otherwise.
+
+## 8. Known exceptions (not yet on tokens)
+
+Measured by `tools/ds-lint.js` on 3 Dec 2026:
+
+- **Page-only colours:** 71 hex uses (42 distinct) remain in page rules: the ID card gold palette, the letter paper preview (black on white, Times), category dots, a few one-off warm tints. They do not follow the dark theme.
+- **`rgba()` literals:** 25, mostly white overlays on the sidebar and scrims.
+- **Control heights:** fields are 40px by default (`--control-h`), but filter rows use 36px, table cells 30 to 32px, set per context (about 35 rules).
+- **Tab-like components:** five implementations (`.v2-tabs`, `.as-tabs`, `.seg`, `.pp-seg`, the `.ol-seg` pills). They share tokens but not one class.
+- **Chart rules:** grid, axis and series colours are tokens, but each chart still has its own selector block (`#rev-chart`, `#mth-chart`, `#view-perf svg`, `#view-hr-overview svg`, ...).
+- **Spacing:** gaps and paddings are literal px on the scale in section 5, not tokens.
+- **Inline styles:** 62 in markup and 35 in script templates (mostly computed bar widths).
+- **`!important`:** 72 uses, mostly table fit overrides and the v2 layout layer.
+- **Page-scoped rules:** 162 rules start with `#view-…`.
+
+## 9. Change log
+
+- **3 Dec 2026:** design system set up. Token block added; 613 font sizes, 469 weights, 319 radii, 45 font shorthands, 69 colours, 42 chart colours and 6 shadows moved to tokens; 16 core component rules pointed at component tokens; 15 toast copies replaced by `MS.toast`; JS category colours moved to `--cat-*`. No visual change.
