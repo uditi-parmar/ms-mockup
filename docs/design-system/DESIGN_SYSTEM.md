@@ -184,6 +184,8 @@ Measured by `tools/ds-lint.js` on 3 Dec 2026:
 
 ## 9. Change log
 
+- **3 Dec 2026 (B2C CRM):** new section with `.crmv` pages. Shared bits: `.crm-seg` (segmented tabs; with `data-cp` / `data-cpp` they switch in-page panels inside a `[data-cps]` box), `.crm-t` (compact table, cells stay on one line), `.hlp-kpis.crm-k5` (5 tiles), `.crm-prog` (target progress bar), `.crm-board` (lead board on the `.bdm-*` kanban), `.crm-pf` / `.crm-pc` (property cards), `.crm-set` (settings link cards), `.crm-kv` (label and value list), `.crm-tpl` (template list and editor). All colours and sizes are tokens.
+
 - **3 Dec 2026 (tab numbers):** page-strip tabs (`.hr-subrow`) show the page name only; the 2.1 / 3.1 / 4.1 numbers and the `.hr-subrow .num` rule are removed.
 
 - **3 Dec 2026 (Workforce pages as live):** `.wfi-g` lays out the Workforce Insights tables in a 3-column grid (2 columns at 1400px and below). `.wf-pick` is the centred empty state for Property detail when Location is All properties. The Exits & Resignations page is removed (not on live).
