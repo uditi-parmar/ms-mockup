@@ -110,16 +110,18 @@ Use the shared class. Do not write a page-level copy.
 | Input fields | `.fld > input`, `.fld > textarea` | `--control-h`, `--control-pad-x`, `--control-radius`, `--control-line`, `--control-bg`, `--control-fg`, `--control-size` |
 | Search bars | `.fld > input[type=search]`; the header search is `.top .search` | `--control-*` |
 | Filters | a `.hlp-ctl` row of `.fld` controls, optional `.btn-solid` Apply | `--control-*`, `--label-*` |
-| Date pickers | native `input[type=date]` / `[type=month]` inside `.fld` | `--control-*` |
+| Date pickers | `.fld > .dp > input[type=date]` + `.dp-btn` (calendar button that opens the picker; native indicator hidden). Use `.dp` for every new date field. | `--control-*`, `--icon-blue` |
 | Cards | `.card` (surface), `.card.panel` (padded section), `.mod-h` (card header row) | `--card-*`, `--panel-pad`, `--panel-radius` |
 | KPI strips | `.hlp-kpis` (+ `.mt-k3`, `.mt-k4`, `.hr-k6`, `.hr-k7` for column count) | type scale |
-| Graphs / charts | `combo(wrap, cfg)` for bar + line; SVG parts use `.grid`, `.ax`, `.mx`, series classes | `--chart-grid`, `--chart-guide`, `--chart-axis`, `--chart-1` (primary series), `--chart-2` (secondary), `--chart-3`, `--chart-neg`, `--cat-1` to `--cat-6` (category colours) |
+| Graphs / charts | `combo(wrap, cfg)` for bar + line; SVG parts use `.grid`, `.ax`, `.mx`, series classes. Horizontal bar charts (`.risk`) show the value at the end of each bar (`.risk-v`) and the same value in a hover / focus tooltip (`.tip`). Every chart shows its numbers on hover. | `--chart-grid`, `--chart-guide`, `--chart-axis`, `--chart-1` (primary series), `--chart-2` (secondary), `--chart-3`, `--chart-neg`, `--cat-1` to `--cat-6` (category colours) |
 | Status badges | `.chip` + `.good` / `.watch` / `.act` / `.blue` / `.na`, `.nodot` to hide the dot | `--chip-*`, status colour tokens |
+| Expandable card table | a `.link` toggle with `aria-expanded` + `aria-controls` that opens a `.tbl-wrap` table inside the card (Founder Revenue FY breakdown, `.fy-tg` / `.fy-bd`) | table tokens |
+| Tree table | rows indented 28px per level; `.tr` rail cells (`pipe`, `tee`, `elbow`) draw guide lines under the parent toggle; bulk actions live in the column header (Goal window) | `--border-strong` |
 | Tabs | page tabs under the title: `.v2-tabs` (built automatically from the sidebar groups, with a More menu); in-card tabs: `.as-tabs`; segmented switches: `.seg`, `.pp-seg` | accent tokens, `--surface-2` |
 | Modals / dialogs | `.scrim` + `.drawer` (side drawer), `.dre` (dialog) | `--shadow-modal`, `--surface`, `--border` |
 | Sidebar | `.side`, `.nav a`, `.subnav a` (one item per group; group pages are tabs) | `--side-*` |
 | Navigation menus | `.v2-menu` (More menu), `.hr-pick` (pick list) | `--shadow-menu`, `--surface`, `--border` |
-| Pagination | not used: tables show all rows and the page scrolls (no inner table scrolling) | - |
+| Pagination | not used: every table shows all its rows and the page scrolls (no inner table scrolling, no top-N cuts, expandable rows shown). Sample rows that fill a table are listed in its note. | - |
 | Tooltips | `.tip` (chart tooltip), native `title` for icon buttons | `--surface`, `--border` |
 | Toast notifications | `MS.toast('message')`, styled by `.toast` | `--r-12`, `--on-accent` |
 | Empty states | `.mt-empty` | `--empty-pad`, `--empty-size`, `--empty-fg` |
@@ -180,5 +182,7 @@ Measured by `tools/ds-lint.js` on 3 Dec 2026:
 - **Page-scoped rules:** 162 rules start with `#view-…`.
 
 ## 9. Change log
+
+- **3 Dec 2026 (Founder):** shared date field `.dp` with calendar button; horizontal bar chart value labels and tooltip; expandable card table (FY breakdown); tree table with aligned guide lines and header bulk actions. Tables show all rows.
 
 - **3 Dec 2026:** design system set up. Token block added; 613 font sizes, 469 weights, 319 radii, 45 font shorthands, 69 colours, 42 chart colours and 6 shadows moved to tokens; 16 core component rules pointed at component tokens; 15 toast copies replaced by `MS.toast`; JS category colours moved to `--cat-*`. No visual change.
