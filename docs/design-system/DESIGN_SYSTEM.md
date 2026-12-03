@@ -184,6 +184,8 @@ Measured by `tools/ds-lint.js` on 3 Dec 2026:
 
 ## 9. Change log
 
+- **3 Dec 2026 (Workforce pages as live):** `.wfi-g` lays out the Workforce Insights tables in a 3-column grid (2 columns at 1400px and below). `.wf-pick` is the centred empty state for Property detail when Location is All properties. The Exits & Resignations page is removed (not on live).
+
 - **3 Dec 2026 (HR follow-up):** `.hr-subrow` is the page strip under a header when one tab holds several pages (Workforce & Attrition, the 5 Uniforms sections). IT Access uses a 3-step explainer `.ia-how` and link cards `.ia-other` (the earlier `.ia-sec` / `.ia-grp` are removed). Location HR overview: `.lh-g` layout, `.lh-bar` fill bar, `.lh-att` attention list. `.tip-i` is a small info icon with a hover note.
 
 - **3 Dec 2026 (HR, match live):** no box inside a page scrolls on its own: lists (`.hr-scroll`, `.hr-list`, `.hr-pick`), BD card columns and side panels grow with their content (text editors excepted). New shared bits: grouped section links `.ia-sec` / `.ia-grp` (IT Access), roster shift pills `.lr-s` (m / e / n / off / ns / add), 24-hour coverage strip `.lr-hrs`, form grid `.lr-form`, paper-form grid `.us-g`. All colours and sizes are tokens.
