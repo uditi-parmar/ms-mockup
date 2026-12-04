@@ -63,11 +63,11 @@ const cfm = btn('Confirm', 'Marks this stay as happened. A green tick can be cli
 const ciRows = [`<tr><td class="muted">not pushed</td><td>Guest 201</td><td>${AG(1)}</td><td class="wrap">Rishikesh Select Mohanchatti</td>${tn('1')}${tn('1')}${tn('₹3,809.5')}<td class="num">BK-2612-021</td><td>${cfm}</td></tr>`];
 const coRows = [['1514', 202, 2, 'Jawai Luxuria', 2, 1, '₹45,335', 'Not in CRM', ''], ['6556', 203, 3, 'Mussoorie Select', 5, 1, '₹24,335', 'BK-2611-081', ['10:03 am', 3]], ['38', 204, 4, 'Moustache Camps Jaisalmer', 1, 2, '₹10,071', 'Not in CRM', ['10:54 am', 2]],
   ['73', 205, 4, 'Moustache Camps Jaisalmer', 1, 2, '₹10,000', 'BK-2611-069', ['10:54 am', 2]], ['5974', 206, 5, 'Koksar Luxuria', 1, 1, '₹6,000', 'BK-2611-064', ['10:55 am', 2]]]
-  .map(r => `<tr>${tn(r[0])}<td>Guest ${r[1]}</td><td>${AG(r[2])}</td><td class="wrap">${r[3]}</td>${tn(String(r[4]))}${tn(String(r[5]))}${tn(r[6])}<td class="${r[7] === 'Not in CRM' ? 'muted' : 'num'}">${r[7]}</td><td>${r[8] ? okTick(r[8][0], r[8][1]) : cfm}</td></tr>`);
-const ciHead = (last) => ['>eZee res. no', 'Guest', 'Agency', 'Property', '>Nights', '>Rooms', '>Value (pre-tax)', 'In CRM', last];
-const ciW = [9, 12, 13, 20, 7, 7, 11, 10, 11];
-const ciBox = `<h4 class="b2b-h4">Check-ins <span class="bad">1 to confirm</span></h4>${tbl('', ciHead('Arrived?'), ciRows, `<tr><td colspan="5">Total · 1 reservation</td>${tn('1')}${tn('₹3,809.5')}<td></td><td></td></tr>`, ciW)}
-        <h4 class="b2b-h4">Check-outs <span class="bad">1 to confirm</span></h4>${tbl('', ciHead('Departed?'), coRows, `<tr><td colspan="5">Total · 5 reservations</td>${tn('7')}${tn('₹95,741')}<td></td><td></td></tr>`, ciW)}
+  .map(r => `<tr><td class="num">${r[0]}</td><td>Guest ${r[1]}</td><td>${AG(r[2])}</td><td class="wrap">${r[3]}</td>${tn(String(r[4]))}${tn(String(r[5]))}${tn(r[6])}<td class="${r[7] === 'Not in CRM' ? 'muted' : 'num'}">${r[7]}</td><td>${r[8] ? okTick(r[8][0], r[8][1]) : cfm}</td></tr>`);
+const ciHead = (last) => ['eZee res. no', 'Guest', 'Agency', 'Property', '>Nights', '>Rooms', '>Value (pre-tax)', 'In CRM', last];
+const ciW = [10, 11, 11, 20, 8, 8, 12, 10, 10];
+const ciBox = `<h4 class="b2b-h4">Check-ins <span class="bad">1 to confirm</span></h4>${tbl('b2b-cit', ciHead('Arrived?'), ciRows, `<tr><td colspan="5">Total · 1 reservation</td>${tn('1')}${tn('₹3,809.5')}<td></td><td></td></tr>`, ciW)}
+        <h4 class="b2b-h4">Check-outs <span class="bad">1 to confirm</span></h4>${tbl('b2b-cit', ciHead('Departed?'), coRows, `<tr><td colspan="5">Total · 5 reservations</td>${tn('7')}${tn('₹95,741')}<td></td><td></td></tr>`, ciW)}
         <p class="mt-note">Read from eZee (sources B2B and B2B Old) and the CRM. eZee data refreshes every 3 hours (last 11:45 am). Confirm each one as it actually happens; a CRM booking still unconfirmed at 20:00 IST is reported to the manager and above. Click a green tick to undo it.</p>`;
 const TOP5 = [[1, 0, '-', 1, '₹4,68,192', 20], [2, 1, '1 (100%)', 1, '₹96,611', 6], [3, 0, '-', 2, '₹78,572', 18], [4, 1, '1 (100%)', 1, '₹38,095', 10], [5, 0, '-', 1, '₹37,143', 6]];
 const ovTop = tbl('', ['Top 5 travel agents', '>Leads', '>Conversion', '>Bookings', '>Revenue', '>Room nights'],
@@ -83,26 +83,51 @@ const widgets = `<div class="b2b-w3">
         <section class="card b2b-wc"><small class="b2b-cap">Call activity</small><b class="num b2b-big">0</b><small>click-to-call attempts since 2026-10-01</small><small class="muted">Counted from the activity log, so it starts at zero and stays there until an IVR provider is connected.</small></section>
       </div>
 `;
-const ovBody = `      <div class="crm-tbar">${range}<span class="crm-sp"></span>${chip('FY 2026-27', 'na')}${chip('PEAK season in force', 'good')}</div>
-${kp('b2b-k5', OVK)}      <div class="b2b-g21">
-${panel('b2b-ro-h', 'Revenue overview', 'chart', revChart, '<b class="num">₹9,26,563 total</b>')}${panel('b2b-cf-h', 'Conversion funnel', 'trend', funnel(FUN))}      </div>
+
+
+/* ---- Overview figures for every date basis and period (live, read 4 Dec 2026), see tools/b2b-ov-data.js ---- */
+const OD = require('./b2b-ov-data.js');
+const ODP = ['Today', 'This week', 'This month', 'Last month', 'Quarter', 'Year'];
+const odGet = key => { let d = OD[key]; if(d.same) d = Object.assign({}, OD[d.same], d); d = Object.assign({}, d); for(const f in d) if(d[f] === 'W') d[f] = OD.WEEK[f]; return d; };
+const agName = a => typeof a === 'number' ? AG(a) : a;
+const chartOf = key => { const [n, ax, s2] = OD.CH[key]; const bars = new Array(n).fill(null);
+  s2.split(' ').filter(Boolean).forEach(x => { const [i, h, v] = x.split('-'); bars[+i] = [+h, v]; });
+  return `<div class="b2b-bars" style="grid-template-columns:repeat(${n},minmax(0,1fr));gap:${n > 40 ? 1 : 3}px" role="img" aria-label="Revenue by day">${bars.map(b => `<span class="b2b-bar">${b ? `<i style="height:${Math.max(1, Math.round(b[0] / 96 * 100))}%">${b[1] ? `<em class="${b[0] >= 20 ? 'in' : 'out'}">₹${(+b[1]).toLocaleString('en-IN')}</em>` : ''}</i>` : ''}</span>`).join('')}</div><div class="b2b-ax">${ax.split(' ').map(a => `<small>${a}</small>`).join('')}</div>`; };
+const ovKp = d => { const k = d.k; const it = [['Total leads', k[0], 'vs last period · ' + k[1]], ['Failed leads', k[2], k[3] + ' · ' + k[4]], ['Confirmed bookings', k[5], k[6] + ' · ' + k[7]], ['Total revenue', k[8], k[9] + ' · ' + k[10]], ['Repeat agent bookings', k[11], k[12] + ' · ' + k[13]]];
+  if(k[14]) it.push(['Pipeline revenue', k[14], 'Open leads with a future check-in · not date-filtered']);
+  it.push(['Active agents', k[15], 'vs last period · ' + k[16]], ['New agents', k[17], 'vs last period · ' + k[18]], ['Total agents', '239', 'All time']); return kp('b2b-k5', it); };
+const fnbOf = d => `<div class="b2b-fnb"><div class="b2b-fnbs"><small class="b2b-cap">Attach rate</small><b class="num b2b-big">${d.fb[0]}</b><small>${d.fb[1]}</small><span class="b2b-fnbar">${bar(d.fb[2])}<i class="b2b-tgt" style="left:30%"></i></span><span class="b2b-fnl"><small>0%</small><small>target 30%</small><small>100%</small></span></div>${tbl('b2b-mp', ['Meal plan', '>Bookings', '>Revenue'], ['MAP', 'AP', 'APAI', 'MAPAI', 'Custom'].map((n, i) => { const r = d.mp[i], z = r[0] ? '' : 'muted'; return `<tr><td${z ? ' class="muted"' : ''}><b>${n}</b></td>${tn(String(r[0]), z)}${tn(r[1], z)}</tr>`; }), '', [40, 25, 35])}</div>`;
+const ovVar = (key, x) => { const d = odGet(key), basis = key[0], tot = d.tot;
+  return `      <div class="b2b-ov" data-ov="${key}"${key === 'b:This month' ? '' : ' hidden'}>
+${ovKp(d)}      <div class="b2b-g21">
+${panel('b2b-ro-h' + x, 'Revenue overview', 'chart', chartOf(key), `<b class="num">${tot} total</b>`)}${panel('b2b-cf-h' + x, 'Conversion funnel', 'trend', funnel([['Leads', d.fn[0].toLocaleString('en-IN'), 100], ['Qualified', d.fn[1], d.fn[2]], ['Proposals', d.fn[3], d.fn[4]], ['Booked', d.fn[5], d.fn[6]]]))}      </div>
       <div class="b2b-g21">
-${panel('b2b-lw-h', 'Location-wise performance', 'building', ovLoc, sel('Group by', ['By state', 'By property', 'By city'], 'crm-nolab'))}${panel('b2b-na-h', 'Needs action now', 'bell', needs)}      </div>
+${panel('b2b-lw-h' + x, 'Location-wise performance', 'building', d.loc.length ? tbl('', ['State', '>Bookings', '>Revenue', '>Room nights', '>ADR', '>Share'], d.loc.map(r => `<tr><td><b>${r[0]}</b></td>${tn(String(r[1]))}${tn(r[2])}${tn(String(r[3]))}${tn(r[4])}${tn(r[5])}</tr>`), '', [30, 13, 17, 14, 13, 13]) : `<div class="mt-empty">${d.locEmpty}</div>`, sel('Group by', ['By state', 'By property', 'By city'], 'crm-nolab'))}${panel('b2b-na-h' + x, 'Needs action now', 'bell', needs)}      </div>
       <div class="b2b-g21">
-${panel('b2b-bw-h', 'Brand-wise sales', 'grid', brand(BRAND))}${panel('b2b-nv-h', 'New vs returning agents', 'users', NVR)}      </div>
-${panel('b2b-ci-h', 'Today’s check-in / check-out', 'calcheck', ciBox, '<span class="muted">04 Dec 2026 · 2 still to confirm</span>')}${panel('b2b-aw-h', 'Agent-wise performance', 'users', ovTop + note('Other agencies with bookings: 11 · ₹2,07,951. Ranked by confirmed revenue. Leads and conversion are this period’s enquiries from that agency, so an agency whose bookings predate the window shows a dash rather than 0%.'), '<span class="muted">New agents <b>22</b> · Active agents <b>19</b> · Repeat agents <b>4</b></span>')}${panel('b2b-tm-h', 'Sales by team member', 'people3', ovTeam + note('Revenue is confirmed bookings only, on the date basis selected above. Provisional is bookings created but not yet confirmed in the booking builder, shown beside revenue and never counted in it. Conversion is leads won ÷ leads in this period. New-agent rev is the share of that seller’s revenue from agencies onboarded in this period. F&amp;B rate counts only MAP, AP, MAPAI, APAI and Custom meal plans.'))}${panel('b2b-fb-h', 'F&amp;B attach rate', 'cart', fnb)}${widgets}`;
+${panel('b2b-bw-h' + x, 'Brand-wise sales', 'grid', brand(['Hostel', 'Select', 'Luxuria'].map((n, i) => [n, d.br[i][0], d.br[i][1]])))}${panel('b2b-nv-h' + x, 'New vs returning agents', 'users', `<div class="b2b-brand b2b-nr"><div class="b2b-bc"><small class="b2b-cap">New agents</small><strong class="num">${d.nv[0][0]}</strong><small>${d.nv[0][1]}</small></div><div class="b2b-bc"><small class="b2b-cap">Returning</small><strong class="num">${d.nv[1][0]}</strong><small>${d.nv[1][1]}</small></div></div>`)}      </div>
+${panel('b2b-ci-h' + x, 'Today’s check-in / check-out', 'calcheck', ciBox, '<span class="muted">04 Dec 2026 · 2 still to confirm</span>')}${panel('b2b-aw-h' + x, 'Agent-wise performance', 'users', (d.top.length ? tbl('', ['Top 5 travel agents', '>Leads', '>Conversion', '>Bookings', '>Revenue', '>Room nights'], d.top.map((r, i) => `<tr><td><span class="b2b-rk">${i + 1}</span>${agName(r[0])}</td>${tn(String(r[1]))}${tn(r[2])}${tn(String(r[3]))}${tn(r[4])}${tn(String(r[5]))}</tr>`), '', [30, 12, 15, 13, 16, 14]) : `<div class="mt-empty">${d.topEmpty}</div>`) + note((d.oth ? `Other agencies with bookings: ${d.oth}. ` : '') + 'Ranked by confirmed revenue. Leads and conversion are this period’s enquiries from that agency, so an agency whose bookings predate the window shows a dash rather than 0%.'), `<span class="muted">New agents <b>${d.aw[0]}</b> · Active agents <b>${d.aw[1]}</b> · Repeat agents <b>${d.aw[2]}</b></span>`)}${panel('b2b-tm-h' + x, 'Sales by team member', 'people3', tbl('', ['B2B team', '>Leads', '>Conversion', '>Revenue', '>Room nights', '>New-agent rev', '>F&amp;B rate'], d.tm.map(r => `<tr><td><span class="nm">${E(r[0])}</span></td>${tn(String(r[1]))}${tn(r[2])}${tn(r[3])}${tn(String(r[4]))}${tn(r[5])}${tn(r[6])}</tr>`), '', [22, 10, 14, 15, 13, 14, 12]) + note('Revenue is confirmed bookings only, on the date basis selected above. Provisional is bookings created but not yet confirmed in the booking builder, shown beside revenue and never counted in it. Conversion is leads won ÷ leads in this period. New-agent rev is the share of that seller’s revenue from agencies onboarded in this period. F&amp;B rate counts only MAP, AP, MAPAI, APAI and Custom meal plans.'))}${panel('b2b-fb-h' + x, 'F&amp;B attach rate', 'cart', fnbOf(d))}<div class="b2b-w3${basis === 's' ? ' b2b-w2' : ''}">
+${basis === 'b' ? `        <section class="card b2b-wc"><small class="b2b-cap">Quarter pace</small><b class="num b2b-big">₹22,63,312</b><small>confirmed this quarter · 1 Oct to 31 Dec</small>${bar(70.3)}<small class="muted">70.3% of the quarter elapsed · set targets to see attainment</small></section>\n` : ''}        <section class="card b2b-wc"><small class="b2b-cap">Agent-wise revenue</small><ul class="b2b-awr">${AWR.map((r, i) => `<li><span>${AG(10 + i)}</span><b class="num">${r[0]}</b>${bar(r[1])}</li>`).join('')}</ul></section>
+        <section class="card b2b-wc"><small class="b2b-cap">Call activity</small><b class="num b2b-big">0</b><small>click-to-call attempts since 2026-10-01</small><small class="muted">Counted from the activity log, so it starts at zero and stays there until an IVR provider is connected.</small></section>
+      </div>
+      </div>
+`; };
+const ovRange = `<div class="b2b-rng">${seg('Date basis', [['Booking date', 'b'], ['Stay date', 's']], 'data-ob')}${seg('Period', ODP.map(p => [p, p]), 'data-op', '', 2)}<label class="fld crm-nolab"><span>From</span><input type="date" value="2026-12-01"></label><label class="fld crm-nolab"><span>To</span><input type="date" value="2026-12-31"></label></div>`;
+
+const ovBody = `      <div class="crm-tbar">${ovRange}<span class="crm-sp"></span>${chip('FY 2026-27', 'na')}${chip('PEAK season in force', 'good')}</div>
+${['b', 's'].flatMap(bs => ODP.map(p => bs + ':' + p)).map((k, x) => ovVar(k, x ? '-' + x : '')).join('')}${flag('Every period and both date bases show the live figures read on 4 Dec 2026. Executive and agency names are made up.')}`;
 
 /* ================= Leads (board and list) ================= */
 // Board cards: [name, value, brand, size, executive, old, idle]
 let agn = 30; const nm = n => ['b2b', 'Wedding', 'Reference', 'Owner', 'Self-Employed'].includes(n) ? n : AG(agn++);
 const COLS = [
-  ['New', '8', '₹16,487.77', [['TREVI', '₹0', '', '', 2, 0, 0], ['PAKHARE', '₹0', '', '', 1, 0, 0], ['Self-Employed', '₹0', '', '', 3, 0, 0], ['x', '₹0', '', '', 3, 0, 0], ['x', '₹0', 'Select', '4 pax', 1, 0, 0], ['x', '₹0', '', '', 3, 0, 0], ['x', '₹0', 'Luxuria', '2 pax', 8, 30, 30], ['x', '₹16,487.77', 'Luxuria', '2 rooms · 4 pax', 6, 31, 31]]],
-  ['Ongoing', '232', '₹18.4L', [['x', '₹0', '', '10 rooms · 20 pax', 3, 11, 0], ['x', '₹0', 'Luxuria', '', 3, 12, 0], ['x', '₹0', 'Select', '', 3, 11, 0], ['x', '₹0', '', '2 pax', 3, 6, 0], ['b2b', '₹0', 'Hostel', '2 pax', 3, 0, 0], ['x', '₹31,500', 'Luxuria', '2 pax', 2, 1, 0], ['x', '₹8,000', 'Luxuria', '1 rooms · 2 pax', 3, 0, 0], ['x', '₹0', 'Luxuria', '5 rooms · 10 pax', 2, 0, 0], ['x', '₹9,000', 'Select', '1 rooms · 2 pax', 2, 0, 0], ['x', '₹18,882', 'Select', '1 rooms · 2 pax', 1, 0, 0]], '+222 more, use List or narrow the search'],
+  ['New', '13', '₹16,487.77', [['TREVI', '₹0', '', '', 2, 0, 0], ['PAKHARE', '₹0', '', '', 1, 0, 0], ['Self-Employed', '₹0', '', '', 3, 0, 0], ['x', '₹0', '', '', 3, 0, 0], ['x', '₹0', 'Select', '4 pax', 1, 0, 0], ['x', '₹0', '', '', 3, 0, 0], ['x', '₹0', 'Luxuria', '2 pax', 8, 30, 30], ['x', '₹16,487.77', 'Luxuria', '2 rooms · 4 pax', 6, 31, 31]], '+5 more, use List or narrow the search'],
+  ['Ongoing', '226', '₹18.0L', [['x', '₹0', '', '10 rooms · 20 pax', 3, 11, 0], ['x', '₹0', 'Luxuria', '', 3, 12, 0], ['x', '₹0', 'Select', '', 3, 11, 0], ['x', '₹0', '', '2 pax', 3, 6, 0], ['b2b', '₹0', 'Hostel', '2 pax', 3, 0, 0], ['x', '₹31,500', 'Luxuria', '2 pax', 2, 1, 0], ['x', '₹8,000', 'Luxuria', '1 rooms · 2 pax', 3, 0, 0], ['x', '₹0', 'Luxuria', '5 rooms · 10 pax', 2, 0, 0], ['x', '₹9,000', 'Select', '1 rooms · 2 pax', 2, 0, 0], ['x', '₹18,882', 'Select', '1 rooms · 2 pax', 1, 0, 0]], '+216 more, use List or narrow the search'],
   ['Negotiating', '2', '₹11.6L', [['x', '₹0', '', '', 2, 2, 2], ['x', '₹0', '', '', 2, 3, 3]]],
-  ['Success', '190', '₹51.0L', [['x', '₹17,400', 'Select', '1 rooms · 2 pax', 1, 0, 0], ['x', '₹15,000', 'Luxuria', '1 rooms · 2 pax', 3, 0, 0], ['x', '₹4,000', 'Select', '1 rooms · 2 pax', 1, 0, 0]], '+187 more, use List or narrow the search'],
-  ['Failed', '710', '₹22.5L', [['x', '₹0', 'Select', '1 rooms · 2 pax', 1, 0, 0], ['b2b', '₹11,200', 'Select', '2 rooms · 4 pax', 3, 8, 0], ['b2b', '₹0', 'Luxuria', '2 pax', 3, 7, 0], ['x', '₹0', '', '3 pax', 2, 1, 0]], '+706 more, use List or narrow the search']];
-const LCARD = c => { const n = nm(c[0]); return `<div class="bdm-card b2b-lc" role="button" tabindex="0" data-say="Opens the lead for ${n}: agency, contact, stay, quote and follow-ups."><div class="t"><b>${n}</b><b class="num">${c[1]}</b></div><div class="b2b-lr">${c[2] ? chip(c[2], 'na') : '<span class="muted">no brand</span>'}<span class="num muted">${c[3] || '-'}</span></div><div class="ft"><span class="b2b-ex">${E(c[4])}</span><span class="b2b-age"><em class="${c[5] >= 10 ? 'bad' : ''}">${c[5]}d old</em> <em class="${c[6] >= 3 ? 'bad' : ''}">${c[6]}d idle</em></span></div></div>`; };
-const board = `<div class="bdm-board b2b-board">${COLS.map(c => `<section class="bdm-col" aria-label="${c[0]}"><header><b>${c[0].toUpperCase()}</b><span class="chip na nodot">${c[1]}</span></header><p class="b2b-cv num">${c[2]}</p><div class="bdm-cards">${c[3].map(LCARD).join('')}${c[4] ? `<p class="mt-note b2b-more">${c[4]}</p>` : ''}</div></section>`).join('')}</div>`;
+  ['B2B rates', '40', '₹0', [['x', '₹0', '', '2 pax', 2, 0, 0], ['x', '₹0', '', '', 2, 0, 0], ['x', '₹0', '', '', 2, 2, 2], ['x', '₹0', '', '', 2, 3, 3], ['x', '₹0', '', '', 2, 3, 3], ['x', '₹0', '', '', 2, 4, 4], ['x', '₹0', '', '', 2, 4, 4], ['x', '₹0', 'Select', '2 pax', 3, 41, 6]], '+32 more, use List or narrow the search'],
+  ['Success', '191', '₹51.6L', [['x', '₹17,400', 'Select', '1 rooms · 2 pax', 1, 0, 0], ['x', '₹15,000', 'Luxuria', '1 rooms · 2 pax', 3, 0, 0], ['x', '₹4,000', 'Select', '1 rooms · 2 pax', 1, 0, 0]], '+188 more, use List or narrow the search'],
+  ['Failed', '718', '₹22.8L', [['x', '₹0', 'Select', '1 rooms · 2 pax', 1, 0, 0], ['b2b', '₹11,200', 'Select', '2 rooms · 4 pax', 3, 8, 0], ['b2b', '₹0', 'Luxuria', '2 pax', 3, 7, 0], ['x', '₹0', '', '3 pax', 2, 1, 0]], '+714 more, use List or narrow the search']];
+let ldn = 3128; const LCARD = (c, st) => { const n = nm(c[0]); return `<div class="bdm-card b2b-lc" role="button" tabindex="0" aria-haspopup="dialog" data-ld="${[n, c[1], c[2], c[3], E(c[4]), c[5], c[6], st, 'LD-2026-' + (ldn--)].join('|')}"><div class="t"><b>${n}</b><b class="num">${c[1]}</b></div><div class="b2b-lr">${c[2] ? chip(c[2], 'na') : '<span class="muted">no brand</span>'}<span class="num muted">${c[3] || '-'}</span></div><div class="ft"><span class="b2b-ex">${E(c[4])}</span><span class="b2b-age"><em class="${c[5] >= 10 ? 'bad' : ''}">${c[5]}d old</em> <em class="${c[6] >= 3 ? 'bad' : ''}">${c[6]}d idle</em></span></div></div>`; };
+const board = `<div class="bdm-board b2b-board">${COLS.map(c => `<section class="bdm-col" aria-label="${c[0]}"><header><b>${c[0].toUpperCase()}</b><span class="chip na nodot">${c[1]}</span></header><p class="b2b-cv num">${c[2]}</p><div class="bdm-cards">${c[3].map(x => LCARD(x, c[0])).join('')}${c[4] ? `<p class="mt-note b2b-more">${c[4]}</p>` : ''}</div></section>`).join('')}</div>`;
 // List: [agency, brand, property, city, stage, rooms, pax, quoted, idle, exec]
 const LL = [['x', 'Luxuria', 'Udaipur Luxuria', 'Unspecified', 'Ongoing', 1, 2, '₹8,000', 2], ['x', 'Select', 'Rishikesh Select Mohanchatti', 'Rishikesh', 'Failed', 1, 2, '₹0', 1], ['x', '', '', 'Not provided', 'Ongoing', '', '', '₹0', 2],
   ['-', '', '', 'Not provided', 'New', '', '', '₹0', 3], ['x', '', '', 'Noida', 'Ongoing', 10, 20, '₹0', 3], ['-', 'Luxuria', 'Kings Abode Ranakpur', 'Vashi', 'Ongoing', '', '', '₹0', 3], ['x', 'Select', 'Rishikesh Select Mohanchatti', 'New Delhi', 'Ongoing', '', '', '₹0', 3],
@@ -111,22 +136,52 @@ const LL = [['x', 'Luxuria', 'Udaipur Luxuria', 'Unspecified', 'Ongoing', 1, 2, 
 const stC = { New: 'blue', Ongoing: 'watch', Negotiating: 'watch', Success: 'good', Failed: 'act' };
 const leadList = tbl('b2b-ll', ['Agency', 'Brand', 'Property', 'City', 'Stage', '>Rooms', '>Pax', '>Revenue quoted', '>Idle days', 'Executive'],
   LL.map(r => `<tr>${td(r[0] === '-' ? '-' : `<b>${nm(r[0])}</b>`)}${td(r[1] ? chip(r[1], 'na') : '-')}${td(r[2], 'wrap')}${td(r[3], 'wrap')}<td>${chip(r[4], stC[r[4]])}</td>${tn(String(r[5]))}${tn(String(r[6]))}${tn(r[7])}${tn('0d')}<td>${E(r[8])}</td></tr>`), '', [15, 8, 17, 11, 9, 6, 5, 10, 7, 12]);
-const leadsBody = `      <div class="crm-tabs" data-cps>
-      <section class="card panel b2b-lbar"><div class="crm-tbar">${seg('View', [[I('grid') + 'Board', 'b'], [I('tasklist') + 'List', 'l']])}<input class="crm-srch b2b-ls" type="search" placeholder="Search agency, contact, phone, lead ID, city" aria-label="Search leads">${btn('Filters', 'Opens filters for stage, brand, property, city, source and dates.', 'grid')}${sel('Executive', ['All executives', E(1), E(2), E(3), E(4)], 'crm-nolab')}${btn('Reference (18)', 'Shows the 18 leads that came by reference.')}${btn('New lead', 'Opens a blank lead: agency, contact, city, property, stay and quote.', 'plus', true)}<span class="crm-sp"></span><span class="muted">1,182 leads · ₹103.6L · click any lead</span></div></section>
-        <div data-cpp="b">${board}</div>
-        <div data-cpp="l" hidden><section class="card panel"><div class="crm-tbar">${btn('Columns (10)', 'Pick which of the lead columns to show.', 'grid')}${btn('Export CSV', 'Downloads the leads list as CSV.', 'down')}<span class="crm-sp"></span><span class="muted">1,182 rows</span></div>${leadList}</section>${flag('Shortened: 1,182 leads on live; the first 13 are shown. Agency and contact names are made up.')}</div>
-      </div>
+
+const kvb = (t, icon, rows) => `<section class="card b2b-lds"><b class="crm-ldt">${I(icon)}${t}</b><div class="b2b-kv">${rows.map(r => `<div><small>${r[0]}</small><b${r[1] ? ` id="${r[1]}"` : ''}>${r[2] || '-'}</b></div>`).join('')}</div></section>`;
+const leadDlg = `      <dialog class="hlp-photo dre b2b-ld" id="b2b-ld" aria-labelledby="b2b-ld-t">
+        <form method="dialog" novalidate>
+          <div class="hp-h b2b-ldh"><div><div class="crm-ldl"><b id="b2b-ld-t">Agency</b><span class="chip blue nodot" id="b2b-ld-st">New</span></div><small class="muted"><span class="num" id="b2b-ld-id"></span> Lead ID · <span id="b2b-ld-cy">-</span></small></div><span class="crm-sp"></span><button class="btn-ghost sm" type="button" data-say="Opens the lead fields to edit.">${I('pen')}Edit</button><button class="btn-ghost sm b2b-ldx" type="button">Close</button></div>
+          <div class="dre-body">
+            <div class="hlp-kpis card b2b-k6 b2b-ldk"><div><small>Revenue quoted</small><b class="num" id="b2b-ld-rv"></b></div><div><small>Rooms</small><b class="num" id="b2b-ld-rm"></b></div><div><small>Pax</small><b class="num" id="b2b-ld-px"></b></div><div><small>Room nights</small><b class="num">-</b></div><div><small>Executive</small><b id="b2b-ld-ex"></b></div><div><small>Source</small><b>-</b></div></div>
+            <div class="crm-tabs" data-cps>
+              ${seg('Lead sections', [['Lead data', 'l'], ['Journey &amp; audit', 'j'], ['Communication &amp; booking', 'c']], 'data-cp')}
+              <div data-cpp="l">
+${kvb('Agency &amp; contact', 'users', [['Agency', 'b2b-ld-ag'], ['POC', 'b2b-ld-poc'], ['Phone', '', '90000 00000'], ['Email', '', 'agent@example.com'], ['City'], ['State'], ['Agent code'], ['Agent tier']])}
+${kvb('Requirement', 'building', [['Lead type'], ['Property requested'], ['Brand', 'b2b-ld-br'], ['Guest name'], ['Meal plan'], ['Check-in'], ['Check-out'], ['Rooms', 'b2b-ld-rm2'], ['Pax', 'b2b-ld-px2']])}
+${kvb('Pipeline', 'trend', [['Stage', 'b2b-ld-sg'], ['Status', 'b2b-ld-ss'], ['Revenue quoted', 'b2b-ld-rv2'], ['B2B rates', 'b2b-ld-b2'], ['Created', 'b2b-ld-cr'], ['Last activity', 'b2b-ld-la'], ['Won at'], ['Failure reason']])}
+                <section class="card b2b-lds"><b class="crm-ldt">${I('file')}Notes</b><p class="mt-note">Notes on the lead show here.</p></section>
+              </div>
+              <div data-cpp="j" hidden><section class="card b2b-lds"><b class="crm-ldt">${I('clock')}Journey</b><ul class="b2b-jr"><li><b>Lead created</b><small class="num" id="b2b-ld-jc"></small><small>reconstructed from the record</small></li></ul><p class="mt-note">Built from the lead, its follow-ups, WhatsApp and bookings. Entries marked reconstructed are derived from those records; the audit trail only covers changes made since it was switched on and does not backfill.</p></section></div>
+              <div data-cpp="c" hidden>
+                <section class="card b2b-lds"><b class="crm-ldt">${I('msg')}WhatsApp ${chip('24h window closed', 'na')}</b><div class="mt-empty">No messages yet.</div><p class="mt-note">Inbound WhatsApp is captured from now on; earlier messages were never stored.</p><div class="crm-inb">${sel('Message', ['Free text (24-hour window only)'], 'crm-nolab')}${btn('Send', 'Window closed: choose an approved template.', 'arrow', true)}</div><p class="mt-note">Window closed, choose an approved template.</p></section>
+                <section class="card b2b-lds"><b class="crm-ldt">${I('bell')}Log a follow-up</b><div class="crm-tbar">${inp('Next follow-up', '', '', 'datetime-local')}${sel('Type', ['Call', 'WhatsApp', 'Email', 'Meeting'])}${btn('Log follow-up', 'Follow-up logged on the lead.', '', true)}</div><p class="mt-note">With a next date it stays open as a reminder; without one it is logged as done.</p><a class="mt-note" href="#b2b-leads" data-say="Opens reassign: executive, agency or property.">Reassign · relink agency or property</a></section>
+                <section class="card b2b-lds"><b class="crm-ldt">${I('phone')}Other channels</b><div class="crm-tbar">${btn('Call POC', 'Dials the agent POC from your phone line.', 'phone')}${btn('Email', 'Opens an email to the agent POC.', 'msg')}</div></section>
+                <section class="card b2b-lds"><b class="crm-ldt">${I('cal')}Booking</b><div class="mt-empty">No Hotel Confirmation yet.</div><p class="mt-note">Creating one copies the agency, POC, property, dates, rooms, pax, meal plan and quote from this lead.</p>${btn('Create Hotel Confirmation', 'Creates a Hotel Confirmation from this lead.', 'plus', true)}</section>
+              </div>
+            </div>
+          </div>
+        </form>
+      </dialog>
 `;
+const leadsBody = `      <div class="crm-tabs" data-cps>
+      <section class="card panel b2b-lbar"><div class="crm-tbar">${seg('View', [[I('grid') + 'Board', 'b'], [I('tasklist') + 'List', 'l']])}<input class="crm-srch b2b-ls" type="search" placeholder="Search agency, contact, phone, lead ID, city" aria-label="Search leads">${btn('Filters', 'Opens filters for stage, brand, property, city, source and dates.', 'grid')}${sel('Executive', ['All executives', E(1), E(2), E(3), E(4)], 'crm-nolab')}${btn('Reference (18)', 'Shows the 18 leads that came by reference.')}${btn('New lead', 'Opens a blank lead: agency, contact, city, property, stay and quote.', 'plus', true)}<span class="crm-sp"></span><span class="muted">1,190 leads · ₹104.1L · click any lead</span></div></section>
+        <div data-cpp="b">${board}</div>
+        <div data-cpp="l" hidden><section class="card panel"><div class="crm-tbar">${btn('Columns (10)', 'Pick which of the lead columns to show.', 'grid')}${btn('Export CSV', 'Downloads the leads list as CSV.', 'down')}<span class="crm-sp"></span><span class="muted">1,190 rows</span></div>${leadList}</section>${flag('Shortened: 1,190 leads on live; the first 13 are shown. Agency and contact names are made up.')}</div>
+      </div>
+${leadDlg}`;
 
 /* ================= Follow-ups ================= */
 const FU = [['BHARAT', 'LD-2026-3101', 'WhatsApp', 'Need to follow-up', 1], ['b2b', 'LD-2026-3078', 'Call', 'Need to take follow-up', 1], ['b2b', 'LD-2026-3045', 'Call', 'Need to take update', 1], ['x', 'LD-2026-3034', 'WhatsApp', 'Need to follow-up', 1]];
+const FUD = [['05 Mar 26', '-', 'LD-2026-3115', 'WhatsApp', 'Quotation shared. 1st follow-up done', 2], ['02 Nov 26', 'x', 'LD-2026-2544', 'WhatsApp', 'Need to follow-up', 1], ['04 Nov 26', '-', 'LD-2026-2203', 'Call', 'Call tomorrow @ 3:30', 4], ['24 Nov 26', 'x', 'LD-2026-2422', 'Call', 'Need to take follow-up', 3], ['24 Nov 26', 'x', 'LD-2026-2468', 'Call', 'Follow-up regarding enquiry', 1]];
+const fuDone = FUD.map(r => `<tr><td class="num">${r[0]}</td><td>${r[1] === '-' ? dash : `<b>${nm(r[1])}</b>`}<small class="hr-s num">${r[2]}</small></td><td class="wrap">${r[3]}: follow-up<small class="hr-s">${r[4]}</small></td><td>${r[3]}</td>${td('-')}<td>${E(r[5])}</td><td>${chip('done', 'good')}</td><td class="r">${btn('Reopen', 'Reopens the follow-up.', 'refresh')}</td></tr>`);
+const fuW = [10, 20, 22, 9, 8, 12, 8, 11], fuH = ['Due', 'Agency / lead', 'Task', 'Type', 'Outcome', 'Owner', 'Status', ''];
 const fuBody = `      <div class="crm-tabs" data-cps>
-      <div class="crm-tbar">${seg('Show', [['Open', 'o'], ['Done', 'd'], ['All', 'a']])}<span class="crm-sp"></span><span class="muted">34 shown</span>${btn('New follow-up', 'Adds a general reminder, assigned to you.', 'plus', true)}</div>
+      <div class="crm-tbar">${seg('Show', [['Open', 'o'], ['Done', 'd'], ['All', 'a']])}<span class="crm-sp"></span>${btn('New follow-up', 'Adds a general reminder, assigned to you.', 'plus', true)}</div>
       <p class="mt-note">A follow-up on a lead is logged from the lead, in Communication &amp; booking. A lead needs two logged follow-ups and a reason before it can be marked Failed, and that gate reads these rows. New follow-up here is a general reminder, assigned to you.</p>
         <div data-cpp="o"><section class="card panel">${tbl('', ['Due', 'Agency / lead', 'Task', 'Type', 'Outcome', 'Owner', 'Status', ''],
-  FU.map(r => `<tr><td class="num">04 Dec 26</td><td><b>${nm(r[0])}</b><small class="hr-s num">${r[1]}</small></td><td class="wrap">${r[2]}: follow-up<small class="hr-s">${r[3]}</small></td><td>${r[2]}</td>${td('-')}<td>${E(r[4])}</td><td>${chip('open', 'watch')}</td><td class="r">${btn('Done', 'Marks the follow-up done and logs it on the lead.', 'check')}</td></tr>`), '', [10, 20, 22, 9, 8, 12, 8, 11])}</section>${flag('Shortened: 34 open follow-ups on live; 4 are shown.')}</div>
-        <div data-cpp="d" hidden><div class="mt-empty">Done follow-ups are listed here with their outcome.</div></div>
-        <div data-cpp="a" hidden><div class="mt-empty">All follow-ups, open and done, newest first.</div></div>
+  FU.map(r => `<tr><td class="num">04 Dec 26</td><td><b>${nm(r[0])}</b><small class="hr-s num">${r[1]}</small></td><td class="wrap">${r[2]}: follow-up<small class="hr-s">${r[3]}</small></td><td>${r[2]}</td>${td('-')}<td>${E(r[4])}</td><td>${chip('open', 'watch')}</td><td class="r">${btn('Done', 'Marks the follow-up done and logs it on the lead.', 'check')}</td></tr>`), '', [10, 20, 22, 9, 8, 12, 8, 11])}</section>${flag('Shortened: 34 shown on live; 4 are shown.')}</div>
+        <div data-cpp="d" hidden><section class="card panel">${tbl('', fuH, fuDone, '', fuW)}</section>${flag('Shortened: 193 shown on live; the first 5 are shown. Agency names are made up.')}</div>
+        <div data-cpp="a" hidden><section class="card panel">${tbl('', fuH, fuDone, '', fuW)}</section>${flag('Shortened: 228 shown on live (open and done, oldest due first); the first 5 are shown. Agency names are made up.')}</div>
       </div>
 `;
 
@@ -142,10 +197,10 @@ const BK = [['HC-2026-0256', 1, 207, 1, 'Rishikesh Select Mohanchatti', '04 Dec 
   ['HC-2026-0201', 43, 211, 2, 'Manali Select', '01 Dec 2026', '02 Dec 2026', 3, '₹5,800', '', '₹5,800', 'Enquiry', 0],
   ['HC-2026-0195', 44, 212, 3, 'Moustache Camps Jaisalmer', '25 Nov 2026', '26 Nov 2026', 2, '₹4,286', 'eZee ₹5,099 · 15.9% off', '₹2,086', 'Advance Received', 1],
   ['HC-2026-0184', 45, 213, 1, 'Udaipur Verandah', '16 Dec 2026', '19 Dec 2026', 8, '₹81,600', '', '₹81,600', 'Enquiry', 0]];
-const bkRows = BK.map(r => `<tr><td class="num"><b>${r[0]}</b></td><td><b>${typeof r[1] === 'number' ? AG(r[1]) : r[1]}</b><small class="hr-s">${typeof r[2] === 'number' ? 'Contact ' + r[2] : r[2]} · ${E(r[3])}</small></td><td class="wrap">${r[4]}</td><td class="num">In ${r[5]}<small class="hr-s">Out ${r[6]}</small></td>${tn(String(r[7]))}<td class="r num">${r[8] === '-' ? dash : r[8]}${r[9] ? `<small class="hr-s b2b-wrap">${r[9]}</small>` : ''}</td>${tn(r[10])}<td>${sel('Status', ['Enquiry', 'Advance Received', 'Confirmed', 'Completed', 'Cancelled', 'Refunding'].map(o => o), 'crm-nolab b2b-st').replace(`<option>${r[11]}</option>`, `<option selected>${r[11]}</option>`)}</td><td class="b2b-act">${r[12] ? btn('Push to eZee', 'Pushes the booking to eZee once notes are complete and Accounts has approved.', 'zap', true) : `<span class="chip watch nodot">Needs room and rate</span>`}${btn('Open', 'Opens the booking to push.', '')}${btn('PDF', 'Downloads the agent voucher.', 'down')}</td></tr>`);
+const bkRows = BK.map(r => `<tr><td class="num"><b>${r[0]}</b></td><td><b>${typeof r[1] === 'number' ? AG(r[1]) : r[1]}</b><small class="hr-s">${typeof r[2] === 'number' ? 'Contact ' + r[2] : r[2]} · ${E(r[3])}</small></td><td class="wrap">${r[4]}</td><td class="num">In ${r[5]}<small class="hr-s">Out ${r[6]}</small></td>${tn(String(r[7]))}<td class="r num">${r[8] === '-' ? dash : r[8]}${r[9] ? `<small class="hr-s b2b-wrap">${r[9]}</small>` : ''}</td>${tn(r[10])}<td>${sel('Status', ['Enquiry', 'Advance Received', 'Confirmed', 'Completed', 'Cancelled', 'Refunding'].map(o => o), 'crm-nolab b2b-st').replace(`<option>${r[11]}</option>`, `<option selected>${r[11]}</option>`)}<small class="hr-s bad">${r[12] ? 'Push to eZee' : 'Needs room and rate'}</small></td><td class="b2b-act">${btn('Open to push', 'Opens the booking to push.', '')}<button class="btn-ghost sm b2b-icb" type="button" aria-label="Edit ${r[0]}" data-say="Opens the booking to edit.">${I('pen')}</button>${btn('PDF', 'Downloads the agent voucher.', 'down')}<button class="btn-ghost sm b2b-icb" type="button" aria-label="More for ${r[0]}" data-say="More: duplicate, cancel or view history.">⋮</button></td></tr>`);
 const bkBody = `      <div class="crm-tabs" data-cps>
       <div class="crm-tbar">${seg('Pushed', [['Not pushed to eZee <small>96</small>', 'n'], ['Pushed to eZee <small>90</small>', 'p']])}${sel('Status', ['All statuses', 'Enquiry', 'Advance Received', 'Confirmed', 'Completed', 'Cancelled', 'Refunding'], 'crm-nolab')}${sel('Amount', ['Any booking amount', 'Under ₹10,000', '₹10,000 to ₹50,000', 'Over ₹50,000'], 'crm-nolab')}${sel('Pending', ['Any pending', 'Fully paid', 'Pending amount'], 'crm-nolab')}<span class="crm-sp"></span><span class="muted">96 bookings · ₹23,84,063.75</span></div>
-        <div data-cpp="n"><section class="card panel">${tbl('b2b-bk', ['Booking', 'Company / contact', 'Property', 'Dates', '>Pax', '>Value', '>Pending', 'Status', 'Actions'], bkRows, '', [10, 15, 12, 11, 4, 11, 8, 15, 14])}</section>${flag('Shortened: 96 bookings not pushed on live (10 per page, 10 pages); the first 10 are shown. Agency, contact and executive names are made up.')}</div>
+        <div data-cpp="n"><section class="card panel">${tbl('b2b-bk', ['Booking', 'Company / contact', 'Property', 'Dates', '>Pax', '>Value', '>Pending', 'Status', 'Actions'], bkRows, '', [10, 14, 11, 11, 4, 10, 8, 15, 17])}</section>${flag('Shortened: 96 bookings not pushed on live (10 per page, 10 pages); the first 10 are shown. Agency, contact and executive names are made up.')}</div>
         <div data-cpp="p" hidden><div class="mt-empty">90 bookings already pushed to eZee, laid out the same way.</div></div>
       </div>
 `;
@@ -162,23 +217,30 @@ const AGT = [['AGT-2612-022', 1, 'Leisure Agent, Corporate, MICE, Student', '₹
   ['AGT-2612-015', 51, 'Leisure Agent, Corporate, MICE, Student', '₹0.2L', 1, 'Leisure Agent', 219, 'Ahmedabad', 1, '03 Dec 26', '03 Dec 26', '03 Dec 26', 'Active', 'TA New', 'Bronze'],
   ['AGT-2612-014', 52, 'Leisure Agent, Corporate, Student, MICE', '₹0.2L', 1, 'Leisure Agent', 220, 'Udaipur', 1, '03 Dec 26', '03 Dec 26', '03 Dec 26', 'Active', 'TA New', 'Bronze'],
   ['AGT-2612-013', 53, 'Leisure Agent', '₹0.1L', 1, 'Leisure Agent', 221, 'Delhi', 2, '03 Dec 26', '03 Dec 26', '03 Dec 26', 'Active', 'TA New', 'Bronze']];
-const agRows = AGT.map((r, i) => `<tr><td class="num">${r[0]}</td><td><b>${AG(r[1])}</b><small class="hr-s b2b-wrap">${r[2] || '-'} · ${r[3]} · ${r[4]} bkg</small>${r[5] ? `<small class="hr-s">${r[5]}</small>` : ''}</td><td>Contact ${r[6]}<small class="hr-s num">90000 ${String(20100 + i)}</small></td>${td(r[7], 'wrap')}<td>${E(r[8])}</td>${td(r[9], 'num')}${td(r[10], 'num')}${td(r[11], 'num')}<td>${chip(r[12], r[12] === 'Active' ? 'good' : 'blue')}</td><td>${chip(r[13], r[13] === 'Missing' ? 'act' : 'na')}</td>${td(r[14] ? chip(r[14], 'watch') : '-')}<td class="r"><button class="btn-ghost sm b2b-icb" type="button" aria-label="Edit ${AG(r[1])}" data-say="Opens the agent to edit details or, for heads, change the owner.">${I('pen')}</button></td></tr>`);
+const agRows = AGT.map((r, i) => `<tr><td class="num">${r[0]}</td><td><b>${AG(r[1])}</b><small class="hr-s b2b-wrap">${r[2] || '-'} · ${r[3]} · ${r[4]} bkg</small>${r[5] ? `<small class="hr-s">${r[5]}</small>` : ''}</td><td>Contact ${r[6]}<small class="hr-s num">90000 ${String(20100 + i)}</small></td>${td(r[7], 'wrap')}<td>${E(r[8])}</td>${td(r[9], 'num')}${td(r[10], 'num')}${td(r[11], 'num')}<td>${chip(r[12], r[12] === 'Active' ? 'good' : 'blue')}</td><td>${chip(r[13], r[13] === 'Missing' ? 'act' : 'na')}</td>${td(r[14] ? chip(r[14], 'watch') : '-')}<td class="r b2b-ia"><button class="btn-ghost sm b2b-icb" type="button" aria-label="Call ${AG(r[1])}" data-say="Dials the agent POC from your phone line.">${I('phone')}</button><button class="btn-ghost sm b2b-icb" type="button" aria-label="Edit ${AG(r[1])}" data-say="Opens the agent to edit details or, for heads, change the owner.">${I('pen')}</button></td></tr>`);
 const agBody = `      <section class="card panel b2b-af"><div class="crm-tbar">${sel('Cities / regions operating in', ['All', 'Rajasthan', 'Uttarakhand', 'Delhi', 'Gujarat', 'Maharashtra'])}${sel('Status', ['All', 'New', 'Active', 'Dormant', 'Lost'])}${sel('Guest type', ['All', 'Leisure Agent', 'Corporate', 'MICE', 'Student', 'Wedding', 'TMC'])}${sel('Revenue', ['Any', 'Under ₹1L', '₹1L to ₹5L', 'Over ₹5L'])}${inp('Created from', '', '', 'date')}${inp('Created to', '', '', 'date')}</div></section>
-      <section class="card panel"><div class="crm-tbar"><span class="muted">239 of 239</span><span class="crm-sp"></span>${btn('CSV', 'Downloads the agent list as CSV.', 'down')}${btn('PDF', 'Downloads the agent list as PDF.', 'down')}</div>${tbl('b2b-ag', ['UIN', 'Agency', 'POC', 'City', 'Owner', 'Created', 'First bkg', 'Last bkg', 'Status', 'Tier', 'Perf.', ''], agRows, '', [9, 19, 11, 8, 9, 7, 7, 7, 6, 7, 6, 4])}</section>
+      <section class="card panel"><div class="crm-tbar"><span class="muted">239 of 239</span><span class="crm-sp"></span>${btn('CSV', 'Downloads the agent list as CSV.', 'down')}${btn('PDF', 'Downloads the agent list as PDF.', 'down')}</div>${tbl('b2b-ag', ['UIN', 'Agency', 'POC', 'City', 'Owner', 'Created', 'First bkg', 'Last bkg', 'Status', 'Tier', 'Perf.', ''], agRows, '', [9, 17, 11, 8, 9, 7, 7, 7, 6, 7, 5, 7])}</section>
 ${flag('Shortened: 239 agents on live (24 pages); the first 10 are shown. Agency, contact and owner names, phone numbers and emails are made up.')}`;
 
 /* ================= Check-in alerts ================= */
-const pciBody = `${panel('b2b-pp-h', 'Arrivals digest preview', 'msg', `<ul class="b2b-need">${[['Moustache Luxuria Jim Corbett', 1], ['Moustache Camps Jaisalmer', 1], ['Udaipur Verandah', 2]].map(r => `<li><span><b>${r[0]}</b> <span class="muted">${r[1]} booking(s)</span></span>${chip('No WhatsApp number configured', 'act')}</li>`).join('')}</ul><p class="mt-note">The daily job sends tomorrow’s digests automatically each evening. Send now is a manual override.</p>`, btn('Send now', 'Sends tomorrow’s digests now to every property with a number.', 'msg', true))}${panel('b2b-pl-h', 'Notification log', 'clock', tbl('', ['Check-in', 'Property', '>Bookings', 'Number', 'Status', 'When', 'By'],
+const pciBody = `${panel('b2b-pp-h', 'Arrivals digest preview', 'msg', `<label class="fld crm-nolab b2b-pd"><span>Check-in date</span><input type="date" value="2026-12-05"></label><ul class="b2b-need">${[['Moustache Luxuria Jim Corbett', 1], ['Moustache Camps Jaisalmer', 1], ['Udaipur Verandah', 2]].map(r => `<li><span><b>${r[0]}</b> <span class="muted">${r[1]} booking(s)</span></span>${chip('No WhatsApp number configured', 'act')}</li>`).join('')}</ul><p class="mt-note">The daily job sends tomorrow’s digests automatically each evening. Send now is a manual override.</p>`, btn('Send now', 'Sends tomorrow’s digests now to every property with a number.', 'msg', true))}${panel('b2b-pl-h', 'Notification log', 'clock', tbl('b2b-nl', ['Check-in', 'Property', '>Bookings', 'Number', 'Status', 'When', 'By'],
   [['05 Dec 2026', 'Udaipur Verandah', 2, '04 Dec 2026, 04:30 am'], ['05 Dec 2026', 'Moustache Camps Jaisalmer', 1, '04 Dec 2026, 04:30 am'], ['05 Dec 2026', 'Moustache Luxuria Jim Corbett', 1, '04 Dec 2026, 04:30 am'], ['03 Dec 2026', 'Moustache Camps Jaisalmer', 1, '02 Dec 2026, 04:30 am']]
-    .map(r => `<tr><td class="num">${r[0]}</td><td>${r[1]}</td>${tn(String(r[2]))}${td('-')}<td>${chip('skipped', 'watch')}<small class="hr-s">No WhatsApp number configured</small></td><td class="num">${r[3]}</td><td>auto</td></tr>`), '', [12, 24, 9, 8, 22, 16, 9]))}${flag('Shortened: 31 log rows on live; 4 are shown.')}`;
+    .map(r => `<tr><td class="num">${r[0]}</td><td>${r[1]}</td>${tn(String(r[2]))}${td('-')}<td>${chip('skipped', 'watch')}<small class="hr-s">No WhatsApp number configured</small></td><td class="num">${r[3]}</td><td>auto</td></tr>`), '', [12, 24, 10, 10, 20, 16, 8]))}${flag('Shortened: 31 log rows on live; 4 are shown.')}`;
 
 /* ================= Guest receipts ================= */
+
+/* Guest receipts summary (live, December 2026): day rows open to the receipts of that day */
+const RCD = [['04 Dec 2026 · Fri', 5, '₹39,788.42', 4, '₹36,528.64', 1, '₹3,259.78', 92, [['2:00 pm', 'UTR-2612-0405', '₹3,259.78', '', '', ''], ['11:34 am', 'UTR-2612-0404', '₹4,028.64', '₹4,028.64', '#9066 · Shoja Hostel', 6], ['10:37 am', 'UTR-2612-0403', '₹7,000.00', '₹7,000.00', '#255 · Sisodia Bagh', 2], ['10:03 am', 'UTR-2612-0402', '₹22,000.00', '₹22,000.00', '#2847 · Varanasi Luxuria', 3], ['7:37 am', 'UTR-2612-0401', '₹3,500.00', '₹3,500.00', '#12723 · Manali Hostel', 2]]],
+  ['03 Dec 2026 · Thu', 16, '₹1,22,680.11', 16, '₹1,22,680.11', 0, '₹0.00', 100], ['02 Dec 2026 · Wed', 10, '₹99,699.81', 10, '₹99,699.81', 0, '₹0.00', 100], ['01 Dec 2026 · Tue', 14, '₹1,46,389.11', 12, '₹1,20,889.11', 2, '₹25,500.00', 83]];
+const rcPct = v => `<span class="b2b-rcp">${bar(v, 'good')}<b class="num">${v}%</b></span>`;
+const rcRows = RCD.map((d, i) => `<tr class="b2b-rcd"><td colspan="3"><button class="b2b-rcx" type="button" aria-expanded="${i ? 'false' : 'true'}" data-rcd="${i}">${I('chevd')}<b>${d[0]}</b></button></td>${tn(String(d[1]))}${tn(d[2])}${tn(String(d[3]))}${tn(d[4], 'good')}${tn(String(d[5]))}${tn(d[6], d[5] ? 'bad' : '')}<td colspan="3" class="r">${rcPct(d[7])}</td></tr>` + (d[8] || []).map(r => `<tr data-rcr="${i}"${i ? ' hidden' : ''}><td class="num">${r[0]}</td><td>Paytm · UPI</td><td class="num b2b-utr">${r[1]}</td>${td('-', 'r')}${tn(r[2])}${td('-', 'r')}${tn(r[3] || '-', 'good')}${td('-', 'r')}${tn(r[3] ? '-' : r[2], r[3] ? '' : 'bad')}<td>${r[3] ? chip('Allocated', 'good') : chip('Not allocated', 'na')}</td><td class="wrap">${r[4] || dash}</td><td>${r[5] ? E(r[5]) : dash}</td></tr>`).join('')).join('');
+const rcTable = `<div class="tbl-wrap"><table class="compact crm-t crm-fix b2b-rct">${cg([7, 9, 15, 4, 9, 4, 9, 4, 8, 10, 12, 9])}<thead><tr class="b2b-rcg"><th colspan="3">Date / receipt</th><th colspan="2" class="r">Total receipts</th><th colspan="2" class="r">Allocated</th><th colspan="2" class="r">Pending</th><th colspan="3">Allocation</th></tr><tr><th>Time</th><th>Source / sender</th><th>Reference / UTR</th><th class="r">No.</th><th class="r">Amount</th><th class="r">No.</th><th class="r">Amount</th><th class="r">No.</th><th class="r">Amount</th><th>% / status</th><th>Booking</th><th>Allocated by</th></tr></thead><tbody>${rcRows}</tbody><tfoot><tr><td colspan="3"><b>Total · Dec 2026</b></td>${tn('45')}${tn('₹4,08,557.45')}${tn('42')}${tn('₹3,79,797.67', 'good')}${tn('3')}${tn('₹28,759.78', 'bad')}<td colspan="3" class="r">${rcPct(93)}</td></tr></tfoot></table></div>`;
 const rcBody = `      <div class="crm-tabs" data-cps>
-      <div class="crm-tbar">${seg('Receipts', [['Summary', 's'], ['All · 0', 'a'], ['To allocate · 0', 't'], ['Allocated · 0', 'd'], ['Unpaid bookings · 25', 'u']])}<span class="crm-sp"></span>${chip('Awaiting Finance Approval 0', 'na')}</div>
-        <div data-cpp="s">${kp('b2b-k4', [['Receipts', '0'], ['To allocate', '0'], ['Allocated', '0'], ['Unpaid bookings', '25']])}<div class="mt-empty">No B2B guest receipts yet. Receipts matched to B2B stays show here, in the same screen Finance and the B2C team use.</div></div>
-        <div data-cpp="a" hidden><div class="mt-empty">No receipts.</div></div>
-        <div data-cpp="t" hidden><div class="mt-empty">Nothing to allocate.</div></div>
-        <div data-cpp="d" hidden><div class="mt-empty">Nothing allocated yet.</div></div>
+      <div class="crm-tbar">${seg('Receipts', [['Summary', 's'], ['All · 967', 'a'], ['To allocate · 6', 't'], ['Allocated · 961', 'd'], ['Unpaid bookings · 25', 'u']])}<span class="crm-sp"></span>${chip('Awaiting Finance Approval 0', 'na')}</div>
+        <div data-cpp="s"><div class="crm-tbar b2b-rck">${kp('b2b-k3r', [['Total receipts', '₹4,08,557.45', '45 receipts'], ['Allocated', '₹3,79,797.67', '42 receipts', 'good'], ['Pending', '₹28,759.78', '3 receipts', 'bad']])}${kp('b2b-k2r', [['Paytm', '₹3,04,557.45', '41 receipts'], ['Bank', '₹1,04,000.00', '4 receipts']])}<span class="crm-sp"></span>${seg('Month', [['Dec 2026'], ['Nov 2026'], ['Oct 2026']], '', 'Only December 2026 was read from live.')}${btn('Expand all', 'Opens every day to its receipts.', 'expand')}</div><section class="card panel">${rcTable}</section>${flag('Read from live for December 2026. Reference numbers are replaced with made-up ones and the people who allocated are shown as executives.')}</div>
+        <div data-cpp="a" hidden><div class="mt-empty">967 receipts on live, listed one per row. Not captured; the Summary tab shows December 2026 day by day.</div></div>
+        <div data-cpp="t" hidden><div class="mt-empty">6 receipts waiting to be allocated on live. Not captured; the pending ones for December are in the Summary tab.</div></div>
+        <div data-cpp="d" hidden><div class="mt-empty">961 allocated receipts on live. Not captured; December’s are in the Summary tab.</div></div>
         <div data-cpp="u" hidden><div class="mt-empty">25 confirmed bookings with nothing paid. The full list is in B2C CRM, Bookings, Guest Receipts, Unpaid bookings, with the segment set to B2B.</div></div>
       </div>
 `;
@@ -187,7 +249,8 @@ const rcBody = `      <div class="crm-tabs" data-cps>
 const MON = ['Apr 26', 'May 26', 'Jun 26', 'Jul 26'];
 const ci = (v = '') => `<input class="b2b-ci num" type="text" inputmode="decimal" value="${v}" aria-label="Amount">`;
 const pnlRows = MON.map((m, i) => { const rv = '₹0.00L'; return `<tr><td>${m}</td>${tn(rv)}<td>${ci()}</td><td>${ci()}</td><td>${ci()}</td><td>${ci()}</td>${tn(rv)}${tn(rv)}${tn(rv === '₹0.00L' ? '-' : '100%')}<td class="r">${btn('Save', `Saves the costs for ${m}.`)}</td></tr>`; });
-const pnlBody = `      <div class="crm-tbar">${inp('From month', '2026-04', '', 'month')}${inp('To month', '2027-01', '', 'month')}${btn('Apply', 'Reloads the months in range.', '', true)}<span class="crm-sp"></span>${btn('Excel', 'Downloads the P&amp;L as Excel.', 'down')}</div>
+const mon = (l, v) => `<label class="fld"><span>${l}</span><span class="b2b-dtw"><input type="month" value="${v}">${I('cal')}</span></label>`;
+const pnlBody = `      <div class="crm-tbar">${mon('From month', '2026-04')}${mon('To month', '2027-01')}${btn('Apply', 'Reloads the months in range.', '', true)}<span class="crm-sp"></span>${btn('Excel', 'Downloads the P&amp;L as Excel.', 'down')}</div>
 ${panel('b2b-pn-h', 'Monthly contribution margin', 'wallet', tbl('', ['Month', '>Revenue', '>Commissions', '>FAM', '>F&amp;B cost', '>Discounts', '>Net Rev', '>GCM', '>GCM %', ''], pnlRows, '', [8, 10, 11, 11, 11, 11, 10, 10, 8, 10]) + note('Shortened: 10 months on live; the first 4 were captured and are shown. Revenue = Confirmed/Completed bookings by booking date (auto). Edit a month’s costs, then Save. Totals and the Revenue tracker GCM column update on refresh.'))}${kp('b2b-k4', [['Operating GCM', '₹22.10L'], ['Franchise alloc @ 2.5%', '₹0.00L'], ['Total B2B contribution', '₹22.10L'], ['GCM % (net rev)', '100%']])}      <section class="card panel"><div class="mod-h"><div><h3>${I('wallet', '')}Annual rollup · FY 2026-27</h3></div></div><div class="crm-tbar">${inp('Total franchise fees this FY (₹)', '', '0')}${btn('Save franchise fees', 'Saves the FY franchise fees.', '', true)}</div><p class="mt-note">2.5% of this is credited to B2B in the rollup above (after refresh).</p></section>
 `;
 
@@ -257,15 +320,32 @@ const SCLT = [['Kings Abode Ranakpur', '₹4.7L', '51%', 20, '₹23,410'], ['Jaw
 const SCL = [['Kings Abode Ranakpur', '₹4.7L', '51%', 20, '₹23,410'], ['Jawai Luxuria', '₹1.3L', '14%', 7, '₹17,894'], ['Moustache Camps Jaisalmer', '₹0.8L', '8%', 18, '₹4,365'], ['Nainital Select', '₹0.5L', '6%', 9, '₹5,968'], ['Goa Luxuria', '₹0.5L', '5%', 13, '₹4,029']];
 const MODS = [['Agents', 'Corporate travel partners management.', 'Active', 'b2b-agents'], ['Leads', 'Sales enquiries and pipeline.', 'Active', 'b2b-leads'], ['Follow-ups', 'Tasks and reminders.', 'Updated', 'b2b-fu'], ['Bookings', 'FIT &amp; group reservations.', 'Live', 'b2b-book'], ['Credit Notes', 'Agent credit notes and adjustments.', 'Pending', ''], ['MICE &amp; Wedding', 'Corporate events and weddings.', 'Active', ''], ['Travel Fairs', 'Events and exhibitions.', 'Upcoming', ''], ['Revenue', 'Business performance and targets.', 'Updated', 'b2b-rev'], ['Feedback', 'Customer feedback and experience.', 'Monitoring', ''], ['Issues', 'Support and escalations.', 'Attention', ''], ['Analytics', 'Reports and business insights.', 'Healthy', 'b2b-lr']];
 const ACT = [['New lead assigned', 'Enquiry', '4m ago'], [`New lead: ${AG(1)}`, '₹4,000 potential', '51m ago'], [`Agent onboarded: ${AG(1)}`, 'New travel partner', '53m ago'], [`New lead: ${AG(54)}`, '₹34,000 potential', '2h ago'], [`Agent onboarded: ${AG(46)}`, 'New travel partner', '2h ago'], [`New lead: ${AG(47)}`, '₹62,800 potential', '2h ago']];
+
+/* Scorecard charts, drawn the way live draws them. Sparklines and the new/returning line chart trace the shape of the live charts (their points are not shown as numbers on live). */
+const spark = (d, cls = '') => `<svg class="b2b-spk${cls ? ' ' + cls : ''}" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>`;
+const SPK = ['M0 29 L6 29 L8 4 L10 22 L14 29 L100 29', 'M0 28 L4 28 L6 4 L10 26 L16 29 L100 29', 'M0 29 L2 25 L4 6 L8 24 L12 29 L100 29', 'M0 4 L8 28 L14 29 L100 29', 'M0 26 L4 26 L6 6 L10 26 L16 29 L100 29', 'M0 28 L2 18 L4 26 L6 6 L10 26 L16 29 L100 29'];
+const scKs = [['Total revenue', '₹9.3L', '↓27.5%', 'shield'], ['Confirmed bookings', '17', '↓71.7%', 'check'], ['Pipeline revenue', '₹28.1L', '↑0%', 'card'], ['Failed bookings', '13', '↓97%', 'x'], ['Active agents', '19', '↓74.7%', 'user'], ['New agents', '22', '↓81.8%', 'users']];
+const scKpis = `      <div class="b2b-sk">${scKs.map((k, i) => `<section class="card b2b-skc"><div class="b2b-skt">${I(k[3])}<em class="${k[2].startsWith('↑') ? 'good' : 'bad'}">${k[2]}</em></div><small>${k[0]}</small><b class="num">${k[1]}</b><div class="b2b-skf"><small>vs Nov 2026</small>${spark(SPK[i], i === 1 ? 'g' : '')}</div></section>`).join('')}</div>
+`;
+const donut = (segs, big, sub, size = 120) => { let o = 0; const C = 2 * Math.PI * 40; return `<div class="b2b-dn" style="width:${size}px;height:${size}px"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" class="k"/>${segs.map(g => { const l = g[0] / 100 * C, c = `<circle cx="50" cy="50" r="40" class="${g[1]}" stroke-dasharray="${l.toFixed(2)} ${(C - l).toFixed(2)}" stroke-dashoffset="${(-o).toFixed(2)}"/>`; o += l; return c; }).join('')}</svg><span><b class="num">${big}</b><small>${sub}</small></span></div>`; };
+const legend = rows => `<ul class="b2b-lg">${rows.map(r => `<li><i class="b2b-dot ${r[0]}"></i><span>${r[1]}</span><b class="num">${r[2]}</b></li>`).join('')}</ul>`;
+const BRS = [[75.4, 'luxuria'], [22.9, 'select'], [1.7, 'hostel']];
+const scRev = `<div class="b2b-srv"><div><small class="muted">Total revenue</small><b class="num b2b-big">₹9.3L</b>${spark('M0 2 L2 28 L100 28', 'b2b-srl')}</div><div class="b2b-srs"><small class="muted">Revenue split</small>${donut(BRS, '₹9.3L', 'Total')}</div></div>`;
+const scFun = `<div class="b2b-sfn"><div class="b2b-sfb">${[100, 63, 20, 20].map((w, i) => `<i style="width:${w}%"${i === 3 ? ' class="l"' : ''}></i>`).join('')}</div><ul class="b2b-lg">${FUN.map(f => `<li><span>${f[0]}</span><b class="num">${f[1]} <small>${f[2]}%</small></b></li>`).join('')}</ul></div>`;
+const scBrand = `<div class="b2b-sbd">${donut(BRS, '75.4%', 'Luxuria')}${legend([['luxuria', 'Luxuria', '₹7.0L · 75.4%'], ['select', 'Select', '₹2.1L · 22.9%'], ['hostel', 'Hostel', '₹0.2L · 1.7%']])}</div>`;
+const scNvr = `${NVR.replace('>New agents<', '>New agents<').replace('>Returning<', '>Returning agents<')}<svg class="b2b-nvl" viewBox="0 0 200 70" preserveAspectRatio="none" aria-hidden="true"><path class="r" d="M0 62 L110 62 C130 62 140 6 160 6 C175 6 185 40 200 52"/><path class="n" d="M0 62 L150 62 C170 62 185 40 200 30"/></svg><div class="b2b-nvx"><small>Aug</small><small>Sep</small><small>Oct</small><small>Nov</small><small>Dec</small></div><ul class="b2b-lg b2b-lgi"><li><i class="b2b-dot select"></i><span>New</span></li><li><i class="b2b-dot luxuria"></i><span>Returning revenue</span></li></ul>`;
+const gauge = v => { const L = Math.PI * 40; return `<div class="b2b-gg"><svg viewBox="0 0 100 56" aria-hidden="true"><path class="k" d="M10 50 A40 40 0 0 1 90 50"/><path class="v" d="M10 50 A40 40 0 0 1 90 50" stroke-dasharray="${(v / 100 * L).toFixed(2)} ${L.toFixed(2)}"/></svg><span><b class="num">${v}%</b><small>Achieved</small></span></div>`; };
+const scFnb = `${gauge(94.1)}<div class="b2b-brand b2b-gk">${[['Plans', '16'], ['Revenue', '₹2.5L']].map(k => `<div class="b2b-bc"><small class="b2b-cap">${k[0]}</small><strong class="num">${k[1]}</strong></div>`).join('')}</div>${btn('View F&amp;B report', 'Opens the F&amp;B report.', '')}`;
+const scBs = `<div class="b2b-sbd">${donut([[56.7, 'conf'], [43.3, 'fail']], '30', 'Total')}${legend([['luxuria', 'Confirmed', '17'], ['hostel', 'Failed', '13']])}</div>`;
 const scBody = `      <div class="crm-tbar">${seg('Scope', [['Department'], ['Team']], '', 'Switches between the whole department and your team.')}${range}</div>
-${kp('b2b-k6', scK)}      <div class="b2b-g21">
-${panel('b2b-sr-h', 'Revenue overview', 'chart', revChart, '<b class="num">Total revenue ₹9.3L</b>')}${panel('b2b-sf-h', 'Pipeline funnel', 'trend', funnel(FUN))}      </div>
+${scKpis}      <div class="b2b-g21">
+${panel('b2b-sr-h', 'Revenue overview', 'chart', scRev)}${panel('b2b-sf-h', 'Pipeline funnel', 'trend', scFun)}      </div>
       <div class="b2b-g21">
-${panel('b2b-sl-h', 'Location-wise performance', 'building', tbl('', ['Property', '>Revenue', '>% of total', '>Room nights', '>ADR', '>Ach %'], SCLT.map(r => `<tr><td>${r[0]}</td>${tn(r[1])}${tn(r[2])}${tn(String(r[3]))}${tn(r[4])}${tn('-')}</tr>`), '', [32, 13, 13, 14, 15, 13]) + note('Shortened: 13 properties on live; the top 4 are shown.'), '<a class="btn-ghost sm" href="#b2b-run">View full report</a>')}${panel('b2b-st-h', 'Top performing agent', 'crown', `<div class="b2b-top"><span class="b2b-av">A1</span><div><b>${AG(10)}</b><small>Top performer</small></div></div><div class="b2b-brand b2b-k3">${[['Revenue', '₹4.7L'], ['Room nights', '20'], ['Bookings', '1']].map(k => `<div class="b2b-bc"><small class="b2b-cap">${k[0]}</small><strong class="num">${k[1]}</strong></div>`).join('')}</div>`, '<a class="btn-ghost sm" href="#b2b-agents">View all agents</a>')}      </div>
+${panel('b2b-sl-h', 'Location-wise performance', 'building', tbl('', ['Property', '>Revenue', '>% of total', '>Room nights', '>ADR', '>Ach %'], SCLT.map(r => `<tr><td>${r[0]}</td>${tn(r[1])}<td class="r"><span class="b2b-rcp">${bar(parseFloat(r[2]))}<b class="num">${r[2]}</b></span></td>${tn(String(r[3]))}${tn(r[4])}${tn('-')}</tr>`), '', [32, 13, 13, 14, 15, 13]) + note('Shortened: 13 properties on live; the top 4 are shown.'), '<a class="btn-ghost sm" href="#b2b-run">View full report</a>')}${panel('b2b-st-h', 'Top performing agent', 'crown', `<div class="b2b-top"><span class="b2b-av">A1</span><div><b>${AG(10)}</b><small>Top performer</small></div></div><div class="b2b-brand b2b-k3">${[['Revenue', '₹4.7L'], ['Room nights', '20'], ['Bookings', '1']].map(k => `<div class="b2b-bc"><small class="b2b-cap">${k[0]}</small><strong class="num">${k[1]}</strong></div>`).join('')}</div>`, '<a class="btn-ghost sm" href="#b2b-agents">View all agents</a>')}      </div>
       <div class="b2b-g3">
-${panel('b2b-sb-h', 'Brand-wise sales', 'grid', `<ul class="b2b-awr">${[['Luxuria', '₹7.0L · 75.4%', 75.4], ['Select', '₹2.1L · 22.9%', 22.9], ['Hostel', '₹0.2L · 1.7%', 1.7]].map(r => `<li><span>${r[0]}</span><b class="num">${r[1]}</b>${bar(r[2])}</li>`).join('')}</ul>`)}${panel('b2b-sn-h', 'New vs returning agents', 'users', NVR.replace('Returning<', 'Returning agents<').replace('New agents<', 'New agents<'))}${panel('b2b-sfb-h', 'F&amp;B attach rate', 'cart', `<b class="num b2b-big">94.1%</b><small class="muted">Achieved · target 30%</small>${bar(94.1)}<div class="b2b-brand">${[['Plans', '16'], ['Revenue', '₹2.5L']].map(k => `<div class="b2b-bc"><small class="b2b-cap">${k[0]}</small><strong class="num">${k[1]}</strong></div>`).join('')}</div>`)}      </div>
+${panel('b2b-sb-h', 'Brand-wise sales', 'grid', scBrand)}${panel('b2b-sn-h', 'New vs returning agents', 'users', scNvr)}${panel('b2b-sfb-h', 'F&amp;B attach rate', 'cart', scFnb, '<span class="muted">Target 30%</span>')}      </div>
       <div class="b2b-g3">
-${panel('b2b-sbs-h', 'Booking status', 'calcheck', `<b class="num b2b-big">30</b><small class="muted">Total</small><ul class="b2b-need"><li><span>Confirmed</span>${chip('17', 'good')}</li><li><span>Failed</span>${chip('13', 'act')}</li></ul>`)}${panel('b2b-sa-h', 'Recent activity', 'clock', `<ul class="b2b-act-l">${ACT.map(a => `<li><b>${a[0]}</b><small>${a[1]}</small><em>${a[2]}</em></li>`).join('')}</ul>`)}${panel('b2b-sp-h', 'Top properties', 'building', `<ol class="b2b-tp">${SCL.map(r => `<li><b>${r[0]}</b><small class="num">${r[1]} · ${r[3]} RN</small></li>`).join('')}</ol>`)}      </div>
+${panel('b2b-sbs-h', 'Booking status', 'calcheck', scBs)}${panel('b2b-sa-h', 'Recent activity', 'clock', `<ul class="b2b-act-l">${ACT.map(a => `<li><b>${a[0]}</b><small>${a[1]}</small><em>${a[2]}</em></li>`).join('')}</ul>`)}${panel('b2b-sp-h', 'Top properties', 'building', `<ol class="b2b-tp">${SCL.map(r => `<li><b>${r[0]}</b><small class="num">${r[1]} · ${r[3]} RN</small></li>`).join('')}</ol>`)}      </div>
 ${panel('b2b-ar-h', 'Alerts &amp; reminders', 'bell', `<ul class="b2b-need"><li><span>3 Bookings pending</span>${dash}</li><li><span>0 Payments overdue</span>${dash}</li><li><span>6 New leads assigned</span><a class="btn-ghost sm" href="#b2b-leads">View</a></li></ul>`)}${panel('b2b-mo-h', 'Business modules', 'grid', `<div class="b2b-mods">${MODS.map(m => `<a class="b2b-mod" href="${m[3] ? '#' + m[3] : '#b2b-more'}"><span class="chip ${['Attention', 'Pending'].includes(m[2]) ? 'watch' : 'good'} nodot">${m[2]}</span><b>${m[0]}</b><small>${m[1]}</small><em>Open workspace ${I('arrow')}</em></a>`).join('')}</div>`, '', 'Access every operational workspace from a single place.')}`;
 
 /* ================= Lead reports ================= */
@@ -401,8 +481,21 @@ rep('/* ---------- Founder area tabs ---------- */', `/* ---------- fix88: B2B C
   document.addEventListener('click', e => {
     const b = e.target.closest('[id^="view-b2b-"] .crm-seg button'); if(b){ const g = b.parentElement;
       g.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+      if(b.dataset.ob || b.dataset.op){ const v = b.closest('[id^="view-b2b-"]'), ob = v.querySelector('[data-ob].on'), op = v.querySelector('[data-op].on');
+        v.querySelectorAll('.b2b-ov').forEach(x => x.hidden = x.dataset.ov !== ob.dataset.ob + ':' + op.dataset.op); return; }
       if(b.dataset.cp){ const box = g.closest('[data-cps]'); box.querySelectorAll(':scope > [data-cpp]').forEach(p => p.hidden = p.dataset.cpp !== b.dataset.cp); }
       else if(g.dataset.msg) say(g.dataset.msg); return; }
+    const lc = e.target.closest('#view-b2b-leads .b2b-lc'); if(lc){ const [n, v, br, sz, ex, old, idle, st, id] = lc.dataset.ld.split('|'), $ = x => document.getElementById('b2b-ld-' + x);
+      const rm = (sz.match(/(\d+) rooms/) || [])[1] || '-', px = (sz.match(/(\d+) pax/) || [])[1] || '-', day = d => { const t = new Date(2026, 11, 4 - d); return t.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }); };
+      $('t').textContent = n; $('st').textContent = st; $('id').textContent = id; $('rv').textContent = v; $('rv2').textContent = v; $('rm').textContent = rm; $('rm2').textContent = rm; $('px').textContent = px; $('px2').textContent = px;
+      $('ex').textContent = ex; $('ag').textContent = n; $('poc').textContent = n; $('br').textContent = br || '-'; $('sg').textContent = st; $('ss').textContent = ['Success', 'Failed'].includes(st) ? st.toLowerCase() : 'open';
+      $('b2').textContent = st === 'B2B rates' ? 'Yes' : 'No'; $('cr').textContent = day(+old); $('la').textContent = day(+idle); $('jc').textContent = day(+old);
+      const dlg = document.getElementById('b2b-ld'), box = dlg.querySelector('[data-cps]'); box.querySelectorAll(':scope > .crm-seg button').forEach((x, i) => x.classList.toggle('on', !i)); box.querySelectorAll(':scope > [data-cpp]').forEach((x, i) => x.hidden = i > 0);
+      dlg.showModal(); dlg.querySelector('.dre-body').scrollTop = 0; return; }
+    if(e.target.closest('#b2b-ld .b2b-ldx')){ document.getElementById('b2b-ld').close(); return; }
+    const rx = e.target.closest('.b2b-rcx'); if(rx){ const rows = document.querySelectorAll('#view-b2b-rcpt [data-rcr="' + rx.dataset.rcd + '"]');
+      if(!rows.length){ say('The receipts of this day were not read from live; 04 Dec 2026 is shown open.'); return; }
+      const open = rx.getAttribute('aria-expanded') !== 'true'; rx.setAttribute('aria-expanded', open); rows.forEach(r => r.hidden = !open); return; }
     const m = e.target.closest('[id^="view-b2b-"] .b2b-mo'); if(m){ const i = [...m.parentElement.children].indexOf(m);
       m.closest('.panel').querySelectorAll('.b2b-mrow').forEach(r => r.children[i] && r.children[i].classList.toggle('on', r === m.parentElement)); say(m.dataset.say); }
   });
@@ -426,15 +519,20 @@ rep('.chip.band-top{', `/* fix88: B2B CRM */
 .hlp-kpis.b2b-k4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .hlp-kpis.b2b-k6{grid-template-columns:repeat(6,minmax(0,1fr))}
 .b2b-rng{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap}
-.b2b-rng .crm-seg{flex-wrap:wrap;height:auto}
+.b2b-rng .crm-seg{height:var(--control-h)}
 .b2b-g21{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;align-items:stretch}
 .b2b-g11{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
 .b2b-g3,.b2b-w3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
 .b2b-g21>.panel,.b2b-g11>.panel,.b2b-g3>.panel{margin:0;min-width:0}
-.b2b-bars{display:grid;grid-template-columns:repeat(31,minmax(0,1fr));gap:3px;align-items:end;height:200px;padding-top:56px}
+.b2b-bars{display:grid;grid-template-columns:repeat(31,minmax(0,1fr));gap:3px;align-items:end;height:320px;padding-top:64px;border-bottom:1px solid var(--border)}
 .b2b-bar{position:relative;display:flex;flex-direction:column;justify-content:flex-end;height:100%;border-bottom:1px solid var(--border)}
 .b2b-bar i{display:block;background:var(--accent);border-radius:var(--r-4) var(--r-4) 0 0;min-height:0}
-.b2b-bar em{position:absolute;left:50%;bottom:calc(100% - 52px);transform:translateX(-50%) rotate(-90deg);transform-origin:center;white-space:nowrap;font-style:normal;font-size:var(--fs-10);color:var(--muted)}
+.b2b-bar i{position:relative;width:100%;max-width:48px;margin:0 auto}
+.b2b-bar em{position:absolute;left:50%;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;white-space:nowrap;font-style:normal;font-size:var(--fs-10);font-weight:var(--fw-semibold);line-height:1}
+.b2b-bar em.in{bottom:6px;color:var(--on-accent)}
+.b2b-bar em.out{bottom:calc(100% + 4px);color:var(--muted)}
+.b2b-ax{display:flex;justify-content:space-between;margin-top:4px}
+.b2b-ax small{font-size:var(--fs-10);color:var(--muted)}
 .b2b-bar small{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:4px;font-size:var(--fs-10);color:var(--muted)}
 .b2bv .crm-prog{display:block}
 .b2b-lc .t b+b{margin-left:auto;flex:none}
@@ -549,7 +647,105 @@ rep('.chip.band-top{', `/* fix88: B2B CRM */
 .b2b-dl dt{color:var(--muted)}
 .b2b-dl dd{margin:0;font-weight:var(--fw-semibold)}
 .b2b-pf-host{display:flex;flex-direction:column;gap:14px}
-@media (max-width:1400px){.hlp-kpis.b2b-k6{grid-template-columns:repeat(3,minmax(0,1fr))}.hlp-kpis.b2b-k6 div:nth-child(n+4){border-top:1px solid var(--border)}.hlp-kpis.b2b-k6 div:nth-child(4){border-left:0}.b2b-avg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.hlp-kpis.b2b-k5 > div:nth-child(-n+5){border-bottom:1px solid var(--border)}
+.hlp-kpis.b2b-k5 > div:nth-child(n+6){border-top:0}
+.b2b-w3.b2b-w2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.crm-t.b2b-cit th:nth-child(8),.crm-t.b2b-cit td:nth-child(8){padding-left:20px}
+.b2b-fnb{grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:stretch}
+.b2b-fnbs{justify-content:center;padding:16px;border-radius:var(--r-12);background:var(--surface-2)}
+.b2b-fnbs small{font-size:var(--fs-12);color:var(--muted)}
+.b2b-mp td.muted b{font-weight:var(--fw-medium)}
+.b2b-lbar .crm-tbar{align-items:center}
+.crm-t.b2b-ll th:last-child,.crm-t.b2b-ll td:last-child{padding-left:28px}
+.b2b-ld{width:min(960px,94vw)}
+.b2b-ldh{gap:8px}
+.b2b-ld .hp-h .btn-ghost{width:auto;height:28px;padding:0 10px;display:inline-flex;border-radius:var(--btn-radius);color:var(--btn-ghost-fg)}
+.b2b-ldh small{display:block;margin-top:2px;font-size:var(--fs-12)}
+.b2b-lds{display:flex;flex-direction:column;gap:10px;padding:12px;border-radius:var(--r-12)}
+.b2b-kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.b2b-kv>div{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:var(--r-8);background:var(--surface-2);min-width:0}
+.b2b-kv small{font-size:var(--fs-11);font-weight:var(--fw-semibold);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.b2b-kv b{font-size:var(--fs-13);overflow-wrap:anywhere}
+.b2b-jr{margin:0;padding:0;list-style:none}
+.b2b-jr li{display:flex;flex-direction:column;gap:2px;padding:6px 0 6px 12px;border-left:2px solid var(--accent-line)}
+.b2b-jr small{font-size:var(--fs-12);color:var(--muted)}
+.b2b-lds .crm-inb{flex-wrap:wrap;align-items:flex-end}
+.b2b-lds > .btn-solid,.b2b-lds > .btn-ghost{align-self:flex-start}
+.b2b-ia{white-space:nowrap}
+.b2b-ia .b2b-icb+.b2b-icb,.b2b-act .b2b-icb{margin-left:4px}
+.crm-t.b2b-nl th:nth-child(3),.crm-t.b2b-nl td:nth-child(3){padding-right:20px}
+.crm-t.b2b-nl th:nth-child(4),.crm-t.b2b-nl td:nth-child(4){padding-left:28px}
+.b2b-pd{max-width:240px}
+.b2b-dtw{position:relative;display:block}
+.b2b-dtw input{width:100%;padding-right:36px}
+.b2b-dtw svg{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.b2b-dtw input::-webkit-calendar-picker-indicator{position:absolute;right:0;width:40px;height:100%;opacity:0;cursor:pointer}
+.b2b-rck{align-items:center}
+.b2b-rck .hlp-kpis{display:inline-grid;margin:0}
+.hlp-kpis.b2b-k3r{grid-template-columns:repeat(3,auto)}
+.hlp-kpis.b2b-k2r{grid-template-columns:repeat(2,auto)}
+.b2b-rcg th{text-align:center;border-bottom:1px solid var(--border)}
+.b2b-rcd td{background:var(--surface-2)}
+.b2b-rcx{display:inline-flex;align-items:center;gap:6px;padding:0;border:0;background:none;font:inherit;color:var(--ink);cursor:pointer}
+.b2b-rcx[aria-expanded="false"] svg{transform:rotate(-90deg)}
+.b2b-rcp{display:inline-flex;align-items:center;justify-content:flex-end;gap:6px;width:100%}
+.b2b-rcp .crm-prog{display:block;flex:none;width:56px}
+.b2b-rcp .crm-prog.good i{background:var(--good-fg)}
+.b2b-rct td.good{color:var(--good-fg)}
+.b2b-rct td.bad{color:var(--act-fg)}
+.b2b-utr{overflow-wrap:anywhere}
+.b2b-sk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.b2b-skc{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:var(--r-12);min-width:0}
+.b2b-skt{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;color:var(--accent)}
+.b2b-skt em{font-style:normal;font-size:var(--fs-12);font-weight:var(--fw-semibold)}
+.b2b-skt em.good{color:var(--good-fg)}
+.b2b-skt em.bad{color:var(--act-fg)}
+.b2b-skc>small{font-size:var(--fs-12);color:var(--muted)}
+.b2b-skc>b{font-size:var(--fs-18);font-weight:var(--fw-bold)}
+.b2b-skf{display:flex;align-items:flex-end;justify-content:space-between;gap:8px}
+.b2b-skf small{font-size:var(--fs-11-5);color:var(--muted);white-space:nowrap}
+.b2b-spk{flex:none;width:55%;height:30px}
+.b2b-spk path{fill:none;stroke:var(--accent);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.b2b-spk.g path{stroke:var(--good-fg)}
+.b2b-srv{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.b2b-srv>div:first-child{display:flex;flex-direction:column;gap:4px}
+.b2b-srl{width:100%;height:120px;margin-top:12px}
+.b2b-srs{display:flex;flex-direction:column;align-items:center;gap:6px}
+.b2b-dn{position:relative;display:grid;place-items:center;flex:none}
+.b2b-dn svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.b2b-dn circle{fill:none;stroke-width:16}
+.b2b-dn .k{stroke:var(--surface-2)}
+.b2b-dn .luxuria,.b2b-dn .conf{stroke:var(--accent)}
+.b2b-dn .select{stroke:var(--good-fg)}
+.b2b-dn .hostel,.b2b-dn .fail{stroke:var(--act-fg)}
+.b2b-dn span{position:relative;display:flex;flex-direction:column;align-items:center;line-height:1.2}
+.b2b-dn b{font-size:var(--fs-14);font-weight:var(--fw-bold)}
+.b2b-dn small{font-size:var(--fs-11);color:var(--muted)}
+.b2b-sfn{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:12px;align-items:center}
+.b2b-sfb{display:flex;flex-direction:column;align-items:center;gap:6px}
+.b2b-sfb i{display:block;height:24px;min-width:40px;border-radius:var(--r-4);background:var(--accent)}
+.b2b-lg{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.b2b-lg li{display:flex;align-items:center;gap:8px;font-size:var(--fs-12-5)}
+.b2b-lg li b{margin-left:auto}
+.b2b-lg small{color:var(--muted);font-weight:var(--fw-medium)}
+.b2b-lg.b2b-lgi{flex-direction:row;gap:14px}
+.b2b-sbd{display:flex;align-items:center;gap:16px}
+.b2b-sbd .b2b-lg{flex:1;min-width:0}
+.b2b-nvl{width:100%;height:70px;margin-top:10px}
+.b2b-nvl path{fill:none;stroke-width:2;vector-effect:non-scaling-stroke}
+.b2b-nvl .n{stroke:var(--good-fg)}
+.b2b-nvl .r{stroke:var(--accent)}
+.b2b-nvx{display:flex;justify-content:space-between}
+.b2b-nvx small{font-size:var(--fs-11);color:var(--muted)}
+.b2b-gg{position:relative;width:160px;margin:0 auto}
+.b2b-gg svg{display:block;width:100%}
+.b2b-gg path{fill:none;stroke-width:9;stroke-linecap:round}
+.b2b-gg .k{stroke:var(--surface-2)}
+.b2b-gg .v{stroke:var(--good-fg)}
+.b2b-gg span{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;align-items:center}
+.b2b-gg b{font-size:var(--fs-20);font-weight:var(--fw-bold)}
+.b2b-gg small{font-size:var(--fs-11-5);color:var(--muted)}
+@media (max-width:1400px){.b2b-sk{grid-template-columns:repeat(3,minmax(0,1fr))}.b2b-kv{grid-template-columns:repeat(3,minmax(0,1fr))}.hlp-kpis.b2b-k6{grid-template-columns:repeat(3,minmax(0,1fr))}.hlp-kpis.b2b-k6 div:nth-child(n+4){border-top:1px solid var(--border)}.hlp-kpis.b2b-k6 div:nth-child(4){border-left:0}.b2b-avg{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .chip.band-top{`);
 
 fs.writeFileSync(file, s);
