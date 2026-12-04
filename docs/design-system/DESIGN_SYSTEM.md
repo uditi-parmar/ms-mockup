@@ -184,6 +184,7 @@ Measured by `tools/ds-lint.js` on 3 Dec 2026:
 
 ## 9. Change log
 
+- **4 Dec 2026 (Spend & stock):** Removed the "Spend vs Budget: full page" tab and page from Maintenance > Spend & stock (`fix93`). No style changes.
 - **4 Dec 2026 (Maintenance additions):** New Maintenance request page in the Requests group and Standards, Consumption / RN and Variance pages in Utilities (HLP), from live (`fix92`). Page-scoped bits: request form `.mtn` (suggestion chips `.mtn-sug`, media box `.mtn-drop`, submit row `.mtn-sub`), one-column `.pp-form.one`, standards table `.mts-tbl` / `.mts-foot`, consumption table `.mtc-tbl` (shaded Σ column `.mtc-s`, metric colours `.mtc-1` / `.mtc-2` on tokens), warning line `.mtv-warn`. The existing Maintenance request buttons now open the new page.
 - **4 Dec 2026 (Operations):** Operations section added from live (Command Center plus 8 groups, 46 pages, `fix91`). New page-scoped bits under `.opv`: area switch `.opx-cc`, link tiles `.opx-tiles` / `.opx-tile`, filter row `.opx-filt`, two-column card grid `.opx-2`, list rows `.opx-list`, label/bar/value rows `.opx-bars` (reuses the shared `.hbar`), in-table inputs `.opx-in`, approval-tree chips `.opx-tree`; KPI strip column count comes from `--opx-n`. All on existing tokens.
 
