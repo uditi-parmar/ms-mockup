@@ -2053,9 +2053,9 @@ a.btn-solid{text-decoration:none}
 #view-rv-monthly .rvm-tw tbody td:first-child,#view-rv-qtr .rvm-tw tbody td:first-child,#view-rv-year .rvm-tw tbody td:first-child,#view-rv-varch .rvm-tw tbody td:first-child{min-width:110px}
 #view-rv-monthly .rvm-tw td:nth-child(2),#view-rv-qtr .rvm-tw td:nth-child(2),#view-rv-year .rvm-tw td:nth-child(2){white-space:normal}
 /* Revenue month view: 12 month input cells */
-#view-rv-pr-month .rvm-grid th,#view-rv-pr-month .rvm-grid td{padding-left:4px;padding-right:4px}
-#view-rv-pr-month .rvm-grid input{width:64px;padding:0 5px}
-#view-rv-pr-month .rvm-grid tbody td:first-child{min-width:140px}
+#rvpt-m .rvm-grid th,#rvpt-m .rvm-grid td{padding-left:4px;padding-right:4px}
+#rvpt-m .rvm-grid input{width:64px;padding:0 5px}
+#rvpt-m .rvm-grid tbody td:first-child{min-width:140px}
 /* Revenue uploads: long property lists and file names wrap */
 #view-rv-budget .rvm-tw td,#view-rv-actuals .rvm-tw td{white-space:normal}
 #view-rv-budget .rvm-tw tbody td:first-child,#view-rv-actuals .rvm-tw tbody td:first-child{min-width:0}
@@ -2089,7 +2089,7 @@ main.view table.mt-bud td{white-space:normal !important}
 .mt-bud .cell{font-size:var(--fs-10-5)}.mt-bud .cell small{font-size:var(--fs-10)}
 /* Revenue pricing grid inputs (they carry an inline width) */
 .rvm-grid input{width:48px;padding:0 3px}
-#view-rv-pr-month .rvm-grid input{width:48px !important;padding:0 3px}
+#rvpt-m .rvm-grid input{width:48px !important;padding:0 3px}
 .rvm-grid tbody td:first-child,.rvm-grid td[rowspan]{min-width:96px}
 }
 @media (max-width:1400px){
@@ -2100,7 +2100,7 @@ main.view table:has(tr > :nth-child(20)) td,main.view table:has(tr > :nth-child(
 main.view .card:has(table tr > :nth-child(16)) .tbl-wrap,main.view .card:has(table.mt-bud) .tbl-wrap{margin-left:-10px;margin-right:-10px}
 .mt-d{width:18px;height:18px}
 .rvm-grid input{width:42px}
-#view-rv-pr-month .rvm-grid input{width:42px !important}
+#rvpt-m .rvm-grid input{width:42px !important}
 main.view table.mt-bud th,main.view table.mt-bud td{padding-left:3px !important;padding-right:3px !important}
 .mt-bud .cell{font-size:var(--fs-10)}.mt-bud .cell small{font-size:var(--fs-9)}
 .mt-bud input{width:34px}
@@ -3394,6 +3394,25 @@ td .mono-nm{font-family:var(--font-mono);font-size:var(--fs-12);font-weight:var(
 .stat a.s{display:inline-flex;gap:4px;align-items:center;color:var(--accent-ink);font-weight:var(--fw-semibold);text-decoration:none}
 .stat a.s svg{width:13px;height:13px}
 #view-founder .stats .stat{flex:1 1 0}
+/* fix89: Revenue review fixes */
+.tip,.tip *{white-space:nowrap}
+.rvm-tw input[type=checkbox]{width:18px;height:18px;padding:0;border-radius:var(--r-4)}
+#rvo-w th:last-child,#rvo-w td:last-child{padding-left:40px !important}
+#view-rv-settings .rvm-tw th:nth-child(2),#view-rv-settings .rvm-tw td:nth-child(2){width:14%;padding-right:48px !important}
+#view-rv-settings .rvm-tw th:nth-child(n+3),#view-rv-settings .rvm-tw td:nth-child(n+3){width:18%}
+#view-rv-pricing [data-rvpt-ctl][hidden],#view-rv-pricing [data-rvpt-note][hidden]{display:none}
+.rvbu-to{display:flex;align-items:center;gap:8px;margin:0;font-size:var(--fs-13);color:var(--muted)}
+.rvbu-to b{padding:4px 10px;border:1px solid var(--border);border-radius:var(--r-8);font-weight:var(--fw-semibold);color:var(--ink)}
+.rvbu-ft{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.rvbu-ft p{margin:0}
+.rvbu-sub{margin:4px 0 0;font-size:var(--fs-11-5);font-weight:var(--fw-bold);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.rvbu-t tbody td:first-child{min-width:0;white-space:normal}
+.rvbu-pg{display:flex;align-items:center;justify-content:flex-end;gap:8px;font-size:var(--fs-12-5);color:var(--muted)}
+.rvba-t td{white-space:normal;vertical-align:top}
+.rvba-t td small{display:block;font-size:var(--fs-11-5);font-weight:var(--fw-medium);color:var(--muted)}
+.rvba-t td small.rvba-fix{color:var(--accent-ink);font-weight:var(--fw-semibold)}
+.rvba-bar{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rvba-more{display:flex;justify-content:center}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -3454,6 +3473,7 @@ td .mono-nm{font-family:var(--font-mono);font-size:var(--fs-12);font-weight:var(
   <symbol id="drop" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></symbol>
   <symbol id="fuel" viewBox="0 0 24 24"><path d="M4 21V5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v16M3 21h13M7 8h5M15 10h2a2 2 0 0 1 2 2v5a1.5 1.5 0 0 0 3 0V9l-3-3"/></symbol>
   <symbol id="image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
   <symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
 </svg>
 
@@ -3748,10 +3768,6 @@ td .mono-nm{font-family:var(--font-mono);font-size:var(--fs-12);font-weight:var(
         <div class="sub2" id="rvpri-sub" hidden>
           <a href="#rv-unsold" data-fv="rv-unsold">Future Unsold</a>
           <a href="#rv-pricing" data-fv="rv-pricing">Pricing</a>
-          <a href="#rv-pr-month" data-fv="rv-pr-month">Month View</a>
-          <a href="#rv-pr-comp" data-fv="rv-pr-comp">Competitors</a>
-          <a href="#rv-pr-ready" data-fv="rv-pr-ready">Push Readiness</a>
-          <a href="#rv-pr-log" data-fv="rv-pr-log">Push log</a>
           <a href="#rv-fpricing" data-fv="rv-fpricing">Future Pricing</a>
           <a href="#rv-shopper" data-fv="rv-shopper">Rate Shopper</a>
         </div>
@@ -8020,9 +8036,9 @@ HR Team
       </section>
       <section class="card panel" aria-labelledby="rvg-h">
         <div class="mod-h"><h3 id="rvg-h"><svg class="i"><use href="#table2"/></svg>GMV by location <span class="chip na nodot">60 rows</span></h3>
-          <div class="hlp-ctl rvm-ctl"><div class="pp-seg rvm-seg" id="rvg-seg" role="group" aria-label="Show"><button type="button" class="on" aria-pressed="true" data-s="all">All rows</button><button type="button" aria-pressed="false" data-s="tot">State totals</button></div></div></div>
-        <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr class="grp"><th colspan="2"></th><th colspan="4">Nov 2026</th><th colspan="4">Total FY 2026-27</th></tr><tr><th>Location</th><th>Segment</th><th class="r rvm-bl">Last year</th><th class="r">Budget</th><th class="r">Actual</th><th class="r">%</th><th class="r rvm-bl">Last year</th><th class="r">Budget</th><th class="r">Actual</th><th class="r">%</th></tr></thead><tbody id="rvg-body"></tbody></table></div>
-        <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Shortened: the live grid shows last year, budget, actual and % for every month April 2026 to March 2027; only the Nov 2026 and Total columns were captured, so the other eleven months are left out. The live "View" menu was not opened.</p>
+          <div class="hlp-ctl rvm-ctl"><div class="pp-seg rvm-seg" id="rvg-seg" role="group" aria-label="Show"><button type="button" class="on" aria-pressed="true" data-s="all">All rows</button><button type="button" aria-pressed="false" data-s="tot">State totals</button></div><label class="fld"><select id="rvg-m" aria-label="Month"><option value="0">Apr 2026</option><option value="1">May 2026</option><option value="2">Jun 2026</option><option value="3">Jul 2026</option><option value="4">Aug 2026</option><option value="5">Sep 2026</option><option value="6">Oct 2026</option><option value="7" selected>Nov 2026</option><option value="8">Dec 2026</option><option value="9">Jan 2027</option><option value="10">Feb 2027</option><option value="11">Mar 2027</option></select></label></div></div>
+        <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr class="grp"><th colspan="2"></th><th colspan="4" id="rvg-mh">Nov 2026</th><th colspan="4">Total FY 2026-27</th></tr><tr><th>Location</th><th>Segment</th><th class="r rvm-bl">Last year</th><th class="r">Budget</th><th class="r">Actual</th><th class="r">%</th><th class="r rvm-bl">Last year</th><th class="r">Budget</th><th class="r">Actual</th><th class="r">%</th></tr></thead><tbody id="rvg-body"></tbody></table></div>
+        <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>The live grid shows all twelve months side by side; here pick a month with the month selector to see it next to the FY total. Figures read from the live grid on 4 Dec 2026. The live "View" menu was not opened.</p>
       </section>
     </main>
 
@@ -8243,7 +8259,7 @@ HR Team
     <main class="content view mtv" id="view-rv-compset" hidden>
       <section class="f-head">
         <div><div class="crumb">Revenue <span>/</span> Contribution &amp; extras <span>/</span> Complimentary Settings</div><h1>Complimentary Settings</h1><p class="mt-note">Categories for Goa Luxuria. eZee items = comma-separated POS item names that should land in this category (e.g. Mango Cheesecake, Cheesecake). The rate is what each count is valued at.</p></div>
-        <div class="hlp-ctl rvm-ctl"><button class="btn-ghost" type="button" data-rvm-x="Copy to location">Copy to location</button><button class="btn-ghost" type="button" data-rvm-x="Copy to all locations">Copy to all locations</button></div>
+        <div class="hlp-ctl rvm-ctl"><button class="btn-ghost" type="button" data-rvm-x="Copy to location"><svg class="i ic-s"><use href="#copy"/></svg>Copy to location</button><button class="btn-ghost" type="button" data-rvm-x="Copy to all locations"><svg class="i ic-s"><use href="#copy"/></svg>Copy to all locations</button></div>
       </section>
       <section class="card panel" aria-labelledby="rvcs-h">
         <div class="mod-h"><h3 id="rvcs-h"><svg class="i"><use href="#gear"/></svg>Categories <span class="chip na nodot" id="rvcs-n">11 categories</span></h3></div>
@@ -8273,131 +8289,125 @@ HR Team
 
     <main class="content view mtv" id="view-rv-pricing" hidden>
       <section class="f-head">
-        <div><div class="crumb">Revenue <span>/</span> Pricing &amp; inventory <span>/</span> Pricing</div><h1>Pricing</h1><p class="mt-note">Property Pricing · Goa Luxuria · 12 room categories</p></div>
-        <div class="hlp-ctl rvm-ctl"><label class="fld"><select aria-label="Push plan" data-rvm-per><option>Room Only</option></select></label><button class="btn-ghost" type="button" data-rvm-x="Test eZee connection">Test eZee connection</button><button class="btn-ghost" type="button" id="rvpr-hide" aria-expanded="true" aria-controls="rvpr-checks">Hide checks</button></div>
+        <div><div class="crumb">Revenue <span>/</span> Pricing &amp; inventory <span>/</span> Pricing</div><h1>Pricing</h1><p class="mt-note" data-rvpt-note="p">Property Pricing · Goa Luxuria · 12 room categories</p><p class="mt-note" data-rvpt-note="m" hidden>Pricing · Goa Luxuria · Not ready: no base price for any room category in Nov 26. Nothing can be priced, so nothing will be sent.</p><p class="mt-note" data-rvpt-note="c" hidden>Pricing · Goa Luxuria</p><p class="mt-note" data-rvpt-note="s" hidden>Rate shopper <span class="chip good">Running</span> · Last check-in 2:24 pm IST · rate shopper mode</p><p class="mt-note" data-rvpt-note="r" hidden>12 of 43 can push today · checked for the next 3 month(s)</p><p class="mt-note" id="rvpl-n" data-rvpt-note="l" hidden>61 pushes match</p></div>
+        <div class="hlp-ctl rvm-ctl" data-rvpt-ctl="p"><label class="fld"><select aria-label="Push plan" data-rvm-per><option>Room Only</option></select></label><button class="btn-ghost" type="button" data-rvm-x="Test eZee connection">Test eZee connection</button><button class="btn-ghost" type="button" id="rvpr-hide" aria-expanded="true" aria-controls="rvpr-checks">Hide checks</button></div><div class="hlp-ctl rvm-ctl" data-rvpt-ctl="m" hidden><label class="fld"><select data-rvm-per aria-label="Month"><option>Nov 26</option><option>Dec 26</option></select></label><button class="btn-ghost" type="button" data-rvm-x="Sequence">Sequence</button><button class="btn-ghost" type="button" id="rvmv-save">Save draft</button><button class="btn-solid" type="button" data-rvm-x="Push month to eZee">Push month to eZee</button></div><div class="hlp-ctl rvm-ctl" data-rvpt-ctl="s" hidden><label class="fld"><select aria-label="Nights"><option>Next 15 nights</option></select></label><button class="btn-solid" type="button" data-rvm-x="Run now">Run now</button></div><div class="hlp-ctl rvm-ctl" data-rvpt-ctl="r" hidden><button class="btn-ghost" type="button" id="rvrd-all">Show all</button><button class="btn-ghost" type="button" data-rvm-x="Refresh">Refresh</button><button class="btn-solid" type="button" data-rvm-x="Test eZee on all">Test eZee on all</button></div>
       </section>
-      <section class="card panel" aria-labelledby="rvpr-h">
-        <div class="mod-h"><div><h3 id="rvpr-h"><svg class="i"><use href="#shield"/></svg>Push readiness <span class="chip act">Not ready</span></h3><p>1 thing to fix before this property can push · Checked for 3 month(s) from today · 12 room categories</p></div></div>
-        <ul class="rvm-checks" id="rvpr-checks">
-          <li><span class="chip good">Done</span>eZee connected</li><li><span class="chip good">Done</span>Room categories mapped (12)</li>
-          <li><span class="chip good">Done</span>Rate plans synced (4)</li><li><span class="chip good">Done</span>Push plan set - Room Only</li>
-          <li class="wide"><span class="chip act">Blocking</span><span>Base prices entered<small>No base price for any room category in Nov 26, Dec 26, Jan 27. Nothing can be priced, so nothing will be sent. · Revenue · <a href="#rv-pr-month">Fix</a></small></span></li>
-          <li><span class="chip good">Done</span>Budget ADR available</li><li><span class="chip good">Done</span>Competitors tracked</li>
-        </ul>
-      </section>
-      <div class="mt-g2">
-        <section class="card panel" aria-labelledby="rvpr-a-h">
-          <div class="mod-h"><h3 id="rvpr-a-h"><svg class="i"><use href="#zap"/></svg>Auto-push to eZee</h3></div>
-          <p class="mt-note"><span class="chip good">Done</span> Competitor worker: 6 AM run · 3-15 days - finished 30 Nov 10:38 am IST · 1977/2292 nights priced · 278 min. Next run 6 PM today.</p>
-          <div class="rvm-auto" id="rvpr-auto">
-            <div><b>A · 0-3 days</b><span>today to +2 nights · every hour · <em class="st">Off</em></span><button class="btn-ghost" type="button">Turn on</button></div>
-            <div><b>B · 3-15 days</b><span>+3 to +14 nights · 10 AM &amp; 9 PM · <em class="st">Off</em></span><button class="btn-ghost" type="button">Turn on</button></div>
-            <div><b>C · 15 days to FY end</b><span>+15 nights to 31 Mar · daily 6 AM · <em class="st">Off</em></span><button class="btn-ghost" type="button">Turn on</button></div>
-          </div>
+      <div class="crm-tabs" data-cps id="rvpt">
+        <div class="pp-seg crm-seg rvm-seg" role="tablist" aria-label="Pricing"><button type="button" role="tab" data-cp="p" class="on" aria-selected="true">Property Pricing</button><button type="button" role="tab" data-cp="m" aria-selected="false">Month View</button><button type="button" role="tab" data-cp="c" aria-selected="false">Competitors</button><button type="button" role="tab" data-cp="s" aria-selected="false">Rate Shopper</button><button type="button" role="tab" data-cp="r" aria-selected="false">Push Readiness</button><button type="button" role="tab" data-cp="l" aria-selected="false">Push log</button></div>
+        <div data-cpp="p" id="rvpt-p">
+        <section class="card panel" aria-labelledby="rvpr-h">
+          <div class="mod-h"><div><h3 id="rvpr-h"><svg class="i"><use href="#shield"/></svg>Push readiness <span class="chip act">Not ready</span></h3><p>1 thing to fix before this property can push · Checked for 3 month(s) from today · 12 room categories</p></div></div>
+          <ul class="rvm-checks" id="rvpr-checks">
+            <li><span class="chip good">Done</span>eZee connected</li><li><span class="chip good">Done</span>Room categories mapped (12)</li>
+            <li><span class="chip good">Done</span>Rate plans synced (4)</li><li><span class="chip good">Done</span>Push plan set - Room Only</li>
+            <li class="wide"><span class="chip act">Blocking</span><span>Base prices entered<small>No base price for any room category in Nov 26, Dec 26, Jan 27. Nothing can be priced, so nothing will be sent. · Revenue · <a href="#rv-pricing" data-rvpt-go="m">Fix</a></small></span></li>
+            <li><span class="chip good">Done</span>Budget ADR available</li><li><span class="chip good">Done</span>Competitors tracked</li>
+          </ul>
         </section>
-        <section class="card panel" aria-labelledby="rvpr-r-h">
-          <div class="mod-h"><h3 id="rvpr-r-h"><svg class="i"><use href="#clock"/></svg>Recent pushes</h3><a class="btn-ghost" href="#rv-pr-log">Push log</a></div>
-          <div class="mt-empty">No pushes yet. Push to eZee or turn on Auto-push - every push shows here for 30 days.</div>
+        <div class="mt-g2">
+          <section class="card panel" aria-labelledby="rvpr-a-h">
+            <div class="mod-h"><h3 id="rvpr-a-h"><svg class="i"><use href="#zap"/></svg>Auto-push to eZee</h3></div>
+            <p class="mt-note"><span class="chip good">Done</span> Competitor worker: 6 AM run · 3-15 days - finished 30 Nov 10:38 am IST · 1977/2292 nights priced · 278 min. Next run 6 PM today.</p>
+            <div class="rvm-auto" id="rvpr-auto">
+              <div><b>A · 0-3 days</b><span>today to +2 nights · every hour · <em class="st">Off</em></span><button class="btn-ghost" type="button">Turn on</button></div>
+              <div><b>B · 3-15 days</b><span>+3 to +14 nights · 10 AM &amp; 9 PM · <em class="st">Off</em></span><button class="btn-ghost" type="button">Turn on</button></div>
+              <div><b>C · 15 days to FY end</b><span>+15 nights to 31 Mar · daily 6 AM · <em class="st">Off</em></span><button class="btn-ghost" type="button">Turn on</button></div>
+            </div>
+          </section>
+          <section class="card panel" aria-labelledby="rvpr-r-h">
+            <div class="mod-h"><h3 id="rvpr-r-h"><svg class="i"><use href="#clock"/></svg>Recent pushes</h3><a class="btn-ghost" href="#rv-pricing" data-rvpt-go="l">Push log</a></div>
+            <div class="mt-empty">No pushes yet. Push to eZee or turn on Auto-push - every push shows here for 30 days.</div>
+          </section>
+        </div>
+        <section class="card panel" aria-labelledby="rvpr-g-h">
+          <div class="mod-h"><div><h3 id="rvpr-g-h"><svg class="i"><use href="#cal"/></svg>Rate grid <span class="muted">30 Nov - 6 Dec</span></h3><p>₹ · bounded to 31 Mar 2028</p></div>
+            <div class="hlp-ctl rvm-ctl"><button class="btn-ghost" type="button" data-rvm-x="Revert last push">Revert last push</button><button class="btn-ghost" type="button" data-rvm-x="Sync rate plans from eZee">Sync rate plans from eZee</button><button class="btn-solid" type="button" data-rvm-x="Push to eZee">Push to eZee</button></div></div>
+          <div class="tbl-wrap rvm-tw"><table class="compact rvm-grid"><thead><tr><th>Room type · rate plan</th><th></th><th class="r">Mon 30 Nov</th><th class="r">Tue 1 Dec</th><th class="r">Wed 2 Dec</th><th class="r">Thu 3 Dec</th><th class="r">Fri 4 Dec</th><th class="r">Sat 5 Dec</th><th class="r">Sun 6 Dec</th></tr></thead><tbody id="rvpr-grid"></tbody></table></div>
+          <div class="ck-legend"><span><span class="chip good nodot">Synced to eZee</span></span><span><span class="chip watch nodot">Pending push</span></span><span><span class="chip na nodot">Manual</span></span></div>
+          <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>The property is not named on the live page; Goa Luxuria is taken from Push Readiness (12 categories). Each room on the live page also has "LY same date: n/d" and "Manual pricing" rows, left out here.</p>
         </section>
+        </div>
+        <div data-cpp="m" id="rvpt-m" hidden>
+        <section class="card panel" aria-labelledby="rvmv-h">
+          <div class="mod-h"><div><h3 id="rvmv-h"><svg class="i"><use href="#gear"/></svg>Monthly settings - season · base ₹ per room · occupancy response</h3><p>Base price is the floor for that month; max price is the ceiling (price never goes above it).</p></div><span class="chip act nodot" id="rvmv-cnt">Base prices entered: 0 of 144</span></div>
+          <div class="tbl-wrap rvm-tw"><table class="compact rvm-grid"><thead><tr><th>Season / room category</th><th class="r">Apr 26</th><th class="r">May 26</th><th class="r">Jun 26</th><th class="r">Jul 26</th><th class="r">Aug 26</th><th class="r">Sep 26</th><th class="r">Oct 26</th><th class="r">Nov 26</th><th class="r">Dec 26</th><th class="r">Jan 27</th><th class="r">Feb 27</th><th class="r">Mar 27</th></tr></thead><tbody id="rvmv-body"></tbody></table></div>
+        </section>
+        <div class="mt-g2">
+          <section class="card panel" aria-labelledby="rvmv-o-h">
+            <div class="mod-h"><h3 id="rvmv-o-h"><svg class="i"><use href="#meter"/></svg>Occupancy response %</h3><button class="btn-ghost" type="button" data-rvm-x="Add band"><svg class="i ic-s"><use href="#plus"/></svg>Add band</button></div>
+            <div class="rvm-bands"><div><b>Occ below _ %</b>Follow % - no competitor floor</div><div><b>Occ 40 - _ %</b>Follow % - no competitor floor</div><div><b>Occ 70 - _ %</b>Not below 90% of competitor</div><div><b>Occ above 85 %</b>Not below 90% of competitor</div></div>
+            <p class="mt-note">Blackout categories: none added (used on 0 date(s)).</p>
+          </section>
+          <section class="card panel" aria-labelledby="rvmv-c-h">
+            <div class="mod-h"><h3 id="rvmv-c-h"><svg class="i"><use href="#radar"/></svg>Competitor floor and today's price cut</h3></div>
+            <div class="mt-mix">
+              <div><span>Competitor floor - tomorrow onwards: never below _% of that day's lowest competitor starting price</span><b>01 Dec 2026</b><em>applies</em></div>
+              <div><span>Today's price cut - from 6:00 AM: drop to _% of today's lowest competitor starting price (never below base)</span><b>Off</b><em></em></div>
+              <div><span>Today · Mon 30 Nov 2026 - today keeps its normal price</span><b>Off</b><em></em></div>
+            </div>
+          </section>
+        </div>
+        <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Shortened: the live page also has a day calendar (days 1-30 with blackout date, blackout type and festival rows, every room showing "base - not set"); it is left out because no prices were set. Sequence, Save draft and Push month were not clicked on the live page.</p>
+        </div>
+        <div data-cpp="c" id="rvpt-c" hidden>
+        <section class="card panel" aria-labelledby="rvcp-d-h">
+          <div class="mod-h"><h3 id="rvcp-d-h"><svg class="i"><use href="#radar"/></svg>Dorm competitors <span class="chip good nodot">Per bed · 1 adult</span></h3></div>
+          <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr><th>Competitor</th><th>Main link · OTA links</th><th>Set</th><th>In pricing</th><th>Rates coverage</th><th></th></tr></thead><tbody id="rvcp-body"></tbody>
+            <tfoot><tr><td><input id="rvcp-name" aria-label="Competitor name" placeholder="e.g. Zostel Udaipur"></td><td colspan="4"><input class="w" aria-label="OTA link or reference" placeholder="OTA link / reference (optional - used by the rate scraper)"></td><td><button class="btn-solid sm" type="button" id="rvcp-add">Add</button></td></tr></tfoot></table></div>
+        </section>
+        <div class="mt-g3">
+          <section class="card panel" aria-labelledby="rvcp-p-h">
+            <div class="mod-h"><h3 id="rvcp-p-h"><svg class="i"><use href="#building"/></svg>Private-room competitors <span class="chip blue nodot">Per room · 2 adults</span></h3></div>
+            <div class="mt-empty">No private competitors yet - add the first one below.</div>
+            <div class="hlp-ctl rvm-ctl"><label class="fld"><input aria-label="Name" placeholder="e.g. Hotel Pearl Palace"></label><button class="btn-ghost" type="button" data-rvm-x="Add private competitor">Add</button></div>
+          </section>
+          <section class="card panel" aria-labelledby="rvcp-u-h">
+            <div class="mod-h"><h3 id="rvcp-u-h"><svg class="i"><use href="#down"/></svg>Pull competitor data</h3></div>
+            <p class="mt-note">Pull rates now - next 14 days. Rate shopper (Booking.com) · Last check-in 30 Nov, 2:22 pm IST · rate shopper mode · <span class="chip good">Running</span></p>
+            <div class="hlp-ctl rvm-ctl"><a class="btn-ghost" href="#rv-shopper">All properties</a><label class="fld"><select aria-label="Nights"><option>Next 15 nights</option></select></label><button class="btn-solid" type="button" data-rvm-x="Run now">Run now</button></div>
+          </section>
+          <section class="card panel" aria-labelledby="rvcp-b-h">
+            <div class="mod-h"><h3 id="rvcp-b-h"><svg class="i"><use href="#file"/></svg>Bulk import comp set</h3></div>
+            <p class="mt-note">The live Preview step was not opened, so its form is not designed here.</p>
+            <button class="btn-ghost" type="button" data-rvm-x="Preview">Preview</button>
+          </section>
+        </div>
+        </div>
+        <div data-cpp="s" id="rvpt-s" hidden>
+        <section class="card panel" aria-labelledby="rvsh-l-h">
+          <div class="mod-h"><h3 id="rvsh-l-h"><svg class="i"><use href="#clock"/></svg>Worker log <span class="muted">Goa Luxuria · updated 2:24 pm IST</span></h3><button class="btn-ghost" type="button" data-rvm-x="Refresh">Refresh</button></div>
+          <div class="tbl-wrap rvm-tw rvm-sh"><table class="compact"><thead><tr><th>Time (IST)</th><th>Level</th><th>What happened</th></tr></thead><tbody id="rvsh-log"></tbody></table></div>
+          <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>36 rows on the live page; 15 captured. No Run-now requests for this property yet. The worker's 6 AM and 6 PM runs price every property on its own.</p>
+        </section>
+        </div>
+        <div data-cpp="r" id="rvpt-r" hidden>
+        <div class="hlp-kpis mt-k3 rvm-kp card">
+          <div><small>Revenue - enter base prices</small><b class="num">16</b></div>
+          <div><small>Revenue - choose the push plan</small><b class="num">9</b></div>
+          <div><small>Revenue - sync rate plans</small><b class="num">6</b></div>
+        </div>
+        <section class="card panel" aria-labelledby="rvrd-h">
+          <div class="mod-h"><h3 id="rvrd-h"><svg class="i"><use href="#shield"/></svg>Properties that cannot push <span class="chip act nodot">31 blocked</span></h3>
+            <div class="pp-seg rvm-seg" id="rvrd-seg" role="group" aria-label="Fix"><button type="button" class="on" aria-pressed="true" data-s="">All</button><button type="button" aria-pressed="false" data-s="b">Base prices</button><button type="button" aria-pressed="false" data-s="p">Push plan</button><button type="button" aria-pressed="false" data-s="r">Rate plans</button></div></div>
+          <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr><th>Property</th><th>Status</th><th>What is pending · who fixes it</th><th>Push plan</th></tr></thead><tbody id="rvrd-body"></tbody></table></div>
+          <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>All 43 properties: the 31 blocked ones as captured, then the 12 that can push (sample push plans; live lists them after "Show all"). The fix filter applies to the blocked ones. Summary counts are shown as tiles.</p>
+        </section>
+        </div>
+        <div data-cpp="l" id="rvpt-l" hidden>
+        <section class="card panel" aria-labelledby="rvpl-h">
+          <div class="mod-h"><h3 id="rvpl-h"><svg class="i"><use href="#clock"/></svg>Pushes</h3>
+            <form class="hlp-ctl rvm-ctl" id="rvpl-f" novalidate>
+              <div class="pp-seg rvm-seg" id="rvpl-seg" role="group" aria-label="Source"><button type="button" class="on" aria-pressed="true" data-s="">All</button><button type="button" aria-pressed="false" data-s="Manual">Manual</button><button type="button" aria-pressed="false" data-s="A">A</button><button type="button" aria-pressed="false" data-s="B">B</button><button type="button" aria-pressed="false" data-s="C">C</button><button type="button" aria-pressed="false" data-s="Revert">Revert</button></div>
+              <label class="fld"><input type="date" aria-label="Pushed from"></label><label class="fld"><input type="date" aria-label="Pushed to"></label>
+              <label class="fld"><select aria-label="Room"><option>All rooms</option></select></label>
+              <label class="pp-chk"><input type="checkbox" id="rvpl-zero" checked>Include runs that changed nothing</label>
+            </form></div>
+          <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr><th>Time (IST)</th><th>Property</th><th>Who</th><th>Rooms</th><th>Nights</th><th class="r">Rates changed</th><th>Status</th></tr></thead><tbody id="rvpl-body"></tbody></table></div>
+          <div class="mt-empty" id="rvpl-none" hidden>No pushes match this filter.</div>
+          <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Shortened: 61 pushes on the live page; the 16 newest were captured, so the source and "changed nothing" filters work on these 16 only.</p>
+        </section>
+        </div>
       </div>
-      <section class="card panel" aria-labelledby="rvpr-g-h">
-        <div class="mod-h"><div><h3 id="rvpr-g-h"><svg class="i"><use href="#cal"/></svg>Rate grid <span class="muted">30 Nov - 6 Dec</span></h3><p>₹ · bounded to 31 Mar 2028</p></div>
-          <div class="hlp-ctl rvm-ctl"><button class="btn-ghost" type="button" data-rvm-x="Revert last push">Revert last push</button><button class="btn-ghost" type="button" data-rvm-x="Sync rate plans from eZee">Sync rate plans from eZee</button><button class="btn-solid" type="button" data-rvm-x="Push to eZee">Push to eZee</button></div></div>
-        <div class="tbl-wrap rvm-tw"><table class="compact rvm-grid"><thead><tr><th>Room type · rate plan</th><th></th><th class="r">Mon 30 Nov</th><th class="r">Tue 1 Dec</th><th class="r">Wed 2 Dec</th><th class="r">Thu 3 Dec</th><th class="r">Fri 4 Dec</th><th class="r">Sat 5 Dec</th><th class="r">Sun 6 Dec</th></tr></thead><tbody id="rvpr-grid"></tbody></table></div>
-        <div class="ck-legend"><span><span class="chip good nodot">Synced to eZee</span></span><span><span class="chip watch nodot">Pending push</span></span><span><span class="chip na nodot">Manual</span></span></div>
-        <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Restructured: the live Pricing page has in-page tabs (Property Pricing, Month View, Competitors, Rate Shopper, Push Readiness, Push log); here they are sidebar items, and the Rate Shopper tab's worker log is shown on the Rate Shopper page. The property is not named on the live page; Goa Luxuria is taken from Push Readiness (12 categories). Each room on the live page also has "LY same date: n/d" and "Manual pricing" rows, left out here.</p>
-      </section>
-    </main>
-
-    <main class="content view mtv" id="view-rv-pr-month" hidden>
-      <section class="f-head">
-        <div><div class="crumb">Revenue <span>/</span> Pricing &amp; inventory <span>/</span> Month View</div><h1>Month View</h1><p class="mt-note">Pricing · Goa Luxuria · Not ready: no base price for any room category in Nov 26. Nothing can be priced, so nothing will be sent.</p></div>
-        <div class="hlp-ctl rvm-ctl"><label class="fld"><select data-rvm-per aria-label="Month"><option>Nov 26</option><option>Dec 26</option></select></label><button class="btn-ghost" type="button" data-rvm-x="Sequence">Sequence</button><button class="btn-ghost" type="button" id="rvmv-save">Save draft</button><button class="btn-solid" type="button" data-rvm-x="Push month to eZee">Push month to eZee</button></div>
-      </section>
-      <section class="card panel" aria-labelledby="rvmv-h">
-        <div class="mod-h"><div><h3 id="rvmv-h"><svg class="i"><use href="#gear"/></svg>Monthly settings - season · base ₹ per room · occupancy response</h3><p>Base price is the floor for that month; max price is the ceiling (price never goes above it).</p></div><span class="chip act nodot" id="rvmv-cnt">Base prices entered: 0 of 144</span></div>
-        <div class="tbl-wrap rvm-tw"><table class="compact rvm-grid"><thead><tr><th>Season / room category</th><th class="r">Apr 26</th><th class="r">May 26</th><th class="r">Jun 26</th><th class="r">Jul 26</th><th class="r">Aug 26</th><th class="r">Sep 26</th><th class="r">Oct 26</th><th class="r">Nov 26</th><th class="r">Dec 26</th><th class="r">Jan 27</th><th class="r">Feb 27</th><th class="r">Mar 27</th></tr></thead><tbody id="rvmv-body"></tbody></table></div>
-      </section>
-      <div class="mt-g2">
-        <section class="card panel" aria-labelledby="rvmv-o-h">
-          <div class="mod-h"><h3 id="rvmv-o-h"><svg class="i"><use href="#meter"/></svg>Occupancy response %</h3><button class="btn-ghost" type="button" data-rvm-x="Add band"><svg class="i ic-s"><use href="#plus"/></svg>Add band</button></div>
-          <div class="rvm-bands"><div><b>Occ below _ %</b>Follow % - no competitor floor</div><div><b>Occ 40 - _ %</b>Follow % - no competitor floor</div><div><b>Occ 70 - _ %</b>Not below 90% of competitor</div><div><b>Occ above 85 %</b>Not below 90% of competitor</div></div>
-          <p class="mt-note">Blackout categories: none added (used on 0 date(s)).</p>
-        </section>
-        <section class="card panel" aria-labelledby="rvmv-c-h">
-          <div class="mod-h"><h3 id="rvmv-c-h"><svg class="i"><use href="#radar"/></svg>Competitor floor and today's price cut</h3></div>
-          <div class="mt-mix">
-            <div><span>Competitor floor - tomorrow onwards: never below _% of that day's lowest competitor starting price</span><b>01 Dec 2026</b><em>applies</em></div>
-            <div><span>Today's price cut - from 6:00 AM: drop to _% of today's lowest competitor starting price (never below base)</span><b>Off</b><em></em></div>
-            <div><span>Today · Mon 30 Nov 2026 - today keeps its normal price</span><b>Off</b><em></em></div>
-          </div>
-        </section>
-      </div>
-      <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Shortened: the live page also has a day calendar (days 1-30 with blackout date, blackout type and festival rows, every room showing "base - not set"); it is left out because no prices were set. Sequence, Save draft and Push month were not clicked on the live page.</p>
-    </main>
-
-    <main class="content view mtv" id="view-rv-pr-comp" hidden>
-      <section class="f-head">
-        <div><div class="crumb">Revenue <span>/</span> Pricing &amp; inventory <span>/</span> Competitors</div><h1>Competitors</h1><p class="mt-note">Pricing · Goa Luxuria</p></div>
-      </section>
-      <section class="card panel" aria-labelledby="rvcp-d-h">
-        <div class="mod-h"><h3 id="rvcp-d-h"><svg class="i"><use href="#radar"/></svg>Dorm competitors <span class="chip good nodot">Per bed · 1 adult</span></h3></div>
-        <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr><th>Competitor</th><th>Main link · OTA links</th><th>Set</th><th>In pricing</th><th>Rates coverage</th><th></th></tr></thead><tbody id="rvcp-body"></tbody>
-          <tfoot><tr><td><input id="rvcp-name" aria-label="Competitor name" placeholder="e.g. Zostel Udaipur"></td><td colspan="4"><input class="w" aria-label="OTA link or reference" placeholder="OTA link / reference (optional - used by the rate scraper)"></td><td><button class="btn-solid sm" type="button" id="rvcp-add">Add</button></td></tr></tfoot></table></div>
-      </section>
-      <div class="mt-g3">
-        <section class="card panel" aria-labelledby="rvcp-p-h">
-          <div class="mod-h"><h3 id="rvcp-p-h"><svg class="i"><use href="#building"/></svg>Private-room competitors <span class="chip blue nodot">Per room · 2 adults</span></h3></div>
-          <div class="mt-empty">No private competitors yet - add the first one below.</div>
-          <div class="hlp-ctl rvm-ctl"><label class="fld"><input aria-label="Name" placeholder="e.g. Hotel Pearl Palace"></label><button class="btn-ghost" type="button" data-rvm-x="Add private competitor">Add</button></div>
-        </section>
-        <section class="card panel" aria-labelledby="rvcp-u-h">
-          <div class="mod-h"><h3 id="rvcp-u-h"><svg class="i"><use href="#down"/></svg>Pull competitor data</h3></div>
-          <p class="mt-note">Pull rates now - next 14 days. Rate shopper (Booking.com) · Last check-in 30 Nov, 2:22 pm IST · rate shopper mode · <span class="chip good">Running</span></p>
-          <div class="hlp-ctl rvm-ctl"><a class="btn-ghost" href="#rv-shopper">All properties</a><label class="fld"><select aria-label="Nights"><option>Next 15 nights</option></select></label><button class="btn-solid" type="button" data-rvm-x="Run now">Run now</button></div>
-        </section>
-        <section class="card panel" aria-labelledby="rvcp-b-h">
-          <div class="mod-h"><h3 id="rvcp-b-h"><svg class="i"><use href="#file"/></svg>Bulk import comp set</h3></div>
-          <p class="mt-note">The live Preview step was not opened, so its form is not designed here.</p>
-          <button class="btn-ghost" type="button" data-rvm-x="Preview">Preview</button>
-        </section>
-      </div>
-    </main>
-
-    <main class="content view mtv" id="view-rv-pr-ready" hidden>
-      <section class="f-head">
-        <div><div class="crumb">Revenue <span>/</span> Pricing &amp; inventory <span>/</span> Push Readiness</div><h1>Push readiness - all properties</h1><p class="mt-note">12 of 43 can push today · checked for the next 3 month(s)</p></div>
-        <div class="hlp-ctl rvm-ctl"><button class="btn-ghost" type="button" id="rvrd-all">Show all</button><button class="btn-ghost" type="button" data-rvm-x="Refresh">Refresh</button><button class="btn-solid" type="button" data-rvm-x="Test eZee on all">Test eZee on all</button></div>
-      </section>
-      <div class="hlp-kpis mt-k3 rvm-kp card">
-        <div><small>Revenue - enter base prices</small><b class="num">16</b></div>
-        <div><small>Revenue - choose the push plan</small><b class="num">9</b></div>
-        <div><small>Revenue - sync rate plans</small><b class="num">6</b></div>
-      </div>
-      <section class="card panel" aria-labelledby="rvrd-h">
-        <div class="mod-h"><h3 id="rvrd-h"><svg class="i"><use href="#shield"/></svg>Properties that cannot push <span class="chip act nodot">31 blocked</span></h3>
-          <div class="pp-seg rvm-seg" id="rvrd-seg" role="group" aria-label="Fix"><button type="button" class="on" aria-pressed="true" data-s="">All</button><button type="button" aria-pressed="false" data-s="b">Base prices</button><button type="button" aria-pressed="false" data-s="p">Push plan</button><button type="button" aria-pressed="false" data-s="r">Rate plans</button></div></div>
-        <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr><th>Property</th><th>Status</th><th>What is pending · who fixes it</th><th>Push plan</th></tr></thead><tbody id="rvrd-body"></tbody></table></div>
-        <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>All 43 properties: the 31 blocked ones as captured, then the 12 that can push (sample push plans; live lists them after "Show all"). The fix filter applies to the blocked ones. Summary counts are shown as tiles.</p>
-      </section>
-    </main>
-
-    <main class="content view mtv" id="view-rv-pr-log" hidden>
-      <section class="f-head">
-        <div><div class="crumb">Revenue <span>/</span> Pricing &amp; inventory <span>/</span> Push log</div><h1>Push log</h1><p class="mt-note" id="rvpl-n">61 pushes match</p></div>
-      </section>
-      <section class="card panel" aria-labelledby="rvpl-h">
-        <div class="mod-h"><h3 id="rvpl-h"><svg class="i"><use href="#clock"/></svg>Pushes</h3>
-          <form class="hlp-ctl rvm-ctl" id="rvpl-f" novalidate>
-            <div class="pp-seg rvm-seg" id="rvpl-seg" role="group" aria-label="Source"><button type="button" class="on" aria-pressed="true" data-s="">All</button><button type="button" aria-pressed="false" data-s="Manual">Manual</button><button type="button" aria-pressed="false" data-s="A">A</button><button type="button" aria-pressed="false" data-s="B">B</button><button type="button" aria-pressed="false" data-s="C">C</button><button type="button" aria-pressed="false" data-s="Revert">Revert</button></div>
-            <label class="fld"><input type="date" aria-label="Pushed from"></label><label class="fld"><input type="date" aria-label="Pushed to"></label>
-            <label class="fld"><select aria-label="Room"><option>All rooms</option></select></label>
-            <label class="pp-chk"><input type="checkbox" id="rvpl-zero" checked>Include runs that changed nothing</label>
-          </form></div>
-        <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr><th>Time (IST)</th><th>Property</th><th>Who</th><th>Rooms</th><th>Nights</th><th class="r">Rates changed</th><th>Status</th></tr></thead><tbody id="rvpl-body"></tbody></table></div>
-        <div class="mt-empty" id="rvpl-none" hidden>No pushes match this filter.</div>
-        <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Shortened: 61 pushes on the live page; the 16 newest were captured, so the source and "changed nothing" filters work on these 16 only.</p>
-      </section>
     </main>
 
     <main class="content view mtv" id="view-rv-fpricing" hidden>
@@ -8431,11 +8441,6 @@ HR Team
           <label class="pp-chk"><input type="checkbox" id="rvsh-att">Needs attention only</label></div>
         <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr><th>Property</th><th class="r">Competitors</th><th class="r">Matched</th><th class="r">Not found</th><th class="r">Next 14 nights</th><th>Last price</th><th>Last run</th><th></th></tr></thead><tbody id="rvsh-body"></tbody></table></div>
         <p class="mt-note">"Needs attention only" here keeps properties with competitors not found; the live rule was not shown. Property rows expand to their competitors on the live page; those rows were not captured.</p>
-      </section>
-      <section class="card panel" aria-labelledby="rvsh-l-h">
-        <div class="mod-h"><h3 id="rvsh-l-h"><svg class="i"><use href="#clock"/></svg>Worker log <span class="muted">Goa Luxuria · updated 2:24 pm IST</span></h3><button class="btn-ghost" type="button" data-rvm-x="Refresh">Refresh</button></div>
-        <div class="tbl-wrap rvm-tw rvm-sh"><table class="compact"><thead><tr><th>Time (IST)</th><th>Level</th><th>What happened</th></tr></thead><tbody id="rvsh-log"></tbody></table></div>
-        <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Moved: this log is the Rate Shopper tab of the live Pricing page (36 rows; 15 captured). Its note reads: No Run-now requests for this property yet. The worker's 6 AM and 6 PM runs price every property on its own.</p>
       </section>
     </main>
 
@@ -8474,17 +8479,11 @@ HR Team
         <div><small>Menu items sold</small><b class="num">272</b></div>
         <div><small>Ala-carte value (FY)</small><b class="num">₹32,27,661</b><span>item sale value</span></div>
       </div>
-      <div class="mt-g21">
-        <section class="card panel" aria-labelledby="rvun-i-h">
-          <div class="mod-h"><h3 id="rvun-i-h"><svg class="i"><use href="#table"/></svg>Items by month <span class="muted">Bar · Beer and Vodka</span></h3></div>
-          <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr><th>Item</th><th class="r">Avg price</th><th class="r">Apr</th><th class="r">May</th><th class="r">Jun</th><th class="r">Jul</th><th class="r">Aug</th><th class="r">Sep</th><th class="r">Oct</th><th class="r">Nov</th><th class="r">Dec-Mar</th><th class="r">Total</th></tr></thead><tbody id="rvun-items"></tbody></table></div>
-          <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Shortened: the live grid lists about 310 rows (every item under every sub-category, April to March); only the Beer and Vodka items were captured. Dec to Mar are empty for these items and are merged into one column.</p>
-        </section>
-        <section class="card panel" aria-labelledby="rvun-s-h">
-          <div class="mod-h"><h3 id="rvun-s-h"><svg class="i"><use href="#tasklist"/></svg>Units by sub-category</h3></div>
-          <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr><th>Sub-category</th><th class="r">Units (FY)</th></tr></thead><tbody id="rvun-subs"></tbody></table></div>
-        </section>
-      </div>
+      <section class="card panel" aria-labelledby="rvun-i-h">
+        <div class="mod-h"><h3 id="rvun-i-h"><svg class="i"><use href="#table"/></svg>Items by month <span class="muted">Bar · Beer and Vodka</span></h3></div>
+        <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr><th>Item</th><th class="r">Avg price</th><th class="r">Apr</th><th class="r">May</th><th class="r">Jun</th><th class="r">Jul</th><th class="r">Aug</th><th class="r">Sep</th><th class="r">Oct</th><th class="r">Nov</th><th class="r">Dec-Mar</th><th class="r">Total</th></tr></thead><tbody id="rvun-items"></tbody></table></div>
+        <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Shortened: the live grid lists about 310 rows (every item under every sub-category, April to March); only the Beer and Vodka items were captured. Dec to Mar are empty for these items and are merged into one column.</p>
+      </section>
     </main>
 
     <main class="content view mtv" id="view-rv-fnbbud" hidden>
@@ -8529,20 +8528,44 @@ HR Team
     <main class="content view mtv" id="view-rv-bkaudit" hidden>
       <section class="f-head">
         <div><div class="crumb">Revenue <span>/</span> Booking Audit</div><h1>Booking Audit</h1><p class="mt-note">All franchise properties</p></div>
-        <div class="hlp-ctl rvm-ctl"><label class="fld"><select aria-label="Month"><option>Every month</option></select></label><label class="fld"><select aria-label="Audit result"><option>Every audit result</option></select></label><button class="btn-ghost" type="button" data-rvm-x="Excel export">Excel</button><button class="btn-ghost" type="button" data-rvm-x="PDF export">PDF</button><button class="btn-ghost" type="button" data-rvm-x="CSV export">CSV</button></div>
+        <div class="hlp-ctl rvm-ctl"><label class="fld"><select aria-label="Month"><option>Every month</option></select></label><label class="fld"><select aria-label="Audit result"><option>Every audit result</option></select></label><button class="btn-ghost" type="button" data-rvm-x="Excel export"><svg class="i ic-s"><use href="#down"/></svg>Excel</button><button class="btn-ghost" type="button" data-rvm-x="PDF export"><svg class="i ic-s"><use href="#down"/></svg>PDF</button><button class="btn-ghost" type="button" data-rvm-x="CSV export"><svg class="i ic-s"><use href="#down"/></svg>CSV</button></div>
       </section>
       <div class="hlp-kpis rvm-kp card">
-        <div><small>Entries</small><b class="num">0</b></div>
-        <div><small>Pending</small><b class="num">0</b></div>
+        <div><small>Entries</small><b class="num">1606</b></div>
+        <div><small>Pending</small><b class="num bad">1606</b></div>
         <div><small>Solved</small><b class="num">0</b></div>
-        <div><small>Pending amount</small><b class="num">₹0.00</b></div>
-        <div><small>Properties</small><b class="num">0</b></div>
+        <div><small>Pending amount</small><b class="num bad">₹69,01,980.78</b></div>
+        <div><small>Properties</small><b class="num">22</b></div>
       </div>
       <section class="card panel" aria-labelledby="rvba-h">
         <div class="mod-h"><h3 id="rvba-h"><svg class="i"><use href="#audit"/></svg>Booking Audit - all franchise properties</h3>
-          <div class="pp-seg rvm-seg" id="rvba-seg" role="group" aria-label="State"><button type="button" class="on" aria-pressed="true">Pending (0)</button><button type="button" aria-pressed="false">Solved (0)</button><button type="button" aria-pressed="false">All (0)</button></div></div>
-        <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr><th>Property</th><th>Segment</th><th>Month</th><th>Booking</th><th>Guest</th><th>Source</th><th>Status</th><th>Paid via</th><th class="r">Collected</th><th class="r">Gap</th><th>Audit</th><th>Reason</th><th>State</th><th>Solved remark</th><th>Solved by</th><th>Solved on</th></tr></thead><tbody></tbody></table></div>
-        <div class="mt-empty" id="rvba-empty">No pending entries for this choice.</div>
+          <div class="rvba-bar"><div class="pp-seg rvm-seg" id="rvba-seg" role="group" aria-label="State"><button type="button" class="on" aria-pressed="true" data-s="p">Pending (1606)</button><button type="button" aria-pressed="false" data-s="s">Solved (0)</button><button type="button" aria-pressed="false" data-s="a">All (1606)</button></div><input class="crm-srch" type="search" id="rvba-q" placeholder="Search booking, guest or property" aria-label="Search booking, guest or property"></div></div>
+        <div class="tbl-wrap rvm-tw rvba-t"><table class="compact"><thead><tr><th>Property</th><th>Booking</th><th>Guest</th><th>Status</th><th>Paid via</th><th class="r">Gap</th><th>Audit</th><th>State</th><th></th></tr></thead><tbody id="rvba-body">
+            <tr data-q="jawai luxuria 1408 (2 rooms) guest 1 b2b old"><td>Jawai Luxuria<small>Luxuria</small></td><td class="num">1408 (2 rooms)<small>dep 4 Oct</small></td><td>Guest 1<small>B2B Old</small></td><td>Departed</td><td>Cash, IHPL Bank<small>collected 30 Sep, 3 Oct, 5 Oct</small></td><td class="r num neg">₹1,41,000.00</td><td><b class="neg">! Paid, not in invoice</b><small class="rvba-fix">Fix → Transaction Detail Report</small></td><td><span class="chip watch">Pending</span></td><td><button class="btn-ghost" type="button" data-rvm-x="Mark solved">Mark solved</button></td></tr>
+            <tr data-q="jawai luxuria 1404 (2 rooms) guest 2 b2b old"><td>Jawai Luxuria<small>Luxuria</small></td><td class="num">1404 (2 rooms)<small>dep 4 Oct</small></td><td>Guest 2<small>B2B Old</small></td><td>Departed</td><td>IHPL Bank, Cash<small>collected 18 Sep, 3 Oct</small></td><td class="r num neg">₹1,22,800.00</td><td><b class="neg">! Paid, not in invoice</b><small class="rvba-fix">Fix → Transaction Detail Report</small></td><td><span class="chip watch">Pending</span></td><td><button class="btn-ghost" type="button" data-rvm-x="Mark solved">Mark solved</button></td></tr>
+            <tr data-q="jawai luxuria 1388 (2 rooms) guest 3 b2b old"><td>Jawai Luxuria<small>Luxuria</small></td><td class="num">1388 (2 rooms)<small>dep 4 Oct</small></td><td>Guest 3<small>B2B Old</small></td><td>Departed</td><td>IHPL Bank, Credit Card<small>collected 16 Sep, 3 Oct, 4 Oct</small></td><td class="r num neg">₹1,00,000.00</td><td><b class="neg">! Paid, not in invoice</b><small class="rvba-fix">Fix → Transaction Detail Report</small></td><td><span class="chip watch">Pending</span></td><td><button class="btn-ghost" type="button" data-rvm-x="Mark solved">Mark solved</button></td></tr>
+            <tr data-q="jawai luxuria 1466 (2 rooms) guest 4 b2b old"><td>Jawai Luxuria<small>Luxuria</small></td><td class="num">1466 (2 rooms)<small>dep 4 Oct</small></td><td>Guest 4<small>B2B Old</small></td><td>Departed</td><td>IHPL Bank, Cash<small>collected 3 Oct, 4 Oct, 5 Oct</small></td><td class="r num neg">₹94,300.00</td><td><b class="neg">! Paid, not in invoice</b><small class="rvba-fix">Fix → Transaction Detail Report</small></td><td><span class="chip watch">Pending</span></td><td><button class="btn-ghost" type="button" data-rvm-x="Mark solved">Mark solved</button></td></tr>
+            <tr data-q="jawai luxuria 1494 (2 rooms) guest 5 b2b old"><td>Jawai Luxuria<small>Luxuria</small></td><td class="num">1494 (2 rooms)<small>dep 29 Oct</small></td><td>Guest 5<small>B2B Old</small></td><td>No Show</td><td>IHPL Bank<small>collected 9 Oct</small></td><td class="r num neg">₹85,400.00</td><td><b class="neg">! Paid, not in invoice</b><small class="rvba-fix">Fix → Transaction Detail Report</small></td><td><span class="chip watch">Pending</span></td><td><button class="btn-ghost" type="button" data-rvm-x="Mark solved">Mark solved</button></td></tr>
+            <tr data-q="varanasi luxuria 2595 guest 6 booking.com"><td>Varanasi Luxuria<small>Luxuria</small></td><td class="num">2595<small>dep 31 Oct</small></td><td>Guest 6<small>Booking.com</small></td><td>Cancelled</td><td>CREDIT<small>collected 6 Sep</small></td><td class="r num neg">₹84,961.70</td><td><b class="neg">✕ Cancellation revenue not marked</b><small class="rvba-fix">Fix → eZee booking 2595</small></td><td><span class="chip watch">Pending</span></td><td><button class="btn-ghost" type="button" data-rvm-x="Mark solved">Mark solved</button></td></tr>
+            <tr data-q="naukuchiatal select 2024 (7 rooms) guest 7 b2c"><td>Naukuchiatal Select<small>Select</small></td><td class="num">2024 (7 rooms)<small>dep 18 Oct</small></td><td>Guest 7<small>B2C</small></td><td>Departed</td><td>Credit Card, IHPL Bank<small>collected 12 Sep, 13 Oct, 18 Oct</small></td><td class="r num neg">₹68,515.00</td><td><b class="neg">! Paid, not in invoice</b><small class="rvba-fix">Fix → Transaction Detail Report</small></td><td><span class="chip watch">Pending</span></td><td><button class="btn-ghost" type="button" data-rvm-x="Mark solved">Mark solved</button></td></tr>
+            <tr data-q="varanasi luxuria 2205 guest 8 booking.com"><td>Varanasi Luxuria<small>Luxuria</small></td><td class="num">2205<small>dep 5 Sep</small></td><td>Guest 8<small>Booking.com</small></td><td>Cancelled</td><td>CREDIT<small>collected 31 Jul</small></td><td class="r num neg">₹68,140.83</td><td><b class="neg">✕ Cancellation revenue not marked</b><small class="rvba-fix">Fix → eZee booking 2205</small></td><td><span class="chip watch">Pending</span></td><td><button class="btn-ghost" type="button" data-rvm-x="Mark solved">Mark solved</button></td></tr>
+            <tr data-q="jawai luxuria 1493 (2 rooms) guest 9 b2c"><td>Jawai Luxuria<small>Luxuria</small></td><td class="num">1493 (2 rooms)<small>dep 25 Oct</small></td><td>Guest 9<small>B2C</small></td><td>Departed</td><td>IHPL Bank, Cash, Credit Card<small>collected 9 Oct, 23 Oct, 25 Oct</small></td><td class="r num neg">₹65,000.00</td><td><b class="neg">! Paid, not in invoice</b><small class="rvba-fix">Fix → Transaction Detail Report</small></td><td><span class="chip watch">Pending</span></td><td><button class="btn-ghost" type="button" data-rvm-x="Mark solved">Mark solved</button></td></tr>
+            <tr data-q="jawai luxuria 1341 guest 10 makemytrip"><td>Jawai Luxuria<small>Luxuria</small></td><td class="num">1341<small>dep 18 Oct</small></td><td>Guest 10<small>makemytrip</small></td><td>Cancelled</td><td>CREDIT<small>collected 5 Sep</small></td><td class="r num neg">₹60,909.40</td><td><b class="neg">✕ Cancellation revenue not marked</b><small class="rvba-fix">Fix → eZee booking 1341</small></td><td><span class="chip watch">Pending</span></td><td><button class="btn-ghost" type="button" data-rvm-x="Mark solved">Mark solved</button></td></tr>
+            <tr data-q="varanasi luxuria 3025 guest 11 expedia"><td>Varanasi Luxuria<small>Luxuria</small></td><td class="num">3025<small>dep 26 Oct</small></td><td>Guest 11<small>Expedia</small></td><td>Cancelled</td><td>CREDIT<small>collected 14 Oct</small></td><td class="r num neg">₹59,252.50</td><td><b class="neg">✕ Cancellation revenue not marked</b><small class="rvba-fix">Fix → eZee booking 3025</small></td><td><span class="chip watch">Pending</span></td><td><button class="btn-ghost" type="button" data-rvm-x="Mark solved">Mark solved</button></td></tr>
+            <tr data-q="varanasi luxuria 2299 (4 rooms) guest 12 booking.com"><td>Varanasi Luxuria<small>Luxuria</small></td><td class="num">2299 (4 rooms)<small>dep 28 Sep</small></td><td>Guest 12<small>Booking.com</small></td><td>Cancelled</td><td>CREDIT<small>collected 8 Aug</small></td><td class="r num neg">₹59,146.61</td><td><b class="neg">✕ Cancellation revenue not marked</b><small class="rvba-fix">Fix → eZee booking 2299</small></td><td><span class="chip watch">Pending</span></td><td><button class="btn-ghost" type="button" data-rvm-x="Mark solved">Mark solved</button></td></tr>
+            <tr data-q="jawai luxuria 1489 guest 13 b2b old"><td>Jawai Luxuria<small>Luxuria</small></td><td class="num">1489<small>dep 19 Oct</small></td><td>Guest 13<small>B2B Old</small></td><td>Departed</td><td>IHPL Bank, Paytm - UPI<small>collected 9 Oct, 17 Oct, 19 Oct</small></td><td class="r num neg">₹58,500.00</td><td><b class="neg">! Paid, not in invoice</b><small class="rvba-fix">Fix → Transaction Detail Report</small></td><td><span class="chip watch">Pending</span></td><td><button class="btn-ghost" type="button" data-rvm-x="Mark solved">Mark solved</button></td></tr>
+            <tr data-q="varanasi luxuria 2445 guest 14 easemytrip"><td>Varanasi Luxuria<small>Luxuria</small></td><td class="num">2445<small>dep 13 Sep</small></td><td>Guest 14<small>EaseMyTrip</small></td><td>Cancelled</td><td>CREDIT<small>collected 21 Aug</small></td><td class="r num neg">₹56,082.85</td><td><b class="neg">✕ Cancellation revenue not marked</b><small class="rvba-fix">Fix → eZee booking 2445</small></td><td><span class="chip watch">Pending</span></td><td><button class="btn-ghost" type="button" data-rvm-x="Mark solved">Mark solved</button></td></tr>
+            <tr data-q="jawai luxuria 1413 guest 15 makemytrip"><td>Jawai Luxuria<small>Luxuria</small></td><td class="num">1413<small>dep 4 Oct</small></td><td>Guest 15<small>makemytrip</small></td><td>Cancelled</td><td>CREDIT<small>collected 18 Sep</small></td><td class="r num neg">₹55,257.74</td><td><b class="neg">✕ Cancellation revenue not marked</b><small class="rvba-fix">Fix → eZee booking 1413</small></td><td><span class="chip watch">Pending</span></td><td><button class="btn-ghost" type="button" data-rvm-x="Mark solved">Mark solved</button></td></tr>
+            <tr data-q="bhimtal select 7857 (2 rooms) guest 16 makemytrip"><td>Bhimtal Select<small>Select</small></td><td class="num">7857 (2 rooms)<small>dep 4 Oct</small></td><td>Guest 16<small>makemytrip</small></td><td>Cancelled</td><td>CREDIT<small>collected 30 Jul</small></td><td class="r num neg">₹53,435.56</td><td><b class="neg">✕ Cancellation revenue not marked</b><small class="rvba-fix">Fix → eZee booking 7857</small></td><td><span class="chip watch">Pending</span></td><td><button class="btn-ghost" type="button" data-rvm-x="Mark solved">Mark solved</button></td></tr>
+            <tr data-q="delhi hostel 41616 (19 rooms) guest 17 b2b"><td>Delhi Hostel<small>Hostel</small></td><td class="num">41616 (19 rooms)<small>dep 6 Oct</small></td><td>Guest 17<small>B2B</small></td><td>Departed</td><td>Pay-TM, Cash, IHPL Bank<small>collected 27 Aug, 5 Oct</small></td><td class="r num neg">₹51,415.00</td><td><b class="neg">! Paid, not in invoice</b><small class="rvba-fix">Fix → Transaction Detail Report</small></td><td><span class="chip watch">Pending</span></td><td><button class="btn-ghost" type="button" data-rvm-x="Mark solved">Mark solved</button></td></tr>
+            <tr data-q="mukteshwar select 2434 (2 rooms) guest 18 makemytrip"><td>Mukteshwar Select<small>Select</small></td><td class="num">2434 (2 rooms)<small>dep 4 Oct</small></td><td>Guest 18<small>makemytrip</small></td><td>Cancelled</td><td>CREDIT<small>collected 21 Sep</small></td><td class="r num neg">₹50,399.08</td><td><b class="neg">✕ Cancellation revenue not marked</b><small class="rvba-fix">Fix → eZee booking 2434</small></td><td><span class="chip watch">Pending</span></td><td><button class="btn-ghost" type="button" data-rvm-x="Mark solved">Mark solved</button></td></tr>
+            <tr data-q="naukuchiatal select 1978 (2 rooms) guest 19 makemytrip"><td>Naukuchiatal Select<small>Select</small></td><td class="num">1978 (2 rooms)<small>dep 4 Oct</small></td><td>Guest 19<small>makemytrip</small></td><td>Cancelled</td><td>CREDIT<small>collected 26 Aug</small></td><td class="r num neg">₹46,928.36</td><td><b class="neg">✕ Cancellation revenue not marked</b><small class="rvba-fix">Fix → eZee booking 1978</small></td><td><span class="chip watch">Pending</span></td><td><button class="btn-ghost" type="button" data-rvm-x="Mark solved">Mark solved</button></td></tr>
+            <tr data-q="jawai luxuria 1528 (2 rooms) guest 20 b2b old"><td>Jawai Luxuria<small>Luxuria</small></td><td class="num">1528 (2 rooms)<small>dep 18 Oct</small></td><td>Guest 20<small>B2B Old</small></td><td>Departed</td><td>Airpay, Paytm - UPI<small>collected 17 Oct, 18 Oct</small></td><td class="r num neg">₹46,600.00</td><td><b class="neg">! Paid, not in invoice</b><small class="rvba-fix">Fix → Transaction Detail Report</small></td><td><span class="chip watch">Pending</span></td><td><button class="btn-ghost" type="button" data-rvm-x="Mark solved">Mark solved</button></td></tr>
+          </tbody>
+          <tfoot><tr><td colspan="5">Total - 1606 pending entries</td><td class="r num">₹69,01,980.78*</td><td colspan="3" class="mut">* some gaps are Missing - not in the total</td></tr></tfoot></table></div>
+        <div class="mt-empty" id="rvba-empty" hidden>No solved entries for this choice.</div>
+        <div class="rvba-more"><button class="btn-ghost" type="button" id="rvba-more">Show more</button></div>
+        <p class="mt-note">Showing the first 20 of 1,606 pending entries, read from the live page on 4 Dec 2026. Guest names are hidden.</p>
       </section>
     </main>
 
@@ -8550,44 +8573,30 @@ HR Team
       <section class="f-head">
         <div><div class="crumb">Revenue <span>/</span> Data &amp; setup <span>/</span> Budget</div><h1>Budget</h1><p class="mt-note">Upload each property's room-type and channel budget and see which months it already covers</p></div>
       </section>
-      <div class="mt-g2">
-        <section class="card panel" aria-labelledby="rvbu-u-h">
-          <div class="mod-h"><div><h3 id="rvbu-u-h"><svg class="i"><use href="#file"/></svg>Upload Revenue 2026 budget workbook</h3><p>Uploading to Goa Luxuria - change from the location selector at the top</p></div></div>
-          <label class="rvm-drop" id="rvbu-drop"><input type="file" accept=".xlsx" hidden id="rvbu-file"><b>Drop the Revenue 2026 .xlsx here, or click to browse</b><small>.xlsx only · Reads the "Revenue 2026" sheet - room-type Budget RN (col F) + ADR (col H) per monthly block.</small></label>
-          <div><button class="btn-solid" type="button" id="rvbu-up" disabled>Upload Budget</button></div>
-        </section>
-        <section class="card panel" aria-labelledby="rvbu-s-h">
-          <div class="mod-h"><h3 id="rvbu-s-h"><svg class="i"><use href="#wallet"/></svg>Uploaded budget - Goa Luxuria · FY26-27</h3></div>
-          <div class="mt-mix">
-            <div><span>Room budget</span><b class="num">₹4,15,65,189</b><em></em></div>
-            <div><span>Room nights</span><b class="num">19,841.3</b><em></em></div>
-            <div><span>Room types · last saved 7 Jul 2026</span><b class="num">12</b><em></em></div>
-          </div>
-          <p class="mt-note">Pick another property with View in the tables below.</p>
-        </section>
-      </div>
-      <div class="mt-g2">
-        <section class="card panel" aria-labelledby="rvbu-rt-h">
-          <div class="mod-h"><h3 id="rvbu-rt-h"><svg class="i"><use href="#table"/></svg>By room type <span class="muted">revenue</span></h3></div>
-          <div class="tbl-wrap rvm-tw rvm-sh"><table class="compact"><thead><tr><th>Room type</th><th class="r">Nov 26</th><th class="r">Total FY</th></tr></thead><tbody id="rvbu-rt"></tbody></table></div>
-        </section>
-        <section class="card panel" aria-labelledby="rvbu-ch-h">
-          <div class="mod-h"><h3 id="rvbu-ch-h"><svg class="i"><use href="#users"/></svg>By channel <span class="muted">revenue</span></h3></div>
-          <div class="tbl-wrap rvm-tw rvm-sh"><table class="compact"><thead><tr><th>Channel</th><th class="r">Nov 26</th><th class="r">Total FY</th></tr></thead><tbody id="rvbu-ch"></tbody></table></div>
-          <p class="mt-note tk-flag"><svg class="i ic-s"><use href="#info"/></svg>Shortened: the live tables show every month Apr 26 to Mar 27 with a Revenue / Room nights / ADR switch; only Nov 26 and the total revenue were captured.</p>
-        </section>
-      </div>
-      <div class="mt-g21">
-        <section class="card panel" aria-labelledby="rvbu-h-h">
-          <div class="mod-h"><h3 id="rvbu-h-h"><svg class="i"><use href="#clock"/></svg>Upload history</h3></div>
-          <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr><th>When</th><th>User</th><th>Property</th><th>File</th><th class="r">Rows (ins / upd / fail)</th><th>Status</th></tr></thead><tbody id="rvbu-hist"></tbody></table></div>
-          <p class="mt-note">20 uploads on the live page; 19 captured. User emails are hidden.</p>
-        </section>
-        <section class="card panel" aria-labelledby="rvbu-c-h">
-          <div class="mod-h"><h3 id="rvbu-c-h"><svg class="i"><use href="#building"/></svg>Coverage</h3></div>
-          <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr><th>Property</th><th class="r">Room rows</th><th class="r">Channel</th></tr></thead><tbody id="rvbu-cov"></tbody></table></div>
-        </section>
-      </div>
+      <section class="card panel" aria-labelledby="rvbu-u-h">
+        <div class="mod-h"><h3 id="rvbu-u-h"><svg class="i"><use href="#file"/></svg>Upload Revenue 2026 budget workbook</h3></div>
+        <p class="rvbu-to">Uploading to <b>Goa Luxuria</b> change from the location selector at the top</p>
+        <label class="rvm-drop" id="rvbu-drop"><input type="file" accept=".xlsx" hidden id="rvbu-file"><b>Drop the Revenue 2026 .xlsx here, or click to browse</b><small>.xlsx only</small></label>
+        <div class="rvbu-ft"><p class="mt-note">Reads the "Revenue 2026" sheet - room-type Budget RN (col F) + ADR (col H) per monthly block.</p><button class="btn-solid" type="button" id="rvbu-up" disabled>Upload Budget</button></div>
+      </section>
+      <section class="card panel" aria-labelledby="rvbu-s-h" id="rvbu-card">
+        <div class="mod-h"><div><h3 id="rvbu-s-h"><svg class="i"><use href="#wallet"/></svg>Uploaded budget - Goa Luxuria · FY26-27</h3><p>Room budget ₹4,15,65,189 · 19,841.3 room nights · 12 room types · last saved 7 Jul 2026. Pick another property with "View" in the tables below.</p></div>
+          <div class="pp-seg rvm-seg" id="rvbu-seg" role="group" aria-label="Show"><button type="button" class="on" aria-pressed="true" data-s="rev">Revenue</button><button type="button" aria-pressed="false" data-s="rn">Room nights</button><button type="button" aria-pressed="false" data-s="adr">ADR</button></div></div>
+        <h4 class="rvbu-sub">By room type</h4>
+        <div class="tbl-wrap rvm-tw rvbu-t"><table class="compact"><thead><tr><th>Room type</th><th class="r">Apr 26</th><th class="r">May 26</th><th class="r">Jun 26</th><th class="r">Jul 26</th><th class="r">Aug 26</th><th class="r">Sept 26</th><th class="r">Oct 26</th><th class="r">Nov 26</th><th class="r">Dec 26</th><th class="r">Jan 27</th><th class="r">Feb 27</th><th class="r">Mar 27</th><th class="r">Total</th></tr></thead><tbody id="rvbu-rt"></tbody></table></div>
+        <h4 class="rvbu-sub">By channel</h4>
+        <div class="tbl-wrap rvm-tw rvbu-t"><table class="compact"><thead><tr><th>Channel</th><th class="r">Apr 26</th><th class="r">May 26</th><th class="r">Jun 26</th><th class="r">Jul 26</th><th class="r">Aug 26</th><th class="r">Sept 26</th><th class="r">Oct 26</th><th class="r">Nov 26</th><th class="r">Dec 26</th><th class="r">Jan 27</th><th class="r">Feb 27</th><th class="r">Mar 27</th><th class="r">Total</th></tr></thead><tbody id="rvbu-ch"></tbody></table></div>
+      </section>
+      <section class="card panel" aria-labelledby="rvbu-h-h">
+        <div class="mod-h"><h3 id="rvbu-h-h"><svg class="i"><use href="#clock"/></svg>Recent uploads</h3><span class="chip na nodot">158 total</span></div>
+        <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr><th>When</th><th>User</th><th>Property</th><th>File</th><th class="r">Rows (ins / upd / fail)</th><th>Status</th><th>Budget</th></tr></thead><tbody id="rvbu-hist"></tbody></table></div>
+        <div class="rvbu-pg"><span>1-20 of 158</span><button class="btn-ghost sm" type="button" disabled>Prev</button><button class="btn-ghost sm" type="button" id="rvbu-next">Next</button></div>
+      </section>
+      <section class="card panel" aria-labelledby="rvbu-c-h">
+        <div class="mod-h"><h3 id="rvbu-c-h"><svg class="i"><use href="#building"/></svg>Coverage</h3></div>
+        <div class="tbl-wrap rvm-tw"><table class="compact"><thead><tr><th>Property</th><th class="r">Room-type budget rows</th><th class="r">Channel budget rows</th><th>Budget</th></tr></thead><tbody id="rvbu-cov"></tbody></table></div>
+        <p class="mt-note">User emails are hidden. Only Goa Luxuria's uploaded budget was read from the live page (4 Dec 2026).</p>
+      </section>
     </main>
 
     <main class="content view mtv" id="view-rv-actuals" hidden>
@@ -12874,70 +12883,75 @@ Moustache Hostel Tapovan, Rishikesh|h||`).map(([n,t,h,r]) => ({n, t, h: num(h), 
     pfUp = k === pfK ? !pfUp : k === 0; pfK = k;
     $('#rvp-tbl thead').querySelectorAll('.rvm-sort').forEach(x => x.classList.toggle('on', x === th)); th.classList.toggle('up', pfUp); pfDraw(); });
 
-  /* ---------- Moustache GMV (Nov 2026 and FY total) ---------- */
-  const GMV = lines(`Luxuria Jim Corbett|Luxuria|0|360000|0|0%|0|17029890|148571|1%
-Rishikesh Luxuria|Luxuria|4152989|0|0|-|53769235|20268142|19694019|97%
-Bhimtal Select|Select|1399765|2179817|1314378|60%|16482520|23369755|12880843|55%
-Mukteshwar Select|Select|1226870|1313766|1330364|101%|10038724|16589643|11345957|68%
-Mussoorie Select|Select|2157591|3858132|2708310|70%|31655289|50789639|27810158|55%
-Nainital Select|Select|0|4890778|3655441|75%|4349997|46672641|27609149|59%
-Naukuchiatal Select|Select|1063410|1034784|994219|96%|8985360|12396347|11134960|90%
-Rishikesh Riverside|Select|2395715|2656729|2330672|88%|23267191|30957152|21164590|68%
-Rishikesh Select|Select|934664|3028108|1529583|51%|7901627|33916113|12739221|38%
-Rishikesh Select Mohanchatti|Select|0|4513238|1595988|35%|0|36716485|8690811|24%
-Hostel Tapovan, Rishikesh|Hostel|0|287517|0|0%|0|13592464|0|0%
-Nainital Hostel|Hostel|0|0|0|-|580796|1916103|2735927|143%
-Total Uttarakhand||13331004|24122868|15458955|64%|157030737|304214373|155954205|51%
-Koksar Luxuria|Luxuria|1254789|1468483|1579428|108%|10353631|15546183|13314528|86%
-Manali Select|Select|0|3374265|1544131|46%|5112883|41880680|21292681|51%
-Mcleodganj Select|Select|0|2500315|2081829|83%|3811037|28434634|19506190|69%
-Bir Hostel|Hostel|132969|719370|448003|62%|960529|7518913|4844745|64%
-Manali Hostel|Hostel|692512|935400|590362|63%|11009394|13898996|8266903|59%
-Shoja Hostel|Hostel|1166361|1218321|1318984|108%|12330386|13427985|11251107|84%
-Total Himachal Pradesh||3246630|10216154|7562738|74%|43577860|120707390|78476154|65%
-Jawai Luxuria|Luxuria|1722651|2594865|4471663|172%|13548323|22615054|25447885|113%
-Kings Abode Ranakpur|Luxuria|0|8649171|5300819|61%|0|54891190|15152245|28%
-Ranthambore|Luxuria|1308106|2192215|914927|42%|10889838|18873131|6692232|35%
-Sisodia Bagh|Luxuria|0|5015084|2189333|44%|0|28009135|8130989|29%
-Udaipur Luxuria|Luxuria|2696925|3291024|2962655|90%|26707398|31271954|19322539|62%
-Udaipur Verandah|Luxuria|4231220|9102040|7383295|81%|49598713|83735446|41284069|49%
-Camps Jaisalmer|Select|0|695880|656430|94%|0|9865896|818417|8%
-Udaipur Select Haridasji|Select|2436661|5600465|3156412|56%|19975560|54456842|17730393|33%
-Jaipur Hostel|Hostel|3144690|5744505|3446791|60%|29163391|67298989|23487573|35%
-Jaisalmer Hostel|Hostel|833503|1128510|1365452|121%|7314678|8617850|4095694|48%
-Jodhpur Hostel|Hostel|612320|734828|772178|105%|6030566|6322588|3858893|61%
-Pushkar Hostel|Hostel|1100622|1110668|1278593|115%|9851578|10388774|6238701|60%
-Udaipur Hostel|Hostel|2013428|2223679|2405205|108%|18790790|20014096|12002395|60%
-Total Rajasthan||20100127|48082933|36303752|76%|191870836|416360945|184262026|44%
-Goa Luxuria|Luxuria|4566100|5083890|4311625|85%|44018458|54138658|34897507|64%
-Hostel Palolem|Hostel|0|644202|574717|89%|0|3325767|1244246|37%
-Total Goa||4566100|5728092|4886343|85%|44018458|57464425|36141753|63%
-Khajuraho Hostel|Hostel|81762|240840|181321|75%|737259|2301885|603133|26%
-Total Madhya Pradesh||81762|240840|181321|75%|737259|2301885|603133|26%
-Varanasi Luxuria|Luxuria|0|3959520|4117878|104%|3994815|37262960|25295721|68%
-Varanasi Hostel|Hostel|2233812|0|17167|-|17282008|7311544|1407597|19%
-Total Uttar Pradesh||2233812|3959520|4135045|104%|21276823|44574504|26703318|60%
-Srinagar Houseboat Select|Select|205570|442440|192960|44%|1411213|6294845|2789114|44%
-Pahalgam Hostel|Hostel|32395|665460|205766|31%|444259|7282288|2298233|32%
-Srinagar Hostel|Hostel|84916|503775|230008|46%|2344183|7876975|3346294|42%
-Total Jammu & Kashmir||322881|1611675|628734|39%|4199654|21454107|8433640|39%
-Delhi Hostel|Hostel|2231754|1923414|1810478|94%|22736551|20990162|15549991|74%
-Total Delhi||2231754|1923414|1810478|94%|22736551|20990162|15549991|74%
-Daman Hostel|Hostel|361972|585728|900525|154%|4881145|5887840|5918610|101%
-Total Gujarat||361972|585728|900525|154%|4881145|5887840|5918610|101%
-Gangtok Hostel|Hostel|6000|957510|551454|58%|1791378|8494071|5205055|61%
-Total Sikkim||6000|957510|551454|58%|1791378|8494071|5205055|61%
-Lonavala Hostel|Hostel|0|904079|163474|18%|0|7179365|1522537|21%
-Total Maharashtra||0|904079|163474|18%|0|7179365|1522537|21%
-Gokarna Luxuria|Luxuria|0|5344440|1887871|35%|0|30128362|5079859|17%
-Total Karnataka||0|5344440|1887871|35%|0|30128362|5079859|17%
-Budget Total||46482044|103677252|74470690|72%|492120701|1039757430|523850281|50%
-Own Revenue|Own|28024662|72117650|45455552|63%|305107734|701180868|309140113|44%
-Franchise Revenue|Franchise|18457382|31559602|29015138|92%|187012968|338576562|214710168|63%
-IHPL Revenue||29870400|75273610|48357065|64%|323809030|735038524|330611130|45%`);
-  const gPct = p => { const v = parseInt(p); return isNaN(v) ? '-' : `<span class="${v >= 100 ? 'pos' : v < 60 ? 'neg' : ''}">${p}</span>`; };
-  fill('rvg-body', GMV.map((c,i) => { const tot = /^Total /.test(c[0]) || i >= GMV.length - 4;
-    return `<tr class="${tot ? 'sub' : ''}" data-t="${tot ? 1 : 0}">${td(esc(c[0]))}${td(esc(c[1]) || '')}${tn(IN(+c[2]),' rvm-bl')}${tn(IN(+c[3]))}${tn(IN(+c[4]))}${tn(gPct(c[5]))}${tn(IN(+c[6]),' rvm-bl')}${tn(IN(+c[7]))}${tn(IN(+c[8]))}${tn(gPct(c[9]))}</tr>`; }).join(''));
+  /* ---------- Moustache GMV: every month Apr 2026 to Mar 2027 + FY total, read 4 Dec 2026 (values base 36: last year, budget, actual) ---------- */
+  const GMV = lines(`Luxuria Jim Corbett|Luxuria|0,0,0|0,0,0|0,0,0|0,0,0|0,0,0|0,0,172|0,6n74,0|0,7ps0,0|0,38ecw,22nb|0,2kjoq,0|0,1qdlg,0|0,27bqc,1nsb|0,a50ci,3rmo
+Rishikesh Luxuria|Luxuria|36xos,3thez,3w20z|36hdm,4cvo5,4la3t|3q5e9,3w1wv,385n0|1qltk,0,db3|1rbt5,0,0|1ab2m,0,0|2zq6a,0,7zx|2h0gt,0,0|2w6my,0,xa|2e5f5,0,0|2awcn,0,0|42oe3,0,0|w0glv,c2ezy,bq403
+Bhimtal Select|Select|11rq9,1azsn,zphl|15uy8,1m5tu,1kt75|1a77q,1oxj5,1mawg|iyv2,r8i9,pfok|f9k1,r8i9,h87q|bcy9,qcvl,egsc|pg02,12n9m,rupb|u02d,1apyh,sddk|146ve,1jc64,b8lr|u174,10m9s,3rsn|llo5,x2p3,15cv|ykx9,17kt6,20id|9t9zs,dww7v,7ucma
+Mukteshwar Select|Select|i7k,zrzf,slna|1vxq,19pfi,18o0x|12h2w,1ejrn,1jbxt|bo33,fgmg,ltbk|brzi,fgmg,et8z|64wx,eyo2,gare|iz6b,qo7g,kaie|qanq,s5pi,shwb|w86a,13lzd,d2bx|qyqf,oaoz,3cw2|dkti,ly1o,1rqn|qo5l,10yx0,0|5z5xg,9vknf,6wib8
+Mussoorie Select|Select|1tcq3,3g1fi,2m21x|28ojg,3spwa,3o95x|36asy,4aucy,3fb3n|1bixp,1gi8t,1khua|11hw5,1gi8t,16nad|c1uk,1j6cp,ujen|121a3,2331c,1akmb|1a8t3,2aoyc,1n3ao|1rj1r,3ivv3,cdv7|1fkwp,1l0kb,259d|12nxu,1fhxg,g6m|2b0n8,3bmnr,ok2|iuhdl,u8ljb,gommx
+Nainital Select|Select|0,2ak1i,1v895|0,2ecvp,2e6hy|0,2yjee,2pha9|0,z3wu,1mp12|0,10nnl,1be94|0,1f4a4,1fo7f|0,2hebe,1xcco|0,2wtqy,26ncs|lvnr,3lita,1dnoy|is5d,2nkrq,4jw8|6xga,28qv7,l6n|19n7u,2ty5l,0|2l8h9,rscu9,gzg07
+Naukuchiatal Select|Select|4bq7,mwi9,t58j|actv,xqw6,11s4x|psa2,11z8o,1hn5n|a3ac,acg7,n1l3|9z8z,acg7,jy5y|8h3u,a0fo,c9mr|ierg,l0ay,p4zi|msj6,m6g0,lb57|rs6x,ymlo,d218|gai1,itda,1y9j|cpai,gztf,0|ple2,qqki,2pz4|5cl5c,7dp2z,6o0bf
+Rishikesh Riverside|Select|1go15,1v6w0,1n90v|1glm2,1z96x,20qxs|1ladv,1zb6o,1xg5z|t7fb,10z2h,1c0ct|u5hv,12phd,xjdt|duv8,yksq,17j2u|16zy8,1mu9y,1e30p|1fcjn,1kxy1,1eirh|18y8b,1qyai,tcfe|10dj6,1em8u,1xfc|11wq5,1dfl9,24t4|1dc9z,1spq6,4avw|dup2v,ifiow,cwu9y
+Rishikesh Select|Select|0,1vgru,1144m|0,1xpqd,1m49r|naq2,234cd,1g5cp|4wqj,1054h,mmgx|9651,10jam,bg5f|6376,1cyg1,hk29|kt8i,1mmg1,yjvv|k16w,1swi4,wqtr|kqg2,2fqhq,7kwe|dw7o,1k8j6,1kql|fxzu,1an2b,kk0|yh1x,26v37,0|4pcxn,k6xu9,7o1c7
+Rishikesh Select Mohanchatti|Select|0,0,0|0,7bzg,93rh|0,1vmoz,z4v7|0,zor0,nt19|0,zor0,f90a|0,1vjnv,o02u|0,2ahkr,y1qv|0,2oqfq,yh3y|0,368lb,7qv6|0,2me9f,0|0,2d9eb,7exu|0,2ryin,0|0,luymd,5azes
+Hostel Tapovan, Rishikesh|Hostel|0,879k,0|0,8h3w,0|0,879k,0|0,3d8v,0|0,3d8v,0|0,46ux,0|0,6uvn,0|0,65ul,0|0,1dw5d,0|0,1h3yv,0|0,18jl4,0|0,22rh8,0|0,7j4we,0
+Nainital Hostel|Hostel|0,0,34zz|0,ddnw,esyt|0,qrbr,139hi|0,xhg,19de|0,0,1h0|0,0,4ra|0,0,0|0,0,0|0,0,0|0,0,0|2dzc,0,0|a25v,0,0|cg58,152h3,1mn1z
+Total Uttarakhand||7nk40,ggm3n,dqauw|8dv8x,j3qa5,itr2g|c7hvr,m7x0x,jg7w5|54z5k,71rer,7tk00|4x64o,74i92,5mb6n|2w9yj,8owdm,5uhyr|7keky,cw9i9,8k3tk|7xq9o,ed1bo,99nro|9vh9e,mp7ba,426aj|7s2nk,g38d3,ja9q|6gm86,doil9,e2ro|co27s,k6hnk,bdpq|2lhpox,50k678,2mfbln
+Koksar Luxuria|Luxuria|vgk5,1emkl,16jth|xbea,1j2tw,1phhf|18ymt,1qxj9,1qefl|6hha,gm18,fbdu|2v4b,7h5y,6mfw|1ruh,gh6q,iqq3|ffe6,ua0d,w6y9|qw79,vh37,xyiy|1cm24,1hzxu,eqam|58hb,895g,1b9c|0,0,0|4vqq,0,0|65wwv,997if,81bbd
+Manali Select|Select|0,37r35,1lohd|0,3kt7x,43fc0|0,4b2fc,3ylbl|0,bovc,mhnq|0,bovc,5wj5|0,mml6,9obx|0,1h9w8,uczr|0,20bll,xf9w|jc5g,38hib,5ugr|vp9w,1y581,20rb|i0va,1rcuh,20gm|14itx,24f7f,0|31l4j,oxnc8,crfm1
+Mcleodganj Select|Select|0,1koun,187wo|0,25w0l,2e5mn|0,28egv,2cpo6|0,jqs7,12qxa|0,rn3h,tf9y|0,sutv,yvza|0,1auv1,16fuf|0,1hl97,18rhd|efzc,2183l,ipd8|jfgm,1auv1,3rzj|himl,16bm8,k2b|uajm,1jdkb,0|29om5,gxgay,bwe4t
+Bir Hostel|Hostel|0,d1f6,b04e|0,j4ab,l1ma|0,ll3i,p2j5|0,5run,5hxm|0,5run,1e0t|0,5l59,5zq9|1doj,as1z,gc9u|2ull,ff2i,9msg|7jc9,mfu2,4mn7|41pg,eswp,2di|1cgo,c17b,2hxb|3fcw,eswp,0|kl5d,4h5mp,2v5yq
+Manali Hostel|Hostel|vgrx,w300,n5v4|u1xr,12of0,19r6i|16cwf,1e9ec,1ccx6|7773,7488,blpy|2jfq,7488,31yy|2mv7,c1xo,8mxw|ar22,gknk,cxho|eucg,k1rc,com2|wps6,14jl0,80ur|rfwo,mpks,2gt6|engo,kigg,1rxp|jb8f,u7ao,h66|6jywi,89wj8,4yxh3
+Shoja Hostel|Hostel|lty8,nm42,tn93|qwgj,rxpn,14ket|108be,10g2t,1bbo7|82w8,8i4a,fwm4|5vb0,878h,9e36|1rur,888t,imrq|f1q8,ha5a,vd4b|ozyx,q429,s9qg|17ira,17igw,kqrr|y7gu,10vcs,41ni|l69x,pjsx,r42|on7g,pjrg,3ng|7ca6q,7zt3l,6uqul
+Total Himachal Pradesh||2craa,83t1l,5s9g2|2i9sl,9nihb,b6fnm|3fjum,bap02,begjt|lrkk,1xfvv,31k8h|b9v2,1vwg3,1jsbx|66kg,2ltxh,2okh3|16luz,4v1mf,4lmo7|1xl46,62yu2,4iqf6|4m62j,9q7fm,20oea|3e2ar,5jn2q,douc|20pp4,4jrxc,7li1|3f2x0,5mcqi,ktn|py0w4,1zv6f2,1bdzck
+Jawai Luxuria|Luxuria|0,jo9r,1clbn|0,kbvo,16mku|0,jo9r,1d9uz|0,npuy,1rvi4|0,npuy,243wo|r06,mybe,24dsk|oxex,1lgy9,1wrza|10x7f,1jm7l,2oo3l|1m3f4,1wyqp,nz3q|1ikv6,1lgy9,119t|1fg2i,1fwqa,491|1rnz1,1r7uh,3yqp|82dyb,dgpvy,fbeew
+Kings Abode Ranakpur|Luxuria|0,0,0|0,0,0|0,0,0|0,0,0|0,0,0|0,1cpih,v4zy|0,22lkv,12n03|0,55dqr,2okbn|0,7fj9b,hxv5|0,67jn5,ltdp|0,5e3f1,1z101|0,52n5p,xiaj|0,woiba,8mmv2
+Ranthambore|Luxuria|hjwn,l7sh,ja3w|dan4,kumz,bb36|hmlb,l7sh,ffmo|d09y,fmva,956j|b8hc,fmva,dqyg|9c38,f4pm,c84b|m1h2,19inw,khvg|s1ca,1aziv,jlyn|t8kx,1ut3e,ddby|qrob,1but7,5h0g|pc1v,17835,3dwt|jxji,18fr4,hab|6heni,b8iln,3zygm
+Sisodia Bagh|Luxuria|0,0,0|0,0,0|0,0,0|0,0,0|0,0,0|0,fyrh,4d0g|0,1d3ef,hguy|0,2zhnw,1b48n|0,3ka77,up8i|0,332nh,i7v5|0,2m1ye,1qkex|0,2mdcp,0|0,gobzj,50fmm
+Udaipur Luxuria|Luxuria|webv,10e7s,11sx2|rt6b,v40h,wu9k|xiu3,y4eg,uall|12u22,19y0x,zhds|1aje1,1gwih,14uv8|15a55,1biyg,15agb|1d2cj,1iscy,1ao82|1lsyl,1yjdc,1ryds|24ivj,2c0ho,1e385|1n1yh,22hpt,ns27|1m5jc,1va72,ncuc|1ffy9,1z5c3,3bc4|fwfk6,im9le,bxqk5
+Udaipur Verandah|Luxuria|1vvyy,2h1h9,26nya|1m5u9,2msfs,21npr|2bioe,2mf8n,24g77|2pbdj,3oygx,2pk85|38myv,3oygx,2p8bp|2bva5,3ko2g,2gqy3|261cc,43yyl,392ls|2iotw,5f36g,4gg0g|37x6r,6lvgg,29qxu|2j3do,5nxov,no9l|2q7qd,4td4t,cdic|29q0y,4jo3i,2qji|tj2m1,1duqom,pad8m
+Camps Jaisalmer|Select|0,0,0|0,0,0|0,0,0|0,0,0|0,0,0|0,0,0|0,0,0|0,ewy0,e2i6|0,1qs23,5bxo|0,1ukeo,0|0,10t5p,0|0,ue08,0|0,5vgko,jefu
+Udaipur Select Haridasji|Select|9lg,1i3sc,q7qy|6fuv,1eq50,s7on|4051,1k86c,n60g|4pkc,2b1ob,ooic|oxhk,2dtyj,zutf|joy9,2fw2g,youu|170so,2z5l9,15czf|1g851,3c1ch,1w2g5|2i1su,4f783,1f3oy|1m5k6,3nrgz,1el7v|1ugj1,34xco,jqfh|1m6tg,3aadn,dlvt|bw58o,wf762,blaaa
+Jaipur Hostel|Hostel|1nr8i,1nk11,19rhu|mwbu,1k31y,1ahkz|pyj2,1jb0z,1bmal|tgin,1r6z8,1ovho|v6z3,1u5v5,1ko76|qtqd,1taiw,1vlef|1i1e3,3bgrc,26ysl|1vegi,3f4hl,22lfv|2i9lo,45bpz,rlly|23aa3,5ojym,6mv6|22eaz,54rbj,13n9|1vl9f,5pk5h,mh3|hd2m7,11kdvq,eajah
+Jaisalmer Hostel|Hostel|qvu,3gtc,1p9q|0,2x20,jjs|to,2to0,puq|33i,5byq,2ggo|3a0y,8x26,476q|4egg,8hsi,6zk6|kvf1,kyxv,c4fo|hv4v,o6ri,tcsj|1fmwf,18d6n,r06m|xgw4,rhhl,7e95|glqf,hmiq,q2w|7so8,i4bp,6m4|4cs1i,54pkq,2le8q
+Jodhpur Hostel|Hostel|5ews,5p6c,5sv4|3feq,4ssc,5luw|4am6,4n7o,5ag7|5drz,6tvt,7b0f|95y0,9yin,8nt5|9gqp,9rgt,8xky|e15d,eb0u,e4ok|d4gw,fqzw,glkq|ocsh,lfrw,b7m8|hkpe,gx7v,oto|c3lj,d38c,lm0|ax3r,cb94,an8|3l97q,3rijg,2d4j2
+Pushkar Hostel|Hostel|66vb,9402,dyob|8ggw,9402,c03u|bgqr,9402,duep|cbs9,d2pn,eq6d|glfv,eege,fz92|e2th,g5tn,dwke|isuu,j9sw,he53|nl8u,nszw,rgz7|ry41,vybb,4jrw|khfv,m1mn,y81|jznk,lcrc,p7k|v83a,x9jb,9ev|5v5iy,66o12,3rqxa
+Udaipur Hostel|Hostel|bcxo,day5,lb9o|923u,c7x8,eu8v|fdmb,btqc,j5yv|ouz3,spkv,rnwt|xobz,11qer,umlm|qonu,ty0l,v6cp|19a31,18ahx,wclk|175kk,1bnsv,1fuoy|20dp0,22a7x,wdy5|1b8cm,1ezrh,3m02|11ilp,12d0x,yig|1064s,13n25,0|b6r2e,bwyz4,7dy3m
+Total Rajasthan||5lkmy,8nkig,8b3mh|45jtu,8exxf,7g4o9|5fskr,8ldin,7t99w|69zfb,bmg0m,9jrus|8591o,cg7z8,ajxx4|6kdvq,dsi0o,blfn3|aa49t,kywj1,e1g6i|bytcv,sml11,ladga|hoeys,12stqj,ah0go|dfp3v,yepej,4jv8t|cs7ta,t4uvx,5gnf3|bwnkm,tx295,1mz89|368ghg,6tdzt6,34pyz6
+Goa Luxuria|Luxuria|18ymz,1tj3i,29ol4|1rdr9,20x92,2llct|1y6xq,23m19,2gztu|1qwhk,29816,201wz|1plhn,23f68,2das0|235g5,2cccq,25195|2g0ig,2peb1,2vg52|2pv84,30yr6,2kmi3|377gh,4dihc,1opwu|2qm9l,3hrvh,7kje|2b01c,2zuuz,qv5|2akls,2ztfp,c7z|q7guy,w8dnm,l83wb
+Hostel Palolem|Hostel|0,0,0|0,0,0|0,0,0|0,0,0|0,0,0|0,0,0|0,0,2ei|0,dt2i,ccfv|0,q7ow,gf8x|0,bpp9,12gm|0,9yhi,lbu|0,9l89,0|0,1za6f,uhvp
+Total Goa||18ymz,1tj3i,29ol4|1rdr9,20x92,2llct|1y6xq,23m19,2gztu|1qwhk,29816,201wz|1plhn,23f68,2das0|235g5,2cccq,25195|2g0ig,2peb1,2vijk|2pv84,3erto,2wyxy|377gh,53q68,2555r|2qm9l,3thkq,8n00|2b01c,39tci,1c6y|2akls,39eny,c7z|q7guy,y7nu1,m2ls0
+Khajuraho Hostel|Hostel|mni,1frc,yiz|qym,1hhg,jdh|o45,1frc,rqv|sxi,2fei,gur|ybr,3n3r,srl|fty,3ht9,p08|v4c,6jpx,1hbt|1r36,55u0,3vwp|2rnc,73ug,31fi|2a47,5xzi,l10|2tzy,5wxs,kwh|1231,4qi0,tw|fsvf,1dc59,dtp8
+Total Madhya Pradesh||mni,1frc,yiz|qym,1hhg,jdh|o45,1frc,rqv|sxi,2fei,gur|ybr,3n3r,srl|fty,3ht9,p08|v4c,6jpx,1hbt|1r36,55u0,3vwp|2rnc,73ug,31fi|2a47,5xzi,l10|2tzy,5wxs,kwh|1231,4qi0,tw|fsvf,1dc59,dtp8
+Varanasi Luxuria|Luxuria|0,1ddeo,1cj3w|0,1f0nk,14m1v|0,1ddeo,10kk6|0,1jsvk,1cbh2|0,1jsvk,19ayd|0,1n59c,193hv|0,1zqy8,21hnh|0,2cv6o,2gjzz|0,2ado0,1w303|0,2ado0,v31d|qzph,22eo0,k96z|1mmpl,2ado0,83ak|2dmf3,m6oa8,fdztl
+Varanasi Hostel|Hostel|pco3,q4fr,kjtc|izfg,bdou,95b3|j2yv,0,0|jdxn,0,0|lkd3,0,0|ko3j,0,3qn|uqh3,0,0|1bvmc,0,d8v|1ih1d,0,0|16i0k,1a61e,0|ysr7,zxup,0|yzim,113ls,0|aaevs,4cpmg,u63x
+Total Uttar Pradesh||pco3,23huf,1x2x8|izfg,1qece,1drcy|j2yv,1ddeo,10kk6|jdxn,1jsvk,1cbh2|lkd3,1jsvk,19ayd|ko3j,1n59c,1978i|uqh3,1zqy8,21hnh|1bvmc,2cv6o,2gx8u|1ih1d,2ado0,1w303|16i0k,3kjpe,v31d|1psgo,32cip,k96z|2lm87,3bh9s,83ak|co1av,qjdwo,g85xi
+Srinagar Houseboat Select|Select|0,e830,7i78|0,hsdc,b8b9|0,jdu0,fqbw|b6q,4nee,4x7z|22i2,4nee,3h4w|2569,4i00,58c5|30mk,5po6,4gd8|4ema,9he0,44w0|33zp,ep5i,31x1|55nz,dpvj,m1n|3tbz,ce2y,78g|67sw,dpvj,6v8|u8wd,3qx4t,1oqux
+Pahalgam Hostel|Hostel|0,fg9f,3j87|1qa,h70p,5mqq|0,htu9,do0r|mjo,7cav,37f7|h2h,7cav,2qjh|pp9,84bc,3efa|8f3,ca5n,55gs|ozv,e9h0,4fzm|1a8x,lpmz,5w42|1hp3,b1xw,1jed|1g1d,9zfi,3o2|2icl,didf,jxn|9isj,4c31s,1duy6
+Srinagar Hostel|Hostel|i9ag,iien,4w5w|1zwm,kej0,ajum|2syn,ljnc,inj6|3w8h,cs7d,89f1|48kw,acwy,5fya|2io1,7gcf,8a9i|1q9z,5bhn,61dl|1tis,aspr,4zrf|2vrz,ja02,2l0h|3ht3,eli7,28pm|421i,d6ne,8i1|2jpt,eli7,cwm|1e8s7,4otwv,20jg6
+Total Jammu & Kashmir||i9ag,1c6r2,fxlb|21mw,1jdx1,rewk|2syn,1mrbl,1c1vt|4tyv,orwl,ge27|6s5e,mcm7,bnmn|5dji,k2nr,gx0x|4zbm,nbbg,fn7k|6x4x,yjkr,dkn2|7a0l,1josj,bj1j|a564,13dbl,4e5n|9beu,zk5u,jej|b9v9,15tr4,13ph|2i0h2,cru3f,53598
+Delhi Hostel|Hostel|123tx,wgw0,zc1y|yo43,xjuo,1615o|zmes,wgw0,10slg|13bmy,10l2u,162sb|14rng,10l2u,13tj4|13jih,zelc,15xta|15agm,16ll4,155ra|1bu16,15846,13k4l|195z3,16ll4,gnog|11rii,143di,w6j|1cxvr,107oz,45od|12am4,143di,c6n|djbmv,chw42,9grjk
+Total Delhi||123tx,wgw0,zc1y|yo43,xjuo,1615o|zmes,wgw0,10slg|13bmy,10l2u,162sb|14rng,10l2u,13tj4|13jih,zelc,15xta|15agm,16ll4,155ra|1bu16,15846,13k4l|195z3,16ll4,gnog|11rii,143di,w6j|1cxvr,107oz,45od|12am4,143di,c6n|djbmv,chw42,9grjk
+Daman Hostel|Hostel|6gcv,82rj,bwt3|7zsi,9s0r,hrlr|5v8u,78z3,exsx|57xm,77nv,a1b4|9a7y,bqig,cxhv|6nty,8gen,ear7|9739,bqce,fw9j|7ras,cjy8,je5j|dr21,hp3q,b526|buek,cuef,1cq3|9okz,9p1v,wy3|awi2,95w7,0|2wmbd,3i734,3mkxb
+Total Gujarat||6gcv,82rj,bwt3|7zsi,9s0r,hrlr|5v8u,78z3,exsx|57xm,77nv,a1b4|9a7y,bqig,cxhv|6nty,8gen,ear7|9739,bqce,fw9j|7ras,cjy8,je5j|dr21,hp3q,b526|buek,cuef,1cq3|9okz,9p1v,wy3|awi2,95w7,0|2wmbd,3i734,3mkxb
+Gangtok Hostel|Hostel|0,g146,dv53|0,k9al,llee|0,lhji,ebpm|0,66ut,6kq0|0,66ut,7mnr|0,5l30,9qoy|0,e0lu,hpyd|4mo,kiti,bvb5|apbq,n900,avz8|8ee8,gkcp,qzb|7nvc,eyn3,41m|bi0k,gzwf,0|12e8i,5222f,372le
+Total Sikkim||0,g146,dv53|0,k9al,llee|0,lhji,ebpm|0,66ut,6kq0|0,66ut,7mnr|0,5l30,9qoy|0,e0lu,hpyd|4mo,kiti,bvb5|apbq,n900,avz8|8ee8,gkcp,qzb|7nvc,eyn3,41m|bi0k,gzwf,0|12e8i,5222f,372le
+Lonavala Hostel|Hostel|0,0,0|0,ty5,f1a|0,68m2,3r7c|0,abcx,5wec|0,cw76,7vy0|0,ch83,3hqt|0,ihe8,59at|0,jdlb,3i4y|0,p2pk,30qe|0,k0ue,966|0,dz4q,0|0,e6ma,0|0,49vmt,xho2
+Total Maharashtra||0,0,0|0,ty5,f1a|0,68m2,3r7c|0,abcx,5wec|0,cw76,7vy0|0,ch83,3hqt|0,ihe8,59at|0,jdlb,3i4y|0,p2pk,30qe|0,k0ue,966|0,dz4q,0|0,e6ma,0|0,49vmt,xho2
+Gokarna Luxuria|Luxuria|0,0,0|0,0,0|0,0,0|0,0,0|0,0,0|0,0,0|0,w9nr,b1ed|0,36jso,14ztf|0,4cnkn,1q3f9|0,3oiv2,5e2o|0,2vqm0,4h6m|0,2y0ou,0|0,hxr6y,3fzwb
+Total Karnataka||0,0,0|0,0,0|0,0,0|0,0,0|0,0,0|0,0,0|0,w9nr,b1ed|0,36jso,14ztf|0,4cnkn,1q3f9|0,3oiv2,5e2o|0,2vqm0,4h6m|0,2y0ou,0|0,hxr6y,3fzwb
+Budget Total||jbngz,1437vo,y6fk4|ilik2,18assw,18hfl6|ot2y5,1d4m34,19g51t|fp71i,qu6hh,q0plz|han8o,rp93b,nld6y|dqoo8,vg7pw,pxtlx|nw7p3,1bkbjl,z4e2y|ro9rw,1pq5vo,185fx8|133etb,2fqexn,nvgnt|uhdxx,1yuz9o,6y6pm|rgrzd,1ntdhy,6yp8e|yx0me,1wrtbb,28u04|84zurh,h3zci5,8uyx7y
+Own Revenue|Own|cns4c,o5h2d,kbc7b|c7r4r,q540j,ovy26|fnv0o,sx0aq,nwcn7|auh75,htj6h,f8jo3|c0a4o,ic0m8,e5dav|9agms,lry6q,fjb1s|f3si8,w11vb,kwfci|gonyu,16xqc2,qs7yo|luxic,1o825q,eivxd|hn6sx,1e1vko,4x4l5|gtfa7,16w4kw,5uhjd|kuwc0,1d4j9y,1p99k|51nimu,bieh5n,58p9jz
+Franchise Revenue|Franchise|6nvcn,fxqtb,dv3ct|6drfb,i5osd,jlhj0|957xh,k7lse,ljsem|4upuc,90nb0,as5xw|5ad40,9d8h4,9fzw3|4g81f,9o9j6,aeik5|8sf6v,fj9oa,e7yqh|azlt2,isfjm,hd7yk|h8haz,ricrx,9ckqf|cu750,kt3oz,2124g|ancp6,gx8x2,147p1|e24af,jna1c,jkqk|33cc4o,5lkvci,3m9nnz
+IHPL Revenue||dbrnm,pqujp,lp8xs|cuq9w,ryhal,quhta|gks7m,uxrod,q1xhg|bby6l,ipzwr,gbd2a|cjbfv,j9qnx,f3dah|9qhfq,mqrxv,gkraz|fzfmi,xkz8j,mbmf5|hs85c,18tdhm,siqrb|nkz8m,1qz3fq,fgjlm|ixepu,1g4scd,54fll|hvrcp,18l1vf,5yib2|m9id1,1f39ha,1r7qm|5cscna,c2k5w3,5lq8bl`).map(c => [c[0], c[1], c.slice(2).map(g => g.split(',').map(x => parseInt(x, 36)))]);
+  const GMN = ["Apr 2026","May 2026","Jun 2026","Jul 2026","Aug 2026","Sep 2026","Oct 2026","Nov 2026","Dec 2026","Jan 2027","Feb 2027","Mar 2027"];
+  const gP = (b, a) => { if(!b) return '-'; const v = Math.round(a / b * 100); return `<span class="${v >= 100 ? 'pos' : v < 60 ? 'neg' : ''}">${v}%</span>`; };
+  const gC = v => tn(IN(v[0]), ' rvm-bl') + tn(IN(v[1])) + tn(IN(v[2])) + tn(gP(v[1], v[2]));
+  const gmv = m => { fill('rvg-body', GMV.map((c,i) => { const tot = /^Total /.test(c[0]) || i >= GMV.length - 4;
+    return `<tr class="${tot ? 'sub' : ''}" data-t="${tot ? 1 : 0}">${td(esc(c[0]))}${td(esc(c[1]) || '')}${gC(c[2][m])}${gC(c[2][12])}</tr>`; }).join(''));
+    const st = $('#rvg-seg .on'); if(st && st.dataset.s === 'tot') $('#rvg-body').querySelectorAll('tr').forEach(r => r.hidden = r.dataset.t !== '1'); };
+  gmv(7);
+  $('#rvg-m').addEventListener('change', e => { const m = +e.target.value; $('#rvg-mh').textContent = GMN[m]; gmv(m); });
   segs('rvg-seg', s => $('#rvg-body').querySelectorAll('tr').forEach(r => r.hidden = s === 'tot' && r.dataset.t !== '1'));
 
   /* ---------- room-type and channel tables ---------- */
@@ -13469,13 +13483,6 @@ Smirnoff Bottle|1250|. . . 1 . . . .|1
 Absolute Bottle|3500|. . . 1 . . . .|1
 Smiroff Mint Jamun Bottle|2200|. . . . 1 . . .|1`).map(c => c[0][0] === '>' ? `<tr class="grp-h"><td colspan="12">Bar · ${c[0].slice(1)}</td></tr>` :
     `<tr>${td(esc(c[0]))}${tn(rs(+c[1]))}${c[2].split(' ').map(x => tn(x === '.' ? '' : x)).join('')}${tn('','mut')}${tn(IN(+c[3]))}</tr>`).join(''));
-  fill('rvun-subs', [['Bar','Beer 6203|Vodka 588|Tequila 335|Whisky 312|Rum 255|Cocktails 236|Gin 167|RTD / Others 124|Liqueur & Shots 89|Brandy 29|Wine 5|Other 95'],
-    ['Beverage','Soft Drinks & Water 2218|Tea & Coffee 1248|Juices & Shakes 556|Other 367'],
-    ['Food','Breads 1681|Starters 1194|Rice & Biryani 979|Main Course 803|Noodles 445|Burgers & Sandwiches 395|Breakfast 389|Pasta 239|Combos & Platters 208|Pizza 126|Soups 123|Momos & Rolls 80|Desserts 68|Raita & Curd 65|Salads 40|Other 155'],
-    ['Other','Other 4233']].map(([g, s]) => `<tr class="grp-h" data-g="${g}"><td colspan="2"><button type="button" class="btn-ghost" data-ug="${g}" aria-expanded="true">${g}</button></td></tr>` +
-      s.split('|').map(x => { const m = x.match(/^(.*) (\d+)$/); return `<tr data-in="${g}">${td(esc(m[1]))}${tn(IN(+m[2]))}</tr>`; }).join('')).join(''));
-  $('#rvun-subs').addEventListener('click', e => { const b = e.target.closest('[data-ug]'); if(!b) return; const open = b.getAttribute('aria-expanded') !== 'true';
-    b.setAttribute('aria-expanded', open); $('#rvun-subs').querySelectorAll(`tr[data-in="${b.dataset.ug}"]`).forEach(r => r.hidden = !open); });
 
   /* Daily Budget */
   const WD = {Mon:42352, Tue:36951, Wed:36033, Thu:47217, Fri:47218, Sat:58855, Sun:63055}, DN = ['Thu','Fri','Sat','Sun','Mon','Tue','Wed'];
@@ -13538,7 +13545,11 @@ Udaipur Verandah Restaurant|Udaipur Verandah|41642`).map(c => `<tr>${td(`<b>${es
   $('#rvrs-body').addEventListener('click', e => { const b = e.target.closest('[data-rvm-rs]'); if(b) say(b.dataset.rvmRs === 'Test' ? 'Test was not run on the live app (it calls the POS), so nothing happens here.' : 'The Edit form was not opened on the live app, so it is not designed here.'); });
 
   /* Booking Audit */
-  segs('rvba-seg', s => $('#rvba-empty').textContent = s.startsWith('All') ? 'No entries for this choice.' : 'No ' + s.replace(/ \(0\)/, '').toLowerCase() + ' entries for this choice.');
+  const baF = () => { const s = $('#rvba-seg .on').dataset.s, q = $('#rvba-q').value.trim().toLowerCase(); let n = 0;
+    $('#rvba-body').querySelectorAll('tr').forEach(r => { const on = s !== 's' && (!q || r.dataset.q.includes(q)); r.hidden = !on; n += on; });
+    $('#rvba-empty').hidden = !!n; $('#rvba-empty').textContent = s === 's' ? 'No solved entries for this choice.' : 'No entries match this search.'; };
+  segs('rvba-seg', baF); $('#rvba-q').addEventListener('input', baF);
+  $('#rvba-more').addEventListener('click', () => say('Only the first 20 entries were captured from the live page.'));
 
   /* ---------- Data & setup ---------- */
   const drop = (z, f, b, lbl) => { const zone = $('#' + z), inp = $('#' + f), btn = $('#' + b);
@@ -13549,27 +13560,66 @@ Udaipur Verandah Restaurant|Udaipur Verandah|41642`).map(c => `<tr>${td(`<b>${es
     btn.addEventListener('click', () => say(lbl + ': the file stays on this page only (mock). Nothing is uploaded.')); };
   drop('rvbu-drop', 'rvbu-file', 'rvbu-up', 'Upload Budget');
   drop('rvac-drop', 'rvac-file', 'rvac-up', 'Upload Historical Actuals');
-  const two = (id, s) => fill(id, lines(s).map(c => `<tr class="${c[0] === 'Total' ? 'tot' : ''}">${td(esc(c[0]))}${tn(rs(+c[1]))}${tn(rs(+c[2]))}</tr>`).join(''));
-  two('rvbu-rt', `16 Bed Mixed Dorm|269640|2940407
-18 Bed Mixed Dorm|283095|3069863
-4 Bed Female Dorm|71910|766902
-5 Bed Mixed Dorm|95513|1051152
-6 Bed Mixed Dorm|107865|1182018
-Budget Double|89978|924598
-Deluxe Private Open Shower|1012275|10568730
-Presidential Suite|337478|3712385
-Superior Private|494910|5285692
-Superior Quad Private Garden|173219|1890210
-Terrace Cottage Private Terrace|562388|5945740
-Terrace Cottage Shared Terrace|404910|4227492
-Total|3903179|41565189`);
-  two('rvbu-ch', `B2B|195159|1430960
-OTA Channels|2107716|21123793
-Sales B2C|585477|6194085
-Walk-in / Extension|624509|7326887
-Website / Book on Google|390318|5489464
-Total|3903179|41565189`);
-  fill('rvbu-hist', lines(`23/11/2026, 10:27:43 am|Moustache Camps Jaisalmer|Moustache Camps Jaisalmer Detailed Working Sheet 2026-2027 (1).xlsx|60 / 0 / 0
+  /* Budget: Goa Luxuria FY26-27, every month (live, 4 Dec 2026) */
+  const BUD = {rev:[`16 Bed Mixed Dorm|171288|190613|197640|190613|176998|197640|260053|269640|421178|353028|251664|260053|2940407
+18 Bed Mixed Dorm|175149|194909|202095|194909|180987|202095|273029|283095|450111|376232|264222|273029|3069863
+4 Bed Female Dorm|42822|47653|49410|47653|44249|53910|69353|71910|110565|92907|67116|69353|766902
+5 Bed Mixed Dorm|63278|70417|73013|70417|65387|73013|92117|95513|144793|121946|89145|92117|1051152
+6 Bed Mixed Dorm|70083|77990|80865|77990|72419|80865|104030|107865|165847|139361|100674|104030|1182018
+Budget Double|48731|54228|56228|65078|60430|67478|75928|89978|131724|98789|89229|86778|924598
+Deluxe Private Open Shower|584805|650783|674775|759283|705049|787275|867783|1012275|1448987|1104143|997290|976283|10568730
+Presidential Suite|194981|216978|224978|238678|221630|247478|325478|337478|474274|418477|377979|433978|3712385
+Superior Private|311922|347113|359910|390513|362619|404910|433913|494910|684995|534657|482916|477313|5285692
+Superior Quad Private Garden|109192|121511|125991|136701|126937|141741|151870|173219|239748|213886|193187|156227|1890210
+Terrace Cottage Private Terrace|341153|379642|393638|433892|402899|449888|488142|562388|790368|610196|551145|542392|5945740
+Terrace Cottage Shared Terrace|233922|260313|269910|303713|282019|314910|347113|404910|579595|441657|398916|390513|4227492
+Total|2347324|2612151|2708451|2909441|2701623|3021201|3488809|3903179|5642183|4505278|3863483|3862066|41565189`, `B2B|46946|52243|54169|87283|81049|90636|174440|195159|282109|135158|115905|115862|1430960
+OTA Channels|1314502|1462804|1516733|1280154|1188714|1329328|1883957|2107716|3046779|2207586|1893107|1892412|21123793
+Sales B2C|328625|365701|379183|407322|378227|422968|523321|585477|846327|720844|618157|617931|6194085
+Walk-in / Extension|305152|339580|352099|523699|486292|543816|558209|624509|902749|991161|849966|849655|7326887
+Website / Book on Google|352099|391823|406268|610983|567341|634452|348881|390318|564218|450528|386348|386207|5489464
+Total|2347324|2612151|2708451|2909441|2701623|3021201|3488809|3903179|5642183|4505278|3863483|3862066|41565189`], rn:[`16 Bed Mixed Dorm|312|347.2|360|347.2|322.4|360|347.2|360|421.6|372|336|347.2|4232.8
+18 Bed Mixed Dorm|351|390.6|405|390.6|362.7|405|390.6|405|474.3|418.5|378|390.6|4761.9
+4 Bed Female Dorm|78|86.8|90|86.8|80.6|90|86.8|90|105.4|93|84|86.8|1058.2
+5 Bed Mixed Dorm|97.5|108.5|112.5|108.5|100.8|112.5|108.5|112.5|131.8|116.3|105|108.5|1322.8
+6 Bed Mixed Dorm|117|130.2|135|130.2|120.9|135|130.2|135|158.1|139.5|126|130.2|1587.3
+Budget Double|19.5|21.7|22.5|21.7|20.2|22.5|21.7|22.5|26.4|23.3|21|21.7|264.6
+Deluxe Private Open Shower|195|217|225|217|201.5|225|217|225|263.5|232.5|210|217|2645.5
+Presidential Suite|19.5|21.7|22.5|21.7|20.2|22.5|21.7|22.5|26.4|23.3|21|21.7|264.6
+Superior Private|78|86.8|90|86.8|80.6|90|86.8|90|105.4|93|84|86.8|1058.2
+Superior Quad Private Garden|19.5|21.7|22.5|21.7|20.2|22.5|21.7|22.5|26.4|23.3|21|21.7|264.6
+Terrace Cottage Private Terrace|97.5|108.5|112.5|108.5|100.8|112.5|108.5|112.5|131.8|116.3|105|108.5|1322.8
+Terrace Cottage Shared Terrace|78|86.8|90|86.8|80.6|90|86.8|90|105.4|93|84|86.8|1058.2
+Total|1462.5|1627.5|1687.5|1627.5|1511.3|1687.5|1627.5|1687.5|1976.3|1743.8|1575|1627.5|19841.3`, `B2B|29|33|34|49|45|51|81|84|99|52|47|49|653
+OTA Channels|819|911|945|716|665|743|879|911|1067|854|772|797|10079
+Sales B2C|205|228|236|228|212|236|244|253|296|279|252|260|2929
+Walk-in / Extension|190|212|219|293|272|304|260|270|316|384|347|358|3425
+Website / Book on Google|219|244|253|342|317|354|163|169|198|174|158|163|2754
+Total|1462|1628|1687|1628|1511|1688|1627|1687|1976|1743|1576|1627|19840`], adr:[`16 Bed Mixed Dorm|549|549|549|549|549|549|749|749|999|949|749|749|695
+18 Bed Mixed Dorm|499|499|499|499|499|499|699|699|949|899|699|699|645
+4 Bed Female Dorm|549|549|549|549|549|599|799|799|1049|999|799|799|725
+5 Bed Mixed Dorm|649|649|649|649|649|649|849|849|1099|1049|849|849|795
+6 Bed Mixed Dorm|599|599|599|599|599|599|799|799|1049|999|799|799|745
+Budget Double|2499|2499|2499|2999|2999|2999|3499|3999|4999|4249|4249|3999|3495
+Deluxe Private Open Shower|2999|2999|2999|3499|3499|3499|3999|4499|5499|4749|4749|4499|3995
+Presidential Suite|9999|9999|9999|10999|10999|10999|14999|14999|17999|17999|17999|19999|14033
+Superior Private|3999|3999|3999|4499|4499|4499|4999|5499|6499|5749|5749|5499|4995
+Superior Quad Private Garden|5600|5600|5600|6300|6300|6300|6999|7699|9099|9199|9199|7199|7145
+Terrace Cottage Private Terrace|3499|3499|3499|3999|3999|3999|4499|4999|5999|5249|5249|4999|4495
+Terrace Cottage Shared Terrace|2999|2999|2999|3499|3499|3499|3999|4499|5499|4749|4749|4499|3995
+Total|1605|1605|1605|1788|1788|1790|2144|2313|2855|2584|2453|2373|2095`, `B2B|1619|1583|1593|1781|1801|1777|2154|2323|2850|2599|2466|2365|2191
+OTA Channels|1605|1606|1605|1788|1788|1789|2143|2314|2855|2585|2452|2374|2096
+Sales B2C|1603|1604|1607|1786|1784|1792|2145|2314|2859|2584|2453|2377|2115
+Walk-in / Extension|1606|1602|1608|1787|1788|1789|2147|2313|2857|2581|2449|2373|2139
+Website / Book on Google|1608|1606|1606|1786|1790|1792|2140|2310|2850|2589|2445|2369|1993
+Total|1606|1605|1605|1787|1788|1790|2144|2314|2855|2585|2451|2374|2095`]};
+  const bF = (k, v) => k === 'rn' ? (+v).toLocaleString('en-IN', {maximumFractionDigits: 1}) : '₹' + IN(+v);
+  const bud = k => ['rvbu-rt', 'rvbu-ch'].forEach((id, j) => fill(id, lines(BUD[k][j]).map(c => `<tr class="${c[0] === 'Total' ? 'tot' : ''}">${td(esc(c[0]))}${c.slice(1).map(v => tn(bF(k, v))).join('')}</tr>`).join('')));
+  bud('rev'); segs('rvbu-seg', bud);
+  fill('rvbu-hist', lines(`3/12/2026, 1:14:44 pm|Jaipur Hostel|Moustache Jaipur Hostel Detailed Working Sheet 2026-2027.xlsx|216 / 0 / 0
+2/12/2026, 1:43:43 pm|Moustache Hostel Tapovan, Rishikesh|Moustache Rishikesh Hostel Tapovan Detailed Working Sheet 2026-2027 (1).xlsx|72 / 0 / 0
+2/12/2026, 1:40:00 pm|Moustache Hostel Tapovan, Rishikesh|Moustache Rishikesh Hostel Tapovan Detailed Working Sheet 2026-2027 (1).xlsx|72 / 0 / 0
+23/11/2026, 10:27:43 am|Moustache Camps Jaisalmer|Moustache Camps Jaisalmer Detailed Working Sheet 2026-2027 (1).xlsx|60 / 0 / 0
 21/11/2026, 5:08:10 pm|Moustache Hostel Palolem|Moustache Hostel Palolem, Goa Detailed Working Sheet 2026-2027.xlsx|48 / 0 / 0
 21/11/2026, 5:05:44 pm|Moustache Hostel Palolem|Moustache Hostel Palolem, Goa Detailed Working Sheet 2026-2027.xlsx|48 / 0 / 0
 21/11/2026, 3:40:58 pm|Nainital Select|Moustache Select Nainital Master File 2026-2027 (1).xlsx|88 / 0 / 0
@@ -13585,13 +13635,14 @@ Total|3903179|41565189`);
 27/10/2026, 3:56:07 pm|Varanasi Hostel|Moustache Varanasi Hostel Detailed Working Sheet 2026-2027.xlsx|96 / 0 / 0
 27/10/2026, 3:12:08 pm|Udaipur Luxuria|Moustache Udaipur Luxuria Detailed Working Sheet 2026-2027 (1).xlsx|60 / 0 / 0
 27/10/2026, 2:49:44 pm|Moustache Luxuria Jim Corbett|Moustache Jim Corbett (20 Rooms) Master File 2026-2027.xlsx|60 / 0 / 0
-27/10/2026, 2:46:53 pm|Moustache Camps Jaisalmer|Moustache Camps Jaisalmer Detailed Working Sheet 2026-2027.xlsx|60 / 0 / 0
-27/10/2026, 2:42:08 pm|Nainital Hostel|Moustache Nainital Hostel Detailed Working 2026-2027.xlsx|84 / 0 / 0
-21/10/2026, 12:20:38 pm|Jaipur Hostel|Moustache Jaipur Hostel Detailed Working Sheet 2026-2027-1.xlsx|216 / 0 / 0`).map(c => `<tr>${td(c[0])}${td('(email hidden)','mut')}${td(esc(c[1]))}${td(esc(c[2]),'wrap')}${tn(c[3])}${td('<span class="chip good">ok</span>')}</tr>`).join(''));
+27/10/2026, 2:46:53 pm|Moustache Camps Jaisalmer|Moustache Camps Jaisalmer Detailed Working Sheet 2026-2027.xlsx|60 / 0 / 0`).map(c => `<tr>${td(c[0])}${td('(email hidden)','mut')}${td(esc(c[1]))}${td(esc(c[2]),'wrap')}${tn(c[3])}${td('<span class="chip good">ok</span>')}${td(`<a href="#rv-budget" data-rvbu-v="${esc(c[1])}">View</a>`)}</tr>`).join(''));
   const ALLP = 'Bhimtal Select|Bir Hostel|Daman Hostel|Delhi Cowork|Delhi Hostel|Gangtok Hostel|Goa Luxuria|Gokarna Luxuria|Head Office|Jaipur Hostel|Jaisalmer Hostel|Jawai Luxuria|Jodhpur Hostel|Khajuraho Hostel|Kings Abode Ranakpur|Koksar Luxuria|Lonavala Hostel|Manali Hostel|Manali Select|Mcleodganj Select|Moustache Camps Jaisalmer|Moustache Hostel Palolem|Moustache Hostel Tapovan, Rishikesh|Moustache Luxuria Jim Corbett|Mukteshwar Select|Mussoorie Select|Nainital Hostel|Nainital Select|Naukuchiatal Select|Pahalgam Hostel|Pushkar Hostel|Ranthambore|Rishikesh Luxuria|Rishikesh Riverside|Rishikesh Select|Rishikesh Select Mohanchatti|Sales B2C|Shoja Hostel|Sisodia Bagh|Srinagar Hostel|Srinagar Houseboat Select|Udaipur Hostel|Udaipur Luxuria|Udaipur Select Haridasji|Udaipur Verandah|Varanasi Hostel|Varanasi Luxuria'.split('|');
   const COVR = '144 96 144 0 228 72 288 144 0 432 156 84 144 168 264 144 192 240 180 192 120 48 72 120 144 264 168 184 144 144 180 96 144 48 96 144 0 144 144 96 72 288 120 168 144 192 192'.split(' ');
   const COVC = '120 120 120 0 120 120 120 120 0 120 65 60 90 120 120 120 108 120 120 120 120 60 60 113 120 120 108 104 120 120 66 65 60 64 69 64 0 120 120 120 120 65 120 65 120 120 120'.split(' ');
-  fill('rvbu-cov', ALLP.map((p,i) => `<tr>${td(esc(p))}${tn(COVR[i], COVR[i] === '0' ? ' mut' : '')}${tn(COVC[i], COVC[i] === '0' ? ' mut' : '')}</tr>`).join(''));
+  fill('rvbu-cov', ALLP.map((p,i) => `<tr>${td(esc(p))}${tn(COVR[i], COVR[i] === '0' ? ' mut' : '')}${tn(COVC[i], COVC[i] === '0' ? ' mut' : '')}${td(COVR[i] === '0' ? '-' : `<a href="#rv-budget" data-rvbu-v="${esc(p)}">View</a>`, COVR[i] === '0' ? 'mut' : '')}</tr>`).join(''));
+  document.querySelector('#view-rv-budget').addEventListener('click', e => { const a = e.target.closest('[data-rvbu-v]'); if(!a) return; e.preventDefault();
+    if(a.dataset.rvbuV === 'Goa Luxuria') $('#rvbu-card').scrollIntoView({behavior:'smooth', block:'start'}); else say('Only the Goa Luxuria budget was read from the live page, so ' + a.dataset.rvbuV + ' is not shown here.'); });
+  $('#rvbu-next').addEventListener('click', () => say('Only the first 20 uploads were read from the live page.'));
   const LY = '0 40 6 0 96 34 46 0 0 0 7 14 6 0 0 54 76 89 8 12 0 0 0 0 5 95 7 55 49 59 8 4 16 0 4 6 0 59 0 0 0 12 5 0 53 8 67'.split(' ');
   fill('rvac-body', ALLP.map((p,i) => `<tr>${td(esc(p))}${tn(LY[i], LY[i] === '0' ? ' mut' : '')}</tr>`).join(''));
 
@@ -13680,6 +13731,14 @@ Gokarna Luxuria|12:30:43 pm|1.3 s|13`);
   /* Property Settings */
   const ROOMS = '17 30 29 - 75 44 75 22 - 113 44 11 41 19 46 28 37 40 52 18 20 37 - 4 13 31 55 24 12 32 37 7 148 14 33 23 - 35 18 15 4 71 8 30 19 67 20'.split(' ');
   const LS = '12:16:09 pm|12:16:36 pm|12:15:29 pm|-|12:16:50 pm|12:16:02 pm|12:15:53 pm|12:15:23 pm|-|12:16:34 pm|12:15:13 pm|12:15:53 pm|12:16:04 pm|12:16:08 pm|12:16:34 pm|12:15:32 pm|12:16:18 pm|12:15:25 pm|12:15:58 pm|12:15:14 pm|12:15:19 pm|12:15:08 pm|-|12:16:13 pm|12:16:30 pm|12:15:40 pm|12/10/2026, 1:08:18 pm|12:16:28 pm|12:16:02 pm|12:15:34 pm|12:16:45 pm|12:15:49 pm|12/10/2026, 1:08:47 pm|12:16:10 pm|12:15:09 pm|12:16:26 pm|-|12:15:41 pm|12:15:43 pm|12:16:23 pm|12:15:17 pm|12:15:56 pm|12:15:26 pm|12:15:20 pm|12:15:16 pm|12:16:21 pm|12:15:31 pm'.split('|');
+  /* Pricing in-page tabs (fix89) */
+  const rvpt = $('#rvpt');
+  const ptGo = k => { rvpt.querySelectorAll(':scope > .crm-seg button').forEach(b => { const on = b.dataset.cp === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    rvpt.querySelectorAll(':scope > [data-cpp]').forEach(p => p.hidden = p.dataset.cpp !== k);
+    document.querySelectorAll('#view-rv-pricing [data-rvpt-ctl]').forEach(x => x.hidden = x.dataset.rvptCtl !== k);
+    document.querySelectorAll('#view-rv-pricing [data-rvpt-note]').forEach(x => x.hidden = x.dataset.rvptNote !== k); };
+  rvpt.querySelector(':scope > .crm-seg').addEventListener('click', e => { const b = e.target.closest('button[data-cp]'); if(b) ptGo(b.dataset.cp); });
+  document.querySelectorAll('[data-rvpt-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); ptGo(a.dataset.rvptGo); window.scrollTo(0, 0); }));
   fill('rvps-body', ALLP.map((p,i) => { const nc = ROOMS[i] === '-';
     return `<tr>${td(esc(p))}${tn(ROOMS[i])}${td(nc ? 'Apr (default)' : 'Month 4')}${td(nc ? '<span class="chip na">Not configured</span>' : '<span class="chip good">On</span>')}${td(LS[i], /\//.test(LS[i]) ? 'neg' : '')}</tr>`; }).join(''));
 })();
@@ -15241,14 +15300,14 @@ const TMVIEWS = {'tm-overview':'view-tm-overview', 'tm-my':'view-tm-my', 'tm-tre
 const TRVVIEWS = {'tv-overview':'view-tv-overview', 'tv-my':'view-tv-my', 'tv-on':'view-tv-on', 'tv-hist':'view-tv-hist', 'tv-new':'view-tv-new', 'tv-admin':'view-tv-admin'};
 const TKVIEWS = {'tk-overview':'view-tk-overview', 'tk-my':'view-tk-my', 'tk-raised':'view-tk-raised', 'tk-itq':'view-tk-itq', 'tk-prop':'view-tk-prop', 'tk-all':'view-tk-all', 'tk-new':'view-tk-new', 'tk-its':'view-tk-its', 'tk-proj':'view-tk-proj'};
 const OKVIEWS = {'ok-overview':'view-ok-overview', 'ok-team':'view-ok-team', 'ok-corp':'view-ok-corp', 'ok-loc':'view-ok-loc', 'ok-ws':'view-ok-ws'};
-const RVVIEWS = {'rv-overview':'view-rv-overview', 'rv-portfolio':'view-rv-portfolio', 'rv-gmv':'view-rv-gmv', 'rv-mtd':'view-rv-mtd', 'rv-monthly':'view-rv-monthly', 'rv-qtr':'view-rv-qtr', 'rv-year':'view-rv-year', 'rv-chcomp':'view-rv-chcomp', 'rv-varch':'view-rv-varch', 'rv-contrib':'view-rv-contrib', 'rv-extra':'view-rv-extra', 'rv-comp':'view-rv-comp', 'rv-compset':'view-rv-compset', 'rv-unsold':'view-rv-unsold', 'rv-pricing':'view-rv-pricing', 'rv-pr-month':'view-rv-pr-month', 'rv-pr-comp':'view-rv-pr-comp', 'rv-pr-ready':'view-rv-pr-ready', 'rv-pr-log':'view-rv-pr-log', 'rv-fpricing':'view-rv-fpricing', 'rv-shopper':'view-rv-shopper', 'rv-fnb':'view-rv-fnb', 'rv-units':'view-rv-units', 'rv-fnbbud':'view-rv-fnbbud', 'rv-items':'view-rv-items', 'rv-rest':'view-rv-rest', 'rv-bkaudit':'view-rv-bkaudit', 'rv-budget':'view-rv-budget', 'rv-actuals':'view-rv-actuals', 'rv-sync':'view-rv-sync', 'rv-team':'view-rv-team', 'rv-auditlog':'view-rv-auditlog', 'rv-settings':'view-rv-settings'};
+const RVVIEWS = {'rv-overview':'view-rv-overview', 'rv-portfolio':'view-rv-portfolio', 'rv-gmv':'view-rv-gmv', 'rv-mtd':'view-rv-mtd', 'rv-monthly':'view-rv-monthly', 'rv-qtr':'view-rv-qtr', 'rv-year':'view-rv-year', 'rv-chcomp':'view-rv-chcomp', 'rv-varch':'view-rv-varch', 'rv-contrib':'view-rv-contrib', 'rv-extra':'view-rv-extra', 'rv-comp':'view-rv-comp', 'rv-compset':'view-rv-compset', 'rv-unsold':'view-rv-unsold', 'rv-pricing':'view-rv-pricing', 'rv-fpricing':'view-rv-fpricing', 'rv-shopper':'view-rv-shopper', 'rv-fnb':'view-rv-fnb', 'rv-units':'view-rv-units', 'rv-fnbbud':'view-rv-fnbbud', 'rv-items':'view-rv-items', 'rv-rest':'view-rv-rest', 'rv-bkaudit':'view-rv-bkaudit', 'rv-budget':'view-rv-budget', 'rv-actuals':'view-rv-actuals', 'rv-sync':'view-rv-sync', 'rv-team':'view-rv-team', 'rv-auditlog':'view-rv-auditlog', 'rv-settings':'view-rv-settings'};
 const BDVIEWS = {'bd-overview':'view-bd-overview', 'bd-pipeline':'view-bd-pipeline', 'bd-newlead':'view-bd-newlead', 'bd-idle':'view-bd-idle', 'bd-qa':'view-bd-qa', 'bd-qadmin':'view-bd-qadmin', 'bd-brokers':'view-bd-brokers', 'bd-brlb':'view-bd-brlb', 'bd-an':'view-bd-an', 'bd-src':'view-bd-src', 'bd-prod':'view-bd-prod', 'bd-team':'view-bd-team', 'bd-tasks':'view-bd-tasks', 'bd-travel':'view-bd-travel', 'bd-travelnew':'view-bd-travelnew', 'bd-settings':'view-bd-settings', 'bd-admin':'view-bd-admin', 'bd-stages':'view-bd-stages', 'bd-dues':'view-bd-dues', 'bd-meta':'view-bd-meta', 'bd-deptap':'view-bd-deptap', 'bd-salrole':'view-bd-salrole', 'bd-inspq':'view-bd-inspq'};
 const CRMVIEWS = {'crm-overview':'view-crm-overview', 'crm-leads':'view-crm-leads', 'crm-arch':'view-crm-arch', 'crm-book':'view-crm-book', 'crm-rcpt':'view-crm-rcpt', 'crm-run':'view-crm-run', 'crm-port':'view-crm-port', 'crm-set':'view-crm-set', 'crm-meta':'view-crm-meta', 'crm-tpl':'view-crm-tpl', 'crm-sess':'view-crm-sess'};
 const B2BVIEWS = {'b2b-overview':'view-b2b-overview', 'b2b-leads':'view-b2b-leads', 'b2b-fu':'view-b2b-fu', 'b2b-book':'view-b2b-book', 'b2b-agents':'view-b2b-agents', 'b2b-pci':'view-b2b-pci', 'b2b-rcpt':'view-b2b-rcpt', 'b2b-pnl':'view-b2b-pnl', 'b2b-bc':'view-b2b-bc', 'b2b-col':'view-b2b-col', 'b2b-rev':'view-b2b-rev', 'b2b-trk':'view-b2b-trk', 'b2b-port':'view-b2b-port', 'b2b-run':'view-b2b-run', 'b2b-sc':'view-b2b-sc', 'b2b-lr':'view-b2b-lr', 'b2b-set':'view-b2b-set', 'b2b-sleads':'view-b2b-sleads', 'b2b-tgt':'view-b2b-tgt', 'b2b-terms':'view-b2b-terms', 'b2b-thr':'view-b2b-thr', 'b2b-sea':'view-b2b-sea', 'b2b-rep':'view-b2b-rep', 'b2b-meta':'view-b2b-meta', 'b2b-tpl':'view-b2b-tpl', 'b2b-more':'view-b2b-more'};
 const SECTIONS = [['founder','founder-sub',FVIEWS], ['dash','dash-sub',DVIEWS], ['portal','mp-sub',MVIEWS], ['maint','mt-sub',TVIEWS], ['hr','hr-sub',HVIEWS], ['team','team-sub',TMVIEWS], ['travel','travel-sub',TRVVIEWS], ['tasks','tasks-sub',TKVIEWS], ['okr','okr-sub',OKVIEWS], ['revenue','revenue-sub',RVVIEWS], ['bd','bd-sub',BDVIEWS], ['crm','crm-sub',CRMVIEWS], ['b2b','b2b-sub',B2BVIEWS]];
 const SUBS = [['b2bsl-sub','[data-b2bsl]',h => ["b2b-leads","b2b-fu","b2b-book","b2b-agents","b2b-pci"].includes(h)], ['b2bmo-sub','[data-b2bmo]',h => ["b2b-rcpt","b2b-pnl"].includes(h)], ['b2bev-sub','[data-b2bev]',h => ["b2b-bc","b2b-col"].includes(h)], ['b2bpf-sub','[data-b2bpf]',h => ["b2b-rev","b2b-trk","b2b-port","b2b-run","b2b-sc","b2b-lr"].includes(h)], ['b2bst-sub','[data-b2bst]',h => ["b2b-set","b2b-sleads","b2b-tgt","b2b-terms","b2b-thr","b2b-sea","b2b-rep","b2b-meta","b2b-tpl","b2b-more"].includes(h)], ['crmld-sub','[data-crmld]',h => ['crm-leads','crm-arch','crm-tpl'].includes(h)], ['crmbk-sub','[data-crmbk]',h => h==='crm-book'||h==='crm-rcpt'], ['crmpf-sub','[data-crmpf]',h => h==='crm-run'||h==='crm-port'], ['crmset-sub','[data-crmset]',h => ['crm-set','crm-meta'].includes(h)], ['pg-sub','[data-pg]',h => h==='perf'||h==='goals'], ['ap-sub','[data-apr]',h => h.startsWith('ap-')],
   ['ctl-sub','[data-ctl]',h => h==='audit-log'||h==='typography'], ['bld-sub','[data-bld]',h => h==='db-feeds'||h==='db-feedbuilder'],
-  ['att-sub','[data-attgrp]',h => ['mp-att','mp-leave','mp-holidays','mp-shifts','mp-reg'].includes(h)], ['pay-sub','[data-paygrp]',h => h==='mp-pay'||h==='mp-tds'], ['prof-sub','[data-prof]',h => ['mp-profile','mp-idcard','mp-password','mp-policy','mp-docs','mp-goals'].includes(h)], ['hlp-sub','[data-hlpgrp]',h => h.startsWith('mt-hlp')], ['mtreq-sub','[data-mtreq]',h => ['mt-requests','mt-approvals','mt-myreq'].includes(h)], ['mtprv-sub','[data-mtprv]',h => ['mt-amcs','mt-lic','mt-prev'].includes(h)], ['mtspd-sub','[data-mtspd]',h => ['mt-spend','mt-spend-full','mt-inv','mt-reports'].includes(h)], ['mpexp-sub','[data-mpexp]',h => ['mp-exp','mp-trlimit'].includes(h)], ['mpast-sub','[data-mpast]',h => ['mp-assets','mp-itreq'].includes(h)], ['mpref-sub','[data-mpref]',h => ['mp-ref','mp-resign'].includes(h)], ['tmmy-sub','[data-tmmy]',h => ['tm-my','tm-tree','tm-org','tm-an'].includes(h)], ['tmatt-sub','[data-tmatt]',h => ['tm-att','tm-leaves','tm-punch','tm-reg'].includes(h)], ['tmreq-sub','[data-tmreq]',h => ['tm-req','tm-exit','tm-payadj','tm-itacc'].includes(h)], ['tmhir-sub','[data-tmhir]',h => ['tm-hire','tm-addemp'].includes(h)], ['hrppl-sub','[data-hrppl]',h => ['hr-wf-emp','hr-emp','hr-import'].includes(h)], ['hrhir-sub','[data-hrhir]',h => ['hr-addemp','hr-openreq','hr-openpos','hr-recruit','hr-onb','hr-forms','hr-cand','hr-cnew','hr-offers','hr-onew','hr-calc','hr-refs','hr-bgv','hr-hiran','hr-letters','hr-l-offer','hr-l-appoint','hr-l-intern','hr-l-exp','hr-l-transfer','hr-l-custom','hr-l-templates'].includes(h)], ['hrexi-sub','[data-hrexi]',h => ['hr-exitemp','hr-ex-wf','hr-ex-wfp','hr-ex-wfh','hr-ex-wfi','hr-ex-wfx','hr-resig'].includes(h)], ['hratt-sub','[data-hratt]',h => ['hr-att','hr-punch','hr-punchap','hr-leave','hr-lbal','hr-reg','hr-compoff','hr-ledger','hr-rules','hr-manual','hr-matt'].includes(h)], ['hrpay-sub','[data-hrpay]',h => ['hr-tds','hr-tds-classic'].includes(h)], ['hruni-sub','[data-hruni]',h => ['hr-uniform','hr-umast','hr-uitems','hr-uvend','hr-umeas','hr-usheet','hr-ureq','hr-uorder','hr-upo','hr-uissue','hr-udisp','hr-uwait','hr-uassign','hr-uclear','hr-uinv','hr-uledger','hr-ureg','hr-urecon','hr-unofill','hr-urep'].includes(h)], ['hrast-sub','[data-hrast]',h => ['hr-assets','hr-itreq','hr-itacc','hr-d-offer','hr-d-appoint','hr-d-intern','hr-d-exp','hr-d-transfer','hr-d-custom','hr-d-templates'].includes(h)], ['hran-sub','[data-hran]',h => ['hr-wf','hr-wf-prop','hr-wf-hire','hr-wf-ins','hr-wf-exr','hr-perf','hr-gaps','hr-head','hr-reports','hr-an-matt','hr-exitrep','hr-audit'].includes(h)], ['hrloc-sub','[data-hrloc]',h => ['hr-lochr','hr-lsum','hr-lweek','hr-lday','hr-lpos'].includes(h)], ['hrset-sub','[data-hrset]',h => ['hr-settings','hr-set-imp','hr-fix','hr-hol','hr-shifts','hr-lf','hr-salc','hr-doct'].includes(h)], ['trvreq-sub','[data-trvreq]',h => ['tv-my','tv-on','tv-hist','tv-new'].includes(h)], ['tktk-sub','[data-tktk]',h => ['tk-my','tk-raised','tk-itq','tk-prop','tk-all','tk-new','tk-its'].includes(h)], ['rvrep-sub','[data-rvrep]',h => ['rv-portfolio','rv-gmv','rv-mtd','rv-monthly','rv-qtr','rv-year','rv-chcomp','rv-varch'].includes(h)], ['rvcon-sub','[data-rvcon]',h => ['rv-contrib','rv-extra','rv-comp','rv-compset'].includes(h)], ['rvpri-sub','[data-rvpri]',h => ['rv-unsold','rv-pricing','rv-pr-month','rv-pr-comp','rv-pr-ready','rv-pr-log','rv-fpricing','rv-shopper'].includes(h)], ['rvfnb-sub','[data-rvfnb]',h => ['rv-fnb','rv-units','rv-fnbbud','rv-items','rv-rest'].includes(h)], ['rvset-sub','[data-rvset]',h => ['rv-budget','rv-actuals','rv-sync','rv-team','rv-auditlog','rv-settings'].includes(h)], ['bdpip-sub','[data-bdpip]',h => ['bd-pipeline','bd-newlead','bd-idle'].includes(h)], ['bdq-sub','[data-bdq]',h => ['bd-qa','bd-qadmin'].includes(h)], ['bdbr-sub','[data-bdbr]',h => ['bd-brokers','bd-brlb'].includes(h)], ['bdan-sub','[data-bdan]',h => ['bd-an','bd-src','bd-prod','bd-team'].includes(h)], ['bdtt-sub','[data-bdtt]',h => ['bd-tasks','bd-travel','bd-travelnew'].includes(h)], ['bdset-sub','[data-bdset]',h => ['bd-settings','bd-admin','bd-stages','bd-dues','bd-meta','bd-deptap','bd-salrole','bd-inspq'].includes(h)]];
+  ['att-sub','[data-attgrp]',h => ['mp-att','mp-leave','mp-holidays','mp-shifts','mp-reg'].includes(h)], ['pay-sub','[data-paygrp]',h => h==='mp-pay'||h==='mp-tds'], ['prof-sub','[data-prof]',h => ['mp-profile','mp-idcard','mp-password','mp-policy','mp-docs','mp-goals'].includes(h)], ['hlp-sub','[data-hlpgrp]',h => h.startsWith('mt-hlp')], ['mtreq-sub','[data-mtreq]',h => ['mt-requests','mt-approvals','mt-myreq'].includes(h)], ['mtprv-sub','[data-mtprv]',h => ['mt-amcs','mt-lic','mt-prev'].includes(h)], ['mtspd-sub','[data-mtspd]',h => ['mt-spend','mt-spend-full','mt-inv','mt-reports'].includes(h)], ['mpexp-sub','[data-mpexp]',h => ['mp-exp','mp-trlimit'].includes(h)], ['mpast-sub','[data-mpast]',h => ['mp-assets','mp-itreq'].includes(h)], ['mpref-sub','[data-mpref]',h => ['mp-ref','mp-resign'].includes(h)], ['tmmy-sub','[data-tmmy]',h => ['tm-my','tm-tree','tm-org','tm-an'].includes(h)], ['tmatt-sub','[data-tmatt]',h => ['tm-att','tm-leaves','tm-punch','tm-reg'].includes(h)], ['tmreq-sub','[data-tmreq]',h => ['tm-req','tm-exit','tm-payadj','tm-itacc'].includes(h)], ['tmhir-sub','[data-tmhir]',h => ['tm-hire','tm-addemp'].includes(h)], ['hrppl-sub','[data-hrppl]',h => ['hr-wf-emp','hr-emp','hr-import'].includes(h)], ['hrhir-sub','[data-hrhir]',h => ['hr-addemp','hr-openreq','hr-openpos','hr-recruit','hr-onb','hr-forms','hr-cand','hr-cnew','hr-offers','hr-onew','hr-calc','hr-refs','hr-bgv','hr-hiran','hr-letters','hr-l-offer','hr-l-appoint','hr-l-intern','hr-l-exp','hr-l-transfer','hr-l-custom','hr-l-templates'].includes(h)], ['hrexi-sub','[data-hrexi]',h => ['hr-exitemp','hr-ex-wf','hr-ex-wfp','hr-ex-wfh','hr-ex-wfi','hr-ex-wfx','hr-resig'].includes(h)], ['hratt-sub','[data-hratt]',h => ['hr-att','hr-punch','hr-punchap','hr-leave','hr-lbal','hr-reg','hr-compoff','hr-ledger','hr-rules','hr-manual','hr-matt'].includes(h)], ['hrpay-sub','[data-hrpay]',h => ['hr-tds','hr-tds-classic'].includes(h)], ['hruni-sub','[data-hruni]',h => ['hr-uniform','hr-umast','hr-uitems','hr-uvend','hr-umeas','hr-usheet','hr-ureq','hr-uorder','hr-upo','hr-uissue','hr-udisp','hr-uwait','hr-uassign','hr-uclear','hr-uinv','hr-uledger','hr-ureg','hr-urecon','hr-unofill','hr-urep'].includes(h)], ['hrast-sub','[data-hrast]',h => ['hr-assets','hr-itreq','hr-itacc','hr-d-offer','hr-d-appoint','hr-d-intern','hr-d-exp','hr-d-transfer','hr-d-custom','hr-d-templates'].includes(h)], ['hran-sub','[data-hran]',h => ['hr-wf','hr-wf-prop','hr-wf-hire','hr-wf-ins','hr-wf-exr','hr-perf','hr-gaps','hr-head','hr-reports','hr-an-matt','hr-exitrep','hr-audit'].includes(h)], ['hrloc-sub','[data-hrloc]',h => ['hr-lochr','hr-lsum','hr-lweek','hr-lday','hr-lpos'].includes(h)], ['hrset-sub','[data-hrset]',h => ['hr-settings','hr-set-imp','hr-fix','hr-hol','hr-shifts','hr-lf','hr-salc','hr-doct'].includes(h)], ['trvreq-sub','[data-trvreq]',h => ['tv-my','tv-on','tv-hist','tv-new'].includes(h)], ['tktk-sub','[data-tktk]',h => ['tk-my','tk-raised','tk-itq','tk-prop','tk-all','tk-new','tk-its'].includes(h)], ['rvrep-sub','[data-rvrep]',h => ['rv-portfolio','rv-gmv','rv-mtd','rv-monthly','rv-qtr','rv-year','rv-chcomp','rv-varch'].includes(h)], ['rvcon-sub','[data-rvcon]',h => ['rv-contrib','rv-extra','rv-comp','rv-compset'].includes(h)], ['rvpri-sub','[data-rvpri]',h => ['rv-unsold','rv-pricing','rv-fpricing','rv-shopper'].includes(h)], ['rvfnb-sub','[data-rvfnb]',h => ['rv-fnb','rv-units','rv-fnbbud','rv-items','rv-rest'].includes(h)], ['rvset-sub','[data-rvset]',h => ['rv-budget','rv-actuals','rv-sync','rv-team','rv-auditlog','rv-settings'].includes(h)], ['bdpip-sub','[data-bdpip]',h => ['bd-pipeline','bd-newlead','bd-idle'].includes(h)], ['bdq-sub','[data-bdq]',h => ['bd-qa','bd-qadmin'].includes(h)], ['bdbr-sub','[data-bdbr]',h => ['bd-brokers','bd-brlb'].includes(h)], ['bdan-sub','[data-bdan]',h => ['bd-an','bd-src','bd-prod','bd-team'].includes(h)], ['bdtt-sub','[data-bdtt]',h => ['bd-tasks','bd-travel','bd-travelnew'].includes(h)], ['bdset-sub','[data-bdset]',h => ['bd-settings','bd-admin','bd-stages','bd-dues','bd-meta','bd-deptap','bd-salrole','bd-inspq'].includes(h)]];
 function route(){
   const h = location.hash.slice(1);
   const all = Object.assign({}, FVIEWS, DVIEWS, MVIEWS, TVIEWS, HVIEWS, TMVIEWS, TRVVIEWS, TKVIEWS, OKVIEWS, RVVIEWS, BDVIEWS, CRMVIEWS, B2BVIEWS), inSec = !!all[h];
@@ -15261,7 +15320,7 @@ function route(){
   const hl = $('.nav a[data-view="home"]');
   hl.classList.toggle('on', !inSec);
   if(!inSec){ hl.setAttribute('aria-current','page'); show(h); } else hl.removeAttribute('aria-current');
-  document.title = Object.assign({}, {...{founder:'MMS Founder Overview', perf:'MMS Performance Analytics', goals:'MMS Goal Window', ezee:'MMS eZee Data', 'audit-log':'MMS Audit Log', typography:'MMS Typography', 'ap-all':'MMS All Approvals', 'ap-salary':'MMS Salary Approval', 'ap-incentive':'MMS Incentive Approval', 'ap-expense':'MMS Expense Approval'}, 'db-overview':'MMS Dashboard Builder', 'db-mine':'MMS My Dashboards', 'db-feeds':'MMS Feeds', 'db-feedbuilder':'MMS Feed Builder', 'db-depts':'MMS Department Homes'}, {'mp-overview':'MMS My Portal', 'mp-profile':'MMS My Profile', 'mp-idcard':'MMS ID card', 'mp-password':'MMS Change password', 'mp-policy':'MMS HR policy', 'mp-docs':'MMS Documents', 'mp-goals':'MMS My Goal', 'mp-pay':'MMS Salary Slips', 'mp-tds':'MMS TDS Declaration', 'mp-att':'MMS My Attendance', 'mp-leave':'MMS Leave Statement', 'mp-holidays':'MMS Holidays', 'mp-shifts':'MMS My Shifts', 'mp-reg':'MMS Regularization', 'mp-exp':'MMS Expense Claims', 'mp-assets':'MMS My Assets', 'mp-ref':'MMS Referrals', 'mt-overview':'MMS Maintenance', 'mt-requests':'MMS Maintenance Requests', 'mt-hlp':'MMS HLP Dashboard', 'mt-hlp-read':'MMS HLP Daily Readings', 'mt-hlp-budget':'MMS HLP Budget', 'mt-prev':'MMS Maintenance Preventive', 'mt-spend':'MMS Maintenance Spend vs Budget', 'hr-overview':'MMS HR Overview', 'hr-emp':'MMS HR Employees', 'hr-d-appoint':'MMS HR Appointment', 'hr-d-custom':'MMS HR Custom Letters', 'hr-d-exp':'MMS HR Experience', 'hr-d-intern':'MMS HR Internship', 'hr-d-offer':'MMS HR Offer of Employment', 'hr-d-templates':'MMS HR Letter Templates', 'hr-d-transfer':'MMS HR Transfer & Designation', 'hr-l-appoint':'MMS HR Appointment', 'hr-l-custom':'MMS HR Custom Letters', 'hr-l-exp':'MMS HR Experience', 'hr-l-intern':'MMS HR Internship', 'hr-l-offer':'MMS HR Offer of Employment', 'hr-l-templates':'MMS HR Letter Templates', 'hr-l-transfer':'MMS HR Transfer & Designation', 'hr-wf-emp':'MMS HR Workforce analytics', 'hr-wf-hire':'MMS HR Workforce Hiring & retention', 'hr-wf-ins':'MMS HR Workforce Insights', 'hr-wf-prop':'MMS HR Workforce Property detail', 'hr-addemp':'MMS HR Add New Employee', 'hr-audit':'MMS HR Internal Audits', 'hr-bgv':'MMS HR Background Verification', 'hr-calc':'MMS HR Salary Calculator', 'hr-cand':'MMS HR Candidate Pipeline', 'hr-cnew':'MMS New Candidate', 'hr-onew':'MMS New Offer', 'hr-hiran':'MMS HR Hiring Analytics', 'hr-itacc':'MMS HR IT Access Grants', 'hr-offers':'MMS HR Offers Register', 'hr-refs':'MMS HR Referrals', 'hr-umast':'MMS HR Uniform Masters', 'hr-upo':'MMS HR Uniform Purchase Orders', 'hr-uwait':'MMS HR Uniform Allotment', 'hr-onb':'MMS HR Onboarding Request', 'hr-forms':'MMS HR Forms Received', 'hr-openreq':'MMS HR Opening requests', 'hr-openpos':'MMS HR Open Positions', 'hr-recruit':'MMS HR Recruitment Assignment', 'hr-letters':'MMS HR Offer Letter & Templates', 'hr-resig':'MMS HR Resignation Requests', 'hr-exitrep':'MMS HR Monthly Exits', 'hr-exitemp':'MMS HR Exit Employee Data', 'hr-ex-wf':'MMS HR Workforce & Attrition', 'hr-ex-wfp':'MMS HR Workforce Property detail', 'hr-ex-wfh':'MMS HR Workforce Hiring & retention', 'hr-ex-wfi':'MMS HR Workforce Insights', 'hr-ex-wfx':'MMS HR Workforce Exit reasons', 'hr-manual':'MMS HR Manual Present', 'hr-an-matt':'MMS HR Monthly Attendance', 'hr-set-imp':'MMS HR Bulk Import', 'hr-wf-exr':'MMS HR Workforce Exit reasons', 'hr-uitems':'MMS HR Uniform Items', 'hr-uvend':'MMS HR Uniform Uniform Vendor', 'hr-umeas':'MMS HR Uniform Measurement', 'hr-usheet':'MMS HR Uniform Printable Blank Sheet', 'hr-ureq':'MMS HR Uniform Requirement', 'hr-uorder':'MMS HR Uniform Order Queue', 'hr-uissue':'MMS HR Uniform Issue Uniform', 'hr-udisp':'MMS HR Uniform Receive & Dispatch', 'hr-uassign':'MMS HR Uniform Assignments', 'hr-uclear':'MMS HR Uniform Clearance', 'hr-uinv':'MMS HR Uniform Inventory', 'hr-uledger':'MMS HR Uniform Stock Ledger', 'hr-ureg':'MMS HR Uniform Register', 'hr-urecon':'MMS HR Uniform Reconciliation', 'hr-unofill':'MMS HR Uniform Measurement Not Filled', 'hr-urep':'MMS HR Uniform Reports', 'hr-lsum':'MMS Location HR Summary', 'hr-lweek':'MMS Location HR Weekly Roster', 'hr-lday':'MMS Location HR Daily Roster', 'hr-lpos':'MMS Location HR Position Requests', 'hr-att':'MMS HR Attendance', 'hr-punch':'MMS HR Punch Data', 'hr-punchap':'MMS HR Punch Approvals', 'hr-leave':'MMS HR Leave Requests', 'hr-compoff':'MMS HR Comp-off Claims', 'hr-reg':'MMS HR Regularization', 'hr-lbal':'MMS HR Leave Balance', 'hr-ledger':'MMS HR Comp Off Ledger', 'hr-rules':'MMS HR Attendance Rules', 'hr-matt':'MMS HR Monthly Attendance', 'hr-tds':'MMS HR TDS Dashboard', 'hr-tds-classic':'MMS HR TDS: full page', 'hr-assets':'MMS HR Assets', 'hr-itreq':'MMS HR Request IT Asset', 'hr-wf':'MMS HR Workforce & Attrition', 'hr-head':'MMS HR Headcount Analytics', 'hr-perf':'MMS HR Performance Analytics', 'hr-gaps':'MMS HR Tracking Gaps', 'hr-reports':'MMS HR Reports', 'hr-settings':'MMS HR Settings', 'hr-import':'MMS HR Bulk Import', 'hr-fix':'MMS HR Data fix', 'hr-hol':'MMS HR Holidays', 'hr-shifts':'MMS HR Shifts', 'hr-lf':'MMS HR Leave Formations', 'hr-salc':'MMS HR Salary Components', 'hr-doct':'MMS HR Document Templates', 'hr-uniform':'MMS HR Uniforms', 'hr-lochr':'MMS HR Location HR', 'tm-overview':'MMS Team Overview', 'tm-my':'MMS Team Direct Reports', 'tm-att':'MMS Team Attendance', 'tm-req':'MMS Team My approvals', 'tm-hire':'MMS Team Hiring', 'tv-overview':'MMS Travel Overview', 'tv-my':'MMS Travel My requests', 'tv-on':'MMS Travel On travel', 'tv-hist':'MMS Travel History', 'tv-new':'MMS Travel New request', 'tv-admin':'MMS Travel Booking queue', 'tk-overview':'MMS Tasks Overview', 'tk-my':'MMS Tasks My tickets', 'tk-raised':'MMS Tasks Raised by me', 'tk-itq':'MMS Tasks IT', 'tk-prop':'MMS Tasks My property', 'tk-all':'MMS Tasks All', 'tk-new':'MMS Tasks New ticket', 'tk-its':'MMS Tasks IT Support', 'tk-proj':'MMS Tasks Projects', 'ok-overview':'MMS OKR Overview', 'ok-team':'MMS OKR My team', 'ok-corp':'MMS OKR Corporate team', 'ok-loc':'MMS OKR Location team', 'ok-ws':'MMS OKR Workspace', 'mp-itreq':'MMS IT Requests', 'mp-resign':'MMS Resign', 'mp-trlimit':'MMS Department Travel Limit', 'mt-amcs':'MMS Maintenance AMCs', 'mt-approvals':'MMS Maintenance Approvals', 'mt-inv':'MMS Maintenance Inventory', 'mt-lic':'MMS Maintenance Statutory licences', 'mt-myreq':'MMS Maintenance My Requests', 'mt-reports':'MMS Maintenance Reports', 'mt-spend-full':'MMS Maintenance Spend vs Budget: full page', 'tm-addemp':'MMS Team Add New Employee', 'tm-an':'MMS Team Analytics', 'tm-exit':'MMS Team Employee Exit', 'tm-itacc':'MMS Team IT Access', 'tm-leaves':'MMS Team Leaves', 'tm-org':'MMS Team Org Tree', 'tm-payadj':'MMS Team Payroll Adjustments', 'tm-punch':'MMS Team Punch Approvals', 'tm-reg':'MMS Team Regularization', 'tm-tree':'MMS Team Reporting Tree', 'rv-overview':'MMS Revenue Overview', 'rv-portfolio':'MMS Revenue Portfolio', 'rv-gmv':'MMS Revenue Moustache GMV', 'rv-mtd':'MMS Revenue MTD', 'rv-monthly':'MMS Revenue Monthly', 'rv-qtr':'MMS Revenue Quarterly', 'rv-year':'MMS Revenue Yearly', 'rv-chcomp':'MMS Revenue Channel Comparison', 'rv-varch':'MMS Revenue Variance - Channel', 'rv-contrib':'MMS Revenue Contribution', 'rv-extra':'MMS Revenue Extra Revenue', 'rv-comp':'MMS Revenue Complimentary', 'rv-compset':'MMS Revenue Complimentary Settings', 'rv-unsold':'MMS Revenue Future Unsold', 'rv-pricing':'MMS Revenue Pricing', 'rv-pr-month':'MMS Revenue Month View', 'rv-pr-comp':'MMS Revenue Competitors', 'rv-pr-ready':'MMS Revenue Push Readiness', 'rv-pr-log':'MMS Revenue Push log', 'rv-fpricing':'MMS Revenue Future Pricing', 'rv-shopper':'MMS Revenue Rate Shopper', 'rv-fnb':'MMS Revenue F&B Revenue', 'rv-units':'MMS Revenue Unit Sales', 'rv-fnbbud':'MMS Revenue Daily Budget', 'rv-items':'MMS Revenue Item Sub-categories', 'rv-rest':'MMS Revenue Restaurants', 'rv-bkaudit':'MMS Revenue Booking Audit', 'rv-budget':'MMS Revenue Budget', 'rv-actuals':'MMS Revenue Historical Actuals', 'rv-sync':'MMS Revenue Sync Status', 'rv-team':'MMS Revenue Revenue Team', 'rv-auditlog':'MMS Revenue Audit Log', 'rv-settings':'MMS Revenue Property Settings', 'bd-overview':'MMS BD Overview', 'bd-pipeline':'MMS BD Pipeline Kanban', 'bd-newlead':'MMS BD New Lead', 'bd-idle':'MMS BD Stale Leads', 'bd-qa':'MMS BD Quality Analytics', 'bd-qadmin':'MMS BD Quality Scoring Setup', 'bd-brokers':'MMS BD Brokers', 'bd-brlb':'MMS BD Broker Leaderboard', 'bd-an':'MMS BD Analytics', 'bd-src':'MMS BD Source Analytics', 'bd-prod':'MMS BD Product Analytics', 'bd-team':'MMS BD Team Performance', 'bd-tasks':'MMS BD Tasks', 'bd-travel':'MMS BD Travel & Visits', 'bd-travelnew':'MMS BD New Travel Plan', 'bd-settings':'MMS BD BD Settings', 'bd-admin':'MMS BD BD Admin', 'bd-stages':'MMS BD Stage Templates', 'bd-dues':'MMS BD Stage Due Defaults', 'bd-meta':'MMS BD Meta Lead Filters', 'bd-deptap':'MMS BD Department Approvers', 'bd-salrole':'MMS BD Salary Role Defaults', 'bd-inspq':'MMS BD Inspection Questions', 'crm-overview':'MMS B2C CRM', 'crm-leads':'MMS B2C Leads', 'crm-arch':'MMS B2C Archived Leads', 'crm-book':'MMS B2C My Bookings', 'crm-rcpt':'MMS B2C Guest Receipts', 'crm-run':'MMS B2C Running Numbers', 'crm-port':'MMS B2C Portfolio', 'crm-set':'MMS B2C CRM Settings', 'crm-meta':'MMS B2C Meta Leads', 'crm-tpl':'MMS B2C Templates', 'crm-sess':'MMS B2C Sessions', 'b2b-overview':'MMS B2B Department dashboard', 'b2b-leads':'MMS B2B Leads', 'b2b-fu':'MMS B2B Follow-ups', 'b2b-book':'MMS B2B Bookings', 'b2b-agents':'MMS B2B Travel-trade agents', 'b2b-pci':'MMS B2B Pre-check-in WhatsApp alerts', 'b2b-rcpt':'MMS B2B Allocate bank receipts to eZee reservations', 'b2b-pnl':'MMS B2B GCM & P&L', 'b2b-bc':'MMS B2B WhatsApp & email broadcasts', 'b2b-col':'MMS B2B Marketing collateral tracker', 'b2b-rev':'MMS B2B Revenue', 'b2b-trk':'MMS B2B Monthly revenue & target tracker', 'b2b-port':'MMS B2B Portfolio', 'b2b-run':'MMS B2B Running Numbers', 'b2b-sc':'MMS B2B Team scorecard', 'b2b-lr':'MMS B2B Lead reports & flags', 'b2b-set':'MMS B2B Settings', 'b2b-sleads':'MMS B2B Lead data & import', 'b2b-tgt':'MMS B2B Targets', 'b2b-terms':'MMS B2B Terms & Conditions', 'b2b-thr':'MMS B2B Thresholds & routing', 'b2b-sea':'MMS B2B Season slabs', 'b2b-rep':'MMS B2B Automated reports', 'b2b-meta':'MMS B2B Meta Lead Ads filters', 'b2b-tpl':'MMS B2B Templates', 'b2b-more':'MMS B2B All modules'})[h] || 'MMS Home Redesign';
+  document.title = Object.assign({}, {...{founder:'MMS Founder Overview', perf:'MMS Performance Analytics', goals:'MMS Goal Window', ezee:'MMS eZee Data', 'audit-log':'MMS Audit Log', typography:'MMS Typography', 'ap-all':'MMS All Approvals', 'ap-salary':'MMS Salary Approval', 'ap-incentive':'MMS Incentive Approval', 'ap-expense':'MMS Expense Approval'}, 'db-overview':'MMS Dashboard Builder', 'db-mine':'MMS My Dashboards', 'db-feeds':'MMS Feeds', 'db-feedbuilder':'MMS Feed Builder', 'db-depts':'MMS Department Homes'}, {'mp-overview':'MMS My Portal', 'mp-profile':'MMS My Profile', 'mp-idcard':'MMS ID card', 'mp-password':'MMS Change password', 'mp-policy':'MMS HR policy', 'mp-docs':'MMS Documents', 'mp-goals':'MMS My Goal', 'mp-pay':'MMS Salary Slips', 'mp-tds':'MMS TDS Declaration', 'mp-att':'MMS My Attendance', 'mp-leave':'MMS Leave Statement', 'mp-holidays':'MMS Holidays', 'mp-shifts':'MMS My Shifts', 'mp-reg':'MMS Regularization', 'mp-exp':'MMS Expense Claims', 'mp-assets':'MMS My Assets', 'mp-ref':'MMS Referrals', 'mt-overview':'MMS Maintenance', 'mt-requests':'MMS Maintenance Requests', 'mt-hlp':'MMS HLP Dashboard', 'mt-hlp-read':'MMS HLP Daily Readings', 'mt-hlp-budget':'MMS HLP Budget', 'mt-prev':'MMS Maintenance Preventive', 'mt-spend':'MMS Maintenance Spend vs Budget', 'hr-overview':'MMS HR Overview', 'hr-emp':'MMS HR Employees', 'hr-d-appoint':'MMS HR Appointment', 'hr-d-custom':'MMS HR Custom Letters', 'hr-d-exp':'MMS HR Experience', 'hr-d-intern':'MMS HR Internship', 'hr-d-offer':'MMS HR Offer of Employment', 'hr-d-templates':'MMS HR Letter Templates', 'hr-d-transfer':'MMS HR Transfer & Designation', 'hr-l-appoint':'MMS HR Appointment', 'hr-l-custom':'MMS HR Custom Letters', 'hr-l-exp':'MMS HR Experience', 'hr-l-intern':'MMS HR Internship', 'hr-l-offer':'MMS HR Offer of Employment', 'hr-l-templates':'MMS HR Letter Templates', 'hr-l-transfer':'MMS HR Transfer & Designation', 'hr-wf-emp':'MMS HR Workforce analytics', 'hr-wf-hire':'MMS HR Workforce Hiring & retention', 'hr-wf-ins':'MMS HR Workforce Insights', 'hr-wf-prop':'MMS HR Workforce Property detail', 'hr-addemp':'MMS HR Add New Employee', 'hr-audit':'MMS HR Internal Audits', 'hr-bgv':'MMS HR Background Verification', 'hr-calc':'MMS HR Salary Calculator', 'hr-cand':'MMS HR Candidate Pipeline', 'hr-cnew':'MMS New Candidate', 'hr-onew':'MMS New Offer', 'hr-hiran':'MMS HR Hiring Analytics', 'hr-itacc':'MMS HR IT Access Grants', 'hr-offers':'MMS HR Offers Register', 'hr-refs':'MMS HR Referrals', 'hr-umast':'MMS HR Uniform Masters', 'hr-upo':'MMS HR Uniform Purchase Orders', 'hr-uwait':'MMS HR Uniform Allotment', 'hr-onb':'MMS HR Onboarding Request', 'hr-forms':'MMS HR Forms Received', 'hr-openreq':'MMS HR Opening requests', 'hr-openpos':'MMS HR Open Positions', 'hr-recruit':'MMS HR Recruitment Assignment', 'hr-letters':'MMS HR Offer Letter & Templates', 'hr-resig':'MMS HR Resignation Requests', 'hr-exitrep':'MMS HR Monthly Exits', 'hr-exitemp':'MMS HR Exit Employee Data', 'hr-ex-wf':'MMS HR Workforce & Attrition', 'hr-ex-wfp':'MMS HR Workforce Property detail', 'hr-ex-wfh':'MMS HR Workforce Hiring & retention', 'hr-ex-wfi':'MMS HR Workforce Insights', 'hr-ex-wfx':'MMS HR Workforce Exit reasons', 'hr-manual':'MMS HR Manual Present', 'hr-an-matt':'MMS HR Monthly Attendance', 'hr-set-imp':'MMS HR Bulk Import', 'hr-wf-exr':'MMS HR Workforce Exit reasons', 'hr-uitems':'MMS HR Uniform Items', 'hr-uvend':'MMS HR Uniform Uniform Vendor', 'hr-umeas':'MMS HR Uniform Measurement', 'hr-usheet':'MMS HR Uniform Printable Blank Sheet', 'hr-ureq':'MMS HR Uniform Requirement', 'hr-uorder':'MMS HR Uniform Order Queue', 'hr-uissue':'MMS HR Uniform Issue Uniform', 'hr-udisp':'MMS HR Uniform Receive & Dispatch', 'hr-uassign':'MMS HR Uniform Assignments', 'hr-uclear':'MMS HR Uniform Clearance', 'hr-uinv':'MMS HR Uniform Inventory', 'hr-uledger':'MMS HR Uniform Stock Ledger', 'hr-ureg':'MMS HR Uniform Register', 'hr-urecon':'MMS HR Uniform Reconciliation', 'hr-unofill':'MMS HR Uniform Measurement Not Filled', 'hr-urep':'MMS HR Uniform Reports', 'hr-lsum':'MMS Location HR Summary', 'hr-lweek':'MMS Location HR Weekly Roster', 'hr-lday':'MMS Location HR Daily Roster', 'hr-lpos':'MMS Location HR Position Requests', 'hr-att':'MMS HR Attendance', 'hr-punch':'MMS HR Punch Data', 'hr-punchap':'MMS HR Punch Approvals', 'hr-leave':'MMS HR Leave Requests', 'hr-compoff':'MMS HR Comp-off Claims', 'hr-reg':'MMS HR Regularization', 'hr-lbal':'MMS HR Leave Balance', 'hr-ledger':'MMS HR Comp Off Ledger', 'hr-rules':'MMS HR Attendance Rules', 'hr-matt':'MMS HR Monthly Attendance', 'hr-tds':'MMS HR TDS Dashboard', 'hr-tds-classic':'MMS HR TDS: full page', 'hr-assets':'MMS HR Assets', 'hr-itreq':'MMS HR Request IT Asset', 'hr-wf':'MMS HR Workforce & Attrition', 'hr-head':'MMS HR Headcount Analytics', 'hr-perf':'MMS HR Performance Analytics', 'hr-gaps':'MMS HR Tracking Gaps', 'hr-reports':'MMS HR Reports', 'hr-settings':'MMS HR Settings', 'hr-import':'MMS HR Bulk Import', 'hr-fix':'MMS HR Data fix', 'hr-hol':'MMS HR Holidays', 'hr-shifts':'MMS HR Shifts', 'hr-lf':'MMS HR Leave Formations', 'hr-salc':'MMS HR Salary Components', 'hr-doct':'MMS HR Document Templates', 'hr-uniform':'MMS HR Uniforms', 'hr-lochr':'MMS HR Location HR', 'tm-overview':'MMS Team Overview', 'tm-my':'MMS Team Direct Reports', 'tm-att':'MMS Team Attendance', 'tm-req':'MMS Team My approvals', 'tm-hire':'MMS Team Hiring', 'tv-overview':'MMS Travel Overview', 'tv-my':'MMS Travel My requests', 'tv-on':'MMS Travel On travel', 'tv-hist':'MMS Travel History', 'tv-new':'MMS Travel New request', 'tv-admin':'MMS Travel Booking queue', 'tk-overview':'MMS Tasks Overview', 'tk-my':'MMS Tasks My tickets', 'tk-raised':'MMS Tasks Raised by me', 'tk-itq':'MMS Tasks IT', 'tk-prop':'MMS Tasks My property', 'tk-all':'MMS Tasks All', 'tk-new':'MMS Tasks New ticket', 'tk-its':'MMS Tasks IT Support', 'tk-proj':'MMS Tasks Projects', 'ok-overview':'MMS OKR Overview', 'ok-team':'MMS OKR My team', 'ok-corp':'MMS OKR Corporate team', 'ok-loc':'MMS OKR Location team', 'ok-ws':'MMS OKR Workspace', 'mp-itreq':'MMS IT Requests', 'mp-resign':'MMS Resign', 'mp-trlimit':'MMS Department Travel Limit', 'mt-amcs':'MMS Maintenance AMCs', 'mt-approvals':'MMS Maintenance Approvals', 'mt-inv':'MMS Maintenance Inventory', 'mt-lic':'MMS Maintenance Statutory licences', 'mt-myreq':'MMS Maintenance My Requests', 'mt-reports':'MMS Maintenance Reports', 'mt-spend-full':'MMS Maintenance Spend vs Budget: full page', 'tm-addemp':'MMS Team Add New Employee', 'tm-an':'MMS Team Analytics', 'tm-exit':'MMS Team Employee Exit', 'tm-itacc':'MMS Team IT Access', 'tm-leaves':'MMS Team Leaves', 'tm-org':'MMS Team Org Tree', 'tm-payadj':'MMS Team Payroll Adjustments', 'tm-punch':'MMS Team Punch Approvals', 'tm-reg':'MMS Team Regularization', 'tm-tree':'MMS Team Reporting Tree', 'rv-overview':'MMS Revenue Overview', 'rv-portfolio':'MMS Revenue Portfolio', 'rv-gmv':'MMS Revenue Moustache GMV', 'rv-mtd':'MMS Revenue MTD', 'rv-monthly':'MMS Revenue Monthly', 'rv-qtr':'MMS Revenue Quarterly', 'rv-year':'MMS Revenue Yearly', 'rv-chcomp':'MMS Revenue Channel Comparison', 'rv-varch':'MMS Revenue Variance - Channel', 'rv-contrib':'MMS Revenue Contribution', 'rv-extra':'MMS Revenue Extra Revenue', 'rv-comp':'MMS Revenue Complimentary', 'rv-compset':'MMS Revenue Complimentary Settings', 'rv-unsold':'MMS Revenue Future Unsold', 'rv-pricing':'MMS Revenue Pricing', 'rv-fpricing':'MMS Revenue Future Pricing', 'rv-shopper':'MMS Revenue Rate Shopper', 'rv-fnb':'MMS Revenue F&B Revenue', 'rv-units':'MMS Revenue Unit Sales', 'rv-fnbbud':'MMS Revenue Daily Budget', 'rv-items':'MMS Revenue Item Sub-categories', 'rv-rest':'MMS Revenue Restaurants', 'rv-bkaudit':'MMS Revenue Booking Audit', 'rv-budget':'MMS Revenue Budget', 'rv-actuals':'MMS Revenue Historical Actuals', 'rv-sync':'MMS Revenue Sync Status', 'rv-team':'MMS Revenue Revenue Team', 'rv-auditlog':'MMS Revenue Audit Log', 'rv-settings':'MMS Revenue Property Settings', 'bd-overview':'MMS BD Overview', 'bd-pipeline':'MMS BD Pipeline Kanban', 'bd-newlead':'MMS BD New Lead', 'bd-idle':'MMS BD Stale Leads', 'bd-qa':'MMS BD Quality Analytics', 'bd-qadmin':'MMS BD Quality Scoring Setup', 'bd-brokers':'MMS BD Brokers', 'bd-brlb':'MMS BD Broker Leaderboard', 'bd-an':'MMS BD Analytics', 'bd-src':'MMS BD Source Analytics', 'bd-prod':'MMS BD Product Analytics', 'bd-team':'MMS BD Team Performance', 'bd-tasks':'MMS BD Tasks', 'bd-travel':'MMS BD Travel & Visits', 'bd-travelnew':'MMS BD New Travel Plan', 'bd-settings':'MMS BD BD Settings', 'bd-admin':'MMS BD BD Admin', 'bd-stages':'MMS BD Stage Templates', 'bd-dues':'MMS BD Stage Due Defaults', 'bd-meta':'MMS BD Meta Lead Filters', 'bd-deptap':'MMS BD Department Approvers', 'bd-salrole':'MMS BD Salary Role Defaults', 'bd-inspq':'MMS BD Inspection Questions', 'crm-overview':'MMS B2C CRM', 'crm-leads':'MMS B2C Leads', 'crm-arch':'MMS B2C Archived Leads', 'crm-book':'MMS B2C My Bookings', 'crm-rcpt':'MMS B2C Guest Receipts', 'crm-run':'MMS B2C Running Numbers', 'crm-port':'MMS B2C Portfolio', 'crm-set':'MMS B2C CRM Settings', 'crm-meta':'MMS B2C Meta Leads', 'crm-tpl':'MMS B2C Templates', 'crm-sess':'MMS B2C Sessions', 'b2b-overview':'MMS B2B Department dashboard', 'b2b-leads':'MMS B2B Leads', 'b2b-fu':'MMS B2B Follow-ups', 'b2b-book':'MMS B2B Bookings', 'b2b-agents':'MMS B2B Travel-trade agents', 'b2b-pci':'MMS B2B Pre-check-in WhatsApp alerts', 'b2b-rcpt':'MMS B2B Allocate bank receipts to eZee reservations', 'b2b-pnl':'MMS B2B GCM & P&L', 'b2b-bc':'MMS B2B WhatsApp & email broadcasts', 'b2b-col':'MMS B2B Marketing collateral tracker', 'b2b-rev':'MMS B2B Revenue', 'b2b-trk':'MMS B2B Monthly revenue & target tracker', 'b2b-port':'MMS B2B Portfolio', 'b2b-run':'MMS B2B Running Numbers', 'b2b-sc':'MMS B2B Team scorecard', 'b2b-lr':'MMS B2B Lead reports & flags', 'b2b-set':'MMS B2B Settings', 'b2b-sleads':'MMS B2B Lead data & import', 'b2b-tgt':'MMS B2B Targets', 'b2b-terms':'MMS B2B Terms & Conditions', 'b2b-thr':'MMS B2B Thresholds & routing', 'b2b-sea':'MMS B2B Season slabs', 'b2b-rep':'MMS B2B Automated reports', 'b2b-meta':'MMS B2B Meta Lead Ads filters', 'b2b-tpl':'MMS B2B Templates', 'b2b-more':'MMS B2B All modules'})[h] || 'MMS Home Redesign';
   window.scrollTo(0,0);
 }
 /* ---------- Theme toggle ---------- */
