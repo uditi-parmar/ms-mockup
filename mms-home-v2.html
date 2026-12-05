@@ -3502,6 +3502,13 @@ td .mono-nm{font-family:var(--font-mono);font-size:var(--fs-12);font-weight:var(
 .mtv-warn a{color:inherit;text-decoration:underline}
 #view-mt-hlp-crn .mtc-tbl td.mtc-m{padding-left:var(--table-pad-x) !important}
 #view-mt-hlp-var .mt-note a{color:var(--icon-blue)}
+/* fix94: Operations Overview (strip + six summary cards) */
+.opx-ov{display:flex;flex-direction:column;gap:16px}
+.opx-ov .opx-2 .card.panel{margin:0}
+.opx-ov .hlp-kpis em.bad,.opx-ovt td.bad{color:var(--act-fg)}
+.opx-ov .hlp-kpis .miss,.opx-ovt td.miss{color:var(--faint)}
+.opx-ovt tfoot td{font-weight:var(--fw-semibold);color:var(--ink);border-top:1px solid var(--border)}
+.opx-ovt td{white-space:nowrap}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -10660,30 +10667,58 @@ Other</textarea></label></div><p class="mt-note">Stages are deliberately not edi
 
     <main class="content view mtv opv" id="view-op-overview" hidden>
       <section class="f-head">
-        <div><div class="crumb">Operations <span>/</span> Overview</div><h1>Operations · Command Center</h1><p class="mt-note">Pick an area to see its pages</p></div>
+        <div><div class="crumb">Operations <span>/</span> Overview</div><h1>Operations · Overview</h1></div>
+        <div class="hlp-ctl"><div class="pp-seg opx-seg" role="group" aria-label="Period" data-opx-seg><button type="button" aria-pressed="false">Today</button><button type="button" class="on" aria-pressed="true">This week</button><button type="button" aria-pressed="false">This month</button></div><label class="fld"><span>Property</span><select><option>Goa Luxuria</option></select></label></div>
       </section>
-      <section class="card panel" aria-label="Command Center">
-        <div class="opx-cc" role="tablist" aria-label="Operations areas" id="opx-cc">
-          <button type="button" role="tab" data-rvm-x="Front desk (opens its own page, outside Operations)"><small>1</small>Front desk<svg class="i ic-s"><use href="#ext"/></svg></button>
-          <button type="button" role="tab" data-cc="1" aria-selected="true" class="on"><small>2</small>Laundry</button>
-          <button type="button" role="tab" data-cc="2" aria-selected="false"><small>3</small>Room inventory</button>
-          <button type="button" role="tab" data-cc="3" aria-selected="false"><small>4</small>Maintenance</button>
-          <button type="button" role="tab" data-cc="4" aria-selected="false"><small>5</small>SOP &amp; checklists</button>
-          <button type="button" role="tab" data-cc="5" aria-selected="false"><small>6</small>SOP setup</button>
-          <button type="button" role="tab" data-cc="6" aria-selected="false"><small>7</small>Inventory &amp; registers</button>
-          <button type="button" role="tab" data-cc="7" aria-selected="false"><small>8</small>Rooms Ops</button>
-          <button type="button" role="tab" data-cc="8" aria-selected="false"><small>9</small>Deep cleaning</button>
-          <button type="button" role="tab" data-rvm-x="Property handover (opens its own page, outside Operations)"><small>10</small>Property handover<svg class="i ic-s"><use href="#ext"/></svg></button>
+      <div class="opx-ov">
+        <div class="hlp-kpis card hr-k6">
+          <div><small>Checklists done</small><b class="num">86%</b><em>112 of 130 tasks</em></div>
+          <div><small>Open repairs</small><b class="num">9</b><em class="bad">3 urgent</em></div>
+          <div><small>Laundry sent vs back</small><b class="num">412 / 396</b><em class="bad">16 not back</em></div>
+          <div><small>Room stock counted</small><b class="miss">Missing</b><em class="miss">No count this month</em></div>
+          <div><small>Deep-clean rooms due</small><b class="num">7</b><em>2 overdue</em></div>
+          <div><small>Handovers in progress</small><b class="num">2</b><em>1 past target date</em></div>
         </div>
-        <div class="opx-tiles" data-ccp="1"><button class="opx-tile" type="button" data-rvm-x="Laundry: Laundry hub (outside Operations)"><svg class="i"><use href="#drop"/></svg><b>Laundry hub</b></button><button class="opx-tile" type="button" data-rvm-x="Laundry: Daily Tracker (outside Operations)"><svg class="i"><use href="#drop"/></svg><b>Daily Tracker</b></button><button class="opx-tile" type="button" data-rvm-x="Laundry: Monthly Summary (outside Operations)"><svg class="i"><use href="#drop"/></svg><b>Monthly Summary</b></button><button class="opx-tile" type="button" data-rvm-x="Laundry: Analytics (outside Operations)"><svg class="i"><use href="#drop"/></svg><b>Analytics</b></button><button class="opx-tile" type="button" data-rvm-x="Laundry: Consumption (outside Operations)"><svg class="i"><use href="#drop"/></svg><b>Consumption</b></button><button class="opx-tile" type="button" data-rvm-x="Laundry: Items (outside Operations)"><svg class="i"><use href="#drop"/></svg><b>Items</b></button><button class="opx-tile" type="button" data-rvm-x="Laundry: Report (outside Operations)"><svg class="i"><use href="#drop"/></svg><b>Report</b></button><button class="opx-tile" type="button" data-rvm-x="Laundry: Standard Consumption (outside Operations)"><svg class="i"><use href="#drop"/></svg><b>Standard Consumption</b></button></div>
-        <div class="opx-tiles" data-ccp="2" hidden><button class="opx-tile" type="button" data-rvm-x="Room inventory: Room inventory hub (outside Operations)"><svg class="i"><use href="#building"/></svg><b>Room inventory hub</b></button><button class="opx-tile" type="button" data-rvm-x="Room inventory: Room inventory tracker (outside Operations)"><svg class="i"><use href="#building"/></svg><b>Room inventory tracker</b></button><button class="opx-tile" type="button" data-rvm-x="Room inventory: Inventory Budgets (outside Operations)"><svg class="i"><use href="#building"/></svg><b>Inventory Budgets</b></button><button class="opx-tile" type="button" data-rvm-x="Room inventory: Items (outside Operations)"><svg class="i"><use href="#building"/></svg><b>Items</b></button><button class="opx-tile" type="button" data-rvm-x="Room inventory: Periods (outside Operations)"><svg class="i"><use href="#building"/></svg><b>Periods</b></button><button class="opx-tile" type="button" data-rvm-x="Room inventory: Standards (outside Operations)"><svg class="i"><use href="#building"/></svg><b>Standards</b></button><button class="opx-tile" type="button" data-rvm-x="Room inventory: Variance (outside Operations)"><svg class="i"><use href="#building"/></svg><b>Variance</b></button></div>
-        <div class="opx-tiles" data-ccp="3" hidden><a class="opx-tile" href="#mt-overview"><svg class="i"><use href="#wrench"/></svg><b>Maintenance Hub</b></a><a class="opx-tile" href="#mt-hlp-read"><svg class="i"><use href="#wrench"/></svg><b>HLP Readings</b></a><a class="opx-tile" href="#mt-requests"><svg class="i"><use href="#wrench"/></svg><b>Requests</b></a><a class="opx-tile" href="#mt-approvals"><svg class="i"><use href="#wrench"/></svg><b>Approvals</b></a><a class="opx-tile" href="#mt-amcs"><svg class="i"><use href="#wrench"/></svg><b>AMCs</b></a></div>
-        <div class="opx-tiles" data-ccp="4" hidden><a class="opx-tile" href="#op-sop"><svg class="i"><use href="#check"/></svg><b>SOP Compliance</b></a><a class="opx-tile" href="#op-tracker"><svg class="i"><use href="#check"/></svg><b>Daily tasklist</b></a><a class="opx-tile" href="#op-checklist"><svg class="i"><use href="#check"/></svg><b>Total tasklist</b></a><a class="opx-tile" href="#op-cdash"><svg class="i"><use href="#check"/></svg><b>Compliance dashboard</b></a><a class="opx-tile" href="#op-delays"><svg class="i"><use href="#check"/></svg><b>Delay report</b></a></div>
-        <div class="opx-tiles" data-ccp="5" hidden><a class="opx-tile" href="#op-tpl"><svg class="i"><use href="#cog"/></svg><b>Task library</b></a><a class="opx-tile" href="#op-roles"><svg class="i"><use href="#cog"/></svg><b>Role groups</b></a><a class="opx-tile" href="#op-users"><svg class="i"><use href="#cog"/></svg><b>User access</b></a><a class="opx-tile" href="#op-import"><svg class="i"><use href="#cog"/></svg><b>Import</b></a></div>
-        <div class="opx-tiles" data-ccp="6" hidden><button class="opx-tile" type="button" data-rvm-x="Inventory &amp; registers: Global Item List (outside Operations)"><svg class="i"><use href="#cart"/></svg><b>Global Item List</b></button><a class="opx-tile" href="#op-inv"><svg class="i"><use href="#cart"/></svg><b>Non-Consumable Inventory Management</b></a><a class="opx-tile" href="#op-rgnon"><svg class="i"><use href="#cart"/></svg><b>Non Consumable register</b></a><a class="opx-tile" href="#op-rgfix"><svg class="i"><use href="#cart"/></svg><b>Fixed Asset Register</b></a><a class="opx-tile" href="#op-rgcon"><svg class="i"><use href="#cart"/></svg><b>Consumable register</b></a><a class="opx-tile" href="#op-rgapp"><svg class="i"><use href="#cart"/></svg><b>Approval Queue</b></a><a class="opx-tile" href="#op-cnpr"><svg class="i"><use href="#cart"/></svg><b>Consumables</b></a><a class="opx-tile" href="#op-ncpr"><svg class="i"><use href="#cart"/></svg><b>Non-Consumables</b></a><a class="opx-tile" href="#op-fapr"><svg class="i"><use href="#cart"/></svg><b>Fixed Assets</b></a></div>
-        <div class="opx-tiles" data-ccp="7" hidden><button class="opx-tile" type="button" data-rvm-x="Rooms Ops: Rooms Ops command center (outside Operations)"><svg class="i"><use href="#broom"/></svg><b>Rooms Ops command center</b></button><button class="opx-tile" type="button" data-rvm-x="Rooms Ops: Rooms Ops overview (outside Operations)"><svg class="i"><use href="#broom"/></svg><b>Rooms Ops overview</b></button><button class="opx-tile" type="button" data-rvm-x="Rooms Ops: Guest Profiling (outside Operations)"><svg class="i"><use href="#broom"/></svg><b>Guest Profiling</b></button><button class="opx-tile" type="button" data-rvm-x="Rooms Ops: Inventory List (outside Operations)"><svg class="i"><use href="#broom"/></svg><b>Inventory List</b></button></div>
-        <div class="opx-tiles" data-ccp="8" hidden><a class="opx-tile" href="#op-dc"><svg class="i"><use href="#broom"/></svg><b>Deep Cleaning Hub</b></a><a class="opx-tile" href="#op-dclist"><svg class="i"><use href="#broom"/></svg><b>Task List</b></a><a class="opx-tile" href="#op-dcpend"><svg class="i"><use href="#broom"/></svg><b>Pending Tasks</b></a><a class="opx-tile" href="#op-dcover"><svg class="i"><use href="#broom"/></svg><b>Overdue Tasks</b></a><a class="opx-tile" href="#op-dcan"><svg class="i"><use href="#broom"/></svg><b>Analytics</b></a><a class="opx-tile" href="#op-dcrep"><svg class="i"><use href="#broom"/></svg><b>Reports</b></a></div>
-      </section>
+        <div class="opx-2">
+        <section class="card panel">
+          <div class="mod-h"><h3><svg class="i"><use href="#tasklist"/></svg>Checklists (SOP) by team</h3><a class="btn-ghost sm" href="#op-sop">Open</a></div>
+          <div class="tbl-wrap"><table class="compact opx-ovt"><thead><tr><th>Team</th><th class="r">Tasks</th><th class="r">Done</th><th class="r">Missed</th><th class="r">Done %</th></tr></thead>
+            <tbody><tr><td>Housekeeping</td><td class="r num">58</td><td class="r num">52</td><td class="r num">6</td><td class="r num">90%</td></tr><tr><td>Front desk</td><td class="r num">30</td><td class="r num">27</td><td class="r num">3</td><td class="r num">90%</td></tr><tr><td>Kitchen</td><td class="r num">42</td><td class="r num">33</td><td class="r num bad">9</td><td class="r num bad">79%</td></tr></tbody>
+            <tfoot><tr><td>Total</td><td class="r num">130</td><td class="r num">112</td><td class="r num">18</td><td class="r num">86%</td></tr></tfoot></table></div>
+        </section>
+        <section class="card panel">
+          <div class="mod-h"><h3><svg class="i"><use href="#wrench"/></svg>Maintenance: open repairs</h3><a class="btn-ghost sm" href="#mt-requests">Open</a></div>
+          <div class="tbl-wrap"><table class="compact opx-ovt"><thead><tr><th>Status</th><th class="r">Count</th><th class="r">Oldest</th><th class="r">Est. cost</th></tr></thead>
+            <tbody><tr><td>Waiting for engineer</td><td class="r num">3</td><td class="r num">05-Dec-2026</td><td class="r num">₹18,000</td></tr><tr><td>Waiting for approval</td><td class="r num">2</td><td class="r num">01-Dec-2026</td><td class="r num">₹42,500</td></tr><tr><td>In progress</td><td class="r num">4</td><td class="r num bad">22-Nov-2026</td><td class="r num">₹9,200</td></tr></tbody>
+            <tfoot><tr><td>Total</td><td class="r num">9</td><td class="r num">-</td><td class="r num">₹69,700</td></tr></tfoot></table></div>
+        </section>
+        <section class="card panel">
+          <div class="mod-h"><h3><svg class="i"><use href="#drop"/></svg>Laundry: last 7 days</h3><button class="btn-ghost sm" type="button" data-opx-na="Laundry">Open</button></div>
+          <div class="tbl-wrap"><table class="compact opx-ovt"><thead><tr><th>Day</th><th class="r">Sent</th><th class="r">Received</th><th class="r">Gap</th></tr></thead>
+            <tbody><tr><td>04-Dec-2026</td><td class="r num">64</td><td class="r num">60</td><td class="r num bad">4</td></tr><tr><td>03-Dec-2026</td><td class="r num">58</td><td class="r num">58</td><td class="r num">0</td></tr><tr><td>02-Dec-2026</td><td class="r num">61</td><td class="r num">57</td><td class="r num bad">4</td></tr></tbody>
+            <tfoot><tr><td>Total</td><td class="r num">183</td><td class="r num">175</td><td class="r num">8</td></tr></tfoot></table></div>
+        </section>
+        <section class="card panel">
+          <div class="mod-h"><h3><svg class="i"><use href="#cart"/></svg>Room stock &amp; breakages</h3><a class="btn-ghost sm" href="#op-inv">Open</a></div>
+          <div class="tbl-wrap"><table class="compact opx-ovt"><thead><tr><th>Item</th><th class="r">Book</th><th class="r">Counted</th><th class="r">Gap</th></tr></thead>
+            <tbody><tr><td>Bath towel</td><td class="r num">240</td><td class="r num">228</td><td class="r num bad">-12</td></tr><tr><td>Bed sheet (king)</td><td class="r num">180</td><td class="r num">180</td><td class="r num">0</td></tr><tr><td>Kettle</td><td class="r num">30</td><td class="r num miss">Missing</td><td class="r num miss">Missing</td></tr></tbody>
+            <tfoot><tr><td>Total</td><td class="r num">450*</td><td class="r num">408*</td><td class="r num">-12*</td></tr></tfoot></table></div>
+        </section>
+        <section class="card panel">
+          <div class="mod-h"><h3><svg class="i"><use href="#broom"/></svg>Deep cleaning: due list</h3><a class="btn-ghost sm" href="#op-dcpend">Open</a></div>
+          <div class="tbl-wrap"><table class="compact opx-ovt"><thead><tr><th>Room</th><th class="r">Last done</th><th class="r">Due on</th><th class="r">Days late</th></tr></thead>
+            <tbody><tr><td>Room 104</td><td class="r num">02-Sep-2026</td><td class="r num">02-Dec-2026</td><td class="r num bad">3</td></tr><tr><td>Room 201</td><td class="r num">10-Sep-2026</td><td class="r num">10-Dec-2026</td><td class="r num">0</td></tr></tbody>
+            <tfoot><tr><td>Total</td><td class="r num">-</td><td class="r num">-</td><td class="r num">3</td></tr></tfoot></table></div>
+        </section>
+        <section class="card panel">
+          <div class="mod-h"><h3><svg class="i"><use href="#handover"/></svg>Property handover</h3><button class="btn-ghost sm" type="button" data-opx-na="Property handover">Open</button></div>
+          <div class="tbl-wrap"><table class="compact opx-ovt"><thead><tr><th>Property</th><th class="r">Target date</th><th class="r">Gates passed</th><th class="r">Status</th></tr></thead>
+            <tbody><tr><td>Property A</td><td class="r num">10-Dec-2026</td><td class="r num">5 of 8</td><td class="r num">In handover</td></tr><tr><td>Property B</td><td class="r num bad">28-Nov-2026</td><td class="r num">3 of 8</td><td class="r num bad">Late</td></tr></tbody>
+            <tfoot><tr><td>Total</td><td class="r num">-</td><td class="r num">8 of 16</td><td class="r num">2</td></tr></tfoot></table></div>
+        </section>
+        </div>
+        <p class="mt-note">* Incomplete: an item is Missing.</p>
+      </div>
     </main>
 
     <main class="content view mtv opv" id="view-op-sop" hidden>
@@ -16545,6 +16580,8 @@ document.addEventListener('click', e => { const b = e.target.closest('.dp-btn');
       st.textContent = dirty.size ? dirty.size + ' unsaved change' + (dirty.size > 1 ? 's' : '') + '.' : 'No unsaved changes.'; sv.textContent = 'Save all (' + dirty.size + ')'; });
     sv.addEventListener('click', () => { dirty.clear(); setTimeout(() => { st.textContent = 'No unsaved changes.'; sv.textContent = 'Save all (0)'; }); }); }
 })();
+/* ---------- Operations overview (fix94) ---------- */
+document.querySelectorAll('[data-opx-na]').forEach(b => b.addEventListener('click', () => MS.toast('The ' + b.dataset.opxNa + ' pages have not been designed yet.')));
 /* ---------- Founder area tabs ---------- */
 document.querySelectorAll('[data-ftab]').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('[data-ftab]').forEach(x => x.setAttribute('aria-selected', x===b));
