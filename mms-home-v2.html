@@ -61,7 +61,7 @@
   --table-cell-size:var(--fs-13); --table-cell-fg:var(--ink); --table-pad-x:12px; --table-pad-y:12px; --table-compact-pad-y:10px; --table-line:var(--line); --table-row-hover:var(--surface-2); --table-radius:var(--r-12);
   --btn-h:32px; --btn-pad-x:14px; --btn-radius:var(--r-pill); --btn-size:var(--fs-12); --btn-weight:var(--fw-semibold);
   --btn-solid-bg:var(--accent); --btn-solid-fg:var(--on-accent); --btn-ghost-fg:var(--accent-ink); --btn-ghost-line:var(--accent-ink);
-  --control-h:40px; --control-pad-x:12px; --control-radius:var(--r-10); --control-line:var(--border); --control-bg:var(--surface); --control-fg:var(--ink); --control-size:var(--fs-13); --control-weight:var(--fw-medium);
+  --control-h:40px; --seg-h:44px; --seg-btn-h:36px; --control-pad-x:12px; --control-radius:var(--r-10); --control-line:var(--border); --control-bg:var(--surface); --control-fg:var(--ink); --control-size:var(--fs-13); --control-weight:var(--fw-medium);
   --label-size:var(--fs-12); --label-weight:var(--fw-medium); --label-fg:var(--muted);
   --card-bg:var(--surface); --card-line:var(--border); --card-radius:var(--r-16); --card-shadow:var(--shadow); --panel-pad:24px; --panel-radius:var(--r-24);
   --chip-radius:var(--r-pill); --chip-size:var(--fs-11); --chip-weight:var(--fw-semibold);
@@ -3654,6 +3654,11 @@ td .mono-nm{font-family:var(--font-mono);font-size:var(--fs-12);font-weight:var(
 .opx-ck,.fnv input[type=checkbox]{appearance:none;-webkit-appearance:none;width:18px;height:18px;margin:0;border:1.5px solid var(--border-strong);border-radius:var(--r-5);background:var(--surface) center/12px no-repeat;cursor:pointer;vertical-align:middle}
 .opx-ck:checked,.fnv input[type=checkbox]:checked{border-color:var(--icon-blue);background-color:var(--surface);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
 .opx-ck:focus-visible,.fnv input[type=checkbox]:focus-visible{outline:2px solid var(--icon-blue);outline-offset:2px}
+/* fix103: segmented tab bars share one height (tokens --seg-h, --seg-btn-h) */
+.pp-seg{height:auto !important;min-height:var(--seg-h);align-items:center}
+.pp-seg>button,.pp-seg>a{height:var(--seg-btn-h) !important;min-height:0 !important}
+.seg:not(.sm){padding:3px;align-items:center}
+.seg:not(.sm)>button{height:var(--seg-btn-h)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
