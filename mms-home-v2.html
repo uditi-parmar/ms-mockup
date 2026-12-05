@@ -3568,6 +3568,9 @@ td .mono-nm{font-family:var(--font-mono);font-size:var(--fs-12);font-weight:var(
 .ld-pick select{flex:1}
 .ld-vctl{justify-content:flex-end}
 .ldv>.pp-seg{width:fit-content}
+/* fix96: merged Operations sidebar items; area switch under the page tabs */
+.subnav a.v2-in{display:none !important}
+.v2-areas{margin-top:16px;align-self:flex-start;width:max-content;max-width:100%}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -4076,6 +4079,24 @@ td .mono-nm{font-family:var(--font-mono);font-size:var(--fs-12);font-weight:var(
           <a href="#op-lditm" data-fv="op-lditm">Item catalogue</a>
           <a href="#op-ldstd" data-fv="op-ldstd">Standard consumption</a>
         </div>
+        <a href="#" data-say="The Room inventory pages have not been designed yet.">Room inventory</a>
+        <a href="#op-hkroom" data-ophk="1" class="has-dd">Housekeeping<svg class="i dd"><use href="#chevd"/></svg></a>
+        <div class="sub2" id="ophk-sub" hidden>
+          <a href="#op-hkroom" data-fv="op-hkroom">Room cleaning</a>
+          <a href="#op-hkdeep" data-fv="op-hkdeep">Room deep cleaning</a>
+          <a href="#op-hkrest" data-fv="op-hkrest">Restaurant cleaning</a>
+          <a href="#op-hkcom" data-fv="op-hkcom">Common area cleaning</a>
+          <a href="#op-hkguest" data-fv="op-hkguest">Guest request</a>
+        </div>
+        <a href="#op-dc" data-opdc="1" class="has-dd">Deep cleaning<svg class="i dd"><use href="#chevd"/></svg></a>
+        <div class="sub2" id="opdc-sub" hidden>
+          <a href="#op-dc" data-fv="op-dc">Deep Cleaning Hub</a>
+          <a href="#op-dclist" data-fv="op-dclist">Task List</a>
+          <a href="#op-dcpend" data-fv="op-dcpend">Pending Tasks</a>
+          <a href="#op-dcover" data-fv="op-dcover">Overdue Tasks</a>
+          <a href="#op-dcan" data-fv="op-dcan">Analytics</a>
+          <a href="#op-dcrep" data-fv="op-dcrep">Reports</a>
+        </div>
         <a href="#op-sop" data-opsop="1" class="has-dd">SOP &amp; checklists<svg class="i dd"><use href="#chevd"/></svg></a>
         <div class="sub2" id="opsop-sub" hidden>
           <a href="#op-sop" data-fv="op-sop">SOP Compliance</a>
@@ -4091,24 +4112,7 @@ td .mono-nm{font-family:var(--font-mono);font-size:var(--fs-12);font-weight:var(
           <a href="#op-users" data-fv="op-users">User access</a>
           <a href="#op-import" data-fv="op-import">Import</a>
         </div>
-        <a href="#op-dc" data-opdc="1" class="has-dd">Deep cleaning<svg class="i dd"><use href="#chevd"/></svg></a>
-        <div class="sub2" id="opdc-sub" hidden>
-          <a href="#op-dc" data-fv="op-dc">Deep Cleaning Hub</a>
-          <a href="#op-dclist" data-fv="op-dclist">Task List</a>
-          <a href="#op-dcpend" data-fv="op-dcpend">Pending Tasks</a>
-          <a href="#op-dcover" data-fv="op-dcover">Overdue Tasks</a>
-          <a href="#op-dcan" data-fv="op-dcan">Analytics</a>
-          <a href="#op-dcrep" data-fv="op-dcrep">Reports</a>
-        </div>
-        <a href="#op-hkroom" data-ophk="1" class="has-dd">Housekeeping<svg class="i dd"><use href="#chevd"/></svg></a>
-        <div class="sub2" id="ophk-sub" hidden>
-          <a href="#op-hkroom" data-fv="op-hkroom">Room cleaning</a>
-          <a href="#op-hkdeep" data-fv="op-hkdeep">Room deep cleaning</a>
-          <a href="#op-hkrest" data-fv="op-hkrest">Restaurant cleaning</a>
-          <a href="#op-hkcom" data-fv="op-hkcom">Common area cleaning</a>
-          <a href="#op-hkguest" data-fv="op-hkguest">Guest request</a>
-        </div>
-        <a href="#op-rgcon" data-oprg="1" class="has-dd">Registers<svg class="i dd"><use href="#chevd"/></svg></a>
+        <a href="#op-rgcon" data-oprg="1" class="has-dd">Stock and assets<svg class="i dd"><use href="#chevd"/></svg></a>
         <div class="sub2" id="oprg-sub" hidden>
           <a href="#op-rgcon" data-fv="op-rgcon">Consumable register</a>
           <a href="#op-rgnon" data-fv="op-rgnon">Non Consumable register</a>
@@ -4121,14 +4125,14 @@ td .mono-nm{font-family:var(--font-mono);font-size:var(--fs-12);font-weight:var(
           <a href="#op-invbr" data-fv="op-invbr">Breakages</a>
           <a href="#op-invrep" data-fv="op-invrep">Reports</a>
         </div>
-        <a href="#op-cnpr" data-opcn="1" class="has-dd">Consumables<svg class="i dd"><use href="#chevd"/></svg></a>
+        <a href="#op-cnpr" data-opcn="1" class="has-dd v2-in">Consumables<svg class="i dd"><use href="#chevd"/></svg></a>
         <div class="sub2" id="opcn-sub" hidden>
           <a href="#op-cnpr" data-fv="op-cnpr">Purchase Request</a>
           <a href="#op-cntk" data-fv="op-cntk">Stock Take</a>
           <a href="#op-cnrep" data-fv="op-cnrep">Reports</a>
           <a href="#op-cnset" data-fv="op-cnset">Configuration</a>
         </div>
-        <a href="#op-ncpr" data-opnc="1" class="has-dd">Non-Consumables<svg class="i dd"><use href="#chevd"/></svg></a>
+        <a href="#op-ncpr" data-opnc="1" class="has-dd v2-in">Non-Consumables<svg class="i dd"><use href="#chevd"/></svg></a>
         <div class="sub2" id="opnc-sub" hidden>
           <a href="#op-ncpr" data-fv="op-ncpr">Purchase Request</a>
           <a href="#op-nctk" data-fv="op-nctk">Stock Take</a>
@@ -4136,7 +4140,7 @@ td .mono-nm{font-family:var(--font-mono);font-size:var(--fs-12);font-weight:var(
           <a href="#op-ncrep" data-fv="op-ncrep">Reports</a>
           <a href="#op-ncset" data-fv="op-ncset">Configuration</a>
         </div>
-        <a href="#op-fapr" data-opfa="1" class="has-dd">Fixed Assets<svg class="i dd"><use href="#chevd"/></svg></a>
+        <a href="#op-fapr" data-opfa="1" class="has-dd v2-in">Fixed Assets<svg class="i dd"><use href="#chevd"/></svg></a>
         <div class="sub2" id="opfa-sub" hidden>
           <a href="#op-fapr" data-fv="op-fapr">Purchase Request</a>
           <a href="#op-faho" data-fv="op-faho">Property handover</a>
@@ -17143,6 +17147,18 @@ document.querySelectorAll('[data-opx-na]').forEach(b => b.addEventListener('clic
     const on = !b.classList.contains('on'); leg.querySelectorAll('button').forEach(x => x.classList.toggle('on', on && x === b));
     ch.classList.toggle('ld-hl', on); ch.querySelectorAll('.ld-ln').forEach(l => l.classList.toggle('on', on && l.dataset.p === b.dataset.p)); });
 })();
+/* ---------- fix96: area switch for merged Operations sidebar items ---------- */
+(() => {
+  const AREAS = [[['oprg-sub', 'Registers'], ['opcn-sub', 'Consumables'], ['opnc-sub', 'Non-Consumables'], ['opfa-sub', 'Fixed Assets']]];
+  const run = () => { document.querySelectorAll('.v2-areas').forEach(n => n.remove());
+    const h = location.hash.slice(1), a = h && document.querySelector(`.subnav .sub2 a[data-fv="${CSS.escape(h)}"]`); if(!a) return;
+    const id = a.closest('.sub2').id, set = AREAS.find(g => g.some(x => x[0] === id)); if(!set) return;
+    const top = document.querySelector('main.view:not([hidden]) > .v2-top'); if(!top) return;
+    const nav = document.createElement('nav'); nav.className = 'pp-seg v2-areas'; nav.setAttribute('aria-label', 'Areas');
+    nav.innerHTML = set.map(([sid, name]) => { const f = document.querySelector('#' + sid + ' a'); return `<a href="${f.getAttribute('href')}"${sid === id ? ' class="on" aria-current="true"' : ''}>${MS.esc(name)}</a>`; }).join('');
+    top.after(nav); };
+  addEventListener('hashchange', () => setTimeout(run, 0)); setTimeout(run, 0);
+})();
 /* ---------- Founder area tabs ---------- */
 document.querySelectorAll('[data-ftab]').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('[data-ftab]').forEach(x => x.setAttribute('aria-selected', x===b));
@@ -17167,7 +17183,7 @@ const CRMVIEWS = {'crm-overview':'view-crm-overview', 'crm-leads':'view-crm-lead
 const B2BVIEWS = {'b2b-overview':'view-b2b-overview', 'b2b-leads':'view-b2b-leads', 'b2b-fu':'view-b2b-fu', 'b2b-book':'view-b2b-book', 'b2b-agents':'view-b2b-agents', 'b2b-pci':'view-b2b-pci', 'b2b-rcpt':'view-b2b-rcpt', 'b2b-pnl':'view-b2b-pnl', 'b2b-bc':'view-b2b-bc', 'b2b-col':'view-b2b-col', 'b2b-rev':'view-b2b-rev', 'b2b-trk':'view-b2b-trk', 'b2b-port':'view-b2b-port', 'b2b-run':'view-b2b-run', 'b2b-sc':'view-b2b-sc', 'b2b-lr':'view-b2b-lr', 'b2b-set':'view-b2b-set', 'b2b-sleads':'view-b2b-sleads', 'b2b-tgt':'view-b2b-tgt', 'b2b-terms':'view-b2b-terms', 'b2b-thr':'view-b2b-thr', 'b2b-sea':'view-b2b-sea', 'b2b-rep':'view-b2b-rep', 'b2b-meta':'view-b2b-meta', 'b2b-tpl':'view-b2b-tpl', 'b2b-more':'view-b2b-more'};
 const OPVIEWS = {'op-overview':'view-op-overview', 'op-ld':'view-op-ld', 'op-ldtrk':'view-op-ldtrk', 'op-ldcal':'view-op-ldcal', 'op-ldsum':'view-op-ldsum', 'op-ldana':'view-op-ldana', 'op-ldcrn':'view-op-ldcrn', 'op-ldrep':'view-op-ldrep', 'op-lditm':'view-op-lditm', 'op-ldstd':'view-op-ldstd', 'op-sop':'view-op-sop', 'op-tracker':'view-op-tracker', 'op-checklist':'view-op-checklist', 'op-cdash':'view-op-cdash', 'op-delays':'view-op-delays', 'op-tpl':'view-op-tpl', 'op-roles':'view-op-roles', 'op-users':'view-op-users', 'op-import':'view-op-import', 'op-dc':'view-op-dc', 'op-dclist':'view-op-dclist', 'op-dcpend':'view-op-dcpend', 'op-dcover':'view-op-dcover', 'op-dcan':'view-op-dcan', 'op-dcrep':'view-op-dcrep', 'op-hkroom':'view-op-hkroom', 'op-hkdeep':'view-op-hkdeep', 'op-hkrest':'view-op-hkrest', 'op-hkcom':'view-op-hkcom', 'op-hkguest':'view-op-hkguest', 'op-rgcon':'view-op-rgcon', 'op-rgnon':'view-op-rgnon', 'op-rgfix':'view-op-rgfix', 'op-rgapp':'view-op-rgapp', 'op-inv':'view-op-inv', 'op-invit':'view-op-invit', 'op-invin':'view-op-invin', 'op-invtk':'view-op-invtk', 'op-invbr':'view-op-invbr', 'op-invrep':'view-op-invrep', 'op-cnpr':'view-op-cnpr', 'op-cntk':'view-op-cntk', 'op-cnrep':'view-op-cnrep', 'op-cnset':'view-op-cnset', 'op-ncpr':'view-op-ncpr', 'op-nctk':'view-op-nctk', 'op-ncis':'view-op-ncis', 'op-ncrep':'view-op-ncrep', 'op-ncset':'view-op-ncset', 'op-fapr':'view-op-fapr', 'op-faho':'view-op-faho', 'op-faas':'view-op-faas', 'op-favr':'view-op-favr', 'op-farep':'view-op-farep', 'op-faset':'view-op-faset'};
 const SECTIONS = [['founder','founder-sub',FVIEWS], ['dash','dash-sub',DVIEWS], ['portal','mp-sub',MVIEWS], ['maint','mt-sub',TVIEWS], ['hr','hr-sub',HVIEWS], ['team','team-sub',TMVIEWS], ['travel','travel-sub',TRVVIEWS], ['tasks','tasks-sub',TKVIEWS], ['okr','okr-sub',OKVIEWS], ['revenue','revenue-sub',RVVIEWS], ['bd','bd-sub',BDVIEWS], ['crm','crm-sub',CRMVIEWS], ['b2b','b2b-sub',B2BVIEWS], ['ops','op-sub',OPVIEWS]];
-const SUBS = [['opld-sub','[data-opld]',h => ["op-ld","op-ldtrk","op-ldcal","op-ldsum","op-ldana","op-ldcrn","op-ldrep","op-lditm","op-ldstd"].includes(h)], ['opsop-sub','[data-opsop]',h => ["op-sop","op-tracker","op-checklist","op-cdash","op-delays"].includes(h)], ['opset-sub','[data-opset]',h => ["op-tpl","op-roles","op-users","op-import"].includes(h)], ['opdc-sub','[data-opdc]',h => ["op-dc","op-dclist","op-dcpend","op-dcover","op-dcan","op-dcrep"].includes(h)], ['ophk-sub','[data-ophk]',h => ["op-hkroom","op-hkdeep","op-hkrest","op-hkcom","op-hkguest"].includes(h)], ['oprg-sub','[data-oprg]',h => ["op-rgcon","op-rgnon","op-rgfix","op-rgapp","op-inv","op-invit","op-invin","op-invtk","op-invbr","op-invrep"].includes(h)], ['opcn-sub','[data-opcn]',h => ["op-cnpr","op-cntk","op-cnrep","op-cnset"].includes(h)], ['opnc-sub','[data-opnc]',h => ["op-ncpr","op-nctk","op-ncis","op-ncrep","op-ncset"].includes(h)], ['opfa-sub','[data-opfa]',h => ["op-fapr","op-faho","op-faas","op-favr","op-farep","op-faset"].includes(h)], ['b2bsl-sub','[data-b2bsl]',h => ["b2b-leads","b2b-fu","b2b-book","b2b-agents","b2b-pci"].includes(h)], ['b2bmo-sub','[data-b2bmo]',h => ["b2b-rcpt","b2b-pnl"].includes(h)], ['b2bev-sub','[data-b2bev]',h => ["b2b-bc","b2b-col"].includes(h)], ['b2bpf-sub','[data-b2bpf]',h => ["b2b-rev","b2b-trk","b2b-port","b2b-run","b2b-sc","b2b-lr"].includes(h)], ['b2bst-sub','[data-b2bst]',h => ["b2b-set","b2b-sleads","b2b-tgt","b2b-terms","b2b-thr","b2b-sea","b2b-rep","b2b-meta","b2b-tpl","b2b-more"].includes(h)], ['crmld-sub','[data-crmld]',h => ['crm-leads','crm-arch','crm-tpl'].includes(h)], ['crmbk-sub','[data-crmbk]',h => h==='crm-book'||h==='crm-rcpt'], ['crmpf-sub','[data-crmpf]',h => h==='crm-run'||h==='crm-port'], ['crmset-sub','[data-crmset]',h => ['crm-set','crm-meta'].includes(h)], ['pg-sub','[data-pg]',h => h==='perf'||h==='goals'], ['ap-sub','[data-apr]',h => h.startsWith('ap-')],
+const SUBS = [['opld-sub','[data-opld]',h => ["op-ld","op-ldtrk","op-ldcal","op-ldsum","op-ldana","op-ldcrn","op-ldrep","op-lditm","op-ldstd"].includes(h)], ['opsop-sub','[data-opsop]',h => ["op-sop","op-tracker","op-checklist","op-cdash","op-delays"].includes(h)], ['opset-sub','[data-opset]',h => ["op-tpl","op-roles","op-users","op-import"].includes(h)], ['opdc-sub','[data-opdc]',h => ["op-dc","op-dclist","op-dcpend","op-dcover","op-dcan","op-dcrep"].includes(h)], ['ophk-sub','[data-ophk]',h => ["op-hkroom","op-hkdeep","op-hkrest","op-hkcom","op-hkguest"].includes(h)], ['oprg-sub','[data-oprg]',h => ["op-rgcon","op-rgnon","op-rgfix","op-rgapp","op-inv","op-invit","op-invin","op-invtk","op-invbr","op-invrep","op-cnpr","op-cntk","op-cnrep","op-cnset","op-ncpr","op-nctk","op-ncis","op-ncrep","op-ncset","op-fapr","op-faho","op-faas","op-favr","op-farep","op-faset"].includes(h)], ['opcn-sub','[data-opcn]',h => ["op-cnpr","op-cntk","op-cnrep","op-cnset"].includes(h)], ['opnc-sub','[data-opnc]',h => ["op-ncpr","op-nctk","op-ncis","op-ncrep","op-ncset"].includes(h)], ['opfa-sub','[data-opfa]',h => ["op-fapr","op-faho","op-faas","op-favr","op-farep","op-faset"].includes(h)], ['b2bsl-sub','[data-b2bsl]',h => ["b2b-leads","b2b-fu","b2b-book","b2b-agents","b2b-pci"].includes(h)], ['b2bmo-sub','[data-b2bmo]',h => ["b2b-rcpt","b2b-pnl"].includes(h)], ['b2bev-sub','[data-b2bev]',h => ["b2b-bc","b2b-col"].includes(h)], ['b2bpf-sub','[data-b2bpf]',h => ["b2b-rev","b2b-trk","b2b-port","b2b-run","b2b-sc","b2b-lr"].includes(h)], ['b2bst-sub','[data-b2bst]',h => ["b2b-set","b2b-sleads","b2b-tgt","b2b-terms","b2b-thr","b2b-sea","b2b-rep","b2b-meta","b2b-tpl","b2b-more"].includes(h)], ['crmld-sub','[data-crmld]',h => ['crm-leads','crm-arch','crm-tpl'].includes(h)], ['crmbk-sub','[data-crmbk]',h => h==='crm-book'||h==='crm-rcpt'], ['crmpf-sub','[data-crmpf]',h => h==='crm-run'||h==='crm-port'], ['crmset-sub','[data-crmset]',h => ['crm-set','crm-meta'].includes(h)], ['pg-sub','[data-pg]',h => h==='perf'||h==='goals'], ['ap-sub','[data-apr]',h => h.startsWith('ap-')],
   ['ctl-sub','[data-ctl]',h => h==='audit-log'||h==='typography'], ['bld-sub','[data-bld]',h => h==='db-feeds'||h==='db-feedbuilder'],
   ['att-sub','[data-attgrp]',h => ['mp-att','mp-leave','mp-holidays','mp-shifts','mp-reg'].includes(h)], ['pay-sub','[data-paygrp]',h => h==='mp-pay'||h==='mp-tds'], ['prof-sub','[data-prof]',h => ['mp-profile','mp-idcard','mp-password','mp-policy','mp-docs','mp-goals'].includes(h)], ['hlp-sub','[data-hlpgrp]',h => h.startsWith('mt-hlp')], ['mtreq-sub','[data-mtreq]',h => ['mt-requests','mt-approvals','mt-myreq','mt-new'].includes(h)], ['mtprv-sub','[data-mtprv]',h => ['mt-amcs','mt-lic','mt-prev'].includes(h)], ['mtspd-sub','[data-mtspd]',h => ['mt-spend','mt-inv','mt-reports'].includes(h)], ['mpexp-sub','[data-mpexp]',h => ['mp-exp','mp-trlimit'].includes(h)], ['mpast-sub','[data-mpast]',h => ['mp-assets','mp-itreq'].includes(h)], ['mpref-sub','[data-mpref]',h => ['mp-ref','mp-resign'].includes(h)], ['tmmy-sub','[data-tmmy]',h => ['tm-my','tm-tree','tm-org','tm-an'].includes(h)], ['tmatt-sub','[data-tmatt]',h => ['tm-att','tm-leaves','tm-punch','tm-reg'].includes(h)], ['tmreq-sub','[data-tmreq]',h => ['tm-req','tm-exit','tm-payadj','tm-itacc'].includes(h)], ['tmhir-sub','[data-tmhir]',h => ['tm-hire','tm-addemp'].includes(h)], ['hrppl-sub','[data-hrppl]',h => ['hr-wf-emp','hr-emp','hr-import'].includes(h)], ['hrhir-sub','[data-hrhir]',h => ['hr-addemp','hr-openreq','hr-openpos','hr-recruit','hr-onb','hr-forms','hr-cand','hr-cnew','hr-offers','hr-onew','hr-calc','hr-refs','hr-bgv','hr-hiran','hr-letters','hr-l-offer','hr-l-appoint','hr-l-intern','hr-l-exp','hr-l-transfer','hr-l-custom','hr-l-templates'].includes(h)], ['hrexi-sub','[data-hrexi]',h => ['hr-exitemp','hr-ex-wf','hr-ex-wfp','hr-ex-wfh','hr-ex-wfi','hr-ex-wfx','hr-resig'].includes(h)], ['hratt-sub','[data-hratt]',h => ['hr-att','hr-punch','hr-punchap','hr-leave','hr-lbal','hr-reg','hr-compoff','hr-ledger','hr-rules','hr-manual','hr-matt'].includes(h)], ['hrpay-sub','[data-hrpay]',h => ['hr-tds','hr-tds-classic'].includes(h)], ['hruni-sub','[data-hruni]',h => ['hr-uniform','hr-umast','hr-uitems','hr-uvend','hr-umeas','hr-usheet','hr-ureq','hr-uorder','hr-upo','hr-uissue','hr-udisp','hr-uwait','hr-uassign','hr-uclear','hr-uinv','hr-uledger','hr-ureg','hr-urecon','hr-unofill','hr-urep'].includes(h)], ['hrast-sub','[data-hrast]',h => ['hr-assets','hr-itreq','hr-itacc','hr-d-offer','hr-d-appoint','hr-d-intern','hr-d-exp','hr-d-transfer','hr-d-custom','hr-d-templates'].includes(h)], ['hran-sub','[data-hran]',h => ['hr-wf','hr-wf-prop','hr-wf-hire','hr-wf-ins','hr-wf-exr','hr-perf','hr-gaps','hr-head','hr-reports','hr-an-matt','hr-exitrep','hr-audit'].includes(h)], ['hrloc-sub','[data-hrloc]',h => ['hr-lochr','hr-lsum','hr-lweek','hr-lday','hr-lpos'].includes(h)], ['hrset-sub','[data-hrset]',h => ['hr-settings','hr-set-imp','hr-fix','hr-hol','hr-shifts','hr-lf','hr-salc','hr-doct'].includes(h)], ['trvreq-sub','[data-trvreq]',h => ['tv-my','tv-on','tv-hist','tv-new'].includes(h)], ['tktk-sub','[data-tktk]',h => ['tk-my','tk-raised','tk-itq','tk-prop','tk-all','tk-new','tk-its'].includes(h)], ['rvrep-sub','[data-rvrep]',h => ['rv-portfolio','rv-gmv','rv-mtd','rv-monthly','rv-qtr','rv-year','rv-chcomp','rv-varch'].includes(h)], ['rvcon-sub','[data-rvcon]',h => ['rv-contrib','rv-extra','rv-comp','rv-compset'].includes(h)], ['rvpri-sub','[data-rvpri]',h => ['rv-unsold','rv-pricing','rv-fpricing','rv-shopper'].includes(h)], ['rvfnb-sub','[data-rvfnb]',h => ['rv-fnb','rv-units','rv-fnbbud','rv-items','rv-rest'].includes(h)], ['rvset-sub','[data-rvset]',h => ['rv-budget','rv-actuals','rv-sync','rv-team','rv-auditlog','rv-settings'].includes(h)], ['bdpip-sub','[data-bdpip]',h => ['bd-pipeline','bd-newlead','bd-idle'].includes(h)], ['bdq-sub','[data-bdq]',h => ['bd-qa','bd-qadmin'].includes(h)], ['bdbr-sub','[data-bdbr]',h => ['bd-brokers','bd-brlb'].includes(h)], ['bdan-sub','[data-bdan]',h => ['bd-an','bd-src','bd-prod','bd-team'].includes(h)], ['bdtt-sub','[data-bdtt]',h => ['bd-tasks','bd-travel','bd-travelnew'].includes(h)], ['bdset-sub','[data-bdset]',h => ['bd-settings','bd-admin','bd-stages','bd-dues','bd-meta','bd-deptap','bd-salrole','bd-inspq'].includes(h)]];
 function route(){
