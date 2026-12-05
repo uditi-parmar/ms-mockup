@@ -54,6 +54,7 @@ const scan = () => {
   for (const e of (root ? root.querySelectorAll('*') : [])) {
     if (!e.firstChild || !e.offsetParent) continue;
     const s = getComputedStyle(e);
+    if (s.position === 'absolute' && /rect\(0(px)?,? 0(px)?,? 0(px)?,? 0(px)?\)/.test(s.clip) && e.clientWidth <= 1) continue; // screen-reader-only label, hidden on purpose
     if ((s.overflowY === 'hidden' || s.overflow === 'hidden') && e.scrollHeight > e.clientHeight + 2 && s.textOverflow !== 'ellipsis' && !/-webkit-box/.test(s.display) && e.innerText.trim() && e.clientHeight > 0 && e.clientHeight < 200)
       clip.push(`${label(e)} "${e.innerText.trim().slice(0, 30)}" ${e.scrollHeight}>${e.clientHeight}`);
   }
