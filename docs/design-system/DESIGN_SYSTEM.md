@@ -184,6 +184,8 @@ Measured by `tools/ds-lint.js` on 3 Dec 2026:
 
 ## 9. Change log
 
+- **5 Dec 2026 (P&L Analysis views and charts):** `fix107`. P&L Analysis Overview, Properties, Cost structure and Monthly trend switch with the shared `data-fn-sw` switch; new live data for Properties, Cost structure and Monthly trend. Charts (page-scoped under `.bpv`, tokens only): `.bp-chw` / `.bp-ch` SVG charts (line, horizontal bar, stacked bar) with `.bp-bar` bars (not `.bar`, which is a global HTML bar rule), series colours `.s1`-`.s3` (`--chart-1..3`) and `.c1`-`.c6` (`--cat-1..6`), legend `.bp-lg`, hover / focus tooltip reuses `.tip`. Sheet tab strips on P&L Sheet, Variance and P&L Analysis (`.bp-lines`) are an even-column grid so the wrapped rows line up.
+
 - **5 Dec 2026 (Revenue Budget month tabs):** `fix106`. Revenue Budget shows one month at a time: a month tab strip (Apr 26 to Mar 27, then FY Summary) switches the panes with the shared `data-fn-sw` switch, instead of 13 stacked cards. No new styles.
 
 - **5 Dec 2026 (Salary Budget):** `fix105`. Budgets gets the Salary Budget tab. Live shows it to founders only, so the page shows the access screen (reuses `.mt-empty.pp-big` with the `lock` icon). No new styles.
