@@ -10,7 +10,7 @@ const widths = process.argv.slice(3).map(Number); if (!widths.length) widths.pus
   for (const W of widths) {
     const p = await b.newPage({ viewport: { width: W, height: 900 } }); p.on('pageerror', e => errs.push(W + ' ' + e.message));
     await p.goto(file + '#home'); await p.waitForTimeout(300);
-    const groups = await p.$$eval('.subnav .sub2', s => s.map(x => ({ id: x.id, mod: x.closest('.subnav').id, items: [...x.querySelectorAll('a:not([data-tabof])')].map(a => ({ h: a.getAttribute('href'), fv: a.dataset.fv || null })) })));
+    const groups = await p.$$eval('.subnav .sub2', s => s.filter(x => { const par = x.closest('.subnav').previousElementSibling; return !par || getComputedStyle(par).display !== 'none'; }).map(x => ({ id: x.id, mod: x.closest('.subnav').id, items: [...x.querySelectorAll('a:not([data-tabof])')].map(a => ({ h: a.getAttribute('href'), fv: a.dataset.fv || null })) })));
     const bad = []; let n = 0;
     const state = sub => p.evaluate(sub => { const v = [...document.querySelectorAll('main.view')].filter(m => !m.hidden); let head = document.getElementById(sub).previousElementSibling; while (head.classList.contains('v2-in')) head = head.previousElementSibling.previousElementSibling; /* fix96: merged items */
       const on = [...document.querySelectorAll('.v2-tabs a.on')].map(a => a.getAttribute('href'));

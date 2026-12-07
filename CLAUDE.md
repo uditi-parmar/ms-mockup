@@ -1,6 +1,6 @@
 # Moustache Management System (MS) redesign mockup
 
-One HTML file is the product: `mms-home.html` (and `mms-home-v2.html`, kept byte-identical). It holds one `<style>` block, the markup for every page, and one `<script>` block.
+One HTML file is the product: `mms-home.html`, plus `mms-home-v2.html`, which since fix137 (7 Dec 2026) has v2-only changes. It holds one `<style>` block, the markup for every page, and one `<script>` block.
 
 ## Before any UI change: read the design system
 
@@ -22,7 +22,7 @@ One HTML file is the product: `mms-home.html` (and `mms-home-v2.html`, kept byte
 - Tables fit with no sideways scroll at 1600, 1536, 1440, 1366 and 1280px, and never scroll vertically inside their own box. No overlapping text; controls stay inside their card.
 - No real names, emails, phone numbers or employee codes. Use made-up names or placeholders. No em dashes in UI text.
 - Live MS (`ms.moustachehotels.com`) is look-only: never click anything there that saves, creates or deletes.
-- Make changes with a small script in `tools/` that refuses to run twice, then copy `mms-home.html` over `mms-home-v2.html`.
+- Make changes with a small script in `tools/` that refuses to run twice. Run it on both files (never copy one file over the other); changes the user asks for on v2 only go in `mms-home-v2.html` only.
 
 ## Verify
 
