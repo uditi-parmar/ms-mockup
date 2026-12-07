@@ -184,6 +184,8 @@ Measured by `tools/ds-lint.js` on 3 Dec 2026:
 
 ## 9. Change log
 
+- **7 Dec 2026 (Audit section):** `fix124`. New Audit sidebar group from live MS (`.auv` views): Overview; Audits (All audits, Start New Audit); Action points (Action Points, Dashboard); Risk audits (Assessments, Dashboard, Trends, Risk Template); Question bank. Reuses the shared card, KPI strip, segment, chip, table and Business Control overview-card components. Page rules: `.au-2` two-column grid, `.au-scope`/`.au-opt` scope choice cards, `.au-areas`/`.au-area` area checkboxes, `.au-rtt` risk point table, `.au-rtf` add point and CSV template boxes. Risk parameters use chips: Operational `blue`, Financial `watch`, Compliance `na`; risk ratings use High `act`, Medium `watch`, Low `good`, Pending `na`.
+
 - **7 Dec 2026 (Laundry trend like live):** `fix123`. The Laundry Analytics Trend chart (`.bc-trend4`) now works like live MS: every property with laundry cost is a faint line in its own colour; pointing at a point brings that line forward with a dashed month guide, a bold month label and a tooltip card (`.bc-tip`) with the figures, the rank that month and the sum behind cost per room-night. Legend names (`.bc-lg4`) follow one property on click; the measure switch works. Adds 16 series colours `--series-1`..`--series-16` on `.bcv` (spread hues, 68% saturation, 50% lightness). Removes the fix121 org-average compare chart and ranked bars.
 
 - **7 Dec 2026 (Settings save bar):** `fix122`. The NC & Discount Settings save bar (`.bc-save`) is no longer sticky: it covered the cap table headers while scrolling. It sits at the end of the page.
