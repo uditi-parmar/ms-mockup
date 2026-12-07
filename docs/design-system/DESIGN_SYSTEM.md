@@ -184,6 +184,8 @@ Measured by `tools/ds-lint.js` on 3 Dec 2026:
 
 ## 9. Change log
 
+- **7 Dec 2026 (Business Control Team section):** `fix115`. New sidebar item Business Control Team with Overview, Cashbook (Budget, Issues, Summary tabs), NC & Discount and Laundry (Daily tracker, Monthly Summary, Monthly Calendar, Consumption / RN, Analytics, Custom Period Report tabs). Pages are scoped by `.bcv` and reuse `.card`, `.chip`, `.pp-seg`, `.hlp-kpis`, `.bp-alert` and the `.bp-chw` charts. Page-only rules: `.bc-k7` (7-up KPI row), wrapping text cells in the NC tables, and a fixed-layout Laundry calendar (`.bc-cal`, `col.bc-c0`, `col.bc-cm`, `--fs-11`) split into days 1 to 15 and 16 to 31 so it fits at 1280.
+
 - **7 Dec 2026 (Excel Import back link):** `fix114`. The Excel Import panel in Transformation > Projects starts with a "Back to Projects" link in the shared `.link` style with a left arrow (`.tf-back`, `--fs-13`).
 
 - **7 Dec 2026 (Transformation sidebar link):** `fix113`. Transformation has one page, so its sidebar item is a plain link to Projects (no dropdown or caret), highlighted by the shared `.nav a.on` rule. No new styles.
