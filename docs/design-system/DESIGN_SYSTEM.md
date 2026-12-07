@@ -184,6 +184,7 @@ Measured by `tools/ds-lint.js` on 3 Dec 2026:
 
 ## 9. Change log
 
+- **7 Dec 2026 (Audit overview columns):** `fix129`. The six Audit Overview cards now sit in two independent columns (`.au-col` inside `.au-2`), so a short card no longer leaves a gap under it (Needs attention starts right under Audit scores). Content is unchanged.
 - **7 Dec 2026 (Audit overview with lists and charts):** `fix128`. The Audit Overview is now a data overview built from what the section holds: a KPI strip (`.hlp-kpis`), shared bar lists (`.opx-bars` + `.hbar`) for audit scores and risk points by bank, a stacked bar (`.au-stk`, pass `--good-fg`, fail `--act-fg`, NA `--na-fg`; parameters Operational `--icon-blue`, Financial `--watch-fg`, Compliance `--na-fg`) with legend (`.au-lg`), and status lists (`.au-list` for needs attention, `.au-st` for action points and risk assessment). A zero value draws no bar. The fix127 page-guide cards and their `.au-ovl` rules are removed.
 - **7 Dec 2026 (Audit overview):** `fix127`. The Audit Overview is now a guide to the section: one shared overview card (`.bc-ovc`) per sidebar group (Audits, Action points, Risk audits, Question bank), each listing its pages with live's descriptions (`.au-ovl`). The shortcut card and the Recent audits table are removed from Overview (the audit list stays on All audits); the unused `.au-lnks` rule is removed.
 
