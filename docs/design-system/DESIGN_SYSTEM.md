@@ -184,6 +184,8 @@ Measured by `tools/ds-lint.js` on 3 Dec 2026:
 
 ## 9. Change log
 
+- **7 Dec 2026 (P&L Sheet toolbar and Edit):** `fix108`. P&L Sheet actions sit in one actions bar `.bp-acts` with labelled groups `.bp-ag` / `.bp-al` (Sheet, Zoho) and square-cornered icon buttons `.bp-btn` (`--r-10`, neutral `--border` outline), so they no longer look like tabs; Edit is the solid primary. Edit mode as on live: Save / Cancel replace Edit, the Zoho group hides, Freeze month and Explanation are disabled, editable rows (`tr[data-bp-ed]`) turn into `.bp-cell` inputs on a `--pale` band, with a `.bp-editnote` strip. Sheet tabs are underlined in-card tabs (`.as-tabs` in `.bp-tabcard`) with an icon Download button. The Direct Exp split warning is a `.bp-alert` box (`--watch-*`).
+
 - **5 Dec 2026 (P&L Analysis views and charts):** `fix107`. P&L Analysis Overview, Properties, Cost structure and Monthly trend switch with the shared `data-fn-sw` switch; new live data for Properties, Cost structure and Monthly trend. Charts (page-scoped under `.bpv`, tokens only): `.bp-chw` / `.bp-ch` SVG charts (line, horizontal bar, stacked bar) with `.bp-bar` bars (not `.bar`, which is a global HTML bar rule), series colours `.s1`-`.s3` (`--chart-1..3`) and `.c1`-`.c6` (`--cat-1..6`), legend `.bp-lg`, hover / focus tooltip reuses `.tip`. Sheet tab strips on P&L Sheet, Variance and P&L Analysis (`.bp-lines`) are an even-column grid so the wrapped rows line up.
 
 - **5 Dec 2026 (Revenue Budget month tabs):** `fix106`. Revenue Budget shows one month at a time: a month tab strip (Apr 26 to Mar 27, then FY Summary) switches the panes with the shared `data-fn-sw` switch, instead of 13 stacked cards. No new styles.
