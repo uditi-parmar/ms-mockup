@@ -184,6 +184,8 @@ Measured by `tools/ds-lint.js` on 3 Dec 2026:
 
 ## 9. Change log
 
+- **7 Dec 2026 (Laundry chart card class):** `fix126`. The Laundry Analytics chart hover card is now `.bc-ctip`. It had used `.bc-tip`, the class of the Laundry Daily tracker's "Tip: how the balance works" box, which made that box float over the page tabs.
+
 - **7 Dec 2026 (Property Handover section):** `fix125`. New Property Handover sidebar group from live MS (`.phv` views): Overview and Handovers (the same in-handover list, as on live), plus one page per handover with the live tabs Handover Gates, Requirements & Assets, Inspections & Snag Register and Completion & Document. Start handover opens the shared dialog (`.hlp-photo.dre`). Page rules: `.ph-hd` header with `.ph-ready`, `.ph-gate`/`.ph-items` gate checklists (Required uses chip `act`), `.ph-chk` completion checklist (pass `--good-fg`, fail `--act-fg`), `.ph-rd` ready bar on the shared `.hbar`.
 
 - **7 Dec 2026 (Audit section):** `fix124`. New Audit sidebar group from live MS (`.auv` views): Overview; Audits (All audits, Start New Audit); Action points (Action Points, Dashboard); Risk audits (Assessments, Dashboard, Trends, Risk Template); Question bank. Reuses the shared card, KPI strip, segment, chip, table and Business Control overview-card components. Page rules: `.au-2` two-column grid, `.au-scope`/`.au-opt` scope choice cards, `.au-areas`/`.au-area` area checkboxes, `.au-rtt` risk point table, `.au-rtf` add point and CSV template boxes. Risk parameters use chips: Operational `blue`, Financial `watch`, Compliance `na`; risk ratings use High `act`, Medium `watch`, Low `good`, Pending `na`.
