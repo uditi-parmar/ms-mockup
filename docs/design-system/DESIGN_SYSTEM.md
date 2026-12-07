@@ -184,6 +184,8 @@ Measured by `tools/ds-lint.js` on 3 Dec 2026:
 
 ## 9. Change log
 
+- **7 Dec 2026 (Audit overview):** `fix127`. The Audit Overview is now a guide to the section: one shared overview card (`.bc-ovc`) per sidebar group (Audits, Action points, Risk audits, Question bank), each listing its pages with live's descriptions (`.au-ovl`). The shortcut card and the Recent audits table are removed from Overview (the audit list stays on All audits); the unused `.au-lnks` rule is removed.
+
 - **7 Dec 2026 (Laundry chart card class):** `fix126`. The Laundry Analytics chart hover card is now `.bc-ctip`. It had used `.bc-tip`, the class of the Laundry Daily tracker's "Tip: how the balance works" box, which made that box float over the page tabs.
 
 - **7 Dec 2026 (Property Handover section):** `fix125`. New Property Handover sidebar group from live MS (`.phv` views): Overview and Handovers (the same in-handover list, as on live), plus one page per handover with the live tabs Handover Gates, Requirements & Assets, Inspections & Snag Register and Completion & Document. Start handover opens the shared dialog (`.hlp-photo.dre`). Page rules: `.ph-hd` header with `.ph-ready`, `.ph-gate`/`.ph-items` gate checklists (Required uses chip `act`), `.ph-chk` completion checklist (pass `--good-fg`, fail `--act-fg`), `.ph-rd` ready bar on the shared `.hbar`.
