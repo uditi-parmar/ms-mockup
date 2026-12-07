@@ -184,6 +184,8 @@ Measured by `tools/ds-lint.js` on 3 Dec 2026:
 
 ## 9. Change log
 
+- **7 Dec 2026 (Excel Import back link):** `fix114`. The Excel Import panel in Transformation > Projects starts with a "Back to Projects" link in the shared `.link` style with a left arrow (`.tf-back`, `--fs-13`).
+
 - **7 Dec 2026 (Transformation sidebar link):** `fix113`. Transformation has one page, so its sidebar item is a plain link to Projects (no dropdown or caret), highlighted by the shared `.nav a.on` rule. No new styles.
 
 - **7 Dec 2026 (Transformation, one page):** `fix112`. The Excel Import tab is removed; Transformation has one page, Projects. Excel Import opens as a panel inside Projects (`data-fn-p="imp"`) from the header button and the Quick links button, like New project, with Cancel back to the list. No new styles.

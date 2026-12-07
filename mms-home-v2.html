@@ -3816,6 +3816,8 @@ td .mono-nm{font-family:var(--font-mono);font-size:var(--fs-12);font-weight:var(
 .tfv .tf-imp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .tfv .tf-intro{margin:0}
 .tfv .tf-imp .fld{margin-top:auto}
+/* fix114: back link on the Excel Import panel */
+.tfv .tf-back{align-self:flex-start;font-size:var(--fs-13)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -11946,6 +11948,7 @@ Other</textarea></label></div><p class="mt-note">Stages are deliberately not edi
       <section class="card panel tf-foot"><button type="button" class="btn-ghost sm" data-tf-go="list">Cancel</button><button class="btn-ghost sm" type="button" data-rvm-x="Save as draft">Save as draft</button><button class="btn-solid" type="button" data-rvm-x="Submit for approval">Submit for approval &#8594;</button></section>
         </div>
         <div class="fn-pane" data-fn-p="imp" hidden>
+      <button type="button" class="link tf-back" data-tf-go="list">&#8592; Back to Projects</button>
       <section class="card panel"><div class="mod-h"><div><h3>Import from legacy Sheet</h3><p class="mt-note">One-shot import for the standalone MH Transformation Portal Apps Script. For each tab below, copy the data from Google Sheets (Select all, then Copy works; CSV download works; raw JSON works) and paste it in. Dry-run shows what would be inserted without writing anything.</p></div></div></section>
       <div class="tf-imp"><section class="card panel tf-form"><div class="mod-h"><h3>Projects</h3><span class="chip na nodot">empty</span></div><p class="mt-note">Columns: id, name, property, type, status, startDate, endDate, totalBudget, amountSpent, approvedBy, approvedDate, createdBy, createdAt, description</p><label class="fld"><textarea rows="10" placeholder="Paste CSV (with header row) or JSON array..." aria-label="Projects data"></textarea></label></section><section class="card panel tf-form"><div class="mod-h"><h3>Activities</h3><span class="chip na nodot">empty</span></div><p class="mt-note">Columns: id, projectId, code, description, category, qty, unit, rate, budget, spent</p><label class="fld"><textarea rows="10" placeholder="Paste CSV (with header row) or JSON array..." aria-label="Activities data"></textarea></label></section><section class="card panel tf-form"><div class="mod-h"><h3>Payments</h3><span class="chip na nodot">empty</span></div><p class="mt-note">Columns: id, projectId, activityCode, vendor, amount, mode, status, financeStatus, requestedBy, requestedDate, approvedBy, approvedDate, paidBy, paidDate, remarks, financeRemarks, utrRef</p><label class="fld"><textarea rows="10" placeholder="Paste CSV (with header row) or JSON array..." aria-label="Payments data"></textarea></label></section></div>
       <section class="card panel tf-foot"><button type="button" class="btn-ghost sm" data-tf-go="list">Cancel</button><button class="btn-ghost sm" type="button" data-rvm-x="Dry-run">Dry-run</button><button class="btn-solid" type="button" data-rvm-x="Run import">Run import</button></section>
