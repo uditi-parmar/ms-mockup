@@ -184,6 +184,8 @@ Measured by `tools/ds-lint.js` on 3 Dec 2026:
 
 ## 9. Change log
 
+- **7 Dec 2026 (Laundry trend like live):** `fix123`. The Laundry Analytics Trend chart (`.bc-trend4`) now works like live MS: every property with laundry cost is a faint line in its own colour; pointing at a point brings that line forward with a dashed month guide, a bold month label and a tooltip card (`.bc-tip`) with the figures, the rank that month and the sum behind cost per room-night. Legend names (`.bc-lg4`) follow one property on click; the measure switch works. Adds 16 series colours `--series-1`..`--series-16` on `.bcv` (spread hues, 68% saturation, 50% lightness). Removes the fix121 org-average compare chart and ranked bars.
+
 - **7 Dec 2026 (Settings save bar):** `fix122`. The NC & Discount Settings save bar (`.bc-save`) is no longer sticky: it covered the cap table headers while scrolling. It sits at the end of the page.
 
 - **7 Dec 2026 (Simpler Laundry trend, sidebar row):** `fix121`. Laundry Analytics Trend (`.bc-trend3`) shows one line by default, the org average in `--ink` with its value on every month. "Compare with" (`.bc-cmp`) adds one property in `--icon-blue`; the scale fits what is shown, org labels that would collide are dropped, and each month has a hover tooltip with both values. Below it, "Average by property" (`.bc-bars`, `.bc-bl`) is a ranked bar list with the org average as a dashed marker; bars above the org average are blue, the rest grey, and clicking one compares it. Replaces the grey-lines chart from `fix120` (its `.bc-trend2` / `.bc-plist` / `.bc-follow` rules are removed). Sidebar: the "Business Control Team" row grows to two lines (auto height, `line-height:1.25`) instead of spilling out of its 29px box.
