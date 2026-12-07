@@ -3905,6 +3905,13 @@ td .mono-nm{font-family:var(--font-mono);font-size:var(--fs-12);font-weight:var(
 .ph-dlg .ph-nho{padding:10px 12px;border:1px solid var(--border);border-radius:var(--r-10);background:var(--surface-2)}
 .auv .au-dash{display:flex;flex-direction:column;gap:16px}
 .auv .au-col{display:flex;flex-direction:column;gap:16px;min-width:0}
+.auv .au-hm{table-layout:fixed;width:100%}
+.auv .au-hm th{white-space:normal;vertical-align:bottom;line-height:1.25}
+.auv .au-hm thead th.au-hd{height:132px;padding:8px 0}
+.auv .au-hm thead th.au-hd span{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;text-align:left}
+.auv .au-hm th:first-child{width:14%}
+.auv .au-hm td.fn-c{text-align:center}
+.auv .au-hm tfoot td{background:var(--surface-2);font-weight:var(--fw-semibold);border-top:1px solid var(--border);position:static}
 .auv .au-bars>div,.auv .au-stks>div{grid-template-columns:minmax(0,200px) minmax(0,1fr) 84px}
 .auv .au-bars>div>span small,.auv .au-stks>div>span small{display:block;font-size:var(--fs-11-5);color:var(--muted)}
 .auv .au-stks{display:flex;flex-direction:column;gap:10px}
@@ -13008,9 +13015,15 @@ persn a mam ⇒ Person A Mam</textarea></label>
         <div class="bc-chips"><span class="chip act nodot">High Risk: 0</span><span class="chip watch nodot">Medium Risk: 0</span><span class="chip good nodot">Low Risk: 0</span><span class="chip na nodot">Pending: 0</span></div>
       </section>
       <section class="card panel">
+        <div class="mod-h"><div><h3>Risk by department</h3><p class="mt-note">Rated cells</p></div></div>
+        <div class="tbl-wrap"><table class="compact fn-t au-rbd"><thead><tr><th>Department</th><th class="r">High</th><th class="r">Medium</th><th class="r">Low</th></tr></thead>
+          <tbody><tr><td>Human Resource</td><td class="r num">0</td><td class="r num">0</td><td class="r num">0</td></tr><tr><td>Finance</td><td class="r num">0</td><td class="r num">0</td><td class="r num">0</td></tr><tr><td>Marketing</td><td class="r num">0</td><td class="r num">0</td><td class="r num">0</td></tr><tr><td>Revenue</td><td class="r num">0</td><td class="r num">0</td><td class="r num">0</td></tr><tr><td>Engineering</td><td class="r num">0</td><td class="r num">0</td><td class="r num">0</td></tr><tr><td>Housekeeping</td><td class="r num">0</td><td class="r num">0</td><td class="r num">0</td></tr><tr><td>Front Office</td><td class="r num">0</td><td class="r num">0</td><td class="r num">0</td></tr><tr><td>F&amp;B Service</td><td class="r num">0</td><td class="r num">0</td><td class="r num">0</td></tr><tr><td>F&amp;B Kitchen</td><td class="r num">0</td><td class="r num">0</td><td class="r num">0</td></tr><tr><td>B2C</td><td class="r num">0</td><td class="r num">0</td><td class="r num">0</td></tr><tr><td>B2B</td><td class="r num">0</td><td class="r num">0</td><td class="r num">0</td></tr><tr><td>Review Based (Rannkly)</td><td class="r num">0</td><td class="r num">0</td><td class="r num">0</td></tr></tbody></table></div>
+      </section>
+      <section class="card panel">
         <div class="mod-h"><div><h3>Review Based Risk Assessments</h3><p class="mt-note">2025-07-01 to 2026-07-01 · 0 properties</p></div></div>
         <div class="bc-row bc-left"><label class="fld bc-nolbl au-q"><span>Search</span><input type="search" placeholder="Search property..." aria-label="Search"></label><label class="fld bc-nolbl au-f"><span>Tier</span><select aria-label="Tier"><option>All tiers</option></select></label><label class="fld bc-nolbl au-f"><span>Status</span><select aria-label="Status"><option>All statuses</option></select></label><label class="fld bc-nolbl au-f"><span>Rating</span><select aria-label="Rating"><option>All ratings</option></select></label></div>
-        <p class="empty-s">The chosen property is not part of the risk assessment.</p>
+        <div class="tbl-wrap"><table class="compact fn-t"><thead><tr><th>Property</th><th>Tier</th><th>Status</th><th>Overall rating</th></tr></thead>
+          <tbody><tr><td colspan="4" class="empty-s">The chosen property is not part of the risk assessment.</td></tr></tbody></table></div>
       </section>
     </main>
     <main class="content view mtv fnv bpv bcv auv" id="view-au-rad" hidden>
@@ -13023,7 +13036,11 @@ persn a mam ⇒ Person A Mam</textarea></label>
         <div class="bc-row bc-left"><span class="mt-note">Legend:</span><span class="chip act nodot">High Risk</span><span class="chip watch nodot">Medium Risk</span><span class="chip good nodot">Low Risk</span><span class="chip na nodot">Pending</span><span class="chip na nodot">N/A (out of tier)</span><span class="mt-note">&#9873; = flagged points · &#128206; = evidence attached</span></div>
         <div class="bc-row bc-left"><b>Evidence coverage</b><span class="mt-note">0/0 applicable departments have evidence · 0 attachments total</span></div>
       </section>
-      <section class="card panel"><p class="empty-s">No properties to show for this assessment.</p></section>
+      <section class="card panel">
+        <div class="tbl-wrap"><table class="compact fn-t au-hm"><thead><tr><th>Property</th><th class="fn-c au-hd"><span>Human Resource</span></th><th class="fn-c au-hd"><span>Finance</span></th><th class="fn-c au-hd"><span>Marketing</span></th><th class="fn-c au-hd"><span>Revenue</span></th><th class="fn-c au-hd"><span>Engineering</span></th><th class="fn-c au-hd"><span>Housekeeping</span></th><th class="fn-c au-hd"><span>Front Office</span></th><th class="fn-c au-hd"><span>F&amp;B Service</span></th><th class="fn-c au-hd"><span>F&amp;B Kitchen</span></th><th class="fn-c au-hd"><span>B2C</span></th><th class="fn-c au-hd"><span>B2B</span></th><th class="fn-c au-hd"><span>Review Based (Rannkly)</span></th><th class="fn-c">Overall</th><th class="fn-c" title="High-risk departments">H</th><th class="fn-c"><span title="Evidence attached" aria-label="Evidence attached">&#128206;</span></th></tr></thead>
+          <tbody><tr><td colspan="16" class="empty-s">No properties to show for this assessment.</td></tr></tbody>
+          <tfoot><tr><td>High-risk count</td><td class="fn-c num">0</td><td class="fn-c num">0</td><td class="fn-c num">0</td><td class="fn-c num">0</td><td class="fn-c num">0</td><td class="fn-c num">0</td><td class="fn-c num">0</td><td class="fn-c num">0</td><td class="fn-c num">0</td><td class="fn-c num">0</td><td class="fn-c num">0</td><td class="fn-c num">0</td><td></td><td></td><td></td></tr></tfoot></table></div>
+      </section>
     </main>
     <main class="content view mtv fnv bpv bcv auv" id="view-au-rat" hidden>
       <section class="f-head">
