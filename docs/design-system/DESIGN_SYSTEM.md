@@ -184,6 +184,7 @@ Measured by `tools/ds-lint.js` on 3 Dec 2026:
 
 ## 9. Change log
 
+- **fix154 (8 Dec 2026):** Operations › Laundry: removed the Laundry hub tab and page (`#view-op-ld`). The Laundry group and the Operations overview "Open Laundry" button now open Daily tracker (`#op-ldtrk`). No style changes.
 - **fix153 (8 Dec 2026):** Sidebar property picker takes several properties: tick boxes (`.sp-o`), Select all / Clear (`.sp-acts`), Apply (`.sp-foot`, `btn-solid sm`). The button shows All properties, the one name, or N properties with N on the badge. Top bar search `#q-global` now lists matching sidebar pages as you type (`.q-res` under `.search`, `--shadow-menu`, `--r-12`); arrows, Enter or click open the page, Esc closes.
 - **8 Dec 2026 (Sidebar property picker, Download the app):** `fix152`, both files. Under the logo the sidebar now has the live property picker (`.side-prop`: `--icon-blue` "All" badge, name, count, caret) between two `--side-line` rules; it opens a list with a filter box (`.sp-menu`, `.sp-q`, `.sp-list`) and picking a property updates the button. No second search box: the top bar already has one. The foot card "Upgrade Plan" is now "Download the app" (`a.upgrade`, `.app-ic` on `--icon-blue`).
 - **8 Dec 2026 (What's new width, logout popup):** `fix151`, both files. What's new cards now use the full page width. The Log Out popup is a centred confirm (`.lo-body`: logout icon on `--act-bg` / `--act-fg`, title, one-line note; `.lo-foot`: Cancel and Logout as two equal buttons), 360px wide, no header bar.
