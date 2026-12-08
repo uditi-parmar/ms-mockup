@@ -121,10 +121,22 @@ svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .side-prop .sp-q{display:flex;align-items:center;gap:8px;padding:0 8px;height:32px;border-radius:var(--r-8);border:1px solid var(--side-line);color:var(--side-label)}
 .side-prop .sp-q .i{width:14px}
 .side-prop .sp-q input{flex:1;min-width:0;border:0;background:none;color:var(--on-accent);font-size:var(--fs-12-5);outline:0}
-.side-prop .sp-list{display:flex;flex-direction:column;max-height:260px;overflow:auto;margin-top:6px}
-.side-prop .sp-list button{border:0;background:none;text-align:left;padding:6px 8px;border-radius:var(--r-6);color:var(--side-text);font-size:var(--fs-12-5);cursor:pointer}
-.side-prop .sp-list button:hover{background:var(--side-line)}
-.side-prop .sp-list button.on{color:var(--on-accent);font-weight:var(--fw-semibold);background:var(--side-active)}
+.side-prop .sp-acts{display:flex;justify-content:space-between;margin-top:6px}
+.side-prop .sp-acts button{border:0;background:none;padding:4px 6px;color:var(--side-text);font-size:var(--fs-12);font-weight:var(--fw-semibold);cursor:pointer;border-radius:var(--r-6)}
+.side-prop .sp-acts button:hover{background:var(--side-line)}
+.side-prop .sp-list{display:flex;flex-direction:column;max-height:240px;overflow:auto;margin-top:4px}
+.side-prop .sp-o{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:var(--r-6);color:var(--side-text);font-size:var(--fs-12-5);cursor:pointer}
+.side-prop .sp-o:hover{background:var(--side-line)}
+.side-prop .sp-o input{flex:none;margin:0;accent-color:var(--icon-blue)}
+.side-prop .sp-o[hidden]{display:none}
+.side-prop .sp-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid var(--side-line);font-size:var(--fs-12);color:var(--side-label)}
+.q-wrap{position:relative}
+.q-res{position:absolute;top:calc(100% + 6px);left:0;width:max(100%,380px);max-height:360px;overflow:auto;padding:6px;background:var(--surface);border:1px solid var(--border);border-radius:var(--r-12);box-shadow:var(--shadow-menu);z-index:60}
+.q-res button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;padding:7px 10px;border:0;border-radius:var(--r-8);background:none;text-align:left;cursor:pointer}
+.q-res button b{font-size:var(--fs-13);font-weight:var(--fw-semibold);color:var(--ink)}
+.q-res button span{font-size:var(--fs-11-5);color:var(--muted)}
+.q-res button.on,.q-res button:hover{background:var(--surface-2)}
+.q-res .q-none{margin:0;padding:10px;font-size:var(--fs-12-5);color:var(--muted)}
 .upgrade .app-ic{flex:none;width:28px;height:28px;border-radius:var(--r-8);background:var(--icon-blue);color:var(--on-accent);display:grid;place-items:center}
 .upgrade .app-ic .i{width:15px}
 a.upgrade{text-decoration:none;color:inherit}
@@ -4653,54 +4665,55 @@ td .mono-nm{font-family:var(--font-mono);font-size:var(--fs-12);font-weight:var(
       <button type="button" class="sp-btn" aria-expanded="false" aria-controls="sp-menu" data-sp-toggle><span class="sp-badge" data-sp-badge>All</span><span class="sp-t"><b data-sp-name>All properties</b><small data-sp-count>45 properties</small></span><svg class="i sp-caret"><use href="#chevd"/></svg></button>
       <div class="sp-menu" id="sp-menu" hidden>
         <label class="sp-q"><svg class="i"><use href="#search"/></svg><input type="search" placeholder="Find a property..." aria-label="Find a property" data-sp-q></label>
-        <div class="sp-list" role="listbox" aria-label="Property">
-          <button type="button" role="option" class="on" aria-selected="true" data-sp="">All properties</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Bhimtal Select">Bhimtal Select</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Bir Hostel">Bir Hostel</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Daman Hostel">Daman Hostel</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Delhi Hostel">Delhi Hostel</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Gangtok Hostel">Gangtok Hostel</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Goa Luxuria">Goa Luxuria</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Gokarna Luxuria">Gokarna Luxuria</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Jaipur Hostel">Jaipur Hostel</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Jaisalmer Hostel">Jaisalmer Hostel</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Jawai Luxuria">Jawai Luxuria</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Jodhpur Hostel">Jodhpur Hostel</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Khajuraho Hostel">Khajuraho Hostel</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Kings Abode Ranakpur">Kings Abode Ranakpur</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Koksar Luxuria">Koksar Luxuria</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Lonavala Hostel">Lonavala Hostel</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Manali Hostel">Manali Hostel</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Manali Select">Manali Select</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Mcleodganj Select">Mcleodganj Select</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Moustache Camps Jaisalmer">Moustache Camps Jaisalmer</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Moustache Hostel Palolem">Moustache Hostel Palolem</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Moustache Hostel Tapovan, Rishikesh">Moustache Hostel Tapovan, Rishikesh</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Moustache Luxuria Jim Corbett">Moustache Luxuria Jim Corbett</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Mukteshwar Select">Mukteshwar Select</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Mussoorie Select">Mussoorie Select</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Nainital Hostel">Nainital Hostel</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Nainital Select">Nainital Select</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Naukuchiatal Select">Naukuchiatal Select</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Pahalgam Hostel">Pahalgam Hostel</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Pushkar Hostel">Pushkar Hostel</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Ranthambore">Ranthambore</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Rishikesh Luxuria">Rishikesh Luxuria</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Rishikesh Riverside">Rishikesh Riverside</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Rishikesh Select">Rishikesh Select</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Rishikesh Select Mohanchatti">Rishikesh Select Mohanchatti</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Sales B2C">Sales B2C</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Shoja Hostel">Shoja Hostel</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Sisodia Bagh">Sisodia Bagh</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Srinagar Hostel">Srinagar Hostel</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Srinagar Houseboat Select">Srinagar Houseboat Select</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Udaipur Hostel">Udaipur Hostel</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Udaipur Luxuria">Udaipur Luxuria</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Udaipur Select Haridasji">Udaipur Select Haridasji</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Udaipur Verandah">Udaipur Verandah</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Varanasi Hostel">Varanasi Hostel</button>
-          <button type="button" role="option" aria-selected="false" data-sp="Varanasi Luxuria">Varanasi Luxuria</button>
+        <div class="sp-acts"><button type="button" data-sp-all>Select all</button><button type="button" data-sp-none>Clear</button></div>
+        <div class="sp-list" role="group" aria-label="Properties">
+          <label class="sp-o"><input type="checkbox" value="Bhimtal Select" data-sp-ck checked> <span>Bhimtal Select</span></label>
+          <label class="sp-o"><input type="checkbox" value="Bir Hostel" data-sp-ck checked> <span>Bir Hostel</span></label>
+          <label class="sp-o"><input type="checkbox" value="Daman Hostel" data-sp-ck checked> <span>Daman Hostel</span></label>
+          <label class="sp-o"><input type="checkbox" value="Delhi Hostel" data-sp-ck checked> <span>Delhi Hostel</span></label>
+          <label class="sp-o"><input type="checkbox" value="Gangtok Hostel" data-sp-ck checked> <span>Gangtok Hostel</span></label>
+          <label class="sp-o"><input type="checkbox" value="Goa Luxuria" data-sp-ck checked> <span>Goa Luxuria</span></label>
+          <label class="sp-o"><input type="checkbox" value="Gokarna Luxuria" data-sp-ck checked> <span>Gokarna Luxuria</span></label>
+          <label class="sp-o"><input type="checkbox" value="Jaipur Hostel" data-sp-ck checked> <span>Jaipur Hostel</span></label>
+          <label class="sp-o"><input type="checkbox" value="Jaisalmer Hostel" data-sp-ck checked> <span>Jaisalmer Hostel</span></label>
+          <label class="sp-o"><input type="checkbox" value="Jawai Luxuria" data-sp-ck checked> <span>Jawai Luxuria</span></label>
+          <label class="sp-o"><input type="checkbox" value="Jodhpur Hostel" data-sp-ck checked> <span>Jodhpur Hostel</span></label>
+          <label class="sp-o"><input type="checkbox" value="Khajuraho Hostel" data-sp-ck checked> <span>Khajuraho Hostel</span></label>
+          <label class="sp-o"><input type="checkbox" value="Kings Abode Ranakpur" data-sp-ck checked> <span>Kings Abode Ranakpur</span></label>
+          <label class="sp-o"><input type="checkbox" value="Koksar Luxuria" data-sp-ck checked> <span>Koksar Luxuria</span></label>
+          <label class="sp-o"><input type="checkbox" value="Lonavala Hostel" data-sp-ck checked> <span>Lonavala Hostel</span></label>
+          <label class="sp-o"><input type="checkbox" value="Manali Hostel" data-sp-ck checked> <span>Manali Hostel</span></label>
+          <label class="sp-o"><input type="checkbox" value="Manali Select" data-sp-ck checked> <span>Manali Select</span></label>
+          <label class="sp-o"><input type="checkbox" value="Mcleodganj Select" data-sp-ck checked> <span>Mcleodganj Select</span></label>
+          <label class="sp-o"><input type="checkbox" value="Moustache Camps Jaisalmer" data-sp-ck checked> <span>Moustache Camps Jaisalmer</span></label>
+          <label class="sp-o"><input type="checkbox" value="Moustache Hostel Palolem" data-sp-ck checked> <span>Moustache Hostel Palolem</span></label>
+          <label class="sp-o"><input type="checkbox" value="Moustache Hostel Tapovan, Rishikesh" data-sp-ck checked> <span>Moustache Hostel Tapovan, Rishikesh</span></label>
+          <label class="sp-o"><input type="checkbox" value="Moustache Luxuria Jim Corbett" data-sp-ck checked> <span>Moustache Luxuria Jim Corbett</span></label>
+          <label class="sp-o"><input type="checkbox" value="Mukteshwar Select" data-sp-ck checked> <span>Mukteshwar Select</span></label>
+          <label class="sp-o"><input type="checkbox" value="Mussoorie Select" data-sp-ck checked> <span>Mussoorie Select</span></label>
+          <label class="sp-o"><input type="checkbox" value="Nainital Hostel" data-sp-ck checked> <span>Nainital Hostel</span></label>
+          <label class="sp-o"><input type="checkbox" value="Nainital Select" data-sp-ck checked> <span>Nainital Select</span></label>
+          <label class="sp-o"><input type="checkbox" value="Naukuchiatal Select" data-sp-ck checked> <span>Naukuchiatal Select</span></label>
+          <label class="sp-o"><input type="checkbox" value="Pahalgam Hostel" data-sp-ck checked> <span>Pahalgam Hostel</span></label>
+          <label class="sp-o"><input type="checkbox" value="Pushkar Hostel" data-sp-ck checked> <span>Pushkar Hostel</span></label>
+          <label class="sp-o"><input type="checkbox" value="Ranthambore" data-sp-ck checked> <span>Ranthambore</span></label>
+          <label class="sp-o"><input type="checkbox" value="Rishikesh Luxuria" data-sp-ck checked> <span>Rishikesh Luxuria</span></label>
+          <label class="sp-o"><input type="checkbox" value="Rishikesh Riverside" data-sp-ck checked> <span>Rishikesh Riverside</span></label>
+          <label class="sp-o"><input type="checkbox" value="Rishikesh Select" data-sp-ck checked> <span>Rishikesh Select</span></label>
+          <label class="sp-o"><input type="checkbox" value="Rishikesh Select Mohanchatti" data-sp-ck checked> <span>Rishikesh Select Mohanchatti</span></label>
+          <label class="sp-o"><input type="checkbox" value="Sales B2C" data-sp-ck checked> <span>Sales B2C</span></label>
+          <label class="sp-o"><input type="checkbox" value="Shoja Hostel" data-sp-ck checked> <span>Shoja Hostel</span></label>
+          <label class="sp-o"><input type="checkbox" value="Sisodia Bagh" data-sp-ck checked> <span>Sisodia Bagh</span></label>
+          <label class="sp-o"><input type="checkbox" value="Srinagar Hostel" data-sp-ck checked> <span>Srinagar Hostel</span></label>
+          <label class="sp-o"><input type="checkbox" value="Srinagar Houseboat Select" data-sp-ck checked> <span>Srinagar Houseboat Select</span></label>
+          <label class="sp-o"><input type="checkbox" value="Udaipur Hostel" data-sp-ck checked> <span>Udaipur Hostel</span></label>
+          <label class="sp-o"><input type="checkbox" value="Udaipur Luxuria" data-sp-ck checked> <span>Udaipur Luxuria</span></label>
+          <label class="sp-o"><input type="checkbox" value="Udaipur Select Haridasji" data-sp-ck checked> <span>Udaipur Select Haridasji</span></label>
+          <label class="sp-o"><input type="checkbox" value="Udaipur Verandah" data-sp-ck checked> <span>Udaipur Verandah</span></label>
+          <label class="sp-o"><input type="checkbox" value="Varanasi Hostel" data-sp-ck checked> <span>Varanasi Hostel</span></label>
+          <label class="sp-o"><input type="checkbox" value="Varanasi Luxuria" data-sp-ck checked> <span>Varanasi Luxuria</span></label>
         </div>
+        <div class="sp-foot"><span data-sp-n>45 selected</span><button type="button" class="btn-solid sm" data-sp-apply>Apply</button></div>
       </div>
     </div>
     <nav class="nav">
@@ -24431,25 +24444,85 @@ document.addEventListener('click', e => {
 /* ---------- fix150: Log Out asks first ---------- */
 document.addEventListener('click', e => { if (e.target.closest('[data-logout]')) { e.preventDefault(); document.getElementById('lo-d').showModal(); } });
 
-/* ---------- fix152: sidebar property picker ---------- */
+/* ---------- fix152 + fix153: sidebar property picker (several properties) ---------- */
 (() => {
   const box = document.querySelector('.side-prop'); if (!box) return;
   const btn = box.querySelector('[data-sp-toggle]'), menu = box.querySelector('#sp-menu'), q = box.querySelector('[data-sp-q]');
-  const open = on => { menu.hidden = !on; btn.setAttribute('aria-expanded', on); if (on) { q.value = ''; filter(); q.focus(); } };
-  const filter = () => { const t = q.value.trim().toLowerCase(); box.querySelectorAll('[data-sp]').forEach(o => { o.hidden = !!t && !o.textContent.toLowerCase().includes(t); }); };
+  const cks = () => [...box.querySelectorAll('[data-sp-ck]')];
+  let saved = cks().map(c => c.checked);
+  const count = () => { box.querySelector('[data-sp-n]').textContent = cks().filter(c => c.checked).length + ' selected'; };
+  const filter = () => { const t = q.value.trim().toLowerCase(); box.querySelectorAll('.sp-o').forEach(o => { o.hidden = !!t && !o.textContent.toLowerCase().includes(t); }); };
+  const open = on => {
+    if (!on && !menu.hidden) cks().forEach((c, i) => { c.checked = saved[i]; });
+    menu.hidden = !on; btn.setAttribute('aria-expanded', on);
+    if (on) { q.value = ''; filter(); count(); q.focus(); }
+  };
+  const label = () => {
+    const on = cks().filter(c => c.checked).map(c => c.value), all = cks().length;
+    const one = on.length === 1, every = !on.length || on.length === all;
+    box.querySelector('[data-sp-name]').textContent = every ? 'All properties' : one ? on[0] : on.length + ' properties';
+    box.querySelector('[data-sp-count]').textContent = every ? all + ' properties' : one ? '1 property' : on.length + ' of ' + all + ' properties';
+    box.querySelector('[data-sp-badge]').textContent = every ? 'All' : one ? on[0].split(/[\s,]+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() : on.length;
+  };
   btn.addEventListener('click', () => open(menu.hidden));
   q.addEventListener('input', filter);
+  box.addEventListener('change', e => { if (e.target.matches('[data-sp-ck]')) count(); });
   box.addEventListener('click', e => {
-    const o = e.target.closest('[data-sp]'); if (!o) return;
-    box.querySelectorAll('[data-sp]').forEach(x => { const on = x === o; x.classList.toggle('on', on); x.setAttribute('aria-selected', on); });
-    const p = o.dataset.sp;
-    box.querySelector('[data-sp-name]').textContent = p || 'All properties';
-    box.querySelector('[data-sp-count]').textContent = p ? '1 property' : '45 properties';
-    box.querySelector('[data-sp-badge]').textContent = p ? p.split(/[\s,]+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase() : 'All';
-    open(false);
+    if (e.target.closest('[data-sp-all]')) { cks().forEach(c => { if (!c.closest('.sp-o').hidden) c.checked = true; }); count(); }
+    if (e.target.closest('[data-sp-none]')) { cks().forEach(c => { if (!c.closest('.sp-o').hidden) c.checked = false; }); count(); }
+    if (e.target.closest('[data-sp-apply]')) { saved = cks().map(c => c.checked); label(); open(false); btn.focus(); }
   });
   document.addEventListener('click', e => { if (!menu.hidden && !box.contains(e.target)) open(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { open(false); btn.focus(); } });
+})();
+
+/* ---------- fix153: top bar search finds any page in the sidebar ---------- */
+(() => {
+  const inp = document.getElementById('q-global'); if (!inp) return;
+  const wrap = inp.closest('.search'); wrap.classList.add('q-wrap');
+  const box = document.createElement('div'); box.className = 'q-res'; box.id = 'q-res'; box.setAttribute('role', 'listbox'); box.hidden = true; wrap.appendChild(box);
+  inp.setAttribute('role', 'combobox'); inp.setAttribute('aria-controls', 'q-res'); inp.setAttribute('aria-expanded', 'false'); inp.setAttribute('autocomplete', 'off');
+  const txt = el => el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
+  let idx = null;
+  const build = () => {
+    const seen = new Set(), out = [];
+    document.querySelectorAll('.nav a[href^="#"]').forEach(a => {
+      const href = a.getAttribute('href');
+      if (href.length < 2 || a.matches('.parent,.has-dd,[data-logout]')) return;
+      const sub2 = a.closest('.sub2'), sub = a.closest('.subnav');
+      const parts = [sub ? txt(sub.previousElementSibling) : '', sub2 ? txt(sub2.previousElementSibling) : '', txt(a)].filter(Boolean);
+      const path = parts.join(' › ');
+      if (seen.has(path)) return; seen.add(path); out.push({ href, path, last: txt(a), hay: path.toLowerCase() });
+    });
+    return out;
+  };
+  let hits = [], cur = -1;
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const show = on => { box.hidden = !on; inp.setAttribute('aria-expanded', on); };
+  const paint = () => box.querySelectorAll('[data-q-i]').forEach((b, i) => { const on = i === cur; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); if (on) b.scrollIntoView({ block: 'nearest' }); });
+  const run = () => {
+    idx = idx || build();
+    const t = inp.value.trim().toLowerCase();
+    if (!t) { show(false); return; }
+    const words = t.split(/\s+/);
+    hits = idx.filter(x => words.every(w => x.hay.includes(w)))
+      .sort((p, q) => (q.last.toLowerCase().startsWith(t) - p.last.toLowerCase().startsWith(t)) || p.path.length - q.path.length).slice(0, 12);
+    cur = hits.length ? 0 : -1;
+    box.innerHTML = hits.length ? hits.map((x, i) => '<button type="button" role="option" data-q-i="' + i + '"><b>' + esc(x.last) + '</b><span>' + esc(x.path) + '</span></button>').join('') : '<p class="q-none">No page matches "' + esc(inp.value.trim()) + '".</p>';
+    paint(); show(true);
+  };
+  const go = i => { const x = hits[i]; if (!x) return; show(false); inp.value = ''; inp.blur(); location.hash = x.href; };
+  inp.addEventListener('input', run);
+  inp.addEventListener('focus', () => { if (inp.value.trim()) run(); });
+  inp.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' && hits.length) { e.preventDefault(); cur = (cur + 1) % hits.length; paint(); }
+    else if (e.key === 'ArrowUp' && hits.length) { e.preventDefault(); cur = (cur - 1 + hits.length) % hits.length; paint(); }
+    else if (e.key === 'Enter') { e.preventDefault(); go(cur); }
+    else if (e.key === 'Escape') { show(false); }
+  });
+  box.addEventListener('mousedown', e => e.preventDefault());
+  box.addEventListener('click', e => { const b = e.target.closest('[data-q-i]'); if (b) go(+b.dataset.qI); });
+  document.addEventListener('click', e => { if (!wrap.contains(e.target)) show(false); });
 })();
 
 /* ---------- v2-01 + v2-04: every sidebar dropdown group as one item, its pages as tabs ---------- */
