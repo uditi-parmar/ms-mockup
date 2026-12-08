@@ -36,7 +36,7 @@ All colours are tokens. Light value first, dark value second.
 ### Backgrounds, surfaces, borders
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--bg` | `#ffffff` | `#05080f` | page background |
+| `--bg` | `#ffffff` | `#0a0f1c` | page background |
 | `--surface` | `#ffffff` | `#111a2e` | cards, fields, menus |
 | `--surface-2` | `#f8fafc` | `#16213a` | table header, row hover, tab bar band, segmented control track |
 | `--border` | `#e2e8f0` | `#24324d` | card, field and table outline |
@@ -45,7 +45,7 @@ All colours are tokens. Light value first, dark value second.
 | `--white` | `#fff` | same | fixed white (checkbox face, letter paper) |
 
 ### Sidebar
-`--side` `#111c30` (background), `--side-2` `#22314b` (hover / group), `--side-line` `#33435e`, `--side-text` `#e2e8f0`, `--side-label` `#8592a8` (section labels), `--side-active` `#173566` (selected item), `--side-edge` transparent (sidebar right edge). Dark: `--side` `#0d1526` (a step lighter than the page), `--side-edge` `#1f2c45`.
+`--side` `#111c30` (background), `--side-2` `#22314b` (hover / group), `--side-line` `#33435e`, `--side-text` `#e2e8f0`, `--side-label` `#8592a8` (section labels), `--side-active` `#173566` (selected item), `--side-edge` transparent (sidebar right edge). Dark: `--side` `#111c30` and `--side-2` `#22314b` (same navy as light mode, lighter than the page), `--side-edge` `#1f2c45`.
 
 ### Text
 | Token | Light | Use |
@@ -184,6 +184,7 @@ Measured by `tools/ds-lint.js` on 3 Dec 2026:
 
 ## 9. Change log
 
+- **fix159 (8 Dec 2026):** Dark theme option A (user pick): sidebar uses the light-mode navy (`--side` #111c30, `--side-2` #22314b), page `--bg` #0a0f1c, cards `--surface` #111a2e.
 - **fix158 (8 Dec 2026):** Dark theme reversed per review: the page is now darker than the sidebar. Dark `--bg` → #05080f, `--surface` back to #111a2e, `--side` → #0d1526.
 - **fix157 (8 Dec 2026):** Theme button shows a moon in light mode and a sun in dark mode (new `#sun` symbol; label says which mode it switches to). Dark theme tokens: `--bg` #0b1220 → #0e1729, `--surface` #111a2e → #131d33, `--side` #0a1222 → #070c18, so the sidebar sits darker than the page. New token `--side-edge` (light: transparent, dark: #1f2c45) draws the sidebar right edge.
 - **fix156 (8 Dec 2026):** Operations › Rooms Ops group added (Overview, Guest profiling, Room list, Reports; `#view-op-ro*`, `.rov`) and Laundry gains the live linen stock tabs (Purchase Request, Stock Take, Reports, Configuration; `#view-op-ld{pr,tk,srep,set}`, same layout as the Consumables pages). Page-scoped `.ro-*` helpers use tokens only. Guest names are placeholders and booking ids are masked.
