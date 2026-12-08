@@ -184,6 +184,7 @@ Measured by `tools/ds-lint.js` on 3 Dec 2026:
 
 ## 9. Change log
 
+- **fix161 (8 Dec 2026):** Revenue › Rate Shopper: added the live sections under the property table: Recent Run-now requests (table), Alert emails and How it runs (`.mt-g2` cards), Worker log (table, latest 20 rows with a Show all 150 button instead of an inner scroll box). Page-scoped `#view-rv-shopper .rvsh-*` rules, tokens only.
 - **fix160 (8 Dec 2026):** Revenue › Rate Shopper: clicking a property row opens its competitor list (Competitor, Set, Booking.com page, Today, Next 14, Next 30, Last captured, In pricing), data from live MS. Page-scoped `#view-rv-shopper .rvsh-*` rules, tokens only. No token changes.
 - **fix159 (8 Dec 2026):** Dark theme option A (user pick): sidebar uses the light-mode navy (`--side` #111c30, `--side-2` #22314b), page `--bg` #0a0f1c, cards `--surface` #111a2e.
 - **fix158 (8 Dec 2026):** Dark theme reversed per review: the page is now darker than the sidebar. Dark `--bg` → #05080f, `--surface` back to #111a2e, `--side` → #0d1526.
