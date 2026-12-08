@@ -36,7 +36,7 @@ All colours are tokens. Light value first, dark value second.
 ### Backgrounds, surfaces, borders
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `--bg` | `#ffffff` | `#0b1220` | page background |
+| `--bg` | `#ffffff` | `#05080f` | page background |
 | `--surface` | `#ffffff` | `#111a2e` | cards, fields, menus |
 | `--surface-2` | `#f8fafc` | `#16213a` | table header, row hover, tab bar band, segmented control track |
 | `--border` | `#e2e8f0` | `#24324d` | card, field and table outline |
@@ -45,7 +45,7 @@ All colours are tokens. Light value first, dark value second.
 | `--white` | `#fff` | same | fixed white (checkbox face, letter paper) |
 
 ### Sidebar
-`--side` `#111c30` (background), `--side-2` `#22314b` (hover / group), `--side-line` `#33435e`, `--side-text` `#e2e8f0`, `--side-label` `#8592a8` (section labels), `--side-active` `#173566` (selected item).
+`--side` `#111c30` (background), `--side-2` `#22314b` (hover / group), `--side-line` `#33435e`, `--side-text` `#e2e8f0`, `--side-label` `#8592a8` (section labels), `--side-active` `#173566` (selected item), `--side-edge` transparent (sidebar right edge). Dark: `--side` `#0d1526` (a step lighter than the page), `--side-edge` `#1f2c45`.
 
 ### Text
 | Token | Light | Use |
@@ -184,6 +184,9 @@ Measured by `tools/ds-lint.js` on 3 Dec 2026:
 
 ## 9. Change log
 
+- **fix158 (8 Dec 2026):** Dark theme reversed per review: the page is now darker than the sidebar. Dark `--bg` → #05080f, `--surface` back to #111a2e, `--side` → #0d1526.
+- **fix157 (8 Dec 2026):** Theme button shows a moon in light mode and a sun in dark mode (new `#sun` symbol; label says which mode it switches to). Dark theme tokens: `--bg` #0b1220 → #0e1729, `--surface` #111a2e → #131d33, `--side` #0a1222 → #070c18, so the sidebar sits darker than the page. New token `--side-edge` (light: transparent, dark: #1f2c45) draws the sidebar right edge.
+- **fix156 (8 Dec 2026):** Operations › Rooms Ops group added (Overview, Guest profiling, Room list, Reports; `#view-op-ro*`, `.rov`) and Laundry gains the live linen stock tabs (Purchase Request, Stock Take, Reports, Configuration; `#view-op-ld{pr,tk,srep,set}`, same layout as the Consumables pages). Page-scoped `.ro-*` helpers use tokens only. Guest names are placeholders and booking ids are masked.
 - **fix155 (8 Dec 2026):** Operations › Room inventory group added, as on live MS: Room inventory hub, Room inventory tracker, Inventory Budgets, Items, Periods, Standards, Variance (`#view-op-ri*`, `.riv`). Reuses `.ld-cards`/`.ld-card`, `.hlp-kpis`, `.fld`, `.tbl-wrap`, `.chip`; page-scoped `.ri-*` helpers use tokens only. Replaces the placeholder Room inventory link.
 - **fix154 (8 Dec 2026):** Operations › Laundry: removed the Laundry hub tab and page (`#view-op-ld`). The Laundry group and the Operations overview "Open Laundry" button now open Daily tracker (`#op-ldtrk`). No style changes.
 - **fix153 (8 Dec 2026):** Sidebar property picker takes several properties: tick boxes (`.sp-o`), Select all / Clear (`.sp-acts`), Apply (`.sp-foot`, `btn-solid sm`). The button shows All properties, the one name, or N properties with N on the badge. Top bar search `#q-global` now lists matching sidebar pages as you type (`.q-res` under `.search`, `--shadow-menu`, `--r-12`); arrows, Enter or click open the page, Esc closes.
