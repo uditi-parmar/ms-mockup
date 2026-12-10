@@ -184,6 +184,7 @@ Measured by `tools/ds-lint.js` on 3 Dec 2026:
 
 ## 9. Change log
 
+- **fix169 (10 Dec 2026):** Travel › New, the Admin cards (`.trv-opt`): new checkbox. Ticked is a solid `--accent` box with a white tick, not ticked is an empty outline.
 - **fix168 (10 Dec 2026):** Travel › New: the Return date can be typed again (the form was clearing it on each keystroke). No style changes.
 - **fix167 (10 Dec 2026):** Travel › New: submitting with an empty ticked Admin box moves the cursor to that box's first field. No style changes.
 - **fix166 (10 Dec 2026):** Travel › New: Department is a read-only field filled from the person's profile, instead of a dropdown. No style changes.
