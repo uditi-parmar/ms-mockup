@@ -1,0 +1,30 @@
+TR-202607-102|1|0|A|F|2026-07-07 09:10:04|2026-07-07 09:38:59|Property visit and market research|||
+TR-202607-105|0|-1|A|F|2026-07-10 07:47:44|2026-07-10 08:38:30|Transformation work|||
+TR-202607-106|1|1|A|F|2026-07-10 11:14:49|2026-07-13 13:59:48|Katra Property Visits and Market Research|||
+TR-202607-107|0|0|A|F|2026-07-11 03:43:43|2026-07-13 07:51:54|Work from Home due to family requiremet|Approved by Founder A and Founder B||
+TR-202607-104|1|3|43|S|2026-07-10 05:59:37|2026-07-10 06:02:28|The trip is planned for property scouting and meetings with brokers in Ahmedabad. After completing the Ahmedabad visit, I will travel to Dwarka, Sasan Gir, Somnath, Rajkot, and Surat for further property exploration and market assessment.|Travel & Hotel Booking Request Please arrange my travel and hotel booking as follows: Train: Jaipur to Ahmedabad (Sabarmati) Date: 13 July Train No.: 12958 - Swarna Jayanti Rajdhani Express Departure: 23:55 Hotel: Please book Mango Hotels Tune (or any nearby hotel to Sabarmati Railway Station) for 2 nights (14 & 15 July). If I extend my stay, I will manage the additional hotel booking myself. Thank you.||
+TR-202610-111|0|-8|56|D|2026-10-06 12:56:23|2026-10-08 14:42:55|Internal training for ezze absolute|||
+TR-202610-104|0|6|B|H|2026-10-03 11:16:41|2026-10-03 11:19:25|Travel to Goa and then to Gokarna for Training & Onboarding.||you need to reach Goa on 9th Oct morning|2026-10-03 13:12:52~ticket Jaipur → Goa, Done
+TR-202610-115|1|2|45|D|2026-10-10 06:06:20|2026-10-13 04:00:07|Property Visit - Ganga Sutra, Rishikesh Select, Mohanchatti|||
+TR-202610-114|1|3|45|D|2026-10-10 05:21:14|2026-10-12 03:53:20|Property Visit ( Ganga Sutra, Rishikesh Select, Mohanchatti)||This is for Rishikesh and MAXUP project Hardiwar. Total of 5 Hotels in 5 Days|
+TR-202610-119|0|0|B|H|2026-10-14 09:21:13|2026-10-23 07:52:28|To check the operations of Rishikesh Riverside and Select Mohanchatti properties|||
+TR-202610-120|0|1|B|H|2026-10-14 12:37:29|2026-10-26 06:26:20|Booking.com Event Official|Booking.com Event||
+TR-202610-121|1|1|B|H|2026-10-19 06:23:10|2026-10-23 07:51:43|Bike rental for travel for 3 days.|||
+TR-202610-125|1|2|43|D|2026-10-24 04:26:35|2026-10-26 04:51:16|3-4 days in north Goa ,3-4 days in south Goa||Approve|
+TR-202610-127|0|4|B|L|2026-10-28 13:53:46|2026-10-29 11:59:52|Travel from Goa to Jaipur.|||
+TR-202611-105|0|5|B|H|2026-11-12 08:42:41|2026-11-18 12:28:48|Property Visit / Audit|with Founder B||
+TR-202611-108|1|2|A|L|2026-11-21 09:31:26|2026-11-23 03:58:15|Property Visit|||
+TR-202612-104|0|1|A|H|2026-12-06 14:22:57|2026-12-08 05:47:12|Hostel B Wing Work|||
+TR-202612-105|0|2|A|H|2026-12-06 14:25:35|2026-12-08 05:47:26|Laxman Jhula property pre Opening|||
+TR-202607-108|1|1|43|S|2026-07-14 06:55:33|2026-07-14 07:05:10|The trip is planned for property scouting and meetings with brokers in Ahmedabad. After completing the Ahmedabad visit, I will travel to Dwarka, Sasan Gir, Somnath, Rajkot, and Surat for further property exploration and market assessment.|||2026-07-14 08:22:39~*Train TIcket Booked and hotel also booked.;2026-07-14 08:22:51~*Train TIcket Booked and hotel also booked.;2026-07-30 08:56:29~*Train TIcket Booked and hotel also booked.;2026-08-03 04:59:19~ticket Jaipur → Ahmedabad, Done;2026-08-03 04:59:23~stay Ahmedabad, Done
+TR-202607-119|0|1|B|L|2026-07-24 05:24:40|2026-07-24 05:43:43|To access the progress & development of the upcoming Gokarna unit .. advised by Founder A.|The upcoming Unit in Gokarna is approximately 185 kms from Goa , has 1 toll on the way..||2026-08-27 10:29:03~other arrangement;2026-08-27 10:29:07~cab Goa to Gokarna
+TR-202608-103|1|1|A|L|2026-08-03 04:46:33|2026-08-03 04:51:01|Property visits|||2026-08-04 05:07:04~stay Rishikesh Riverside, All arranged
+TR-202607-118|0|22|A|L|2026-07-23 07:32:38|2026-07-28 09:31:29|Property Negotiation - Crescent, New Property Hunts|||2026-08-03 04:59:11~ticket 14/08/2026 → 26/08/2026, Done
+TR-202608-119|0|3|A|L|2026-08-27 10:04:34|2026-08-27 10:41:36|Gokarana property|||2026-08-27 10:55:29~ticket Delhi → Goa, Booked
+TR-202609-111|1|1|A|L|2026-09-08 11:40:15|2026-09-09 07:13:54|Visit travel agent in Ahmedabad|||2026-09-09 07:58:34~ticket Ahmedabad → Jaipur, Booked;2026-09-09 07:58:39~stay Ahmedabad, Booked
+TR-202609-110|0|2|B|L|2026-09-08 06:49:04|2026-09-08 13:16:17|Ahmedabad Sales call with Corporate team|Kindly update stay details.||2026-09-09 07:23:23~ticket Falna → Sabarmati, Booked;2026-09-09 07:23:30~other arrangement, Booked
+TR-202609-109|1|9|B|L|2026-09-07 07:55:53|2026-09-08 13:16:47|RDTM - JAIPUR 17-19 SEPTEMBER AND MARWAR DOMESTIC TRAVEL MART JODHPUR 20-23 SEPTEMBER.|||2026-09-09 08:32:40~other arrangement, done;2026-09-09 08:32:51~stay Head Office, Done
+TR-202609-123|0|3|A|L|2026-09-16 05:02:28|2026-09-30 10:54:12|To represent Moustache at the Mewar Fest in Jodhpur and host the Moustache stall|||2026-10-03 11:04:07~ticket Jodhpur → Jaipur, Done
+TR-202609-135|1|1|A|L|2026-09-28 04:39:04|2026-09-30 07:46:46|Meet the Event Planner|||2026-10-03 10:59:26~ticket Jaipur → Udaipur, Done;2026-10-03 10:59:33~stay Udaipur Hostel, Done;2026-10-03 10:59:37~ticket Udaipur → Jaipur, Done
+TR-202609-136|1|1|A|L|2026-09-28 04:41:12|2026-09-30 07:46:32|Meeting the Event Planner|||2026-10-03 10:59:14~ticket Jaipur → Udaipur, Done;2026-10-03 10:59:19~ticket Udaipur → Jaipur, Done;2026-10-03 10:59:23~stay Udaipur Select Haridasji, Done
+TR-202610-105|0|1|B|H|2026-10-03 11:19:35|2026-10-03 11:21:04|Travelling back from Nainital To Jaipur|Bus from Nainital to Jaipur, the most latest bus possible from Nainital to Jaipur.||2026-10-03 13:12:42~cab Bus From Nainital to Jaipur, Done
