@@ -25,4 +25,6 @@ rep1("    row: r => line(r) + `<td class=\"r\">${open(r)}</td>`, empty:'No trips
 rep1("['Request','Destination','Departure','Return','Transport','Budget','Status','Purpose'], ...rows.map(r => [r.id, r.dest, r.dep, r.ret, r.mode, r.budget, r.status, r.purpose])", "['Destination','Departure','Return','Nights','Transport','Cost (est.)','Status','Purpose','Request'], ...rows.map(r => [r.dest, r.dep, r.ret, nights(r), r.mode, cost(r), r.status, r.purpose, r.id])");
 rep1('Your own travel · trips whose departure falls in the selected period</p>', 'Your finished trips · where you went and what it cost</p>');
 rep1('Newest first · older trips live in History', 'Pending, upcoming and current trips · newest first · finished trips move to History');
+rep1('.trv-l .trv-t th.r:not(:last-child){padding-right:24px}', '.mtv .trv-l .trv-t th.r:not(:last-child){padding-right:24px !important}');
+rep1('.trv-l .trv-t td.r.num,', '.mtv .trv-l .trv-t td.r.num,');
 fs.writeFileSync(F, h); console.log('fix165 ok', F);
