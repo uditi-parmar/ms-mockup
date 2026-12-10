@@ -9355,7 +9355,7 @@ HR Team
           <section class="card panel" aria-labelledby="tvn-1-h">
             <div class="mod-h"><h3 id="tvn-1-h"><span class="trv-n">1</span>The trip</h3><span class="muted">All required unless marked optional</span></div>
             <div class="pp-form two">
-              <label class="fld"><span>Department <em class="trv-rq">Required</em></span><select id="tvn-dept"><option>Admin</option><option>Business Controller</option><option>Business Development</option><option>Corporate F&amp;B</option><option>Engineering</option><option>Finance</option><option>Human Resources</option><option>IT</option><option>Internal Audit</option><option>Legal &amp; Compilance</option><option>Management</option><option>Marketing</option><option>Operations</option><option>Revenue</option><option>Sales - B2B</option><option>Sales - B2C</option><option>Transformation</option></select></label>
+              <label class="fld"><span>Department</span><input id="tvn-dept" type="text" value="" readonly><small>From your profile</small></label>
               <label class="fld"><span>Destination city <em class="trv-rq">Required</em></span><input id="tvn-dest" type="text" placeholder="Delhi"><small>The main destination. Add each leg below if you are stopping on the way.</small></label>
               <label class="fld"><span>Departure <em class="trv-rq">Required</em></span><input id="tvn-dep" type="date"></label>
               <label class="fld"><span>Return <em class="trv-op">Optional</em></span><input id="tvn-ret" type="date"></label>
@@ -22475,6 +22475,7 @@ Udaipur Verandah~W~0~:0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0~0~0
 
   /* ---- 8. New travel request ---- */
   const f = $('#tvn-f'), mode = $('#tvn-mode'), MAXROWS = 10;
+  { const d = [...document.querySelectorAll('#view-mp-profile dt')].find(x => x.textContent.trim() === 'Department'); $('#tvn-dept').defaultValue = d ? d.nextElementSibling.textContent.trim() : ''; }   /* kept when the form is cleared */
   const val = id => $('#' + id).value.trim();
   const setDD = (id, v) => { const d = $('#' + id); d.textContent = v || 'Not set'; d.classList.toggle('na', !v); };
   const NAMES = {tick:'Tickets', stay:'Stay', cab:'Cab', meal:'Meals / other'};
