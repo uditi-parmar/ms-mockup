@@ -9306,7 +9306,7 @@ HR Team
         <div><small>Trips this year</small><b class="num" data-tvk="year">0</b></div>
       </div>
       <section class="card panel" aria-labelledby="tvm-h">
-        <div class="mod-h"><div><h3 id="tvm-h"><svg class="i"><use href="#plane"/></svg>My travel requests</h3><p>Newest first · older trips live in History</p></div></div>
+        <div class="mod-h"><div><h3 id="tvm-h"><svg class="i"><use href="#plane"/></svg>My travel requests</h3><p>Pending, upcoming and current trips · newest first · finished trips move to History</p></div></div>
         <div id="tvm-l"></div>
       </section>
       <p class="hr-ban"><svg class="i"><use href="#info"/></svg><span>Pipeline: L1 = reporting manager, then L2 = department head, then the booking desk (only when arrangements are requested).</span></p>
@@ -9331,7 +9331,7 @@ HR Team
 
     <main class="content view mtv" id="view-tv-hist" hidden>
       <section class="f-head">
-        <div><div class="crumb">Travel <span>/</span> Requests <span>/</span> History</div><h1>History</h1><p class="mt-note">Your own travel · trips whose departure falls in the selected period</p></div>
+        <div><div class="crumb">Travel <span>/</span> Requests <span>/</span> History</div><h1>History</h1><p class="mt-note">Your finished trips · where you went and what it cost</p></div>
         <div class="hlp-ctl"><button class="btn-ghost" type="button" id="tvh-x">Export Excel</button></div>
       </section>
       <div class="hlp-kpis card mt-k4">
@@ -22395,14 +22395,18 @@ Udaipur Verandah~W~0~:0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0~0~0
   /* ---- 5. My requests, On travel, History ---- */
   const mine = () => REQS.filter(r => r.mine), cur = r => back(r) >= TODAY;
   const STAT = {key:'st', label:'Status', all:'All statuses', opts: () => ['Approved','Pending','Rejected','Cancelled'], test: (r, v) => r.status === v};
-  const cols = [['Request', 16, 'id'], ['Destination', 18, 'dest'], ['Dates', 18, 'dep'], ['Transport', 12, 'mode'], ['Budget', 10, r => r.budget ?? -1, 'r'], ['Status', 12, 'status'], ['', 14, null, 'r']];
-  const line = r => `<td><a class="link num" href="#tv-req-${r.id}">${r.id}</a><span class="muted trv-el">Sent ${fmtD(r.submitted)}</span></td><td>${el(r.dest, 'nm')}${el(r.purpose, 'muted')}</td><td class="num">${span(r)}</td><td>${el(r.mode || '-')}</td><td class="r num">${r.budget == null ? '-' : inr(r.budget)}</td><td>${chip(r.status)}</td>`;
-  const myL = list('#tvm-l', {ph:'Request, city or purpose', cols, filters:[STAT], rows: () => mine().filter(r => cur(r) || r.submitted === TODAY).sort((a, b) => b.submitted.localeCompare(a.submitted) || b.id.localeCompare(a.id, 'en', {numeric: true})),
-    row: r => line(r) + `<td class="r">${open(r)}</td>`, empty:'No travel requests yet. <a class="link" href="#tv-new">Raise your first' + ic('arrow') + '</a>'});
-  const histL = list('#tvh-l', {ph:'Request, city or purpose', cols, filters:[
-      {key:'per', label:'Period', all:'Last 6 months', opts: () => [['3','Last 3 months'],['12','Last 12 months']], test: () => true}, STAT],
-    rows: () => { const n = +(histL && histL.st.f.per || 6), from = iso(Date.UTC(+TODAY.slice(0, 4), +TODAY.slice(5, 7) - 1 - n, +TODAY.slice(8))); return mine().filter(r => r.dep <= TODAY && r.dep >= from).sort((a, b) => b.dep.localeCompare(a.dep)); },
-    row: r => line(r) + `<td class="r">${open(r)}</td>`, empty:'No trips in this period.',
+  const waits = r => r.status === 'Pending' ? (r.l1[0] === 'Pending' ? 'Reporting manager' : 'Department head') : r.status === 'Approved' && queue(r) && !done(r) ? 'Booking desk' : '-';
+  const open2 = r => /Approved|Pending/.test(r.status), nights = r => Math.round((Date.parse(back(r)) - Date.parse(r.dep)) / DAY), cost = r => r.status === 'Approved' ? r.budget : null;
+  const dest = r => `<td>${el(r.dest, 'nm')}${el(r.purpose, 'muted')}</td><td class="num">${span(r)}</td>`;
+  /* My requests: pending, upcoming and current. History: finished. A trip is never in both. */
+  const past = r => r.status !== 'Pending' && !cur(r);
+  const myL = list('#tvm-l', {ph:'Request, city or purpose', cols:[['Request', 14, 'id'], ['Destination', 20, 'dest'], ['Dates', 18, 'dep'], ['Waiting for', 16, waits], ['Bookings', 13, r => open2(r) && r.items && r.items.length ? r.items.filter(i => i.done).length / r.items.length : -1], ['Status', 11, 'status'], ['', 8, null, 'r']],
+    filters:[{key:'wt', label:'Waiting for', all:'Anyone', opts: () => ['Reporting manager','Department head','Booking desk'], test: (r, v) => waits(r) === v}, STAT], rows: () => mine().filter(r => !past(r)).sort((a, b) => b.submitted.localeCompare(a.submitted) || b.id.localeCompare(a.id, 'en', {numeric: true})),
+    row: r => `<td><a class="link num" href="#tv-req-${r.id}">${r.id}</a><span class="muted trv-el">Sent ${fmtD(r.submitted)}</span></td>${dest(r)}<td>${el(waits(r))}</td><td>${open2(r) ? prog(r) : '-'}</td><td>${chip(r.status)}</td><td class="r">${open(r)}</td>`, empty:'No travel requests yet. <a class="link" href="#tv-new">Raise your first' + ic('arrow') + '</a>'});
+  const histL = list('#tvh-l', {ph:'City, purpose or request', cols:[['Destination', 24, 'dest'], ['Dates', 20, 'dep'], ['Nights', 9, nights, 'r'], ['Transport', 14, 'mode'], ['Cost (est.)', 13, r => cost(r) ?? -1, 'r'], ['Status', 12, 'status'], ['', 8, null, 'r']], filters:[
+      {key:'per', label:'Period', all:'Last 6 months', opts: () => [['3','Last 3 months'],['12','Last 12 months']], test: () => true}, {...STAT, opts: () => ['Approved','Rejected','Cancelled']}],
+    rows: () => { const n = +(histL && histL.st.f.per || 6), from = iso(Date.UTC(+TODAY.slice(0, 4), +TODAY.slice(5, 7) - 1 - n, +TODAY.slice(8))); return mine().filter(r => past(r) && r.dep >= from).sort((a, b) => b.dep.localeCompare(a.dep)); },
+    row: r => `${dest(r)}<td class="r num">${nights(r)}</td><td>${el(r.mode || '-')}</td><td class="r num">${cost(r) == null ? '-' : inr(cost(r))}</td><td>${chip(r.status)}</td><td class="r">${open(r)}</td>`, empty:'No finished trips in this period.',
     after: rows => { const n = histL && histL.st.f.per || 6, ok = rows.filter(r => r.status === 'Approved'), top = tally(ok.map(r => r.dest))[0];
       $('#tvh-tl').textContent = 'Trips · last ' + n + ' months'; set('h-n', rows.length); set('h-s', ok.length ? money(ok.reduce((s, r) => s + (r.budget || 0), 0)) : '-'); set('h-p', new Set(ok.map(r => r.emp)).size); set('h-v', top ? top[0] : '-');
       $('#tvh-c').textContent = num(rows.length) + ' shown'; }});
@@ -22416,7 +22420,7 @@ Udaipur Verandah~W~0~:0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0~0~0
   /* Export: what the list shows, all pages. A leading = + - @ is made safe for Excel. */
   $('#tvh-x').addEventListener('click', () => { const rows = histL.rows(); if(!rows.length){ say('No trips in this period.'); return; }
     const cell = v => '"' + String(v ?? '').replace(/^[=+\-@]/, "'$&").replace(/"/g, '""') + '"';
-    const csv = '﻿' + [['Request','Destination','Departure','Return','Transport','Budget','Status','Purpose'], ...rows.map(r => [r.id, r.dest, r.dep, r.ret, r.mode, r.budget, r.status, r.purpose])].map(l => l.map(cell).join(',')).join('\r\n');
+    const csv = '﻿' + [['Destination','Departure','Return','Nights','Transport','Cost (est.)','Status','Purpose','Request'], ...rows.map(r => [r.dest, r.dep, r.ret, nights(r), r.mode, cost(r), r.status, r.purpose, r.id])].map(l => l.map(cell).join(',')).join('\r\n');
     const a = document.createElement('a'), u = URL.createObjectURL(new Blob([csv], {type:'text/csv'})); a.href = u; a.download = 'travel-history.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000);
     say(num(rows.length) + (rows.length === 1 ? ' trip' : ' trips') + ' exported.'); });
 
