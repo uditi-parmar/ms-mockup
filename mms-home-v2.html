@@ -22480,12 +22480,13 @@ Udaipur Verandah~W~0~:0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0~0~0
   const setDD = (id, v) => { const d = $('#' + id); d.textContent = v || 'Not set'; d.classList.toggle('na', !v); };
   const NAMES = {tick:'Tickets', stay:'Stay', cab:'Cab', meal:'Meals / other'};
   const tasks = () => [...f.querySelectorAll('[data-tvo]:checked')].map(c => NAMES[c.dataset.tvo]);
-  [['tvn-dest', 80], ['tvn-purp', 500], ['tvn-note', 1000]].forEach(([id, n]) => $('#' + id).maxLength = n); f.querySelectorAll('.trv-row input[type=text]').forEach(i => i.maxLength = 120); $('#tvn-bud').max = 9999999;
+  [['tvn-dest', 80], ['tvn-purp', 500], ['tvn-note', 1000]].forEach(([id, n]) => $('#' + id).maxLength = n); f.querySelectorAll('.trv-row input[type=text]').forEach(i => i.maxLength = 120); $('#tvn-bud').max = 9999999; f.querySelectorAll('input[type=date]').forEach(i => i.max = '2099-12-31');
   f.querySelectorAll('.trv-row').forEach(r => r.insertAdjacentHTML('beforeend', '<button class="hr2-ico" type="button" data-tvdel aria-label="Remove this row" title="Remove"><svg class="i"><use href="#x"/></svg></button>'));
   const sync = () => {
     $('#tvs-dept').textContent = val('tvn-dept'); setDD('tvs-dest', val('tvn-dest'));
     setDD('tvs-dates', val('tvn-dep') ? val('tvn-dep') + (val('tvn-ret') ? ' - ' + val('tvn-ret') : '') : '');
-    $('#tvn-ret').min = val('tvn-dep'); $('#tvs-mode').textContent = mode.querySelector('.on').textContent; setDD('tvs-bud', val('tvn-bud') ? inr(val('tvn-bud')) : '');
+    const rt = $('#tvn-ret'); if(rt.min !== val('tvn-dep')) rt.min = val('tvn-dep');   /* only on a change: setting it again clears a half-typed date */
+    $('#tvs-mode').textContent = mode.querySelector('.on').textContent; setDD('tvs-bud', val('tvn-bud') ? inr(val('tvn-bud')) : '');
     const t = tasks(); $('#tvs-tasks').textContent = t.length ? t.join(', ') : 'None - self-arranged'; $('#tvs-last').textContent = t.length ? 'Booking desk' : 'Done - nothing to book';
     f.querySelectorAll('.trv-rows').forEach(b => { const n = b.children.length; b.querySelectorAll('[data-tvdel]').forEach(x => x.hidden = n === 1); b.nextElementSibling && b.nextElementSibling.matches('[data-tvadd]') && (b.nextElementSibling.disabled = n >= MAXROWS); });
   };
