@@ -184,6 +184,7 @@ Measured by `tools/ds-lint.js` on 3 Dec 2026:
 
 ## 9. Change log
 
+- **fix175 (10 Dec 2026):** The sidebar collapses to a 68px icon rail and expands again (`#side-tg` in `.brand`, state class `.app.rail`, icon `#panel`; remembered in the browser). Travel › New: transport takes several picks and Purpose is a fixed box limited to 100 words.
 - **fix174 (10 Dec 2026):** Travel › New: The trip is 3 rows of 2 fields with no Department field, and the mode switch (`.trv-seg`) fills its column. New icon `#ticket`, used on the Tickets card.
 - **fix173 (10 Dec 2026):** One calendar for the whole of MS. Every date, month and date-time field has the same icon (new theme token `--date-icon`) and opens the shared popup `.cal-pop` (day, month and year views, time for date-time fields, Today and Clear, keyboard support). The browser's own calendar, the `.dp-btn` button and the B2B month icon are gone. Date fields widened slightly on NC & Discount and the Travel Tickets and Stay rows.
 - **fix172 (10 Dec 2026):** Travel › New: Departure and Return use the shared date field (`.dp` + `.dp-btn`), so the calendar icon shows in both themes. No new styles.
