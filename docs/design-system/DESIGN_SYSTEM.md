@@ -184,6 +184,7 @@ Measured by `tools/ds-lint.js` on 3 Dec 2026:
 
 ## 9. Change log
 
+- **fix179 (10 Dec 2026):** Travel › New: Travel by is now the first field of each ticket row. No style changes.
 - **fix178 (10 Dec 2026):** Travel › New: the "You have selected" list and its `.trv-sel` styles (fix176) are removed.
 - **fix177 (10 Dec 2026):** Travel › New: each ticket row has a dropdown for how that leg is travelled, listing the picked transport modes (`.trv-row.r5`). Page-specific, shared select style.
 - **fix176 (10 Dec 2026):** Travel › New: Purpose ends level with the destination description, "Other" transport opens a text field, and the Admin section lists what is selected (`.trv-sel`). Page-specific, tokens only.

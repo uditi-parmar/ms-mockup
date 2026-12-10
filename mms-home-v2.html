@@ -1746,8 +1746,8 @@ i.k{width:9px;height:9px;border-radius:var(--r-3);display:inline-block}
 .trv-rows{display:flex;flex-direction:column;gap:6px;align-self:stretch}
 .trv-row{display:grid;gap:8px;padding:8px;border-radius:var(--r-10);background:var(--surface-2)}
 .trv-row.r4{grid-template-columns:1fr minmax(152px,1fr) 160px 2fr 28px}
-.trv-row.r5{grid-template-columns:1fr 1fr 148px 1.6fr 112px 28px}
-.trv-row:has([data-tvdel][hidden]).r5{grid-template-columns:1fr 1fr 148px 1.6fr 112px}
+.trv-row.r5{grid-template-columns:112px 1fr 1fr 148px 1.6fr 28px}
+.trv-row:has([data-tvdel][hidden]).r5{grid-template-columns:112px 1fr 1fr 148px 1.6fr}
 .trv-row .fld select{height:36px;min-width:0;padding-left:10px;padding-right:30px;border-radius:var(--r-8);background-position:right 10px center;text-overflow:ellipsis}
 .trv-row.r3{grid-template-columns:1fr 160px 3fr 28px}
 .trv-row.r1{grid-template-columns:1fr 28px}
@@ -9431,7 +9431,7 @@ HR Team
               <label class="trv-opt"><input type="checkbox" data-tvo="meal"><svg class="i"><use href="#cart"/></svg><b>Meals / other</b><small>Non-property only</small></label>
             </div>
             <div class="trv-blk" data-tvb="tick" hidden><small class="trv-bh">Tickets</small>
-              <div class="trv-rows"><div class="trv-row r5"><input type="text" placeholder="From"><input type="text" placeholder="To"><input type="date"><input type="text" placeholder="Preference (optional)"><label class="fld"><select data-tvby aria-label="Travel by"><option value="">Travel by</option></select></label></div></div>
+              <div class="trv-rows"><div class="trv-row r5"><label class="fld"><select data-tvby aria-label="Travel by"><option value="">Travel by</option></select></label><input type="text" placeholder="From"><input type="text" placeholder="To"><input type="date"><input type="text" placeholder="Preference (optional)"></div></div>
               <button class="btn-ghost sm" type="button" data-tvadd><svg class="i ic-s"><use href="#plus"/></svg>Add another leg</button></div>
             <div class="trv-blk" data-tvb="stay" hidden><small class="trv-bh">Stays</small>
               <div class="trv-rows"><div class="trv-row r4"><input type="text" placeholder="City"><input type="date"><input type="date"><input type="text" placeholder="Preference"></div></div>
