@@ -184,6 +184,7 @@ Measured by `tools/ds-lint.js` on 3 Dec 2026:
 
 ## 9. Change log
 
+- **fix167 (10 Dec 2026):** Travel › New: submitting with an empty ticked Admin box moves the cursor to that box's first field. No style changes.
 - **fix166 (10 Dec 2026):** Travel › New: Department is a read-only field filled from the person's profile, instead of a dropdown. No style changes.
 - **fix165 (10 Dec 2026):** Travel: My requests and History no longer share one table. My requests shows Waiting for and Bookings (pending, upcoming and current trips); History shows Nights and Cost (finished trips only). No style changes.
 - **fix164 (10 Dec 2026):** Travel works end to end and stays clean with bulk data: one data store (30 live requests plus 570 sample ones), search, filters, sorting and paging on My requests, History and the Booking queue; small pagers in the Overview and On travel cards; long text is cut with dots or Show all. New shared pager `.pgr` (Pagination row in section 4). Page-scoped `.trv-l`, `.trv-t`, `.trv-el`, `.trv-tools`, `.trv-bl`.

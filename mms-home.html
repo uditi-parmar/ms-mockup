@@ -22489,7 +22489,9 @@ Udaipur Verandah~W~0~:0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0~0~0
     if(miss.length) return bad(miss[0][0], 'Required: ' + miss.map(m => m[1]).join(', ') + '.');
     if(val('tvn-ret') && val('tvn-ret') < val('tvn-dep')) return bad('tvn-ret', 'Return cannot be before departure.');
     if(val('tvn-bud') && !(+val('tvn-bud') >= 0 && +val('tvn-bud') <= 9999999)) return bad('tvn-bud', 'Enter a budget between 0 and 99,99,999.');
-    const t = tasks(), items = booked(); if(t.length && !items.length) return bad('tvn-dest', 'Fill in what Admin should book, or untick it.');
+    const gap = [...f.querySelectorAll('[data-tvo]:checked')].find(o => ![...f.querySelectorAll(`[data-tvb="${o.dataset.tvo}"] .trv-row input`)].some(i => i.value.trim()));
+    if(gap){ const i = f.querySelector(`[data-tvb="${gap.dataset.tvo}"] .trv-row input`); say('Fill in ' + NAMES[gap.dataset.tvo] + ', or untick it.'); i.focus({preventScroll: true}); i.scrollIntoView({block: 'center'}); return; }
+    const items = booked();
     const ym = TODAY.slice(0, 7).replace('-', ''), last = REQS.reduce((m, r) => r.id.startsWith('TR-' + ym + '-') ? Math.max(m, +r.id.slice(10)) : m, 100), n = new Date(), p = x => String(x).padStart(2, '0');
     const now = dmy(TODAY) + ', ' + p(n.getHours()) + ':' + p(n.getMinutes()) + ':' + p(n.getSeconds()), days = Math.round((Date.parse(val('tvn-dep')) - Date.parse(TODAY)) / DAY), bud = val('tvn-bud') ? +val('tvn-bud') : null;
     const r = {id:'TR-' + ym + '-' + (last + 1), emp:'You', dept:val('tvn-dept'), mine:true, dest:val('tvn-dest'), dep:val('tvn-dep'), ret:val('tvn-ret'), mode:mode.querySelector('.on').textContent, budget:bud, hotel:items.some(i => i.k === 'Property stay'), days, late:days < 7, submitted:TODAY,
