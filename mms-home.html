@@ -9,7 +9,7 @@
 :root,.st-lt{
   --bg:#ffffff; --surface:#ffffff; --surface-2:#f8fafc; --pale:#eff5ff; --border:#e2e8f0; --line:#f1f5f9;
   --heading:#0b192c; --ink:#0f172a; --ink-2:#1e293b; --text:#334155; --sub:#475569; --muted:#64748b; --faint:#94a3b8;
-  --accent:#173566; --accent-ink:#173566; --on-accent:#ffffff; --icon-blue:#2563eb;
+  --accent:#173566; --accent-ink:#173566; --on-accent:#ffffff; --icon-blue:#2563eb; --check-off-bg:transparent; --check-off-line:var(--border-strong);
   --side:#111c30; --side-2:#22314b; --side-line:#33435e; --side-text:#e2e8f0; --side-label:#8592a8; --side-active:#173566; --side-edge:transparent;
   --danger:#e33d3d; --alert-a:#fff1f2; --alert-b:#fff7f8; --alert-line:#ffe4e6; --alert-ink:#e11d48;
   --good-fg:#047857; --good-bg:#ecfdf5; --watch-fg:#b45309; --watch-bg:#fffbeb; --act-fg:#be123c; --act-bg:#fff1f2; --na-fg:#64748b; --na-bg:#f1f5f9;
@@ -20,7 +20,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0a0f1c; --surface:#111a2e; --surface-2:#16213a; --pale:#1a2a4a; --border:#24324d; --line:#1c2840;
   --heading:#eef3fa; --ink:#e6edf7; --ink-2:#dbe4f0; --text:#c3cfe0; --sub:#a9b7cb; --muted:#8a9ab3; --faint:#64748b;
-  --accent:#2f5bb0; --accent-ink:#9dbcf5; --icon-blue:#7aa7ff;
+  --accent:#2f5bb0; --accent-ink:#9dbcf5; --icon-blue:#7aa7ff; --check-off-bg:color-mix(in srgb,var(--ink) 14%,transparent); --check-off-line:color-mix(in srgb,var(--ink) 32%,transparent);
   --side:#111c30; --side-2:#22314b; --side-line:#26354f; --side-active:#22457f; --side-edge:#1f2c45;
   --alert-a:rgba(244,63,94,.12); --alert-b:rgba(244,63,94,.04); --alert-line:rgba(244,63,94,.25); --alert-ink:#fb7185;
   --good-fg:#4ade80; --good-bg:rgba(16,185,129,.14); --watch-fg:#fbbf24; --watch-bg:rgba(245,158,11,.14); --act-fg:#fb7185; --act-bg:rgba(244,63,94,.14); --na-fg:#94a3b8; --na-bg:rgba(148,163,184,.12);
@@ -28,7 +28,7 @@
 :root[data-theme="dark"],.st-dk{
   --bg:#0a0f1c; --surface:#111a2e; --surface-2:#16213a; --pale:#1a2a4a; --border:#24324d; --line:#1c2840;
   --heading:#eef3fa; --ink:#e6edf7; --ink-2:#dbe4f0; --text:#c3cfe0; --sub:#a9b7cb; --muted:#8a9ab3; --faint:#64748b;
-  --accent:#2f5bb0; --accent-ink:#9dbcf5; --icon-blue:#7aa7ff;
+  --accent:#2f5bb0; --accent-ink:#9dbcf5; --icon-blue:#7aa7ff; --check-off-bg:color-mix(in srgb,var(--ink) 14%,transparent); --check-off-line:color-mix(in srgb,var(--ink) 32%,transparent);
   --side:#111c30; --side-2:#22314b; --side-line:#26354f; --side-active:#22457f; --side-edge:#1f2c45;
   --alert-a:rgba(244,63,94,.12); --alert-b:rgba(244,63,94,.04); --alert-line:rgba(244,63,94,.25); --alert-ink:#fb7185;
   --good-fg:#4ade80; --good-bg:rgba(16,185,129,.14); --watch-fg:#fbbf24; --watch-bg:rgba(245,158,11,.14); --act-fg:#fb7185; --act-bg:rgba(244,63,94,.14); --na-fg:#94a3b8; --na-bg:rgba(148,163,184,.12);
@@ -1719,7 +1719,7 @@ i.k{width:9px;height:9px;border-radius:var(--r-3);display:inline-block}
 .trv-opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .trv-opt{position:relative;display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-12);cursor:pointer}
 .trv-opt.on{border-color:var(--icon-blue);background:var(--pale)}
-.trv-opt input{position:absolute;top:12px;right:12px;appearance:none;-webkit-appearance:none;width:20px;height:20px;margin:0;border:1.5px solid var(--border-strong);border-radius:var(--r-5);background:transparent center/13px no-repeat;cursor:pointer} /* fix169 */
+.trv-opt input{position:absolute;top:12px;right:12px;appearance:none;-webkit-appearance:none;width:20px;height:20px;margin:0;border:1.5px solid var(--check-off-line);border-radius:var(--r-5);background:var(--check-off-bg) center/13px no-repeat;cursor:pointer} /* fix169 */
 .trv-opt:hover input:not(:checked){border-color:var(--icon-blue)}
 .trv-opt input:checked{border-color:var(--accent);background-color:var(--accent);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.5 9.5 17.5 19.5 7'/%3E%3C/svg%3E")}
 .trv-opt .i{width:18px;height:18px;color:var(--icon-blue);margin-bottom:4px}
