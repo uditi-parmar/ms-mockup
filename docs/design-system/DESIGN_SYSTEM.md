@@ -184,6 +184,7 @@ Measured by `tools/ds-lint.js` on 3 Dec 2026:
 
 ## 9. Change log
 
+- **fix177 (10 Dec 2026):** Travel › New: each ticket row has a dropdown for how that leg is travelled, listing the picked transport modes (`.trv-row.r5`). Page-specific, shared select style.
 - **fix176 (10 Dec 2026):** Travel › New: Purpose ends level with the destination description, "Other" transport opens a text field, and the Admin section lists what is selected (`.trv-sel`). Page-specific, tokens only.
 - **fix175 (10 Dec 2026):** The sidebar collapses to a 68px icon rail and expands again (`#side-tg` in `.brand`, state class `.app.rail`, icon `#panel`; remembered in the browser). Travel › New: transport takes several picks and Purpose is a fixed box limited to 100 words.
 - **fix174 (10 Dec 2026):** Travel › New: The trip is 3 rows of 2 fields with no Department field, and the mode switch (`.trv-seg`) fills its column. New icon `#ticket`, used on the Tickets card.
