@@ -9,7 +9,7 @@
 :root,.st-lt{
   --bg:#ffffff; --surface:#ffffff; --surface-2:#f8fafc; --pale:#eff5ff; --border:#e2e8f0; --line:#f1f5f9;
   --heading:#0b192c; --ink:#0f172a; --ink-2:#1e293b; --text:#334155; --sub:#475569; --muted:#64748b; --faint:#94a3b8;
-  --accent:#173566; --accent-ink:#173566; --on-accent:#ffffff; --icon-blue:#2563eb; --check-off-bg:transparent; --check-off-line:var(--border-strong);
+  --accent:#173566; --accent-ink:#173566; --on-accent:#ffffff; --icon-blue:#2563eb; --date-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4M7.5 14h1M11.5 14h1M15.5 14h1M7.5 17.5h1M11.5 17.5h1'/%3E%3C/svg%3E"); --check-off-bg:transparent; --check-off-line:var(--border-strong);
   --side:#111c30; --side-2:#22314b; --side-line:#33435e; --side-text:#e2e8f0; --side-label:#8592a8; --side-active:#173566; --side-edge:transparent;
   --danger:#e33d3d; --alert-a:#fff1f2; --alert-b:#fff7f8; --alert-line:#ffe4e6; --alert-ink:#e11d48;
   --good-fg:#047857; --good-bg:#ecfdf5; --watch-fg:#b45309; --watch-bg:#fffbeb; --act-fg:#be123c; --act-bg:#fff1f2; --na-fg:#64748b; --na-bg:#f1f5f9;
@@ -20,7 +20,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0a0f1c; --surface:#111a2e; --surface-2:#16213a; --pale:#1a2a4a; --border:#24324d; --line:#1c2840;
   --heading:#eef3fa; --ink:#e6edf7; --ink-2:#dbe4f0; --text:#c3cfe0; --sub:#a9b7cb; --muted:#8a9ab3; --faint:#64748b;
-  --accent:#2f5bb0; --accent-ink:#9dbcf5; --icon-blue:#7aa7ff; --check-off-bg:transparent; --check-off-line:color-mix(in srgb,var(--ink) 45%,transparent);
+  --accent:#2f5bb0; --accent-ink:#9dbcf5; --icon-blue:#7aa7ff; --date-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237aa7ff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4M7.5 14h1M11.5 14h1M15.5 14h1M7.5 17.5h1M11.5 17.5h1'/%3E%3C/svg%3E"); --check-off-bg:transparent; --check-off-line:color-mix(in srgb,var(--ink) 45%,transparent);
   --side:#111c30; --side-2:#22314b; --side-line:#26354f; --side-active:#22457f; --side-edge:#1f2c45;
   --alert-a:rgba(244,63,94,.12); --alert-b:rgba(244,63,94,.04); --alert-line:rgba(244,63,94,.25); --alert-ink:#fb7185;
   --good-fg:#4ade80; --good-bg:rgba(16,185,129,.14); --watch-fg:#fbbf24; --watch-bg:rgba(245,158,11,.14); --act-fg:#fb7185; --act-bg:rgba(244,63,94,.14); --na-fg:#94a3b8; --na-bg:rgba(148,163,184,.12);
@@ -28,7 +28,7 @@
 :root[data-theme="dark"],.st-dk{
   --bg:#0a0f1c; --surface:#111a2e; --surface-2:#16213a; --pale:#1a2a4a; --border:#24324d; --line:#1c2840;
   --heading:#eef3fa; --ink:#e6edf7; --ink-2:#dbe4f0; --text:#c3cfe0; --sub:#a9b7cb; --muted:#8a9ab3; --faint:#64748b;
-  --accent:#2f5bb0; --accent-ink:#9dbcf5; --icon-blue:#7aa7ff; --check-off-bg:transparent; --check-off-line:color-mix(in srgb,var(--ink) 45%,transparent);
+  --accent:#2f5bb0; --accent-ink:#9dbcf5; --icon-blue:#7aa7ff; --date-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237aa7ff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='16' rx='2'/%3E%3Cpath d='M3 10h18M8 3v4M16 3v4M7.5 14h1M11.5 14h1M15.5 14h1M7.5 17.5h1M11.5 17.5h1'/%3E%3C/svg%3E"); --check-off-bg:transparent; --check-off-line:color-mix(in srgb,var(--ink) 45%,transparent);
   --side:#111c30; --side-2:#22314b; --side-line:#26354f; --side-active:#22457f; --side-edge:#1f2c45;
   --alert-a:rgba(244,63,94,.12); --alert-b:rgba(244,63,94,.04); --alert-line:rgba(244,63,94,.25); --alert-ink:#fb7185;
   --good-fg:#4ade80; --good-bg:rgba(16,185,129,.14); --watch-fg:#fbbf24; --watch-bg:rgba(245,158,11,.14); --act-fg:#fb7185; --act-bg:rgba(244,63,94,.14); --na-fg:#94a3b8; --na-bg:rgba(148,163,184,.12);
@@ -1745,12 +1745,12 @@ i.k{width:9px;height:9px;border-radius:var(--r-3);display:inline-block}
 .trv-bh{font-size:var(--fs-10);font-weight:var(--fw-semibold);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .trv-rows{display:flex;flex-direction:column;gap:6px;align-self:stretch}
 .trv-row{display:grid;gap:8px;padding:8px;border-radius:var(--r-10);background:var(--surface-2)}
-.trv-row.r4{grid-template-columns:1fr 1fr 160px 2fr 28px}
+.trv-row.r4{grid-template-columns:1fr minmax(152px,1fr) 160px 2fr 28px}
 .trv-row.r3{grid-template-columns:1fr 160px 3fr 28px}
 .trv-row.r1{grid-template-columns:1fr 28px}
 .trv-row .hr2-ico{align-self:center}
 .trv-row .hr2-ico[hidden]{display:none}
-.trv-row:has([data-tvdel][hidden]).r4{grid-template-columns:1fr 1fr 160px 2fr}
+.trv-row:has([data-tvdel][hidden]).r4{grid-template-columns:1fr minmax(152px,1fr) 160px 2fr}
 .trv-row:has([data-tvdel][hidden]).r3{grid-template-columns:1fr 160px 3fr}
 .trv-row:has([data-tvdel][hidden]).r1{grid-template-columns:1fr}
 .trv-row input,.trv-any textarea{height:36px;min-width:0;padding:0 10px;border:1px solid var(--border);border-radius:var(--r-8);background:var(--surface);font:var(--fw-medium) var(--fs-13) var(--font);color:var(--ink)}
@@ -2850,11 +2850,7 @@ html{zoom:.9}
 #emp-body .node.stem::after{content:"";position:absolute;left:calc(var(--d) * 28px + 11px);top:calc(50% + 12px);bottom:0;border-left:1.5px solid var(--border-strong)}
 #emp-body .vg,#emp-body .el{display:none}
 .dp{position:relative;display:flex}
-.dp input{width:100%;padding-right:calc(var(--control-pad-x) + 26px)}
-.dp input::-webkit-calendar-picker-indicator{display:none}
-.dp-btn{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:28px;height:28px;display:grid;place-items:center;border-radius:var(--r-8);color:var(--icon-blue);cursor:pointer}
-.dp-btn:hover{background:var(--pale)}
-.dp-btn .i{width:16px;height:16px}
+.dp input{width:100%}
 /* fix77 */
 #rvrd-body tr.rvrd-hide{display:none}
 /* fix78: Yearly by room type lists every room type */
@@ -3339,8 +3335,6 @@ table.lr-day td:nth-child(4),table.lr-day th:nth-child(4){width:55%}
 .b2b-pd{max-width:240px}
 .b2b-dtw{position:relative;display:block}
 .b2b-dtw input{width:100%;padding-right:36px}
-.b2b-dtw svg{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
-.b2b-dtw input::-webkit-calendar-picker-indicator{position:absolute;right:0;width:40px;height:100%;opacity:0;cursor:pointer}
 .b2b-rck{align-items:center}
 .b2b-rck .hlp-kpis{display:inline-grid;margin:0}
 .hlp-kpis.b2b-k3r{grid-template-columns:repeat(3,auto)}
@@ -4029,7 +4023,7 @@ td .mono-nm{font-family:var(--font-mono);font-size:var(--fs-12);font-weight:var(
 .bcv .bc-pg[hidden]{display:none}
 .bcv .bc-ncf{gap:12px}
 .bcv .bc-ncf .bc-pg select{height:var(--seg-h);min-width:130px}
-.bcv .bc-ncf .bc-pg input[type=date]{height:var(--seg-h);min-width:0;width:140px}
+.bcv .bc-ncf .bc-pg input[type=date]{height:var(--seg-h);min-width:0;width:162px}
 .bcv .bc-rng{display:flex;align-items:center;gap:8px}
 .bcv .bc-rng .mt-note{margin:0}
 .bcv .bc-k5{grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -4729,6 +4723,39 @@ td .mono-nm{font-family:var(--font-mono);font-size:var(--fs-12);font-weight:var(
 .bcv .bc-nocost{color:var(--faint)}
 .bcv table.bc-muted tbody td{color:var(--muted)}
 .bcv .bc-flt{gap:10px}
+/* ---------- fix173: shared date field icon and calendar popup ---------- */
+input:is([type=date],[type=month],[type=datetime-local]){background-image:var(--date-icon) !important;background-repeat:no-repeat !important;background-position:right 11px center !important;background-size:16px 16px !important;padding-right:34px !important}
+input:is([type=date],[type=month],[type=datetime-local])::-webkit-calendar-picker-indicator{display:none !important}
+input.cal-open{border-color:var(--icon-blue) !important}
+.cal-pop{position:fixed;inset:auto;z-index:70;margin:0;width:292px;padding:14px;border:1px solid var(--border);border-radius:var(--r-16);background:var(--surface);color:var(--ink);box-shadow:var(--shadow-pop);overflow:visible;font-family:var(--font)}
+.cal-pop[hidden]{display:none}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-t{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 10px;border-radius:var(--r-8);font-size:var(--fs-14);font-weight:var(--fw-semibold);color:var(--heading)}
+button.cal-t:hover,.cal-nv:hover{background:var(--pale)}
+.cal-t .i{width:14px;height:14px;color:var(--muted)}
+.cal-nv{width:32px;height:32px;display:grid;place-items:center;border-radius:var(--r-8);color:var(--sub)}
+.cal-nv.l .i{transform:rotate(180deg)}
+.cal-nv .i{width:16px;height:16px}
+.cal-dow,.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+.cal-dow span{height:28px;display:grid;place-items:center;font-size:var(--fs-11);font-weight:var(--fw-medium);color:var(--muted)}
+.cal-c{height:34px;display:grid;place-items:center;border:1px solid transparent;border-radius:var(--r-10);font-size:var(--fs-13);font-weight:var(--fw-medium);color:var(--ink)}
+.cal-g.wide{grid-template-columns:repeat(3,1fr);gap:6px}
+.cal-g.wide .cal-c{height:46px}
+.cal-c.out{color:var(--faint)}
+.cal-c:hover:not(:disabled):not(.on){background:var(--pale);color:var(--accent-ink)}
+.cal-c.now{border-color:var(--icon-blue);color:var(--icon-blue)}
+.cal-c.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:var(--fw-semibold)}
+.cal-c:disabled{opacity:.35;cursor:not-allowed}
+.cal-pop :focus-visible{outline:2px solid var(--icon-blue);outline-offset:1px;border-radius:var(--r-10)}
+.cal-tm{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:var(--fs-12);color:var(--muted)}
+.cal-tm span{margin-right:auto}
+.cal-tm i{font-style:normal}
+.cal-tm select{height:32px;width:64px;padding:0 8px;border:1px solid var(--control-line);border-radius:var(--r-8);background:var(--control-bg);color:var(--control-fg);font:var(--fw-medium) var(--fs-13) var(--font)}
+.cal-f{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.cal-lk{height:30px;padding:0 10px;border-radius:var(--r-8);font-size:var(--fs-12);font-weight:var(--fw-semibold);color:var(--icon-blue)}
+.cal-lk.q{margin-right:auto;color:var(--muted)}
+.cal-lk:hover:not(:disabled){background:var(--pale)}
+.cal-lk:disabled{opacity:.45;cursor:default}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -6187,8 +6214,8 @@ td .mono-nm{font-family:var(--font-mono);font-size:var(--fs-12);font-weight:var(
           <form class="ez-form" id="ez-fin" novalidate>
             <label class="fld grow"><span>Report</span>
               <select id="ez-report"><option>Charges / Transactions</option><option>Receipts</option><option>Payments</option><option>Journals</option></select></label>
-            <label class="fld"><span>From</span><span class="dp"><input type="date" id="ez-from" value="2026-10-28"><button class="dp-btn" type="button" aria-label="Open calendar for From"><svg class="i"><use href="#cal"/></svg></button></span></label>
-            <label class="fld"><span>To</span><span class="dp"><input type="date" id="ez-to" value="2026-11-27"><button class="dp-btn" type="button" aria-label="Open calendar for To"><svg class="i"><use href="#cal"/></svg></button></span></label>
+            <label class="fld"><span>From</span><span class="dp"><input type="date" id="ez-from" value="2026-10-28"></span></label>
+            <label class="fld"><span>To</span><span class="dp"><input type="date" id="ez-to" value="2026-11-27"></span></label>
             <button class="btn-solid md" type="submit">Fetch</button>
           </form>
           <p class="ez-status" id="ez-fin-msg" hidden></p>
@@ -9358,8 +9385,8 @@ HR Team
             <div class="pp-form two">
               <label class="fld"><span>Department</span><input id="tvn-dept" type="text" value="" readonly><small>From your profile</small></label>
               <label class="fld"><span>Destination city <em class="trv-rq">Required</em></span><input id="tvn-dest" type="text" placeholder="Delhi"><small>The main destination. Add each leg below if you are stopping on the way.</small></label>
-              <label class="fld"><span>Departure <em class="trv-rq">Required</em></span><span class="dp"><input id="tvn-dep" type="date"><button class="dp-btn" type="button" aria-label="Open departure calendar"><svg class="i"><use href="#cal"/></svg></button></span></label>
-              <label class="fld"><span>Return <em class="trv-op">Optional</em></span><span class="dp"><input id="tvn-ret" type="date"><button class="dp-btn" type="button" aria-label="Open return calendar"><svg class="i"><use href="#cal"/></svg></button></span></label>
+              <label class="fld"><span>Departure <em class="trv-rq">Required</em></span><span class="dp"><input id="tvn-dep" type="date"></span></label>
+              <label class="fld"><span>Return <em class="trv-op">Optional</em></span><span class="dp"><input id="tvn-ret" type="date"></span></label>
               <div class="fld span3"><span>Mode of transport</span><div class="pp-seg trv-seg" id="tvn-mode"><button type="button" class="on">Flight</button><button type="button">Train</button><button type="button">Car</button><button type="button">Bus</button><button type="button">Flight + Train</button><button type="button">Other</button></div></div>
               <label class="fld"><span>Estimated budget <em class="trv-op">Optional</em></span><input id="tvn-bud" type="number" min="0" step="1" placeholder="25000"><small>Rough is fine - it sets your approver's expectation, it is not a cap.</small></label>
               <label class="fld"><span>Purpose <em class="trv-rq">Required</em></span><textarea id="tvn-purp" rows="2" placeholder="One or two lines - your HOD reads this first."></textarea></label>
@@ -11755,7 +11782,7 @@ HR Team
       <section class="f-head">
         <div><div class="crumb">B2B CRM <span>/</span> Money / GCM &amp; P&amp;L</div><h1>GCM &amp; P&amp;L</h1><p class="mt-note">Monthly contribution margin: revenue auto from bookings, costs entered here. Annual rollup includes franchise-fee allocation.</p></div>
       </section>
-      <div class="crm-tbar"><label class="fld"><span>From month</span><span class="b2b-dtw"><input type="month" value="2026-04"><svg class="i ic-s"><use href="#cal"/></svg></span></label><label class="fld"><span>To month</span><span class="b2b-dtw"><input type="month" value="2027-01"><svg class="i ic-s"><use href="#cal"/></svg></span></label><button class="btn-solid sm" type="button" data-say="Reloads the months in range.">Apply</button><span class="crm-sp"></span><button class="btn-ghost sm" type="button" data-say="Downloads the P&amp;L as Excel."><svg class="i ic-s"><use href="#down"/></svg>Excel</button></div>
+      <div class="crm-tbar"><label class="fld"><span>From month</span><span class="b2b-dtw"><input type="month" value="2026-04"></span></label><label class="fld"><span>To month</span><span class="b2b-dtw"><input type="month" value="2027-01"></span></label><button class="btn-solid sm" type="button" data-say="Reloads the months in range.">Apply</button><span class="crm-sp"></span><button class="btn-ghost sm" type="button" data-say="Downloads the P&amp;L as Excel."><svg class="i ic-s"><use href="#down"/></svg>Excel</button></div>
       <section class="card panel" aria-labelledby="b2b-pn-h">
         <div class="mod-h"><div><h3 id="b2b-pn-h"><svg class="i"><use href="#wallet"/></svg>Monthly contribution margin</h3></div></div>
         <div class="tbl-wrap"><table class="compact crm-t crm-fix"><colgroup><col style="width:8%"><col style="width:10%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:11%"><col style="width:10%"><col style="width:10%"><col style="width:8%"><col style="width:10%"></colgroup><thead><tr><th>Month</th><th class="r">Revenue</th><th class="r">Commissions</th><th class="r">FAM</th><th class="r">F&amp;B cost</th><th class="r">Discounts</th><th class="r">Net Rev</th><th class="r">GCM</th><th class="r">GCM %</th><th></th></tr></thead><tbody><tr><td>Apr 26</td><td class="r num">₹0.00L</td><td><input class="b2b-ci num" type="text" inputmode="decimal" value="" aria-label="Amount"></td><td><input class="b2b-ci num" type="text" inputmode="decimal" value="" aria-label="Amount"></td><td><input class="b2b-ci num" type="text" inputmode="decimal" value="" aria-label="Amount"></td><td><input class="b2b-ci num" type="text" inputmode="decimal" value="" aria-label="Amount"></td><td class="r num">₹0.00L</td><td class="r num">₹0.00L</td><td class="r num"><span class="na">-</span></td><td class="r"><button class="btn-ghost sm" type="button" data-say="Saves the costs for Apr 26.">Save</button></td></tr><tr><td>May 26</td><td class="r num">₹0.00L</td><td><input class="b2b-ci num" type="text" inputmode="decimal" value="" aria-label="Amount"></td><td><input class="b2b-ci num" type="text" inputmode="decimal" value="" aria-label="Amount"></td><td><input class="b2b-ci num" type="text" inputmode="decimal" value="" aria-label="Amount"></td><td><input class="b2b-ci num" type="text" inputmode="decimal" value="" aria-label="Amount"></td><td class="r num">₹0.00L</td><td class="r num">₹0.00L</td><td class="r num"><span class="na">-</span></td><td class="r"><button class="btn-ghost sm" type="button" data-say="Saves the costs for May 26.">Save</button></td></tr><tr><td>Jun 26</td><td class="r num">₹0.00L</td><td><input class="b2b-ci num" type="text" inputmode="decimal" value="" aria-label="Amount"></td><td><input class="b2b-ci num" type="text" inputmode="decimal" value="" aria-label="Amount"></td><td><input class="b2b-ci num" type="text" inputmode="decimal" value="" aria-label="Amount"></td><td><input class="b2b-ci num" type="text" inputmode="decimal" value="" aria-label="Amount"></td><td class="r num">₹0.00L</td><td class="r num">₹0.00L</td><td class="r num"><span class="na">-</span></td><td class="r"><button class="btn-ghost sm" type="button" data-say="Saves the costs for Jun 26.">Save</button></td></tr><tr><td>Jul 26</td><td class="r num">₹0.00L</td><td><input class="b2b-ci num" type="text" inputmode="decimal" value="" aria-label="Amount"></td><td><input class="b2b-ci num" type="text" inputmode="decimal" value="" aria-label="Amount"></td><td><input class="b2b-ci num" type="text" inputmode="decimal" value="" aria-label="Amount"></td><td><input class="b2b-ci num" type="text" inputmode="decimal" value="" aria-label="Amount"></td><td class="r num">₹0.00L</td><td class="r num">₹0.00L</td><td class="r num"><span class="na">-</span></td><td class="r"><button class="btn-ghost sm" type="button" data-say="Saves the costs for Jul 26.">Save</button></td></tr></tbody></table></div>      <p class="mt-note">Shortened: 10 months on live; the first 4 were captured and are shown. Revenue = Confirmed/Completed bookings by booking date (auto). Edit a month’s costs, then Save. Totals and the Revenue tracker GCM column update on refresh.</p>
@@ -19260,7 +19287,7 @@ persn a mam ⇒ Person A Mam</textarea></label>
     <main class="content view mtv opv" id="view-op-tracker" hidden>
       <section class="f-head">
         <div><div class="crumb">Operations <span>/</span> SOP &amp; checklists <span>/</span> Daily tasklist</div><h1>Daily tasklist</h1><p class="mt-note">Today's SOP tasks for a role at a property: mark each done with a photo, pending, or not applicable</p></div>
-        <div class="hlp-ctl"><label class="fld"><span>Property</span><select aria-label="Property"><option>Head Office</option></select></label><label class="fld"><span>Role</span><select aria-label="Role"><option>Select…</option></select></label><label class="fld"><span>Show</span><select aria-label="Show"><option>Pending only (0)</option><option>All</option></select></label><label class="fld"><span>Date</span><span class="dp"><input type="date" value="2026-12-04" aria-label="Date"><button class="dp-btn" type="button" aria-label="Open calendar for Date"><svg class="i"><use href="#cal"/></svg></button></span></label></div>
+        <div class="hlp-ctl"><label class="fld"><span>Property</span><select aria-label="Property"><option>Head Office</option></select></label><label class="fld"><span>Role</span><select aria-label="Role"><option>Select…</option></select></label><label class="fld"><span>Show</span><select aria-label="Show"><option>Pending only (0)</option><option>All</option></select></label><label class="fld"><span>Date</span><span class="dp"><input type="date" value="2026-12-04" aria-label="Date"></span></label></div>
       </section>
       <section class="card panel" aria-labelledby="opx-h2">
         <div class="mod-h"><div><h3 id="opx-h2"><svg class="i"><use href="#tasklist"/></svg>Tasks due today</h3></div></div>
@@ -19424,7 +19451,7 @@ persn a mam ⇒ Person A Mam</textarea></label>
         <div class="mod-h"><div><h3 id="opx-h13"><svg class="i"><use href="#tasklist"/></svg>1308 tasks</h3></div></div>
         <div class="opx-filt">
           <div class="pp-seg opx-seg" role="group" aria-label="Status"><a href="#op-dclist" class="on">All 1308</a><a href="#op-dcpend">Pending 192</a><button type="button" data-rvm-x="Completed filter (its rows were not read from live)">Completed 54</button><a href="#op-dcover">Overdue 1062</a></div>
-          <label class="fld"><span>Property</span><select aria-label="Property"><option>All properties</option></select></label><label class="fld"><span>Area type</span><select aria-label="Area type"><option>All types</option><option>Back of House</option><option>Building Floor</option><option>Guest Facility</option><option>Garden / Outdoor</option><option>Office Facility</option><option>Other</option></select></label><label class="fld"><span>Search</span><input type="search" placeholder="Room / area name…" aria-label="Search"></label><label class="fld"><span>Due from</span><span class="dp"><input type="date" value="" aria-label="Due from"><button class="dp-btn" type="button" aria-label="Open calendar for Due from"><svg class="i"><use href="#cal"/></svg></button></span></label><label class="fld"><span>Due to</span><span class="dp"><input type="date" value="" aria-label="Due to"><button class="dp-btn" type="button" aria-label="Open calendar for Due to"><svg class="i"><use href="#cal"/></svg></button></span></label>
+          <label class="fld"><span>Property</span><select aria-label="Property"><option>All properties</option></select></label><label class="fld"><span>Area type</span><select aria-label="Area type"><option>All types</option><option>Back of House</option><option>Building Floor</option><option>Guest Facility</option><option>Garden / Outdoor</option><option>Office Facility</option><option>Other</option></select></label><label class="fld"><span>Search</span><input type="search" placeholder="Room / area name…" aria-label="Search"></label><label class="fld"><span>Due from</span><span class="dp"><input type="date" value="" aria-label="Due from"></span></label><label class="fld"><span>Due to</span><span class="dp"><input type="date" value="" aria-label="Due to"></span></label>
         </div>
         <div class="tbl-wrap opx-tw"><table class="compact"><thead><tr><th>Property</th><th>Area / Room</th><th>Floor</th><th>Last cleaned</th><th>Next due</th><th>Status</th><th>Assigned</th><th></th></tr></thead><tbody>
           <tr><td>Rishikesh Select</td><td>Garbage Storage Area<small>Back of House</small></td><td class="num">-1</td><td class="num">-</td><td class="num">28 Aug 26</td><td><span class="chip act">Overdue</span></td><td>-</td><td><button class="btn-ghost" type="button" data-rvm-x="View task">View</button></td></tr>
@@ -19492,7 +19519,7 @@ persn a mam ⇒ Person A Mam</textarea></label>
         <div class="mod-h"><div><h3 id="opx-h14"><svg class="i"><use href="#tasklist"/></svg>192 tasks</h3></div></div>
         <div class="opx-filt">
           <div class="pp-seg opx-seg" role="group" aria-label="Status"><a href="#op-dclist">All 1308</a><a href="#op-dcpend" class="on">Pending 192</a><button type="button" data-rvm-x="Completed filter (its rows were not read from live)">Completed 54</button><a href="#op-dcover">Overdue 1062</a></div>
-          <label class="fld"><span>Property</span><select aria-label="Property"><option>All properties</option></select></label><label class="fld"><span>Area type</span><select aria-label="Area type"><option>All types</option><option>Back of House</option><option>Building Floor</option><option>Guest Facility</option><option>Garden / Outdoor</option><option>Office Facility</option><option>Other</option></select></label><label class="fld"><span>Search</span><input type="search" placeholder="Room / area name…" aria-label="Search"></label><label class="fld"><span>Due from</span><span class="dp"><input type="date" value="" aria-label="Due from"><button class="dp-btn" type="button" aria-label="Open calendar for Due from"><svg class="i"><use href="#cal"/></svg></button></span></label><label class="fld"><span>Due to</span><span class="dp"><input type="date" value="" aria-label="Due to"><button class="dp-btn" type="button" aria-label="Open calendar for Due to"><svg class="i"><use href="#cal"/></svg></button></span></label>
+          <label class="fld"><span>Property</span><select aria-label="Property"><option>All properties</option></select></label><label class="fld"><span>Area type</span><select aria-label="Area type"><option>All types</option><option>Back of House</option><option>Building Floor</option><option>Guest Facility</option><option>Garden / Outdoor</option><option>Office Facility</option><option>Other</option></select></label><label class="fld"><span>Search</span><input type="search" placeholder="Room / area name…" aria-label="Search"></label><label class="fld"><span>Due from</span><span class="dp"><input type="date" value="" aria-label="Due from"></span></label><label class="fld"><span>Due to</span><span class="dp"><input type="date" value="" aria-label="Due to"></span></label>
         </div>
         <div class="tbl-wrap opx-tw"><table class="compact"><thead><tr><th>Property</th><th>Area / Room</th><th>Floor</th><th>Last cleaned</th><th>Next due</th><th>Status</th><th>Assigned</th><th></th></tr></thead><tbody>
           <tr><td>Moustache Hostel Tapovan, Rishikesh</td><td>Basement Parking<small>Building Floor</small></td><td class="num">-1</td><td class="num">-</td><td class="num">12 Dec 26</td><td><span class="chip watch">Pending</span></td><td>-</td><td><button class="btn-ghost" type="button" data-rvm-x="View task">View</button></td></tr>
@@ -19560,7 +19587,7 @@ persn a mam ⇒ Person A Mam</textarea></label>
         <div class="mod-h"><div><h3 id="opx-h15"><svg class="i"><use href="#tasklist"/></svg>1062 tasks</h3></div></div>
         <div class="opx-filt">
           <div class="pp-seg opx-seg" role="group" aria-label="Status"><a href="#op-dclist">All 1308</a><a href="#op-dcpend">Pending 192</a><button type="button" data-rvm-x="Completed filter (its rows were not read from live)">Completed 54</button><a href="#op-dcover" class="on">Overdue 1062</a></div>
-          <label class="fld"><span>Property</span><select aria-label="Property"><option>All properties</option></select></label><label class="fld"><span>Area type</span><select aria-label="Area type"><option>All types</option><option>Back of House</option><option>Building Floor</option><option>Guest Facility</option><option>Garden / Outdoor</option><option>Office Facility</option><option>Other</option></select></label><label class="fld"><span>Search</span><input type="search" placeholder="Room / area name…" aria-label="Search"></label><label class="fld"><span>Due from</span><span class="dp"><input type="date" value="" aria-label="Due from"><button class="dp-btn" type="button" aria-label="Open calendar for Due from"><svg class="i"><use href="#cal"/></svg></button></span></label><label class="fld"><span>Due to</span><span class="dp"><input type="date" value="" aria-label="Due to"><button class="dp-btn" type="button" aria-label="Open calendar for Due to"><svg class="i"><use href="#cal"/></svg></button></span></label>
+          <label class="fld"><span>Property</span><select aria-label="Property"><option>All properties</option></select></label><label class="fld"><span>Area type</span><select aria-label="Area type"><option>All types</option><option>Back of House</option><option>Building Floor</option><option>Guest Facility</option><option>Garden / Outdoor</option><option>Office Facility</option><option>Other</option></select></label><label class="fld"><span>Search</span><input type="search" placeholder="Room / area name…" aria-label="Search"></label><label class="fld"><span>Due from</span><span class="dp"><input type="date" value="" aria-label="Due from"></span></label><label class="fld"><span>Due to</span><span class="dp"><input type="date" value="" aria-label="Due to"></span></label>
         </div>
         <div class="tbl-wrap opx-tw"><table class="compact"><thead><tr><th>Property</th><th>Area / Room</th><th>Floor</th><th>Last cleaned</th><th>Next due</th><th>Status</th><th>Assigned</th><th></th></tr></thead><tbody>
           <tr><td>Rishikesh Select</td><td>Garbage Storage Area<small>Back of House</small></td><td class="num">-1</td><td class="num">-</td><td class="num">28 Aug 26</td><td><span class="chip act">Overdue</span></td><td>-</td><td><button class="btn-ghost" type="button" data-rvm-x="View task">View</button></td></tr>
@@ -19939,7 +19966,7 @@ persn a mam ⇒ Person A Mam</textarea></label>
       </div>
       <section class="card panel" aria-labelledby="opx-h41">
         <div class="mod-h"><div><h3 id="opx-h41"><svg class="i"><use href="#cart"/></svg>Requests</h3></div></div>
-        <div class="opx-filt"><label class="fld"><span>Stage</span><select aria-label="Stage"><option>All stages</option></select></label><label class="fld"><span>Category</span><select aria-label="Category"><option>All categories</option></select></label><label class="fld"><span>Property</span><select aria-label="Property"><option>All properties</option></select></label><label class="fld"><span>Sort</span><select aria-label="Sort"><option>Newest first</option><option>Oldest first</option></select></label><label class="fld"><span>Search</span><input type="search" placeholder="Search code, item or person" aria-label="Search"></label><label class="fld"><span>From</span><span class="dp"><input type="date" value="" aria-label="From"><button class="dp-btn" type="button" aria-label="Open calendar for From"><svg class="i"><use href="#cal"/></svg></button></span></label><label class="fld"><span>To</span><span class="dp"><input type="date" value="" aria-label="To"><button class="dp-btn" type="button" aria-label="Open calendar for To"><svg class="i"><use href="#cal"/></svg></button></span></label></div>
+        <div class="opx-filt"><label class="fld"><span>Stage</span><select aria-label="Stage"><option>All stages</option></select></label><label class="fld"><span>Category</span><select aria-label="Category"><option>All categories</option></select></label><label class="fld"><span>Property</span><select aria-label="Property"><option>All properties</option></select></label><label class="fld"><span>Sort</span><select aria-label="Sort"><option>Newest first</option><option>Oldest first</option></select></label><label class="fld"><span>Search</span><input type="search" placeholder="Search code, item or person" aria-label="Search"></label><label class="fld"><span>From</span><span class="dp"><input type="date" value="" aria-label="From"></span></label><label class="fld"><span>To</span><span class="dp"><input type="date" value="" aria-label="To"></span></label></div>
         <div class="mt-empty pp-big"><svg class="i"><use href="#info"/></svg><b>You have not raised anything yet</b><span>Tap &quot;Raise requirement&quot; to send your first one.</span></div>
       </section>
     </main>
@@ -20040,7 +20067,7 @@ persn a mam ⇒ Person A Mam</textarea></label>
       </div>
       <section class="card panel" aria-labelledby="opx-h45">
         <div class="mod-h"><div><h3 id="opx-h45"><svg class="i"><use href="#cart"/></svg>Requests</h3></div></div>
-        <div class="opx-filt"><label class="fld"><span>Stage</span><select aria-label="Stage"><option>All stages</option></select></label><label class="fld"><span>Category</span><select aria-label="Category"><option>All categories</option></select></label><label class="fld"><span>Property</span><select aria-label="Property"><option>All properties</option></select></label><label class="fld"><span>Sort</span><select aria-label="Sort"><option>Newest first</option><option>Oldest first</option></select></label><label class="fld"><span>Search</span><input type="search" placeholder="Search code, item or person" aria-label="Search"></label><label class="fld"><span>From</span><span class="dp"><input type="date" value="" aria-label="From"><button class="dp-btn" type="button" aria-label="Open calendar for From"><svg class="i"><use href="#cal"/></svg></button></span></label><label class="fld"><span>To</span><span class="dp"><input type="date" value="" aria-label="To"><button class="dp-btn" type="button" aria-label="Open calendar for To"><svg class="i"><use href="#cal"/></svg></button></span></label></div>
+        <div class="opx-filt"><label class="fld"><span>Stage</span><select aria-label="Stage"><option>All stages</option></select></label><label class="fld"><span>Category</span><select aria-label="Category"><option>All categories</option></select></label><label class="fld"><span>Property</span><select aria-label="Property"><option>All properties</option></select></label><label class="fld"><span>Sort</span><select aria-label="Sort"><option>Newest first</option><option>Oldest first</option></select></label><label class="fld"><span>Search</span><input type="search" placeholder="Search code, item or person" aria-label="Search"></label><label class="fld"><span>From</span><span class="dp"><input type="date" value="" aria-label="From"></span></label><label class="fld"><span>To</span><span class="dp"><input type="date" value="" aria-label="To"></span></label></div>
         <div class="mt-empty pp-big"><svg class="i"><use href="#info"/></svg><b>You have not raised anything yet</b><span>Tap &quot;Raise requirement&quot; to send your first one.</span></div>
       </section>
     </main>
@@ -20099,7 +20126,7 @@ persn a mam ⇒ Person A Mam</textarea></label>
       <section class="card panel" aria-labelledby="opx-h50">
         <div class="mod-h"><div><h3 id="opx-h50"><svg class="i"><use href="#cart"/></svg>Requests</h3></div></div>
         <div class="opx-filt"><button class="btn-ghost" type="button" data-rvm-x="Raise purchase request">+ Raise purchase request</button><span class="mt-note">You can follow the requests below. Raising one needs the Fixed Assets purchase request access.</span></div>
-        <div class="opx-filt"><label class="fld"><span>Stage</span><select aria-label="Stage"><option>All stages</option></select></label><label class="fld"><span>Category</span><select aria-label="Category"><option>All categories</option></select></label><label class="fld"><span>Property</span><select aria-label="Property"><option>All properties</option></select></label><label class="fld"><span>Sort</span><select aria-label="Sort"><option>Newest first</option><option>Oldest first</option></select></label><label class="fld"><span>Search</span><input type="search" placeholder="Search code, item or person" aria-label="Search"></label><label class="fld"><span>From</span><span class="dp"><input type="date" value="" aria-label="From"><button class="dp-btn" type="button" aria-label="Open calendar for From"><svg class="i"><use href="#cal"/></svg></button></span></label><label class="fld"><span>To</span><span class="dp"><input type="date" value="" aria-label="To"><button class="dp-btn" type="button" aria-label="Open calendar for To"><svg class="i"><use href="#cal"/></svg></button></span></label></div>
+        <div class="opx-filt"><label class="fld"><span>Stage</span><select aria-label="Stage"><option>All stages</option></select></label><label class="fld"><span>Category</span><select aria-label="Category"><option>All categories</option></select></label><label class="fld"><span>Property</span><select aria-label="Property"><option>All properties</option></select></label><label class="fld"><span>Sort</span><select aria-label="Sort"><option>Newest first</option><option>Oldest first</option></select></label><label class="fld"><span>Search</span><input type="search" placeholder="Search code, item or person" aria-label="Search"></label><label class="fld"><span>From</span><span class="dp"><input type="date" value="" aria-label="From"></span></label><label class="fld"><span>To</span><span class="dp"><input type="date" value="" aria-label="To"></span></label></div>
         <div class="mt-empty pp-big"><svg class="i"><use href="#info"/></svg><b>You have not raised anything yet</b><span>Tap &quot;Raise requirement&quot; to send your first one.</span></div>
       </section>
     </main>
@@ -25220,8 +25247,108 @@ document.addEventListener('click', e => { if (e.target.closest('[data-logout]'))
 /* ---------- fix76: FY breakdown toggle, shared date field ---------- */
 document.addEventListener('click', e => { const b = e.target.closest('.fy-tg'); if(!b) return; e.preventDefault(); const open = b.getAttribute('aria-expanded') !== 'true';
   b.setAttribute('aria-expanded', String(open)); document.getElementById(b.getAttribute('aria-controls')).hidden = !open; });
-document.addEventListener('click', e => { const b = e.target.closest('.dp-btn'); if(!b) return; e.preventDefault(); const i = b.parentElement.querySelector('input');
-  try { i.showPicker(); } catch(err) { i.focus(); } });
+/* ---------- fix173: one shared calendar for every date, month and date-time field ---------- */
+(() => {
+  const SEL = 'input[type=date],input[type=month],input[type=datetime-local]', ZONE = 38;
+  const MON = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const DOW = [['Mo','Monday'],['Tu','Tuesday'],['We','Wednesday'],['Th','Thursday'],['Fr','Friday'],['Sa','Saturday'],['Su','Sunday']];
+  const p2 = n => String(n).padStart(2, '0'), iso = d => String(d.getFullYear()).padStart(4, '0') + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+  const day = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d || 1); };
+  const pop = document.createElement('div'); pop.id = 'cal-pop'; pop.className = 'cal-pop'; pop.hidden = true;
+  pop.setAttribute('role', 'dialog'); if('popover' in pop) pop.setAttribute('popover', 'manual');
+  let inp = null, mode = 'day', view = null, focus = '', time = '09:00';
+  const isMonth = () => inp.type === 'month', isDT = () => inp.type === 'datetime-local';
+  const lo = () => (inp.min || '').slice(0, isMonth() ? 7 : 10), hi = () => (inp.max || '').slice(0, isMonth() ? 7 : 10);
+  const off = k => (lo() && k < lo().slice(0, k.length)) || (hi() && k > hi().slice(0, k.length));
+  const picked = () => inp.value.slice(0, isMonth() ? 7 : 10);
+  const inIcon = (i, x) => { const r = i.getBoundingClientRect(); return x >= r.right - ZONE && x <= r.right; };
+  const can = i => !i.disabled && !i.readOnly;
+
+  const cell = (key, text, label, cls) => `<button type="button" class="cal-c ${cls}${key === picked() ? ' on' : ''}" data-cal-k="${key}" aria-label="${label}"${key === picked() ? ' aria-pressed="true"' : ''}${off(key) ? ' disabled' : ''} tabindex="${key === focus ? 0 : -1}">${text}</button>`;
+  function draw(grab){
+    const now = iso(new Date()), y = view.getFullYear(), m = view.getMonth(), y0 = y - y % 12;
+    const title = mode === 'day' ? MON[m] + ' ' + y : mode === 'month' ? String(y) : y0 + ' to ' + (y0 + 11);
+    let body = '';
+    if(mode === 'day'){
+      const s = new Date(y, m, 1); s.setDate(1 - (s.getDay() + 6) % 7);
+      for(let i = 0; i < 42; i++){ const d = new Date(s); d.setDate(s.getDate() + i); const k = iso(d);
+        body += cell(k, d.getDate(), d.getDate() + ' ' + MON[d.getMonth()] + ' ' + d.getFullYear() + (k === now ? ', today' : ''), (d.getMonth() !== m ? 'out' : '') + (k === now ? ' now' : '')); }
+      body = '<div class="cal-dow" aria-hidden="true">' + DOW.map(d => `<span>${d[0]}</span>`).join('') + '</div><div class="cal-g">' + body + '</div>';
+    } else if(mode === 'month') body = '<div class="cal-g wide">' + MON.map((n, i) => { const k = p2(y).padStart(4, '0') + '-' + p2(i + 1); return cell(k, n.slice(0, 3), n + ' ' + y, k === now.slice(0, 7) ? 'now' : ''); }).join('') + '</div>';
+    else body = '<div class="cal-g wide">' + Array.from({length: 12}, (_, i) => { const k = String(y0 + i).padStart(4, '0'); return cell(k, k, k, k === now.slice(0, 4) ? 'now' : ''); }).join('') + '</div>';
+    const unit = mode === 'day' ? 'month' : mode === 'month' ? 'year' : '12 years', nav = (n, c) => `<button type="button" class="cal-nv ${c}" data-cal="${n}" aria-label="${n === 'prev' ? 'Previous' : 'Next'} ${unit}"><svg class="i"><use href="#chev"/></svg></button>`;
+    const opt = (n, v, step) => Array.from({length: n / step}, (_, i) => p2(i * step)).concat(+v % step ? [v] : []).sort().map(t => `<option${t === v ? ' selected' : ''}>${t}</option>`).join('');
+    pop.innerHTML = `<div class="cal-h">${nav('prev', 'l')}${mode === 'year' ? `<b class="cal-t" aria-live="polite">${title}</b>` : `<button type="button" class="cal-t" data-cal="up" aria-live="polite">${title}<svg class="i"><use href="#chevd"/></svg></button>`}${nav('next', '')}</div>${body}`
+      + (isDT() ? `<div class="cal-tm"><span>Time</span><select data-cal-h aria-label="Hour">${opt(24, time.slice(0, 2), 1)}</select><i>:</i><select data-cal-m aria-label="Minute">${opt(60, time.slice(3, 5), 5)}</select></div>` : '')
+      + `<div class="cal-f"><button type="button" class="cal-lk q" data-cal="clear"${inp.required || !inp.value ? ' disabled' : ''}>Clear</button><button type="button" class="cal-lk" data-cal="now"${off(isMonth() ? now.slice(0, 7) : now) ? ' disabled' : ''}>${isMonth() ? 'This month' : 'Today'}</button>${isDT() ? '<button type="button" class="btn-solid sm" data-cal="ok">Done</button>' : ''}</div>`;
+    if(!pop.querySelector('.cal-c[tabindex="0"]')){ const c = pop.querySelector('.cal-c.on:not(:disabled)') || pop.querySelector('.cal-c:not(.out):not(:disabled)'); if(c) c.tabIndex = 0; }
+    if(grab){ const c = pop.querySelector('.cal-c[tabindex="0"]'); (c || pop.querySelector('[data-cal]')).focus({preventScroll: true}); }
+    place();
+  }
+  function place(){
+    if(!inp) return;
+    const r = inp.getBoundingClientRect(); if(!inp.isConnected || !r.width || r.bottom < 0 || r.top > innerHeight) return close();
+    pop.style.left = pop.style.top = '0px';
+    const b = pop.getBoundingClientRect(), k = b.width / pop.offsetWidth || 1, g = 6, pad = 8;   /* k: the page runs at a zoom */
+    const x = Math.max(pad, Math.min(r.right - b.width, innerWidth - b.width - pad)), below = r.bottom + g + b.height <= innerHeight - pad, above = r.top - g - b.height >= pad;
+    const t = below ? r.bottom + g : above ? r.top - g - b.height : Math.max(pad, innerHeight - b.height - pad);
+    pop.style.left = (x - b.left) / k + 'px'; pop.style.top = (t - b.top) / k + 'px';
+  }
+  function open(i){
+    close(); inp = i; mode = isMonth() ? 'month' : 'day'; focus = picked() || iso(new Date()).slice(0, isMonth() ? 7 : 10); if(!isMonth() && lo() && focus < lo()) focus = lo();
+    view = day(focus); time = isDT() && i.value ? i.value.slice(11, 16) : '09:00';
+    pop.setAttribute('aria-label', isMonth() ? 'Choose a month' : 'Choose a date');
+    (i.closest('dialog[open]') || document.body).append(pop); pop.hidden = false; if(pop.showPopover) pop.showPopover();
+    i.classList.add('cal-open'); draw(true);
+  }
+  function close(back){
+    if(!inp) return; const i = inp; inp = null; i.classList.remove('cal-open');
+    try { pop.hidePopover(); } catch(e) {} pop.hidden = true; if(back && i.isConnected) i.focus({preventScroll: true});
+  }
+  function set(v, stay){
+    const i = inp; if(!stay) close(true);
+    if(i.value !== v){ i.value = v; i.dispatchEvent(new Event('input', {bubbles: true})); i.dispatchEvent(new Event('change', {bubbles: true})); }
+  }
+  function step(n){ if(mode === 'day') view = new Date(view.getFullYear(), view.getMonth() + n, 1); else view = new Date(view.getFullYear() + n * (mode === 'month' ? 1 : 12), view.getMonth(), 1); focus = ''; }
+  function choose(k){
+    if(mode === 'year'){ view = new Date(+k, view.getMonth(), 1); mode = 'month'; focus = ''; return draw(true); }
+    if(mode === 'month' && !isMonth()){ view = day(k); mode = 'day'; focus = ''; return draw(true); }
+    focus = k; if(isDT()){ view = day(k); set(k + 'T' + time, true); if(inp) draw(true); } else set(k);
+  }
+  pop.addEventListener('click', e => { e.stopPropagation(); if(!inp) return;
+    const c = e.target.closest('[data-cal-k]'); if(c) return choose(c.dataset.calK);
+    const b = e.target.closest('[data-cal]'); if(!b) return; const a = b.dataset.cal;
+    if(a === 'prev' || a === 'next'){ step(a === 'prev' ? -1 : 1); draw(); pop.querySelector(`[data-cal=${a}]`).focus(); }
+    else if(a === 'up'){ mode = mode === 'day' ? 'month' : 'year'; focus = ''; draw(true); }
+    else if(a === 'clear') set('');
+    else if(a === 'ok') close(true);
+    else { const d = new Date(), k = iso(d); if(isDT()){ time = p2(d.getHours()) + ':' + p2(d.getMinutes()); mode = 'day'; choose(k); } else set(isMonth() ? k.slice(0, 7) : k); }
+  });
+  pop.addEventListener('change', e => { e.stopPropagation(); if(!inp) return; time = pop.querySelector('[data-cal-h]').value + ':' + pop.querySelector('[data-cal-m]').value; set((picked() || iso(view)) + 'T' + time, true); if(inp) draw(); });
+  ['mousedown', 'pointerdown', 'input'].forEach(t => pop.addEventListener(t, e => e.stopPropagation()));
+  addEventListener('keydown', e => {
+    if(inp && pop.contains(e.target)){
+      if(e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); return close(true); }
+      if(e.key === 'Tab'){ const f = [...pop.querySelectorAll('button:not(:disabled):not([tabindex="-1"]),select')], at = f.indexOf(document.activeElement); if((e.shiftKey && at <= 0) || (!e.shiftKey && at === f.length - 1)){ e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); } return; }
+      const c = e.target.closest('[data-cal-k]'); if(!c) return;
+      const w = mode === 'day' ? 7 : 3, mv = {ArrowLeft: -1, ArrowRight: 1, ArrowUp: -w, ArrowDown: w}[e.key], k = c.dataset.calK;
+      let d = null;
+      if(mv) d = mode === 'day' ? new Date(day(k).getFullYear(), day(k).getMonth(), day(k).getDate() + mv) : mode === 'month' ? new Date(day(k).getFullYear(), day(k).getMonth() + mv, 1) : new Date(+k + mv, 0, 1);
+      else if(mode === 'day' && (e.key === 'PageUp' || e.key === 'PageDown')) d = new Date(day(k).getFullYear(), day(k).getMonth() + (e.key === 'PageUp' ? -1 : 1), Math.min(day(k).getDate(), 28));
+      if(!d) return; e.preventDefault(); e.stopPropagation();
+      const n = iso(d).slice(0, mode === 'day' ? 10 : mode === 'month' ? 7 : 4); if(off(n)) return; focus = n; view = new Date(d.getFullYear(), mode === 'year' ? view.getMonth() : d.getMonth(), 1); draw(true);
+    } else if(e.target.matches && e.target.matches(SEL) && can(e.target) && (e.key === ' ' || e.key === 'F4' || (e.altKey && e.key === 'ArrowDown'))){ e.preventDefault(); e.stopPropagation(); open(e.target); }
+    else if(inp && e.key === 'Escape'){ e.preventDefault(); e.stopPropagation(); close(true); }
+  }, true);
+  let wasOpen = null;
+  addEventListener('pointerdown', e => { wasOpen = inp; if(inp && !pop.contains(e.target)) close(); }, true);
+  addEventListener('mousedown', e => { const i = e.target.closest && e.target.closest(SEL); if(i && can(i) && inIcon(i, e.clientX)) e.preventDefault(); }, true);
+  addEventListener('click', e => { const i = e.target.closest && e.target.closest(SEL); if(!i || !e.detail || !can(i)) return;
+    const touch = e.pointerType === 'touch'; if(!touch && !inIcon(i, e.clientX)) return;
+    e.preventDefault(); if(wasOpen !== i) open(i); }, true);
+  addEventListener('pointermove', e => { const i = e.target.closest && e.target.closest(SEL); if(i) i.style.cursor = can(i) && inIcon(i, e.clientX) ? 'pointer' : ''; }, {passive: true});
+  addEventListener('scroll', e => { if(inp && !pop.contains(e.target)) place(); }, true); addEventListener('resize', place); addEventListener('hashchange', () => close());
+})();
 
 /* ---------- fix80: Edit employee popup, Add New Employee tabs, Open Positions views, New offer structure ---------- */
 (() => {

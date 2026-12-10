@@ -111,7 +111,7 @@ Use the shared class. Do not write a page-level copy.
 | Input fields | `.fld > input`, `.fld > textarea` | `--control-h`, `--control-pad-x`, `--control-radius`, `--control-line`, `--control-bg`, `--control-fg`, `--control-size` |
 | Search bars | `.fld > input[type=search]`; the header search is `.top .search` | `--control-*` |
 | Filters | a `.hlp-ctl` row of `.fld` controls, optional `.btn-solid` Apply | `--control-*`, `--label-*` |
-| Date pickers | `.fld > .dp > input[type=date]` + `.dp-btn` (calendar button that opens the picker; native indicator hidden). Use `.dp` for every new date field. | `--control-*`, `--icon-blue` |
+| Date pickers | Any `input[type=date]`, `[type=month]` or `[type=datetime-local]`. Nothing to add: the calendar icon (`--date-icon`) and the shared calendar popup (`.cal-pop`, one per page, from the fix173 script) apply to every such field on their own, including fields added later. Never use the browser's own calendar or a separate icon button. | `--date-icon`, `--control-*`, `--icon-blue`, `--accent` |
 | Cards | `.card` (surface), `.card.panel` (padded section), `.mod-h` (card header row) | `--card-*`, `--panel-pad`, `--panel-radius` |
 | KPI strips | `.hlp-kpis` (+ `.mt-k3`, `.mt-k4`, `.hr-k6`, `.hr-k7` for column count) | type scale |
 | Graphs / charts | `combo(wrap, cfg)` for bar + line; SVG parts use `.grid`, `.ax`, `.mx`, series classes. Horizontal bar charts (`.risk`) show the value at the end of each bar (`.risk-v`) and the same value in a hover / focus tooltip (`.tip`). Every chart shows its numbers on hover. | `--chart-grid`, `--chart-guide`, `--chart-axis`, `--chart-1` (primary series), `--chart-2` (secondary), `--chart-3`, `--chart-neg`, `--cat-1` to `--cat-6` (category colours) |
@@ -184,6 +184,7 @@ Measured by `tools/ds-lint.js` on 3 Dec 2026:
 
 ## 9. Change log
 
+- **fix173 (10 Dec 2026):** One calendar for the whole of MS. Every date, month and date-time field has the same icon (new theme token `--date-icon`) and opens the shared popup `.cal-pop` (day, month and year views, time for date-time fields, Today and Clear, keyboard support). The browser's own calendar, the `.dp-btn` button and the B2B month icon are gone. Date fields widened slightly on NC & Discount and the Travel Tickets and Stay rows.
 - **fix172 (10 Dec 2026):** Travel › New: Departure and Return use the shared date field (`.dp` + `.dp-btn`), so the calendar icon shows in both themes. No new styles.
 - **fix171 (10 Dec 2026):** Dark theme: `--check-off-bg` is now transparent and `--check-off-line` a light outline (45% of `--ink`), so an empty checkbox has no fill.
 - **fix170 (10 Dec 2026):** New tokens `--check-off-bg` and `--check-off-line` for an empty checkbox (light: transparent with `--border-strong`; dark: a soft lighter fill and outline mixed from `--ink`). Used by the Admin cards on Travel › New (`.trv-opt`).
