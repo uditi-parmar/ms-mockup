@@ -184,6 +184,7 @@ Measured by `tools/ds-lint.js` on 3 Dec 2026:
 
 ## 9. Change log
 
+- **fix163 (10 Dec 2026):** Travel › Overview rebuilt as a real overview (on live MS it opens My requests): totals, Still to arrange, Travelling now, My travel, requests by month, department and place, all worked out from the Booking queue. Page-scoped `.tvo-*`; reuses `.hlp-kpis`, `.mt-g21`, `.mt-g3`, `.tm-pg`, `.hbar`, `--chart-1`. No token changes.
 - **fix162 (10 Dec 2026):** Travel › Admin: Open in the Booking queue now opens the request detail page (`#view-tv-req`, one link per request `#tv-req-TR-…`): status strip, Trip details, HOD and Founder approval, Booking, Timeline. Queue refreshed to the 30 live requests. Page-scoped `.trv-rst`, `.trv-kv`, `.trv-rnote`, `.trv-tl`; reuses `.trv-new`, `.chip`. No token changes.
 - **fix161 (8 Dec 2026):** Revenue › Rate Shopper: added the live sections under the property table: Recent Run-now requests (table), Alert emails and How it runs (`.mt-g2` cards), Worker log (table, latest 20 rows with a Show all 150 button instead of an inner scroll box). Page-scoped `#view-rv-shopper .rvsh-*` rules, tokens only.
 - **fix160 (8 Dec 2026):** Revenue › Rate Shopper: clicking a property row opens its competitor list (Competitor, Set, Booking.com page, Today, Next 14, Next 30, Last captured, In pricing), data from live MS. Page-scoped `#view-rv-shopper .rvsh-*` rules, tokens only. No token changes.
