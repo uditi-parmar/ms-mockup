@@ -1729,8 +1729,8 @@ i.k{width:9px;height:9px;border-radius:var(--r-3);display:inline-block}
 #view-tv-new .fld em.trv-rq{font-style:normal;color:var(--act-fg);font-size:var(--fs-11);font-weight:var(--fw-semibold);margin-left:4px}
 #view-tv-new .fld em.trv-op{font-style:normal;color:var(--faint);font-size:var(--fs-11);font-weight:var(--fw-semibold);margin-left:4px}
 #view-tv-new .fld>span{color:var(--ink);font-weight:var(--fw-semibold)}
-.trv-seg{width:max-content;max-width:100%}
-.trv-seg button{flex:none}
+.trv-seg{width:100%}
+.trv-seg button{flex:1 1 auto;padding-left:4px;padding-right:4px;white-space:nowrap}
 .trv-opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .trv-opt{position:relative;display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-12);cursor:pointer}
 .trv-opt.on{border-color:var(--icon-blue);background:var(--pale)}
@@ -4793,6 +4793,7 @@ button.cal-t:hover,.cal-nv:hover{background:var(--pale)}
   <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
   <symbol id="logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol><symbol id="ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
   <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="ticket" viewBox="0 0 24 24"><path d="M3 9V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a3 3 0 0 0 0 6v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a3 3 0 0 0 0-6Z"/><path d="M14 5v2.5M14 10.75v2.5M14 16.5V19"/></symbol>
   <symbol id="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
   <symbol id="chevd" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
@@ -9379,23 +9380,23 @@ HR Team
         <div><div class="crumb">Travel <span>/</span> Requests <span>/</span> New</div><h1>New travel request</h1><p class="mt-note">Raise a travel request with dates, cities and stays, sent to the right approver</p></div>
       </section>
       <form class="trv-new" id="tvn-f" novalidate>
+        <input id="tvn-dept" type="hidden">
         <div class="trv-main">
           <section class="card panel" aria-labelledby="tvn-1-h">
             <div class="mod-h"><h3 id="tvn-1-h"><span class="trv-n">1</span>The trip</h3><span class="muted">All required unless marked optional</span></div>
             <div class="pp-form two">
-              <label class="fld"><span>Department</span><input id="tvn-dept" type="text" value="" readonly><small>From your profile</small></label>
               <label class="fld"><span>Destination city <em class="trv-rq">Required</em></span><input id="tvn-dest" type="text" placeholder="Delhi"><small>The main destination. Add each leg below if you are stopping on the way.</small></label>
+              <label class="fld"><span>Purpose <em class="trv-rq">Required</em></span><textarea id="tvn-purp" rows="2" placeholder="One or two lines - your HOD reads this first."></textarea></label>
               <label class="fld"><span>Departure <em class="trv-rq">Required</em></span><span class="dp"><input id="tvn-dep" type="date"></span></label>
               <label class="fld"><span>Return <em class="trv-op">Optional</em></span><span class="dp"><input id="tvn-ret" type="date"></span></label>
-              <div class="fld span3"><span>Mode of transport</span><div class="pp-seg trv-seg" id="tvn-mode"><button type="button" class="on">Flight</button><button type="button">Train</button><button type="button">Car</button><button type="button">Bus</button><button type="button">Flight + Train</button><button type="button">Other</button></div></div>
+              <div class="fld"><span>Mode of transport</span><div class="pp-seg trv-seg" id="tvn-mode"><button type="button" class="on">Flight</button><button type="button">Train</button><button type="button">Car</button><button type="button">Bus</button><button type="button">Flight + Train</button><button type="button">Other</button></div></div>
               <label class="fld"><span>Estimated budget <em class="trv-op">Optional</em></span><input id="tvn-bud" type="number" min="0" step="1" placeholder="25000"><small>Rough is fine - it sets your approver's expectation, it is not a cap.</small></label>
-              <label class="fld"><span>Purpose <em class="trv-rq">Required</em></span><textarea id="tvn-purp" rows="2" placeholder="One or two lines - your HOD reads this first."></textarea></label>
             </div>
           </section>
           <section class="card panel" aria-labelledby="tvn-2-h">
             <div class="mod-h"><h3 id="tvn-2-h"><span class="trv-n">2</span>What should Admin book?</h3><span class="muted">Skip it all if you are self-arranging</span></div>
             <div class="trv-opts">
-              <label class="trv-opt"><input type="checkbox" data-tvo="tick"><svg class="i"><use href="#plane"/></svg><b>Tickets</b><small>One per leg</small></label>
+              <label class="trv-opt"><input type="checkbox" data-tvo="tick"><svg class="i"><use href="#ticket"/></svg><b>Tickets</b><small>One per leg</small></label>
               <label class="trv-opt"><input type="checkbox" data-tvo="stay"><svg class="i"><use href="#home"/></svg><b>Stay</b><small>One per city</small></label>
               <label class="trv-opt"><input type="checkbox" data-tvo="cab"><svg class="i"><use href="#fuel"/></svg><b>Cab</b><small>Pickup or day-hire</small></label>
               <label class="trv-opt"><input type="checkbox" data-tvo="meal"><svg class="i"><use href="#cart"/></svg><b>Meals / other</b><small>Non-property only</small></label>
