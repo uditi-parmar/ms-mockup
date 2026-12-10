@@ -4769,6 +4769,10 @@ button.cal-t:hover,.cal-nv:hover{background:var(--pale)}
 .trv-purp>span small{margin-left:auto;font-weight:var(--fw-medium)}
 #tvn-purp-n.max{color:var(--act-fg)}
 #tvn-mode{gap:4px}
+/* ---------- fix180: back button above the title of a form or detail page ---------- */
+.pg-back{display:flex;align-items:center;gap:6px;width:max-content;height:28px;margin-bottom:8px;padding:0 12px 0 10px;border:1px solid var(--border);border-radius:var(--r-pill);background:var(--surface);color:var(--accent-ink);font-size:var(--fs-12);font-weight:var(--fw-semibold);text-decoration:none}
+.pg-back::before{content:"";width:6px;height:6px;margin-left:3px;border:solid currentColor;border-width:0 0 1.8px 1.8px;transform:rotate(45deg)}
+.pg-back:hover{background:var(--pale);border-color:var(--icon-blue)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -6447,7 +6451,7 @@ button.cal-t:hover,.cal-nv:hover{background:var(--pale)}
     </main>
     <main class="content view dbv" id="view-db-feedbuilder" hidden>
       <section class="f-head">
-        <div><div class="crumb">Dashboards <span>/</span> Build <span>/</span> Feed builder</div><h1>Feed builder</h1><p class="mt-note">Choose which dashboard feeds are switched on and arrange them, grouped by module.</p></div>
+        <div><div class="crumb">Dashboards <span>/</span> Build <span>/</span> Feed builder</div><a class="pg-back" href="#db-feeds">Back to Feeds</a><h1>Feed builder</h1><p class="mt-note">Choose which dashboard feeds are switched on and arrange them, grouped by module.</p></div>
         <div class="hlp-ctl"><span class="chip blue nodot" id="fb-n">0 of 31 on</span><a class="btn-ghost" href="#db-feeds"><svg class="i ic-s"><use href="#eye"/></svg>View feeds</a><button class="btn-solid" type="button" id="fb-save">Save</button></div>
       </section>
       <div class="fb-grid" id="fb-grid"></div>
@@ -7079,7 +7083,7 @@ button.cal-t:hover,.cal-nv:hover{background:var(--pale)}
 
     <main class="content view mtv" id="view-mt-new" hidden>
       <section class="f-head">
-        <div><div class="crumb">Maintenance <span>/</span> Requests <span>/</span> Maintenance request</div><h1>Maintenance request</h1></div>
+        <div><div class="crumb">Maintenance <span>/</span> Requests <span>/</span> Maintenance request</div><a class="pg-back" href="#mt-requests">Back to Requests</a><h1>Maintenance request</h1></div>
         <div class="hlp-ctl"><a class="btn-ghost" href="#mt-myreq">My Requests</a></div>
       </section>
       <form class="mtn" id="mtn-f" novalidate>
@@ -8284,7 +8288,7 @@ HR Team
 
     <main class="content view mtv hr2v" id="view-hr-cnew" hidden>
       <section class="f-head">
-        <div><div class="crumb">HR <span>/</span> Hiring &amp; onboarding <span>/</span> New candidate</div><h1>New Candidate</h1><p class="mt-note">If the phone/email already exists, the application is added to that candidate instead of creating a duplicate.</p></div>
+        <div><div class="crumb">HR <span>/</span> Hiring &amp; onboarding <span>/</span> New candidate</div><a class="pg-back" href="#hr-cand">Back to Candidate Pipeline</a><h1>New Candidate</h1><p class="mt-note">If the phone/email already exists, the application is added to that candidate instead of creating a duplicate.</p></div>
         <div class="hlp-ctl"><nav class="pp-seg hr-subt" aria-label="Candidates pages"><a href="#hr-cand">Candidates</a><a href="#hr-cnew" class="on" aria-current="page">New</a><a href="#hr-bgv">BGV</a><a href="#hr-refs">Referrals</a></nav></div>
       </section>
       <form class="hr-newf" data-msg="Candidate added to the Applied column (mockup only, not saved)." novalidate>
@@ -8315,7 +8319,7 @@ HR Team
 
     <main class="content view mtv hr2v" id="view-hr-onew" hidden>
       <section class="f-head">
-        <div><div class="crumb">HR <span>/</span> Hiring &amp; onboarding <span>/</span> New offer</div><h1>New Offer</h1><p class="mt-note">Type the candidate's details and the CTC; the structure below works itself out.</p></div>
+        <div><div class="crumb">HR <span>/</span> Hiring &amp; onboarding <span>/</span> New offer</div><a class="pg-back" href="#hr-offers">Back to Offers Register</a><h1>New Offer</h1><p class="mt-note">Type the candidate's details and the CTC; the structure below works itself out.</p></div>
         <div class="hlp-ctl"><nav class="pp-seg hr-subt" aria-label="Offers pages"><a href="#hr-offers">Offers</a><a href="#hr-onew" class="on" aria-current="page">New</a><a href="#hr-calc">Salary Calculator</a></nav></div>
       </section>
       <form class="hr-newf" id="on-f" data-msg="Draft offer created (mockup only, not saved)." novalidate>
@@ -8693,7 +8697,7 @@ HR Team
 
     <main class="content view mtv hr2v" id="view-hr-uissue" hidden>
       <section class="f-head">
-        <div><div class="crumb">HR <span>/</span> Uniforms <span>/</span> Measure &amp; order <span>/</span> Issue Uniform</div><h1>Issue Uniform</h1><p class="mt-note">Property: All properties. Change it with the property selector at the top.</p></div>
+        <div><div class="crumb">HR <span>/</span> Uniforms <span>/</span> Measure &amp; order <span>/</span> Issue Uniform</div><a class="pg-back" href="#hr-umeas">Back to Measure &amp; order</a><h1>Issue Uniform</h1><p class="mt-note">Property: All properties. Change it with the property selector at the top.</p></div>
       </section>
       <nav class="pp-seg hr-subt hr-subrow" aria-label="Measure &amp; order pages"><a href="#hr-umeas">Measurement</a><a href="#hr-usheet">Printable Blank Sheet</a><a href="#hr-ureq">Requirement</a><a href="#hr-uorder">Order Queue</a><a href="#hr-upo">Purchase Orders</a><a href="#hr-uissue" class="on" aria-current="page">Issue Uniform</a></nav>
       <section class="card panel" aria-labelledby="ui-h">
@@ -9223,7 +9227,7 @@ HR Team
     </main>
     <main class="content view mtv" id="view-tm-addemp" hidden>
       <section class="f-head">
-        <div><div class="crumb">HR <span>/</span> Hiring &amp; onboarding <span>/</span> Add New Employee</div><h1>Add new employee</h1><p class="mt-note">Hiring, opened on the new-onboarding form: add a direct hire against an open position.</p></div>
+        <div><div class="crumb">HR <span>/</span> Hiring &amp; onboarding <span>/</span> Add New Employee</div><a class="pg-back" href="#tm-hire">Back to Hiring</a><h1>Add new employee</h1><p class="mt-note">Hiring, opened on the new-onboarding form: add a direct hire against an open position.</p></div>
         <div class="hlp-ctl"><div class="pp-seg ae-seg" role="tablist" aria-label="Hiring"><button type="button" role="tab" data-ap="pos" aria-selected="false">+ New Position</button><button type="button" role="tab" data-ap="onb" class="on" aria-selected="true">+ New Onboarding</button><button type="button" role="tab" data-ap="req" aria-selected="false">My Requests</button><button type="button" role="tab" data-ap="ap" aria-selected="false">Approvals</button></div></div>
       </section>
       <section class="card panel" data-ap="pos" hidden aria-labelledby="tma-np-h">
@@ -9387,7 +9391,7 @@ HR Team
 
     <main class="content view mtv" id="view-tv-new" hidden>
       <section class="f-head">
-        <div><div class="crumb">Travel <span>/</span> Requests <span>/</span> New</div><h1>New travel request</h1><p class="mt-note">Raise a travel request with dates, cities and stays, sent to the right approver</p></div>
+        <div><div class="crumb">Travel <span>/</span> Requests <span>/</span> New</div><a class="pg-back" href="#tv-my">Back to My requests</a><h1>New travel request</h1><p class="mt-note">Raise a travel request with dates, cities and stays, sent to the right approver</p></div>
       </section>
       <form class="trv-new" id="tvn-f" novalidate>
         <input id="tvn-dept" type="hidden">
@@ -9463,8 +9467,7 @@ HR Team
 
     <main class="content view mtv" id="view-tv-req" hidden>
       <section class="f-head">
-        <div><div class="crumb">Travel <span>/</span> Admin <span>/</span> Request</div><h1 id="tvr-t"></h1></div>
-        <div class="hlp-ctl"><a class="btn-ghost" id="tvr-back" href="#tv-admin">Back to Booking queue</a></div>
+        <div><div class="crumb">Travel <span>/</span> Admin <span>/</span> Request</div><a class="pg-back" id="tvr-back" href="#tv-admin">Back to Booking queue</a><h1 id="tvr-t"></h1></div>
       </section>
       <div class="trv-new" id="tvr-b"></div>
     </main>
@@ -9637,7 +9640,7 @@ HR Team
 
     <main class="content view mtv" id="view-tk-new" hidden>
       <section class="f-head">
-        <div><div class="crumb">Tasks &amp; Projects <span>/</span> Tickets <span>/</span> New</div><h1>New ticket</h1><p class="mt-note">Raise a ticket for a department with an assignee, property, priority and due date</p></div>
+        <div><div class="crumb">Tasks &amp; Projects <span>/</span> Tickets <span>/</span> New</div><a class="pg-back" href="#tk-my">Back to My tickets</a><h1>New ticket</h1><p class="mt-note">Raise a ticket for a department with an assignee, property, priority and due date</p></div>
       </section>
       <form class="tk-new" id="tkn-f" novalidate>
         <section class="card panel" aria-labelledby="tkn-1-h">
@@ -9686,7 +9689,7 @@ HR Team
 
     <main class="content view mtv" id="view-tk-its" hidden>
       <section class="f-head">
-        <div><div class="crumb">Tasks &amp; Projects <span>/</span> Tickets <span>/</span> IT Support</div><h1>IT Support Complaint Form</h1><p class="mt-note">Raise an IT support ticket by choosing the kind of issue and describing the problem</p></div>
+        <div><div class="crumb">Tasks &amp; Projects <span>/</span> Tickets <span>/</span> IT Support</div><a class="pg-back" href="#tk-my">Back to My tickets</a><h1>IT Support Complaint Form</h1><p class="mt-note">Raise an IT support ticket by choosing the kind of issue and describing the problem</p></div>
       </section>
       <form class="tk-its" id="tki-f" novalidate>
         <section class="card panel" aria-labelledby="tki-1-h">
@@ -10159,7 +10162,7 @@ HR Team
 
     <main class="content view mtv" id="view-rv-compset" hidden>
       <section class="f-head">
-        <div><div class="crumb">Revenue <span>/</span> Contribution &amp; extras <span>/</span> Complimentary Settings</div><h1>Complimentary Settings</h1><p class="mt-note">Categories for Goa Luxuria. eZee items = comma-separated POS item names that should land in this category (e.g. Mango Cheesecake, Cheesecake). The rate is what each count is valued at.</p></div>
+        <div><div class="crumb">Revenue <span>/</span> Contribution &amp; extras <span>/</span> Complimentary Settings</div><a class="pg-back" href="#rv-comp">Back to Complimentary</a><h1>Complimentary Settings</h1><p class="mt-note">Categories for Goa Luxuria. eZee items = comma-separated POS item names that should land in this category (e.g. Mango Cheesecake, Cheesecake). The rate is what each count is valued at.</p></div>
         <div class="hlp-ctl rvm-ctl"><button class="btn-ghost" type="button" data-rvm-x="Copy to location"><svg class="i ic-s"><use href="#copy"/></svg>Copy to location</button><button class="btn-ghost" type="button" data-rvm-x="Copy to all locations"><svg class="i ic-s"><use href="#copy"/></svg>Copy to all locations</button></div>
       </section>
       <section class="card panel" aria-labelledby="rvcs-h">
@@ -10711,7 +10714,7 @@ HR Team
 
     <main class="content view mtv bdmv" id="view-bd-newlead" hidden>
       <section class="f-head">
-        <div><div class="crumb">BD Control Center <span>/</span> Pipeline <span>/</span> New Lead</div><h1>New Lead</h1><p class="mt-note">Add a new property or owner lead to the BD pipeline, with its source, deal type and owner</p></div>
+        <div><div class="crumb">BD Control Center <span>/</span> Pipeline <span>/</span> New Lead</div><a class="pg-back" href="#bd-pipeline">Back to Pipeline Kanban</a><h1>New Lead</h1><p class="mt-note">Add a new property or owner lead to the BD pipeline, with its source, deal type and owner</p></div>
       </section>
       <section class="card panel">
         <div class="mt-empty pp-big"><svg class="i"><use href="#plus"/></svg><b>The New Lead form has not been designed yet</b><span>The live form was not opened, so no fields were captured. It records the property or owner, the lead source, the deal type and the BD owner.</span>
@@ -10909,7 +10912,7 @@ HR Team
 
     <main class="content view mtv bdmv" id="view-bd-travelnew" hidden>
       <section class="f-head">
-        <div><div class="crumb">BD Control Center <span>/</span> Tasks &amp; travel <span>/</span> New Travel Plan</div><h1>New Travel Plan</h1><p class="mt-note">Plan a new BD trip</p></div>
+        <div><div class="crumb">BD Control Center <span>/</span> Tasks &amp; travel <span>/</span> New Travel Plan</div><a class="pg-back" href="#bd-travel">Back to Travel &amp; Visits</a><h1>New Travel Plan</h1><p class="mt-note">Plan a new BD trip</p></div>
       </section>
       <section class="card panel">
         <div class="mt-empty pp-big"><svg class="i"><use href="#plane"/></svg><b>The New Travel Plan form has not been designed yet</b><span>The live form was not opened, so no fields were captured. This account also has no access to the BD Travel Tracker.</span>
@@ -12876,7 +12879,7 @@ Other</textarea></label></div><p class="mt-note">Stages are deliberately not edi
     </main>
     <main class="content view mtv fnv" id="view-fn-ponew" hidden>
       <section class="f-head">
-        <div><div class="crumb">Finance <span>/</span> Purchasing <span>/</span> New</div><h1>New purchase order</h1><p class="mt-note">GST is computed by Zoho on posting; TDS/TCS is applied at the Bill stage.</p></div>
+        <div><div class="crumb">Finance <span>/</span> Purchasing <span>/</span> New</div><a class="pg-back" href="#fn-po">Back to Purchase Orders</a><h1>New purchase order</h1><p class="mt-note">GST is computed by Zoho on posting; TDS/TCS is applied at the Bill stage.</p></div>
       </section>
       <section class="card panel">
         <div class="pp-form fn-form"><label class="fld"><span>Vendor name *</span><input type="text" placeholder="Select a vendor"></label><label class="fld"><span>Property (location)</span><select><option>Delhi Cowork</option><option>Goa Luxuria</option><option>Jaipur Hostel</option><option>Ranthambore</option><option>Sisodia Bagh</option></select></label><label class="fld"><span>Delivery address (optional override)</span><input type="text" placeholder="Defaults to the property address"></label><label class="fld"><span>Reference #</span><input type="text" placeholder="Vendor quote / indent no. (optional)"></label><label class="fld"><span>Delivery date</span><input type="date"></label><label class="fld"><span>Purchase order type *</span><select><option>Select a type</option><option>Accommodation Consumable</option><option>F&amp;B Consumable</option><option>Kitchen Consumable</option><option>Utility</option></select></label><label class="fld"><span>Payment terms</span><select><option>Due on Receipt</option><option>Net 15</option><option>Net 30</option></select></label><label class="fld"><span>Requisitioning department</span><select><option>IT</option><option>Finance</option><option>Operations</option></select></label><label class="fld"><span>Shipment preference</span><select><option>-</option></select></label><label class="fld"><span>State</span><input type="text" placeholder="e.g. Rajasthan (optional)"></label><label class="fld"><span>Property segment</span><input type="text" placeholder="optional"></label><label class="pp-chk fn-full"><input type="checkbox"> This transaction is applicable for reverse charge</label></div>
@@ -12975,7 +12978,7 @@ Other</textarea></label></div><p class="mt-note">Stages are deliberately not edi
     </main>
     <main class="content view mtv fnv" id="view-fn-billnew" hidden>
       <section class="f-head">
-        <div><div class="crumb">Finance <span>/</span> Bills &amp; expenses <span>/</span> New</div><h1>New bill</h1><p class="mt-note">Attach the vendor invoice on the next screen. On final approval the bill auto-posts to Zoho (with GST computed by Zoho).</p></div>
+        <div><div class="crumb">Finance <span>/</span> Bills &amp; expenses <span>/</span> New</div><a class="pg-back" href="#fn-bills">Back to Bills</a><h1>New bill</h1><p class="mt-note">Attach the vendor invoice on the next screen. On final approval the bill auto-posts to Zoho (with GST computed by Zoho).</p></div>
       </section>
       <section class="card panel">
         <div class="pp-form fn-form"><label class="fld"><span>Vendor name *</span><input type="text" placeholder="Select a vendor"></label><label class="fld"><span>Property (location)</span><select><option>Delhi Cowork</option><option>Goa Luxuria</option><option>Jaipur Hostel</option><option>Ranthambore</option><option>Sisodia Bagh</option></select></label><label class="fld"><span>Department (optional)</span><select><option>-</option><option>Finance</option><option>Operations</option></select></label><label class="fld"><span>Vendor bill number</span><input type="text"></label><label class="fld"><span>Bill date</span><input type="date"></label><label class="fld"><span>Due date (optional)</span><input type="date"></label></div>
@@ -12996,7 +12999,7 @@ Other</textarea></label></div><p class="mt-note">Stages are deliberately not edi
     </main>
     <main class="content view mtv fnv" id="view-fn-expnew" hidden>
       <section class="f-head">
-        <div><div class="crumb">Finance <span>/</span> Bills &amp; expenses <span>/</span> New</div><h1>New expense</h1><p class="mt-note">You can attach the receipt on the next screen, then submit or approve and post to Zoho.</p></div>
+        <div><div class="crumb">Finance <span>/</span> Bills &amp; expenses <span>/</span> New</div><a class="pg-back" href="#fn-exp">Back to Expenses</a><h1>New expense</h1><p class="mt-note">You can attach the receipt on the next screen, then submit or approve and post to Zoho.</p></div>
       </section>
       <section class="card panel">
         <div class="pp-form fn-form"><label class="fld"><span>Property</span><select><option>Delhi Cowork</option><option>Goa Luxuria</option><option>Jaipur Hostel</option><option>Ranthambore</option><option>Sisodia Bagh</option></select></label><label class="fld"><span>Department (optional)</span><select><option>-</option><option>Finance</option><option>Operations</option></select></label><label class="fld"><span>Expense account</span><select><option>Select expense account</option></select></label><label class="fld"><span>Paid through (cash / bank)</span><select><option>Select account</option></select></label><label class="fld"><span>Amount (₹)</span><input type="number" placeholder="0"></label><label class="fld"><span>GST %</span><select><option>0%</option><option>5%</option><option>12%</option><option>18%</option><option>28%</option></select></label><label class="fld"><span>Expense date</span><input type="date"></label><label class="fld"><span>Reference number (optional)</span><input type="text"></label><label class="fld"><span>Vendor (optional)</span><input type="text" placeholder="Search Zoho vendors"></label><label class="fld"><span>Description (optional)</span><input type="text"></label><label class="fld fn-full"><span>Notes (optional)</span><textarea class="fn-ta"></textarea></label></div>
@@ -13852,7 +13855,7 @@ persn a mam ⇒ Person A Mam</textarea></label>
     </main>
     <main class="content view mtv fnv bpv bcv auv" id="view-au-new" hidden>
       <section class="f-head">
-        <div><div class="crumb">Audit <span>/</span> Audits</div><h1>Start new audit</h1><p class="mt-note">Pick a property and the departments to check, then begin a fresh audit against the master checklist.</p></div>
+        <div><div class="crumb">Audit <span>/</span> Audits</div><a class="pg-back" href="#au-all">Back to All audits</a><h1>Start new audit</h1><p class="mt-note">Pick a property and the departments to check, then begin a fresh audit against the master checklist.</p></div>
       </section>
       <section class="card panel au-form">
         <div class="au-2"><label class="fld"><span>Property</span><select aria-label="Property"><option>Head Office</option><option>Goa Luxuria</option><option>Gokarna Luxuria</option><option>Jaipur Hostel</option><option>Jawai Luxuria</option><option>Kings Abode Ranakpur</option><option>Koksar Luxuria</option><option>Mcleodganj Select</option><option>Moustache Hostel Tapovan, Rishikesh</option><option>Moustache Luxuria Jim Corbett</option><option>Mussoorie Select</option><option>Nainital Select</option><option>Ranthambore</option><option>Rishikesh Luxuria</option><option>Rishikesh Riverside</option><option>Rishikesh Select</option><option>Rishikesh Select Mohanchatti</option><option>Sisodia Bagh</option><option>Udaipur Luxuria</option><option>Udaipur Select Haridasji</option><option>Udaipur Verandah</option></select></label><label class="fld"><span>Audit date</span><input type="date" value="2026-12-07" aria-label="Audit date"></label></div>
@@ -14168,8 +14171,7 @@ persn a mam ⇒ Person A Mam</textarea></label>
     </main>
     <main class="content view mtv fnv bpv bcv phv" id="view-ph-ka" hidden>
       <section class="f-head">
-        <div><div class="crumb">Property Handover <span>/</span> <a href="#ph-list">Handovers</a></div><h1>Kings Abode</h1></div>
-        <div class="hlp-ctl"><a class="btn-ghost sm" href="#ph-list">&#8592; All handovers</a></div>
+        <div><div class="crumb">Property Handover <span>/</span> <a href="#ph-list">Handovers</a></div><a class="pg-back" href="#ph-list">Back to Handovers</a><h1>Kings Abode</h1></div>
       </section>
       <section class="card panel ph-hd">
         <div><small class="bc-lbl">BD · Signed · Property handover</small>
@@ -14243,8 +14245,7 @@ persn a mam ⇒ Person A Mam</textarea></label>
     </main>
     <main class="content view mtv fnv bpv bcv phv" id="view-ph-in" hidden>
       <section class="f-head">
-        <div><div class="crumb">Property Handover <span>/</span> <a href="#ph-list">Handovers</a></div><h1>Indore UC</h1></div>
-        <div class="hlp-ctl"><a class="btn-ghost sm" href="#ph-list">&#8592; All handovers</a></div>
+        <div><div class="crumb">Property Handover <span>/</span> <a href="#ph-list">Handovers</a></div><a class="pg-back" href="#ph-list">Back to Handovers</a><h1>Indore UC</h1></div>
       </section>
       <section class="card panel ph-hd">
         <div><small class="bc-lbl">BD · Signed · Property handover</small>
@@ -14344,7 +14345,7 @@ persn a mam ⇒ Person A Mam</textarea></label>
     </main>
     <main class="content view mtv fnv bpv bcv bkv" id="view-bk-new" hidden>
       <section class="f-head">
-        <div><div class="crumb">Broker Portal <span>/</span> My leads</div><h1>Submit lead</h1><p class="mt-note">Short form to submit a new hotel lead: property, location, rooms, owner contact and the product of interest.</p></div>
+        <div><div class="crumb">Broker Portal <span>/</span> My leads</div><a class="pg-back" href="#bk-leads">Back to My leads</a><h1>Submit lead</h1><p class="mt-note">Short form to submit a new hotel lead: property, location, rooms, owner contact and the product of interest.</p></div>
       </section>
       <section class="card panel"><p class="empty-s">Your broker account isn't fully set up yet. Please contact your Moustache BD lead.</p></section>
     </main>
@@ -17954,7 +17955,7 @@ persn a mam ⇒ Person A Mam</textarea></label>
     </main>
     <main class="content view mtv fnv" id="view-fn-rmmtn" hidden>
       <section class="f-head">
-        <div><div class="crumb">Finance <span>/</span> Reconciliation <span>/</span> MakeMyTrip · New</div><h1>Run a reconciliation</h1></div>
+        <div><div class="crumb">Finance <span>/</span> Reconciliation <span>/</span> MakeMyTrip · New</div><a class="pg-back" href="#fn-rmmt">Back to MakeMyTrip</a><h1>Run a reconciliation</h1></div>
       </section>
       <section class="card panel">
         <div class="hlp-ctl"><label class="fld"><span>Property</span><select><option>Select property</option><option>Goa Luxuria</option><option>Jaipur Hostel</option><option>Ranthambore</option><option>Sisodia Bagh</option><option>Udaipur Luxuria</option></select></label><label class="fld"><span>Recon month</span><input type="month" value="2026-12"></label><label class="fld"><span>MakeMyTrip report (.xlsx / .csv)</span><button class="btn-ghost sm" type="button" data-rvm-x="Choose file">Choose file</button></label><label class="fld"><span>MMT remittance report (.xlsx / .csv), optional</span><button class="btn-ghost sm" type="button" data-rvm-x="Choose file">Choose file</button></label><button class="btn-solid" type="button" data-rvm-x="Run reconciliation">Run reconciliation</button></div>
@@ -17963,7 +17964,7 @@ persn a mam ⇒ Person A Mam</textarea></label>
     </main>
     <main class="content view mtv fnv" id="view-fn-ragdn" hidden>
       <section class="f-head">
-        <div><div class="crumb">Finance <span>/</span> Reconciliation <span>/</span> Agoda · New</div><h1>Agoda reconciliation</h1></div>
+        <div><div class="crumb">Finance <span>/</span> Reconciliation <span>/</span> Agoda · New</div><a class="pg-back" href="#fn-ragd">Back to Agoda</a><h1>Agoda reconciliation</h1></div>
       </section>
       <section class="card panel">
         <div class="hlp-ctl"><label class="fld"><span>Property</span><select><option>Select property</option><option>Goa Luxuria</option><option>Jaipur Hostel</option><option>Ranthambore</option><option>Sisodia Bagh</option><option>Udaipur Luxuria</option></select></label><label class="fld"><span>Recon month</span><input type="month" value="2026-12"></label><label class="fld"><span>Agoda report (.xlsx / .csv)</span><button class="btn-ghost sm" type="button" data-rvm-x="Choose file">Choose file</button></label><label class="fld"><span>Agoda remittance report (.xlsx / .csv), optional</span><button class="btn-ghost sm" type="button" data-rvm-x="Choose file">Choose file</button></label><button class="btn-solid" type="button" data-rvm-x="Run reconciliation">Run reconciliation</button></div>
@@ -17972,7 +17973,7 @@ persn a mam ⇒ Person A Mam</textarea></label>
     </main>
     <main class="content view mtv fnv" id="view-fn-rexpn" hidden>
       <section class="f-head">
-        <div><div class="crumb">Finance <span>/</span> Reconciliation <span>/</span> Expedia · New</div><h1>Expedia reconciliation</h1></div>
+        <div><div class="crumb">Finance <span>/</span> Reconciliation <span>/</span> Expedia · New</div><a class="pg-back" href="#fn-rexp">Back to Expedia</a><h1>Expedia reconciliation</h1></div>
       </section>
       <section class="card panel">
         <div class="hlp-ctl"><label class="fld"><span>Property</span><select><option>Select property</option><option>Goa Luxuria</option><option>Jaipur Hostel</option><option>Ranthambore</option><option>Sisodia Bagh</option><option>Udaipur Luxuria</option></select></label><label class="fld"><span>Recon month</span><input type="month" value="2026-12"></label><label class="fld"><span>Expedia reservations report (.csv)</span><button class="btn-ghost sm" type="button" data-rvm-x="Choose file">Choose file</button></label><label class="fld"><span>Expedia statements / payout report (.csv), optional</span><button class="btn-ghost sm" type="button" data-rvm-x="Choose file">Choose file</button></label><button class="btn-solid" type="button" data-rvm-x="Run reconciliation">Run reconciliation</button></div>
@@ -17981,7 +17982,7 @@ persn a mam ⇒ Person A Mam</textarea></label>
     </main>
     <main class="content view mtv fnv" id="view-fn-rapset" hidden>
       <section class="f-head">
-        <div><div class="crumb">Finance <span>/</span> Reconciliation <span>/</span> Airpay · Settings</div><h1>Airpay credentials</h1></div>
+        <div><div class="crumb">Finance <span>/</span> Reconciliation <span>/</span> Airpay · Settings</div><a class="pg-back" href="#fn-rap">Back to Airpay</a><h1>Airpay credentials</h1></div>
       </section>
       <section class="card panel">
         <div class="mod-h"><h3>Payment link tokens, paste all</h3></div>
@@ -18044,7 +18045,7 @@ persn a mam ⇒ Person A Mam</textarea></label>
     </main>
     <main class="content view mtv fnv" id="view-fn-rptset" hidden>
       <section class="f-head">
-        <div><div class="crumb">Finance <span>/</span> Reconciliation <span>/</span> Paytm · Settings</div><h1>Paytm settlement webhook</h1></div>
+        <div><div class="crumb">Finance <span>/</span> Reconciliation <span>/</span> Paytm · Settings</div><a class="pg-back" href="#fn-rpt">Back to Paytm</a><h1>Paytm settlement webhook</h1></div>
       </section>
       <section class="card panel">
         <div class="mod-h"><div><h3>1. Webhook URL</h3><p class="mt-note">Give this URL to Paytm. It accepts every MID.</p></div></div>
@@ -18095,7 +18096,7 @@ persn a mam ⇒ Person A Mam</textarea></label>
     </main>
     <main class="content view mtv fnv" id="view-fn-rptapi" hidden>
       <section class="f-head">
-        <div><div class="crumb">Finance <span>/</span> Reconciliation <span>/</span> Paytm · API settings</div><h1>Paytm API credentials</h1><p class="mt-note">Merchant IDs are shortened in the mockup.</p></div>
+        <div><div class="crumb">Finance <span>/</span> Reconciliation <span>/</span> Paytm · API settings</div><a class="pg-back" href="#fn-rpt">Back to Paytm</a><h1>Paytm API credentials</h1><p class="mt-note">Merchant IDs are shortened in the mockup.</p></div>
         <div class="hlp-ctl"><button class="btn-solid" type="button" data-rvm-x="Upload Paytm MID file">Upload Paytm MID file</button><button class="btn-ghost sm" type="button" data-rvm-x="Add one MID"><svg class="i"><use href="#plus"/></svg>Add one MID</button></div>
       </section>
       <div class="hlp-kpis card mt-k4"><div><small>MIDs known</small><b class="num">26</b></div><div><small>Connected</small><b class="num">22</b></div><div><small>Ready to wire</small><b class="num">2</b></div><div><small>Key missing</small><b class="num bad">1</b></div></div>

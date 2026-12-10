@@ -112,6 +112,7 @@ Use the shared class. Do not write a page-level copy.
 | Search bars | `.fld > input[type=search]`; the header search is `.top .search` | `--control-*` |
 | Filters | a `.hlp-ctl` row of `.fld` controls, optional `.btn-solid` Apply | `--control-*`, `--label-*` |
 | Date pickers | Any `input[type=date]`, `[type=month]` or `[type=datetime-local]`. Nothing to add: the calendar icon (`--date-icon`) and the shared calendar popup (`.cal-pop`, one per page, from the fix173 script) apply to every such field on their own, including fields added later. Never use the browser's own calendar or a separate icon button. | `--date-icon`, `--control-*`, `--icon-blue`, `--accent` |
+| Back button | `<a class="pg-back" href="#list">Back to List name</a>`, placed just before the `h1` in `.f-head`. Use it on every form or detail page that opens from a list. | `--border`, `--accent-ink`, `--r-pill` |
 | Cards | `.card` (surface), `.card.panel` (padded section), `.mod-h` (card header row) | `--card-*`, `--panel-pad`, `--panel-radius` |
 | KPI strips | `.hlp-kpis` (+ `.mt-k3`, `.mt-k4`, `.hr-k6`, `.hr-k7` for column count) | type scale |
 | Graphs / charts | `combo(wrap, cfg)` for bar + line; SVG parts use `.grid`, `.ax`, `.mx`, series classes. Horizontal bar charts (`.risk`) show the value at the end of each bar (`.risk-v`) and the same value in a hover / focus tooltip (`.tip`). Every chart shows its numbers on hover. | `--chart-grid`, `--chart-guide`, `--chart-axis`, `--chart-1` (primary series), `--chart-2` (secondary), `--chart-3`, `--chart-neg`, `--cat-1` to `--cat-6` (category colours) |
@@ -184,6 +185,7 @@ Measured by `tools/ds-lint.js` on 3 Dec 2026:
 
 ## 9. Change log
 
+- **fix180 (10 Dec 2026):** New shared back button `.pg-back` above the title on 26 form and detail pages. It replaces the header back buttons on the travel request and property handover pages.
 - **fix179 (10 Dec 2026):** Travel › New: Travel by is now the first field of each ticket row. No style changes.
 - **fix178 (10 Dec 2026):** Travel › New: the "You have selected" list and its `.trv-sel` styles (fix176) are removed.
 - **fix177 (10 Dec 2026):** Travel › New: each ticket row has a dropdown for how that leg is travelled, listing the picked transport modes (`.trv-row.r5`). Page-specific, shared select style.
