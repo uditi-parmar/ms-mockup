@@ -4760,7 +4760,17 @@ button.cal-t:hover,.cal-nv:hover{background:var(--pale)}
 .rail .nav .lbl{height:1px;margin:8px 10px;padding:0;background:var(--side-line);overflow:hidden;font-size:0}
 .rail .upgrade{justify-content:center;padding-left:0;padding-right:0}
 }
-.trv-new #tvn-purp{resize:none;height:64px;min-height:0;overflow-y:auto}
+.trv-new .trv-purp{align-self:stretch}
+.trv-new #tvn-purp{resize:none;flex:1 1 40px;height:0;min-height:40px;overflow-y:auto}
+.trv-purp>span{display:flex;align-items:baseline}
+.trv-purp>span small{margin-left:auto;font-weight:var(--fw-medium)}
+.trv-sel{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-12)}
+.trv-sel[hidden]{display:none}
+.trv-sel-r{display:grid;grid-template-columns:16px 110px minmax(0,1fr);gap:8px;align-items:start;font-size:var(--fs-12-5);color:var(--text)}
+.trv-sel-r .i{width:16px;height:16px;color:var(--icon-blue)}
+.trv-sel-r b{font-weight:var(--fw-semibold);color:var(--ink)}
+.trv-sel-r div{overflow-wrap:anywhere}
+.trv-sel-r .na{color:var(--faint)}
 #tvn-purp-n.max{color:var(--act-fg)}
 #tvn-mode{gap:4px}
 </style>
@@ -9390,10 +9400,10 @@ HR Team
             <div class="mod-h"><h3 id="tvn-1-h"><span class="trv-n">1</span>The trip</h3><span class="muted">All required unless marked optional</span></div>
             <div class="pp-form two">
               <label class="fld"><span>Destination city <em class="trv-rq">Required</em></span><input id="tvn-dest" type="text" placeholder="Delhi"><small>The main destination. Add each leg below if you are stopping on the way.</small></label>
-              <label class="fld"><span>Purpose <em class="trv-rq">Required</em></span><textarea id="tvn-purp" rows="2" placeholder="One or two lines - your HOD reads this first." aria-describedby="tvn-purp-n"></textarea><small id="tvn-purp-n">0 of 100 words</small></label>
+              <label class="fld trv-purp"><span>Purpose <em class="trv-rq">Required</em><small id="tvn-purp-n">0 of 100 words</small></span><textarea id="tvn-purp" rows="2" placeholder="One or two lines - your HOD reads this first." aria-describedby="tvn-purp-n"></textarea></label>
               <label class="fld"><span>Departure <em class="trv-rq">Required</em></span><span class="dp"><input id="tvn-dep" type="date"></span></label>
               <label class="fld"><span>Return <em class="trv-op">Optional</em></span><span class="dp"><input id="tvn-ret" type="date"></span></label>
-              <div class="fld"><span>Mode of transport <em class="trv-op">Pick one or more</em></span><div class="pp-seg trv-seg" id="tvn-mode" role="group" aria-label="Mode of transport"><button type="button" class="on">Flight</button><button type="button">Train</button><button type="button">Car</button><button type="button">Bus</button><button type="button">Other</button></div></div>
+              <div class="fld"><span>Mode of transport <em class="trv-op">Pick one or more</em></span><div class="pp-seg trv-seg" id="tvn-mode" role="group" aria-label="Mode of transport"><button type="button" class="on">Flight</button><button type="button">Train</button><button type="button">Car</button><button type="button">Bus</button><button type="button" data-tvother>Other</button></div><input id="tvn-other" type="text" maxlength="40" placeholder="Type the mode of transport" aria-label="Other mode of transport" hidden></div>
               <label class="fld"><span>Estimated budget <em class="trv-op">Optional</em></span><input id="tvn-bud" type="number" min="0" step="1" placeholder="25000"><small>Rough is fine - it sets your approver's expectation, it is not a cap.</small></label>
             </div>
           </section>
@@ -9405,6 +9415,7 @@ HR Team
               <label class="trv-opt"><input type="checkbox" data-tvo="cab"><svg class="i"><use href="#fuel"/></svg><b>Cab</b><small>Pickup or day-hire</small></label>
               <label class="trv-opt"><input type="checkbox" data-tvo="meal"><svg class="i"><use href="#cart"/></svg><b>Meals / other</b><small>Non-property only</small></label>
             </div>
+            <div class="trv-sel" id="tvn-sel" aria-live="polite" hidden></div>
             <div class="trv-blk" data-tvb="tick" hidden><small class="trv-bh">Tickets</small>
               <div class="trv-rows"><div class="trv-row r4"><input type="text" placeholder="From"><input type="text" placeholder="To"><input type="date"><input type="text" placeholder="Preference (optional)"></div></div>
               <button class="btn-ghost sm" type="button" data-tvadd><svg class="i ic-s"><use href="#plus"/></svg>Add another leg</button></div>
@@ -22510,7 +22521,7 @@ Udaipur Verandah~W~0~:0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0~0~0
   const f = $('#tvn-f'), mode = $('#tvn-mode'), MAXROWS = 10;
   { const d = [...document.querySelectorAll('#view-mp-profile dt')].find(x => x.textContent.trim() === 'Department'); $('#tvn-dept').defaultValue = d ? d.nextElementSibling.textContent.trim() : ''; }   /* kept when the form is cleared */
   const val = id => $('#' + id).value.trim();
-  const modes = () => [...mode.querySelectorAll('.on')].map(b => b.textContent).join(' + ');
+  const modes = () => [...mode.querySelectorAll('.on')].map(b => 'tvother' in b.dataset && val('tvn-other') || b.textContent).join(' + ');
   const MAXW = 100, words = () => { const t = $('#tvn-purp'), over = t.value.match(/^\s*(?:\S+\s+){99}\S+(?=\s)/); if(over && t.value.trim().length > over[0].trim().length) t.value = over[0] + ' ';
     const n = (t.value.match(/\S+/g) || []).length, c = $('#tvn-purp-n'); c.textContent = n + ' of ' + MAXW + ' words'; c.classList.toggle('max', n >= MAXW); };
   const setDD = (id, v) => { const d = $('#' + id); d.textContent = v || 'Not set'; d.classList.toggle('na', !v); };
@@ -22523,15 +22534,18 @@ Udaipur Verandah~W~0~:0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0~0~0
     setDD('tvs-dates', val('tvn-dep') ? val('tvn-dep') + (val('tvn-ret') ? ' - ' + val('tvn-ret') : '') : '');
     const rt = $('#tvn-ret'); if(rt.min !== val('tvn-dep')) rt.min = val('tvn-dep');   /* only on a change: setting it again clears a half-typed date */
     $('#tvs-mode').textContent = modes(); mode.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.classList.contains('on'))); words(); setDD('tvs-bud', val('tvn-bud') ? inr(val('tvn-bud')) : '');
+    const KINDS = {tick:'Ticket', stay:'Property stay', cab:'Cab', meal:'Other'}, all = booked(), ticked = [...f.querySelectorAll('[data-tvo]:checked')];
+    $('#tvn-sel').hidden = !ticked.length; $('#tvn-sel').innerHTML = !ticked.length ? '' : '<small class="trv-bh">You have selected</small>' + ticked.map(o => { const k = o.dataset.tvo, ds = all.filter(i => i.k === KINDS[k]).map(i => i.d.replace(/\d{4}-\d{2}-\d{2}/g, dmy));
+      return `<div class="trv-sel-r"><svg class="i"><use href="${o.parentElement.querySelector('use').getAttribute('href')}"/></svg><b>${NAMES[k]}</b><div>${k === 'tick' ? '<div>' + esc(modes()) + '</div>' : ''}${ds.map(d => '<div>' + esc(d) + '</div>').join('') || '<div class="na">Add the details below</div>'}</div></div>`; }).join('');
     const t = tasks(); $('#tvs-tasks').textContent = t.length ? t.join(', ') : 'None - self-arranged'; $('#tvs-last').textContent = t.length ? 'Booking desk' : 'Done - nothing to book';
     f.querySelectorAll('.trv-rows').forEach(b => { const n = b.children.length; b.querySelectorAll('[data-tvdel]').forEach(x => x.hidden = n === 1); b.nextElementSibling && b.nextElementSibling.matches('[data-tvadd]') && (b.nextElementSibling.disabled = n >= MAXROWS); });
   };
   f.addEventListener('input', sync); f.addEventListener('change', e => { const o = e.target.closest('[data-tvo]');
     if(o){ f.querySelector(`[data-tvb="${o.dataset.tvo}"]`).hidden = !o.checked; o.closest('.trv-opt').classList.toggle('on', o.checked); } sync(); });
-  mode.addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; if(b.classList.contains('on') && mode.querySelectorAll('.on').length === 1) return say('Pick at least one mode of transport.'); b.classList.toggle('on'); sync(); });
+  mode.addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; if(b.classList.contains('on') && mode.querySelectorAll('.on').length === 1) return say('Pick at least one mode of transport.'); b.classList.toggle('on'); if('tvother' in b.dataset){ const o = $('#tvn-other'), on = b.classList.contains('on'); o.hidden = !on; if(on) o.focus(); else o.value = ''; } sync(); });
   f.addEventListener('click', e => { const d = e.target.closest('[data-tvdel]'); if(d){ const rows = d.closest('.trv-rows'); d.closest('.trv-row').remove(); sync(); rows.querySelector('input').focus(); return; }
     const a = e.target.closest('[data-tvadd]'); if(!a) return; const rows = a.previousElementSibling, row = rows.firstElementChild.cloneNode(true); row.querySelectorAll('input').forEach(i => i.value = ''); rows.appendChild(row); sync(); row.querySelector('input').focus(); });
-  const reset = () => { f.reset(); mode.querySelectorAll('button').forEach((x, i) => x.classList.toggle('on', i === 0));
+  const reset = () => { f.reset(); mode.querySelectorAll('button').forEach((x, i) => x.classList.toggle('on', i === 0)); $('#tvn-other').hidden = true;
     f.querySelectorAll('[data-tvb]').forEach(b => { b.hidden = true; const rows = b.querySelector('.trv-rows'); while(rows.children.length > 1) rows.lastElementChild.remove(); });
     f.querySelectorAll('.trv-opt').forEach(o => o.classList.remove('on')); sync(); };
   $('#tvn-cancel').addEventListener('click', () => { reset(); location.hash = 'tv-my'; });
