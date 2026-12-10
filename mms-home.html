@@ -4767,13 +4767,6 @@ button.cal-t:hover,.cal-nv:hover{background:var(--pale)}
 .trv-new #tvn-purp{resize:none;flex:1 1 40px;height:0;min-height:40px;overflow-y:auto}
 .trv-purp>span{display:flex;align-items:baseline}
 .trv-purp>span small{margin-left:auto;font-weight:var(--fw-medium)}
-.trv-sel{display:flex;flex-direction:column;gap:6px;padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-12)}
-.trv-sel[hidden]{display:none}
-.trv-sel-r{display:grid;grid-template-columns:16px 110px minmax(0,1fr);gap:8px;align-items:start;font-size:var(--fs-12-5);color:var(--text)}
-.trv-sel-r .i{width:16px;height:16px;color:var(--icon-blue)}
-.trv-sel-r b{font-weight:var(--fw-semibold);color:var(--ink)}
-.trv-sel-r div{overflow-wrap:anywhere}
-.trv-sel-r .na{color:var(--faint)}
 #tvn-purp-n.max{color:var(--act-fg)}
 #tvn-mode{gap:4px}
 </style>
@@ -9418,7 +9411,6 @@ HR Team
               <label class="trv-opt"><input type="checkbox" data-tvo="cab"><svg class="i"><use href="#fuel"/></svg><b>Cab</b><small>Pickup or day-hire</small></label>
               <label class="trv-opt"><input type="checkbox" data-tvo="meal"><svg class="i"><use href="#cart"/></svg><b>Meals / other</b><small>Non-property only</small></label>
             </div>
-            <div class="trv-sel" id="tvn-sel" aria-live="polite" hidden></div>
             <div class="trv-blk" data-tvb="tick" hidden><small class="trv-bh">Tickets</small>
               <div class="trv-rows"><div class="trv-row r5"><input type="text" placeholder="From"><input type="text" placeholder="To"><input type="date"><input type="text" placeholder="Preference (optional)"><label class="fld"><select data-tvby aria-label="Travel by"><option value="">Travel by</option></select></label></div></div>
               <button class="btn-ghost sm" type="button" data-tvadd><svg class="i ic-s"><use href="#plus"/></svg>Add another leg</button></div>
@@ -22539,9 +22531,6 @@ Udaipur Verandah~W~0~:0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0~0~0
     setDD('tvs-dates', val('tvn-dep') ? val('tvn-dep') + (val('tvn-ret') ? ' - ' + val('tvn-ret') : '') : '');
     const rt = $('#tvn-ret'); if(rt.min !== val('tvn-dep')) rt.min = val('tvn-dep');   /* only on a change: setting it again clears a half-typed date */
     $('#tvs-mode').textContent = modes(); mode.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.classList.contains('on'))); words(); setDD('tvs-bud', val('tvn-bud') ? inr(val('tvn-bud')) : '');
-    const KINDS = {tick:'Ticket', stay:'Property stay', cab:'Cab', meal:'Other'}, all = booked(), ticked = [...f.querySelectorAll('[data-tvo]:checked')];
-    $('#tvn-sel').hidden = !ticked.length; $('#tvn-sel').innerHTML = !ticked.length ? '' : '<small class="trv-bh">You have selected</small>' + ticked.map(o => { const k = o.dataset.tvo, ds = all.filter(i => i.k === KINDS[k]).map(i => i.d.replace(/\d{4}-\d{2}-\d{2}/g, dmy));
-      return `<div class="trv-sel-r"><svg class="i"><use href="${o.parentElement.querySelector('use').getAttribute('href')}"/></svg><b>${NAMES[k]}</b><div>${ds.map(d => '<div>' + esc(d) + '</div>').join('') || '<div class="na">Add the details below</div>'}</div></div>`; }).join('');
     const t = tasks(); $('#tvs-tasks').textContent = t.length ? t.join(', ') : 'None - self-arranged'; $('#tvs-last').textContent = t.length ? 'Booking desk' : 'Done - nothing to book';
     f.querySelectorAll('.trv-rows').forEach(b => { const n = b.children.length; b.querySelectorAll('[data-tvdel]').forEach(x => x.hidden = n === 1); b.nextElementSibling && b.nextElementSibling.matches('[data-tvadd]') && (b.nextElementSibling.disabled = n >= MAXROWS); });
   };
