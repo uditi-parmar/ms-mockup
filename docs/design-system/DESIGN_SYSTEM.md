@@ -122,7 +122,7 @@ Use the shared class. Do not write a page-level copy.
 | Modals / dialogs | `.scrim` + `.drawer` (side drawer), `.dre` (dialog) | `--shadow-modal`, `--surface`, `--border` |
 | Sidebar | `.side`, `.nav a`, `.subnav a` (one item per group; group pages are tabs) | `--side-*` |
 | Navigation menus | `.v2-menu` (More menu), `.hr-pick` (pick list) | `--shadow-menu`, `--surface`, `--border` |
-| Pagination | not used: every table shows all its rows and the page scrolls (no inner table scrolling, no top-N cuts, expandable rows shown). Sample rows that fill a table are listed in its note. | - |
+| Pagination | `.pgr` (`.pgr.mini` in small cards): count, rows per page, page buttons. Use it for any list that can grow without limit (Travel, fix164), so only one page of rows is drawn. Lists of a fixed size still show all rows. | `--pale`, `--accent-ink`, `--r-8` |
 | Tooltips | `.tip` (chart tooltip), native `title` for icon buttons | `--surface`, `--border` |
 | Toast notifications | `MS.toast('message')`, styled by `.toast` | `--r-12`, `--on-accent` |
 | Empty states | `.mt-empty` | `--empty-pad`, `--empty-size`, `--empty-fg` |
@@ -184,6 +184,7 @@ Measured by `tools/ds-lint.js` on 3 Dec 2026:
 
 ## 9. Change log
 
+- **fix164 (10 Dec 2026):** Travel works end to end and stays clean with bulk data: one data store (30 live requests plus 570 sample ones), search, filters, sorting and paging on My requests, History and the Booking queue; small pagers in the Overview and On travel cards; long text is cut with dots or Show all. New shared pager `.pgr` (Pagination row in section 4). Page-scoped `.trv-l`, `.trv-t`, `.trv-el`, `.trv-tools`, `.trv-bl`.
 - **fix163 (10 Dec 2026):** Travel › Overview rebuilt as a real overview (on live MS it opens My requests): totals, Still to arrange, Travelling now, My travel, requests by month, department and place, all worked out from the Booking queue. Page-scoped `.tvo-*`; reuses `.hlp-kpis`, `.mt-g21`, `.mt-g3`, `.tm-pg`, `.hbar`, `--chart-1`. No token changes.
 - **fix162 (10 Dec 2026):** Travel › Admin: Open in the Booking queue now opens the request detail page (`#view-tv-req`, one link per request `#tv-req-TR-…`): status strip, Trip details, HOD and Founder approval, Booking, Timeline. Queue refreshed to the 30 live requests. Page-scoped `.trv-rst`, `.trv-kv`, `.trv-rnote`, `.trv-tl`; reuses `.trv-new`, `.chip`. No token changes.
 - **fix161 (8 Dec 2026):** Revenue › Rate Shopper: added the live sections under the property table: Recent Run-now requests (table), Alert emails and How it runs (`.mt-g2` cards), Worker log (table, latest 20 rows with a Show all 150 button instead of an inner scroll box). Page-scoped `#view-rv-shopper .rvsh-*` rules, tokens only.

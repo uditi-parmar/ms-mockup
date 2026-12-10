@@ -1729,9 +1729,14 @@ i.k{width:9px;height:9px;border-radius:var(--r-3);display:inline-block}
 .trv-bh{font-size:var(--fs-10);font-weight:var(--fw-semibold);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .trv-rows{display:flex;flex-direction:column;gap:6px;align-self:stretch}
 .trv-row{display:grid;gap:8px;padding:8px;border-radius:var(--r-10);background:var(--surface-2)}
-.trv-row.r4{grid-template-columns:1fr 1fr 160px 2fr}
-.trv-row.r3{grid-template-columns:1fr 160px 3fr}
-.trv-row.r1{grid-template-columns:1fr}
+.trv-row.r4{grid-template-columns:1fr 1fr 160px 2fr 28px}
+.trv-row.r3{grid-template-columns:1fr 160px 3fr 28px}
+.trv-row.r1{grid-template-columns:1fr 28px}
+.trv-row .hr2-ico{align-self:center}
+.trv-row .hr2-ico[hidden]{display:none}
+.trv-row:has([data-tvdel][hidden]).r4{grid-template-columns:1fr 1fr 160px 2fr}
+.trv-row:has([data-tvdel][hidden]).r3{grid-template-columns:1fr 160px 3fr}
+.trv-row:has([data-tvdel][hidden]).r1{grid-template-columns:1fr}
 .trv-row input,.trv-any textarea{height:36px;min-width:0;padding:0 10px;border:1px solid var(--border);border-radius:var(--r-8);background:var(--surface);font:var(--fw-medium) var(--fs-13) var(--font);color:var(--ink)}
 .trv-any{display:flex;flex-direction:column;gap:6px;font-size:var(--fs-12)}
 .trv-any textarea{height:auto;padding:8px 10px;resize:vertical}
@@ -1761,6 +1766,39 @@ i.k{width:9px;height:9px;border-radius:var(--r-3);display:inline-block}
 .trv-it.done{color:var(--good-fg)}
 .trv-it.done span{text-decoration:line-through}
 .trv-it.done i{text-decoration:none;display:inline-block}
+/* Pager (fix164): shared, for any list that can grow */
+.pgr{display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:var(--fs-12);font-weight:var(--fw-medium);color:var(--muted)}
+.pgr[hidden],.pgr:empty{display:none}
+.pgr nav{display:flex;align-items:center;gap:4px;margin-left:auto}
+.pgr nav button{min-width:30px;height:30px;padding:0 8px;border:1px solid transparent;border-radius:var(--r-8);background:none;font:var(--fw-semibold) var(--fs-12) var(--font);color:var(--text);cursor:pointer;display:inline-grid;place-items:center}
+.pgr nav button:hover:not(:disabled){background:var(--surface-2);color:var(--ink)}
+.pgr nav button.on{background:var(--pale);color:var(--accent-ink)}
+.pgr nav button:disabled{opacity:.35;cursor:default}
+.pgr nav button .i{width:14px;height:14px}
+.pgr nav button:first-child .i{transform:rotate(180deg)}
+.pgr nav i{font-style:normal;color:var(--faint)}
+.pgr-size{display:flex;align-items:center;gap:6px}
+.pgr-size select{height:30px;padding:0 6px;border:1px solid var(--border);border-radius:var(--r-8);background:var(--surface);font:var(--fw-medium) var(--fs-12) var(--font);color:var(--ink)}
+/* Travel lists (fix164) */
+.trv-l{display:flex;flex-direction:column;gap:14px;min-width:0;scroll-margin-top:70px}
+.trv-l .tbl-wrap{max-height:none}
+.trv-l .tbl-wrap[hidden],.trv-l .mt-empty[hidden],.trv-l .btn-ghost[hidden]{display:none}
+.trv-t{table-layout:fixed}
+.mtv .trv-t td.r:last-child{padding-right:12px !important}
+.trv-t td{overflow-wrap:anywhere}
+.trv-t .trv-st{flex-wrap:wrap}
+#tva-l td{vertical-align:top}
+.trv-l .trv-t td.r.num,.trv-l .trv-t th.r:not(:last-child){padding-right:24px}
+.trv-l .trv-it i{margin-left:4px}
+.trv-bl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.trv-bl li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:var(--fs-12-5);color:var(--text)}
+.trv-bl .chip{flex:none}
+.trv-el{display:block;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trv-el.b{font-size:var(--fs-13);font-weight:var(--fw-semibold);color:var(--ink)}
+.trv-it.pp-chk span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-width:0}
+#tvo-now .tm-pg a>span,#view-tv-on .tm-pg a>span{flex:1;min-width:0}
+.trv-all{grid-column:1/-1}
+#view-tv-req h1{overflow-wrap:anywhere}
 /* Travel overview (fix163) */
 .tvo-col{display:flex;flex-direction:column;gap:10px;min-width:0}
 .tvo-col>:last-child{flex:1}
@@ -1769,7 +1807,7 @@ i.k{width:9px;height:9px;border-radius:var(--r-3);display:inline-block}
 .tvo-g{align-items:stretch}
 .tm-pg a .tvo-n{margin-left:auto;font-size:var(--fs-16)}
 .tvo-hb{display:flex;flex-direction:column;gap:12px}
-.tvo-hb>div{display:grid;grid-template-columns:152px minmax(0,1fr) 20px;align-items:center;gap:10px;font-size:var(--fs-12-5);color:var(--text)}
+.tvo-hb>div{display:grid;grid-template-columns:152px minmax(0,1fr) minmax(20px,max-content);align-items:center;gap:10px;font-size:var(--fs-12-5);color:var(--text)}
 .tvo-hb b{text-align:right;font-weight:var(--fw-semibold);color:var(--ink)}
 .tvo-hb .hbar span{background:var(--chart-1)}
 .tvo-cols{flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;align-items:end;min-height:160px}
@@ -9201,20 +9239,21 @@ HR Team
 
     <main class="content view mtv" id="view-tv-overview" hidden>
       <section class="f-head">
-        <div><div class="crumb">Travel <span>/</span> Overview</div><h1>Travel overview</h1><p class="mt-note">All travel requests at a glance, from the Booking queue · 10 Dec 2026</p></div>
+        <div><div class="crumb">Travel <span>/</span> Overview</div><h1>Travel overview</h1><p class="mt-note">All travel requests at a glance · sample data until the real data is connected</p></div>
         <div class="hlp-ctl"><a class="btn-solid" href="#tv-new"><svg class="i ic-s"><use href="#plus"/></svg>New travel request</a></div>
       </section>
       <div class="hlp-kpis card">
-        <div><small>Total requests</small><b class="num" data-tvq="all">30</b></div>
-        <div><small>Travelling now</small><b class="num" id="tvo-kn">0</b></div>
-        <div><small>Still to arrange</small><b class="num hr-w" data-tvq="open">18</b></div>
-        <div><small>All arranged</small><b class="num ok" data-tvq="done">12</b></div>
-        <div><small>Estimated budget</small><b class="num" id="tvo-kb">-</b></div>
+        <div><small>Total requests</small><b class="num" data-tvk="all">0</b></div>
+        <div><small>Travelling now</small><b class="num" data-tvk="trav">0</b></div>
+        <div><small>Still to arrange</small><b class="num hr-w" data-tvk="open">0</b></div>
+        <div><small>All arranged</small><b class="num ok" data-tvk="done">0</b></div>
+        <div><small>Estimated budget</small><b class="num" data-tvk="spend">0</b></div>
       </div>
       <div class="mt-g21">
         <section class="card panel" aria-labelledby="tvo-o-h">
-          <div class="mod-h"><div><h3 id="tvo-o-h"><svg class="i"><use href="#clock"/></svg>Still to arrange</h3><p>Newest departures first</p></div><a class="link" href="#tv-admin">See all <span data-tvq="open">18</span><svg class="i ic-s"><use href="#chev"/></svg></a></div>
-          <div class="tbl-wrap"><table class="compact"><thead><tr><th>Employee</th><th>Trip</th><th>Dates</th><th>Bookings</th><th></th></tr></thead><tbody id="tvo-open"></tbody></table></div>
+          <div class="mod-h"><div><h3 id="tvo-o-h"><svg class="i"><use href="#clock"/></svg>Still to arrange</h3><p>Next departures first</p></div><a class="link" id="tvo-all" href="#tv-admin">See all <span data-tvk="open">0</span><svg class="i ic-s"><use href="#chev"/></svg></a></div>
+          <div class="tbl-wrap"><table class="compact trv-t"><colgroup><col style="width:25%"><col style="width:22%"><col style="width:22%"><col style="width:18%"><col style="width:13%"></colgroup><thead><tr><th>Employee</th><th>Trip</th><th>Dates</th><th>Bookings</th><th></th></tr></thead><tbody id="tvo-open"></tbody></table></div>
+          <div class="mt-empty" id="tvo-none" hidden>Everything is arranged.</div>
         </section>
         <div class="tvo-col">
           <section class="card panel" aria-labelledby="tvo-n-h"><div class="mod-h"><h3 id="tvo-n-h"><svg class="i"><use href="#plane"/></svg>Travelling now</h3></div><div id="tvo-now"></div></section>
@@ -9223,14 +9262,14 @@ HR Team
             <div class="tm-pg">
               <a href="#tv-my"><span><b>Active requests</b><small>Raised by you and not closed yet</small></span><b class="num tvo-n" data-tvk="active">0</b></a>
               <a href="#tv-my"><span><b>Awaiting approval</b><small>With your manager or department head</small></span><b class="num tvo-n" data-tvk="await">0</b></a>
-              <a href="#tv-on"><span><b>On travel now</b><small>Your current and upcoming trips</small></span><b class="num tvo-n">0</b></a>
-              <a href="#tv-hist"><span><b>Trips this year</b><small>Your past trips</small></span><b class="num tvo-n">0</b></a>
+              <a href="#tv-on"><span><b>On travel now</b><small>Your current and upcoming trips</small></span><b class="num tvo-n" data-tvk="now">0</b></a>
+              <a href="#tv-hist"><span><b>Trips this year</b><small>Your past trips</small></span><b class="num tvo-n" data-tvk="year">0</b></a>
             </div>
           </section>
         </div>
       </div>
       <div class="mt-g3 tvo-g">
-        <section class="card panel" aria-labelledby="tvo-c1"><div class="mod-h"><div><h3 id="tvo-c1"><svg class="i"><use href="#trend"/></svg>Requests by month</h3><p>2026</p></div></div><div class="tvo-cols" id="tvo-mon"></div></section>
+        <section class="card panel" aria-labelledby="tvo-c1"><div class="mod-h"><div><h3 id="tvo-c1"><svg class="i"><use href="#trend"/></svg>Requests by month</h3><p>Last 6 months</p></div></div><div class="tvo-cols" id="tvo-mon"></div></section>
         <section class="card panel" aria-labelledby="tvo-c2"><div class="mod-h"><div><h3 id="tvo-c2"><svg class="i"><use href="#users"/></svg>Requests by department</h3><p>Top 5</p></div></div><div class="tvo-hb" id="tvo-dep"></div></section>
         <section class="card panel" aria-labelledby="tvo-c3"><div class="mod-h"><div><h3 id="tvo-c3"><svg class="i"><use href="#building"/></svg>Most visited places</h3><p>Top 5 · a two-city trip counts for both</p></div></div><div class="tvo-hb" id="tvo-dst"></div></section>
       </div>
@@ -9244,14 +9283,12 @@ HR Team
       <div class="hlp-kpis card mt-k4">
         <div><small>Active requests</small><b class="num" data-tvk="active">0</b></div>
         <div><small>Awaiting approval</small><b class="num" data-tvk="await">0</b></div>
-        <div><small>With booking desk</small><b class="num">0</b></div>
-        <div><small>Trips this year</small><b class="num">0</b></div>
+        <div><small>With booking desk</small><b class="num" data-tvk="desk">0</b></div>
+        <div><small>Trips this year</small><b class="num" data-tvk="year">0</b></div>
       </div>
       <section class="card panel" aria-labelledby="tvm-h">
         <div class="mod-h"><div><h3 id="tvm-h"><svg class="i"><use href="#plane"/></svg>My travel requests</h3><p>Newest first · older trips live in History</p></div></div>
-        <div class="tbl-wrap" id="tvm-tw" hidden><table class="compact"><thead><tr><th>Department</th><th>Destination</th><th>Dates</th><th>Transport</th><th class="r">Budget</th><th>Admin tasks</th><th>Status</th></tr></thead><tbody id="tvm-body"></tbody></table></div>
-        <p class="mt-note" id="tvm-cols" hidden>Columns follow the "This request" summary on the New form; the live list was empty for this account.</p>
-        <div class="mt-empty" id="tvm-empty">No travel requests yet. <a class="link" href="#tv-new">Raise your first<svg class="i ic-s"><use href="#arrow"/></svg></a></div>
+        <div id="tvm-l"></div>
       </section>
       <p class="hr-ban"><svg class="i"><use href="#info"/></svg><span>Pipeline: L1 = reporting manager, then L2 = department head, then the booking desk (only when arrangements are requested).</span></p>
     </main>
@@ -9261,36 +9298,32 @@ HR Team
         <div><div class="crumb">Travel <span>/</span> Requests <span>/</span> On travel</div><h1>On travel</h1><p class="mt-note">Your own travel</p></div>
       </section>
       <div class="hlp-kpis card mt-k4">
-        <div><small>On travel now</small><b class="num">0</b></div>
-        <div><small>Departing soon</small><b class="num">0</b></div>
-        <div><small>Returned this week</small><b class="num">0</b></div>
+        <div><small>On travel now</small><b class="num" data-tvk="now">0</b></div>
+        <div><small>Departing soon</small><b class="num" data-tvk="soon">0</b></div>
+        <div><small>Returned this week</small><b class="num" data-tvk="ret">0</b></div>
         <div><small>Awaiting approval</small><b class="num" data-tvk="await">0</b></div>
       </div>
       <div class="mt-g3">
-        <section class="card panel" aria-labelledby="tvn-now-h"><div class="mod-h"><h3 id="tvn-now-h"><svg class="i"><use href="#plane"/></svg>On travel now <span class="chip na nodot">0</span></h3></div><div class="mt-empty">Nobody is travelling right now.</div></section>
-        <section class="card panel" aria-labelledby="tvn-up-h"><div class="mod-h"><h3 id="tvn-up-h"><svg class="i"><use href="#cal"/></svg>Upcoming trips <span class="chip na nodot">0</span></h3></div><div class="mt-empty">No upcoming trips.</div></section>
-        <section class="card panel" aria-labelledby="tvn-ret-h"><div class="mod-h"><div><h3 id="tvn-ret-h"><svg class="i"><use href="#calcheck"/></svg>Recently returned</h3><p>Last 7 days</p></div></div><div class="mt-empty">No one returned in the last 7 days.</div></section>
+        <section class="card panel" aria-labelledby="tvn-now-h"><div class="mod-h"><h3 id="tvn-now-h"><svg class="i"><use href="#plane"/></svg>On travel now <span class="chip na nodot" data-tvk="now">0</span></h3></div><div id="tvt-now"></div></section>
+        <section class="card panel" aria-labelledby="tvn-up-h"><div class="mod-h"><h3 id="tvn-up-h"><svg class="i"><use href="#cal"/></svg>Upcoming trips <span class="chip na nodot" data-tvk="up">0</span></h3></div><div id="tvt-up"></div></section>
+        <section class="card panel" aria-labelledby="tvn-ret-h"><div class="mod-h"><div><h3 id="tvn-ret-h"><svg class="i"><use href="#calcheck"/></svg>Recently returned</h3><p>Last 7 days</p></div></div><div id="tvt-ret"></div></section>
       </div>
     </main>
 
     <main class="content view mtv" id="view-tv-hist" hidden>
       <section class="f-head">
         <div><div class="crumb">Travel <span>/</span> Requests <span>/</span> History</div><h1>History</h1><p class="mt-note">Your own travel · trips whose departure falls in the selected period</p></div>
-        <form class="hlp-ctl" id="tvh-f" novalidate>
-          <label class="fld"><span>Period</span><select id="tvh-per"><option value="3">Last 3 months</option><option value="6" selected>Last 6 months</option><option value="12">Last 12 months</option></select></label>
-          <label class="fld"><span>Status</span><select id="tvh-st"><option>All statuses</option><option>Approved</option><option>Pending</option><option>Rejected</option><option>Cancelled</option></select></label>
-          <button class="btn-ghost" type="button" id="tvh-x"><svg class="i ic-s"><use href="#down"/></svg>Export Excel</button>
-        </form>
+        <div class="hlp-ctl"><button class="btn-ghost" type="button" id="tvh-x">Export Excel</button></div>
       </section>
       <div class="hlp-kpis card mt-k4">
-        <div><small id="tvh-tl">Trips · last 6 months</small><b class="num">0</b></div>
-        <div><small>Travel spend (est.)</small><b class="num">-</b></div>
-        <div><small>People travelled</small><b class="num">0</b></div>
-        <div><small>Most visited</small><b class="num">-</b></div>
+        <div><small id="tvh-tl">Trips · last 6 months</small><b class="num" data-tvk="h-n">0</b></div>
+        <div><small>Travel spend (est.)</small><b class="num" data-tvk="h-s">0</b></div>
+        <div><small>People travelled</small><b class="num" data-tvk="h-p">0</b></div>
+        <div><small>Most visited</small><b class="num trv-el" data-tvk="h-v">-</b></div>
       </div>
       <section class="card panel" aria-labelledby="tvh-h">
-        <div class="mod-h"><h3 id="tvh-h"><svg class="i"><use href="#clock"/></svg>Past trips <span class="chip na nodot">0 shown</span></h3></div>
-        <div class="mt-empty" id="tvh-empty">No trips in this period.</div>
+        <div class="mod-h"><h3 id="tvh-h"><svg class="i"><use href="#clock"/></svg>Past trips <span class="chip na nodot" id="tvh-c">0 shown</span></h3></div>
+        <div id="tvh-l"></div>
       </section>
     </main>
 
@@ -9365,15 +9398,15 @@ HR Team
         <div><small>All arranged</small><b class="num ok" data-tvq="done">12</b></div>
       </div>
       <section class="card panel" aria-labelledby="tva-h">
-        <div class="mod-h"><h3 id="tva-h"><svg class="i"><use href="#plane"/></svg>Requests <span class="chip na nodot" data-tvq="all">30</span></h3><p class="mt-note">Summary tiles and the table layout are worked out from the live card list; the live page has the list only.</p></div>
-        <div class="tbl-wrap trv-q"><table class="compact"><thead><tr><th>Employee · request</th><th>Trip</th><th>Status</th><th>Bookings</th><th>Progress</th><th></th></tr></thead><tbody id="tva-body"></tbody></table></div>
+        <div class="mod-h"><h3 id="tva-h"><svg class="i"><use href="#plane"/></svg>Requests <span class="chip na nodot" data-tvq="all">30</span></h3></div>
+        <div id="tva-l"></div>
       </section>
     </main>
 
     <main class="content view mtv" id="view-tv-req" hidden>
       <section class="f-head">
         <div><div class="crumb">Travel <span>/</span> Admin <span>/</span> Request</div><h1 id="tvr-t"></h1></div>
-        <div class="hlp-ctl"><a class="btn-ghost" href="#tv-admin">Back to Booking queue</a></div>
+        <div class="hlp-ctl"><a class="btn-ghost" id="tvr-back" href="#tv-admin">Back to Booking queue</a></div>
       </section>
       <div class="trv-new" id="tvr-b"></div>
     </main>
@@ -22195,119 +22228,269 @@ Udaipur Verandah~W~0~:0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0 :0~0~0
     ['Employee 48','Business Controller','TR-202610-105','1d','Jaipur','2026-10-04','Bus',null,[['Cab','Bus From Nainital to Jaipur · 2026-10-04',1,'Done']]]
   ];
 
-  const prog = items => { const d = items.filter(i => i[2]).length;
-    return d === items.length ? '<span class="chip good">All arranged</span>' : `<span class="chip watch">${d} of ${items.length} done</span>`; };
-  const item = (it, r, k) => `<label class="pp-chk trv-it${it[2] ? ' done' : ''}"><input type="checkbox" data-r="${r}" data-k="${k}"${it[2] ? ' checked' : ''}><span><b>${esc(it[0])}</b> - ${esc(it[1])}<i>${it[3] ? ' - ' + esc(it[3]) : ''}</i></span></label>`;
-  const body = $('#tva-body');
-  body.innerHTML = Q.map((q, r) => `<tr>
-    <td><span class="nm">${esc(q[0])}</span><br><span class="muted">${esc(q[1])} · ${q[2]}</span></td>
-    <td><span class="nm">${esc(q[4])}</span><br><span class="num">${q[5]}</span><br><span class="muted">${q[6] ? esc(q[6]) : '-'}${q[7] !== null ? ' · <span class="num">' + inr(q[7]) + '</span>' : ''}</span></td>
-    <td><div class="trv-st"><span class="chip blue nodot">Departed</span>${q[3] ? `<span class="chip act">Late (${q[3]})</span>` : ''}</div></td>
-    <td class="wrap trv-bk"><div class="trv-bkw">${q[8] ? q[8].map((it, k) => item(it, r, k)).join('') : '<span class="muted">Legacy request - open it to tick flight / hotel / cab.</span>'}</div></td>
-    <td data-p="${r}">${q[8] ? prog(q[8]) : '<span class="muted">-</span>'}</td>
-    <td><a class="btn-ghost sm" href="#tv-req-${q[2]}">Open<svg class="i ic-s"><use href="#arrow"/></svg></a></td></tr>`).join('');
-
-  /* Overview: everything is worked out from the Booking queue rows (as of the day they were read) */
-  const overview = () => {
-    const TODAY = '2026-12-10', dates = q => { const [a, b] = q[5].split(' - '); return [a, b || a]; };
-    const show = q => { const f = s => new Date(s + 'T00:00').toLocaleDateString('en-GB', {day:'2-digit', month:'short'}), [a, b] = dates(q); return a === b ? f(a) : f(a) + ' to ' + f(b); };
-    const tally = list => { const m = new Map(); list.forEach(x => m.set(x, (m.get(x) || 0) + 1)); return [...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])); };
-    const now = Q.filter(q => dates(q)[0] <= TODAY && dates(q)[1] >= TODAY), open = Q.filter(q => !q[8] || !q[8].every(i => i[2])).sort((a, b) => dates(b)[0].localeCompare(dates(a)[0]));
-    $('#tvo-kn').textContent = now.length; $('#tvo-kb').textContent = inr(Q.reduce((s, q) => s + (q[7] || 0), 0));
-    $('#tvo-open').innerHTML = open.slice(0, 7).map(q => `<tr><td><span class="nm">${esc(q[0])}</span><br><span class="muted">${esc(q[1])}</span></td><td><span class="nm">${esc(q[4])}</span><br><span class="muted">${q[2]}</span></td><td class="num">${show(q)}</td><td>${q[8] ? prog(q[8]) : '<span class="chip na nodot">Legacy request</span>'}</td><td class="r"><a class="btn-ghost sm" href="#tv-req-${q[2]}">Open</a></td></tr>`).join('') || '<tr><td colspan="5"><div class="mt-empty">Everything is arranged.</div></td></tr>';
-    $('#tvo-now').innerHTML = now.length ? '<div class="tm-pg">' + now.map(q => `<a href="#tv-req-${q[2]}"><span><b>${esc(q[0])} · ${esc(q[4])}</b><small>${esc(q[1])} · ${show(q)}</small></span><svg class="i"><use href="#chev"/></svg></a>`).join('') + '</div>' : '<div class="mt-empty">Nobody is travelling right now.</div>';
-    const bars = l => { const top = l.slice(0, 5); return top.map(([n, c]) => `<div><span>${esc(n)}</span><div class="hbar"><span style="width:${c / top[0][1] * 100}%"></span></div><b class="num">${c}</b></div>`).join(''); };
-    $('#tvo-dep').innerHTML = bars(tally(Q.map(q => q[1])));
-    $('#tvo-dst').innerHTML = bars(tally(Q.flatMap(q => q[4].split(/ [/&] /).map(s => s.replace(/\(.*\)| -$/g, '').trim().toLowerCase().replace(/^./, c => c.toUpperCase())))));
-    const months = [['07','Jul'],['08','Aug'],['09','Sep'],['10','Oct'],['11','Nov'],['12','Dec']].map(([k, n]) => [n, Q.filter(q => q[2].slice(7, 9) === k).length]), max = Math.max(...months.map(m => m[1]));
-    $('#tvo-mon').innerHTML = months.map(([n, c]) => `<div><b class="num">${c}</b><i style="height:${c / max * 110}px"></i><small>${n}</small></div>`).join('');
-  };
-  const counts = () => { const c = {all: Q.length, legacy: 0, prog: 0, done: 0};
-    Q.forEach(q => { if(!q[8]) c.legacy++; else if(q[8].every(i => i[2])) c.done++; else c.prog++; });
-    c.open = c.legacy + c.prog; document.querySelectorAll('[data-tvq]').forEach(b => b.textContent = c[b.dataset.tvq]); overview(); };
-  body.addEventListener('change', e => { const c = e.target.closest('input[data-r]'); if(!c) return;
-    const it = Q[c.dataset.r][8][c.dataset.k]; it[2] = c.checked ? 1 : 0; it[3] = c.checked ? (it[3] || 'Done') : '';
-    c.closest('label').outerHTML = item(it, c.dataset.r, c.dataset.k);
-    body.querySelector(`[data-p="${c.dataset.r}"]`).innerHTML = prog(Q[c.dataset.r][8]); counts();
-    say(it[2] ? `${it[0]} marked done for ${Q[c.dataset.r][2]}.` : `${it[0]} reopened for ${Q[c.dataset.r][2]}.`); });
-  counts();
-
-  /* Request detail (live /travel/<id>, read 10 Dec 2026). Row: hotel required, days notice, approver, route, created, decided, purpose, notes, note to requester, [[time, what (* = booking update)]] */
   const RQ = {"TR-202607-102":[1,0,"Founder A","F","07/07/2026, 14:40:04","07/07/2026, 15:08:59","Property visit and market research","","",[]],"TR-202607-105":[0,-1,"Founder A","F","10/07/2026, 13:17:44","10/07/2026, 14:08:30","Transformation work","","",[]],"TR-202607-106":[1,1,"Founder A","F","10/07/2026, 16:44:49","13/07/2026, 19:29:48","Katra Property Visits and Market Research","","",[]],"TR-202607-107":[0,0,"Founder A","F","11/07/2026, 09:13:43","13/07/2026, 13:21:54","Work from Home due to family requiremet","Approved by Founder A and Founder B","",[]],"TR-202607-104":[1,3,"Employee 43","S","10/07/2026, 11:29:37","10/07/2026, 11:32:28","The trip is planned for property scouting and meetings with brokers in Ahmedabad. After completing the Ahmedabad visit, I will travel to Dwarka, Sasan Gir, Somnath, Rajkot, and Surat for further property exploration and market assessment.","Travel & Hotel Booking Request Please arrange my travel and hotel booking as follows: Train: Jaipur to Ahmedabad (Sabarmati) Date: 13 July Train No.: 12958 - Swarna Jayanti Rajdhani Express Departure: 23:55 Hotel: Please book Mango Hotels Tune (or any nearby hotel to Sabarmati Railway Station) for 2 nights (14 & 15 July). If I extend my stay, I will manage the additional hotel booking myself. Thank you.","",[]],"TR-202610-111":[0,-8,"Employee 56","D","06/10/2026, 18:26:23","08/10/2026, 20:12:55","Internal training for ezze absolute","","",[]],"TR-202610-104":[0,6,"Founder B","H","03/10/2026, 16:46:41","03/10/2026, 16:49:25","Travel to Goa and then to Gokarna for Training & Onboarding.","","you need to reach Goa on 9th Oct morning",[["03/10/2026, 18:42:52","ticket Jaipur → Goa, Done"]]],"TR-202610-115":[1,2,"Employee 45","D","10/10/2026, 11:36:20","13/10/2026, 09:30:07","Property Visit - Ganga Sutra, Rishikesh Select, Mohanchatti","","",[]],"TR-202610-114":[1,3,"Employee 45","D","10/10/2026, 10:51:14","12/10/2026, 09:23:20","Property Visit ( Ganga Sutra, Rishikesh Select, Mohanchatti)","","This is for Rishikesh and MAXUP project Hardiwar. Total of 5 Hotels in 5 Days",[]],"TR-202610-119":[0,0,"Founder B","H","14/10/2026, 14:51:13","23/10/2026, 13:22:28","To check the operations of Rishikesh Riverside and Select Mohanchatti properties","","",[]],"TR-202610-120":[0,1,"Founder B","H","14/10/2026, 18:07:29","26/10/2026, 11:56:20","Booking.com Event Official","Booking.com Event","",[]],"TR-202610-121":[1,1,"Founder B","H","19/10/2026, 11:53:10","23/10/2026, 13:21:43","Bike rental for travel for 3 days.","","",[]],"TR-202610-125":[1,2,"Employee 43","D","24/10/2026, 09:56:35","26/10/2026, 10:21:16","3-4 days in north Goa ,3-4 days in south Goa","","Approve",[]],"TR-202610-127":[0,4,"Founder B","L","28/10/2026, 19:23:46","29/10/2026, 17:29:52","Travel from Goa to Jaipur.","","",[]],"TR-202611-105":[0,5,"Founder B","H","12/11/2026, 14:12:41","18/11/2026, 17:58:48","Property Visit / Audit","with Founder B","",[]],"TR-202611-108":[1,2,"Founder A","L","21/11/2026, 15:01:26","23/11/2026, 09:28:15","Property Visit","","",[]],"TR-202612-104":[0,1,"Founder A","H","06/12/2026, 19:52:57","08/12/2026, 11:17:12","Hostel B Wing Work","","",[]],"TR-202612-105":[0,2,"Founder A","H","06/12/2026, 19:55:35","08/12/2026, 11:17:26","Laxman Jhula property pre Opening","","",[]],"TR-202607-108":[1,1,"Employee 43","S","14/07/2026, 12:25:33","14/07/2026, 12:35:10","The trip is planned for property scouting and meetings with brokers in Ahmedabad. After completing the Ahmedabad visit, I will travel to Dwarka, Sasan Gir, Somnath, Rajkot, and Surat for further property exploration and market assessment.","","",[["14/07/2026, 13:52:39","*Train TIcket Booked and hotel also booked."],["14/07/2026, 13:52:51","*Train TIcket Booked and hotel also booked."],["30/07/2026, 14:26:29","*Train TIcket Booked and hotel also booked."],["03/08/2026, 10:29:19","ticket Jaipur → Ahmedabad, Done"],["03/08/2026, 10:29:23","stay Ahmedabad, Done"]]],"TR-202607-119":[0,1,"Founder B","L","24/07/2026, 10:54:40","24/07/2026, 11:13:43","To access the progress & development of the upcoming Gokarna unit .. advised by Founder A.","The upcoming Unit in Gokarna is approximately 185 kms from Goa , has 1 toll on the way..","",[["27/08/2026, 15:59:03","other arrangement"],["27/08/2026, 15:59:07","cab Goa to Gokarna"]]],"TR-202608-103":[1,1,"Founder A","L","03/08/2026, 10:16:33","03/08/2026, 10:21:01","Property visits","","",[["04/08/2026, 10:37:04","stay Rishikesh Riverside, All arranged"]]],"TR-202607-118":[0,22,"Founder A","L","23/07/2026, 13:02:38","28/07/2026, 15:01:29","Property Negotiation - Crescent, New Property Hunts","","",[["03/08/2026, 10:29:11","ticket 14/08/2026 → 26/08/2026, Done"]]],"TR-202608-119":[0,3,"Founder A","L","27/08/2026, 15:34:34","27/08/2026, 16:11:36","Gokarana property","","",[["27/08/2026, 16:25:29","ticket Delhi → Goa, Booked"]]],"TR-202609-111":[1,1,"Founder A","L","08/09/2026, 17:10:15","09/09/2026, 12:43:54","Visit travel agent in Ahmedabad","","",[["09/09/2026, 13:28:34","ticket Ahmedabad → Jaipur, Booked"],["09/09/2026, 13:28:39","stay Ahmedabad, Booked"]]],"TR-202609-110":[0,2,"Founder B","L","08/09/2026, 12:19:04","08/09/2026, 18:46:17","Ahmedabad Sales call with Corporate team","Kindly update stay details.","",[["09/09/2026, 12:53:23","ticket Falna → Sabarmati, Booked"],["09/09/2026, 12:53:30","other arrangement, Booked"]]],"TR-202609-109":[1,9,"Founder B","L","07/09/2026, 13:25:53","08/09/2026, 18:46:47","RDTM - JAIPUR 17-19 SEPTEMBER AND MARWAR DOMESTIC TRAVEL MART JODHPUR 20-23 SEPTEMBER.","","",[["09/09/2026, 14:02:40","other arrangement, done"],["09/09/2026, 14:02:51","stay Head Office, Done"]]],"TR-202609-123":[0,3,"Founder A","L","16/09/2026, 10:32:28","30/09/2026, 16:24:12","To represent Moustache at the Mewar Fest in Jodhpur and host the Moustache stall","","",[["03/10/2026, 16:34:07","ticket Jodhpur → Jaipur, Done"]]],"TR-202609-135":[1,1,"Founder A","L","28/09/2026, 10:09:04","30/09/2026, 13:16:46","Meet the Event Planner","","",[["03/10/2026, 16:29:26","ticket Jaipur → Udaipur, Done"],["03/10/2026, 16:29:33","stay Udaipur Hostel, Done"],["03/10/2026, 16:29:37","ticket Udaipur → Jaipur, Done"]]],"TR-202609-136":[1,1,"Founder A","L","28/09/2026, 10:11:12","30/09/2026, 13:16:32","Meeting the Event Planner","","",[["03/10/2026, 16:29:14","ticket Jaipur → Udaipur, Done"],["03/10/2026, 16:29:19","ticket Udaipur → Jaipur, Done"],["03/10/2026, 16:29:23","stay Udaipur Select Haridasji, Done"]]],"TR-202610-105":[0,1,"Founder B","H","03/10/2026, 16:49:35","03/10/2026, 16:51:04","Travelling back from Nainital To Jaipur","Bus from Nainital to Jaipur, the most latest bus possible from Nainital to Jaipur.","",[["03/10/2026, 18:42:42","cab Bus From Nainital to Jaipur, Done"]]]};
+
+  /* ---- 1. One data store. Every Travel page reads REQS and nothing else. ----
+     To connect real data: build the same records from the API and replace the LIVE and SAMPLE lines below.
+     { id, emp, dept, mine, dest, dep, ret, mode, budget, hotel, days, late, submitted, status, l1, l2, purpose, notes, toReq, items, bk, ev }
+     status: Approved | Pending | Rejected | Cancelled.  l1 / l2: [state, who, when].  items: null = legacy request, [] = self-arranged,
+     else [{ k: kind, d: detail, done, w: word shown after it }].  ev (timeline): [when, what, who, note].  Dates are YYYY-MM-DD. */
+  const TODAY = '2026-12-10', LIMIT = 5000;
+  const DAY = 864e5, iso = t => new Date(t).toISOString().slice(0, 10), addD = (s, n) => iso(Date.parse(s) + n * DAY);
+  const dmy = s => s.split('-').reverse().join('/');
+  const LIVE = Q.map(q => {
+    const [hotel, days, ap, rt, t1, t2, purpose, notes, toReq, ev] = RQ[q[2]], [dep, ret] = q[5].split(' - '), upd = ev.filter(x => x[1][0] === '*').pop();
+    const route = {F:'Requester is a department head reporting to the Founder → routed to Founder', H:'Requester heads their department/property → routed to ' + ap,
+      D:'Within department limit → routed to department head ' + ap, S:'Reporting manager is the department head → single approval', L:'Above department limit (' + inr(q[7]) + ' > ₹5,000) → routed to ' + ap}[rt];
+    return {id:q[2], emp:q[0], dept:q[1], mine:false, dest:q[4], dep, ret:ret || '', mode:q[6] || '', budget:q[7], hotel:!!hotel, days, late:!!q[3], submitted:t1.slice(0, 10).split('/').reverse().join('-'),
+      status:'Approved', l1:['Skipped', ap, t1], l2:['Approved', ap, t2], purpose, notes, toReq, bk:upd && {f:1, h:1, c:0, ref:upd[1].slice(1), at:upd[0]},
+      items:q[8] && q[8].map(i => ({k:i[0], d:i[1], done:!!i[2], w:i[3]})),
+      ev:[[t1, 'Create', q[0], route], [t2, 'L2 approve', ap, toReq], ...ev.map(x => x[1][0] === '*' ? [x[0], 'Book update', 'Booking desk', x[1].slice(1)] : [x[0], 'Arrangement done', 'Booking desk', x[1]])]};
+  });
+  /* Sample requests, so every list can be seen full. Same every time the page loads. */
+  const sample = n => {
+    let seed = 20261210; const rnd = () => (seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296, int = (a, b) => a + Math.floor(rnd() * (b - a + 1)), pick = l => l[int(0, l.length - 1)];
+    const CITY = ['Jaipur','Goa','Udaipur','Rishikesh','Delhi','Mussoorie','Ahmedabad','Jodhpur','Haridwar','Gokarna','Manali','Srinagar','Bhimtal','Ranakpur','Mumbai','Pune','Agra','Varanasi','Jaisalmer','Pushkar'];
+    const DEPT = ['Operations','Business Development','Marketing','Sales - B2B','Sales - B2C','Engineering','Revenue','Finance','Human Resources','IT','Admin','Business Controller','Transformation','Corporate F&B','Internal Audit','Legal & Compilance','Management'];
+    const WHY = ['Property visit','Property audit','Staff training','Opening support','Client meeting','Vendor meeting','Property scouting and market research','Travel mart','Photo and video shoot','Maintenance inspection','Corporate sales calls','Team review','Quarterly property audit covering rooms, kitchen, housekeeping, maintenance and guest feedback, followed by a review meeting with the property team and the cluster head to agree actions and dates'];
+    const seq = {}, out = [];
+    for(let i = 0; i < n; i++){
+      const mine = i < 40, off = mine ? (i === 0 ? -1 : i < 3 ? -int(5, 7) : i < 17 ? int(2, 55) : -int(8, 340)) : rnd() < .13 ? int(0, 60) : -int(1, 338);
+      const dep = addD(TODAY, off), one = rnd() < .08, nights = i === 0 ? 3 : mine && i < 3 ? 2 : int(0, 9), ret = one ? '' : addD(dep, nights);
+      let days = int(-1, 21); if(off > 0 && days < off) days = off + int(0, 9); if(off <= 0 && days < 0 && Date.parse(dep) - days * DAY > Date.parse(TODAY)) days = 0;
+      const submitted = addD(dep, -days), r = rnd(), status = off > 0 ? (r < .4 ? 'Pending' : r < .9 ? 'Approved' : r < .95 ? 'Rejected' : 'Cancelled') : mine && i < 3 ? 'Approved' : (r < .86 ? 'Approved' : r < .94 ? 'Rejected' : 'Cancelled');
+      const ym = submitted.slice(0, 7).replace('-', ''); seq[ym] = (seq[ym] || 200) + 1; const id = 'TR-' + ym + '-' + seq[ym];
+      const dest = rnd() < .08 ? pick(CITY) + ' / ' + pick(CITY) : pick(CITY), home = pick(CITY.filter(c => !dest.includes(c))), emp = mine ? 'You' : 'Employee ' + int(100, 420), dept = mine ? 'IT' : pick(DEPT);
+      const budget = rnd() < .2 ? null : int(2, 60) * 1000, mode = pick(['Flight','Train','Train','Car','Bus','Flight + Train','Other']), hotel = rnd() < .6;
+      const at = (d, h) => dmy(d) + ', ' + String(h).padStart(2, '0') + ':' + String(int(0, 59)).padStart(2, '0') + ':' + String(int(0, 59)).padStart(2, '0');
+      const mgr = 'Employee ' + int(43, 60), head = pick(['Founder A','Founder B']), t1 = at(submitted, int(9, 11)), t2 = at(submitted, int(12, 14)), t3 = at(submitted, int(15, 18));
+      const ev = [[t1, 'Create', emp, budget > LIMIT ? 'Above department limit (' + inr(budget) + ' > ₹5,000) → routed to ' + head : 'Within department limit → routed to department head']];
+      let l1, l2, items = [];
+      const atL1 = status === 'Pending' && rnd() < .5;
+      if(status === 'Approved' || (status === 'Pending' && !atL1)){ l1 = ['Approved', mgr, t2]; ev.push([t2, 'L1 approve', mgr, '']); } else if(status === 'Rejected'){ l1 = ['Rejected', mgr, t2]; ev.push([t2, 'L1 reject', mgr, 'Please move this to a later date']); } else l1 = [status === 'Pending' ? 'Pending' : 'Not needed', mgr, ''];
+      if(status === 'Approved'){ l2 = ['Approved', head, t3]; ev.push([t3, 'L2 approve', head, '']); } else l2 = [status === 'Pending' ? (atL1 ? 'Waiting for L1' : 'Pending') : 'Not needed', head, ''];
+      if(status === 'Cancelled') ev.push([t3, 'Cancel', emp, '']);
+      if((status === 'Approved' || status === 'Pending') && rnd() > .12){
+        const c = dest.split(' / ')[0], end = ret || dep, all = [['Ticket', home + ' → ' + c + ' · ' + dep], ['Ticket', c + ' → ' + home + ' · ' + end], [pick(['Property stay','External hotel']), c + ' · ' + dep + ' - ' + end], ['Cab', c + ' · ' + dep + ' · "Pickup on arrival"'], ['Cab', c + ' · ' + end + ' · "Drop for departure"'], ['Other', '"Meals on the way"'], ['Ticket', c + ' → Delhi airport · ' + end], ['Cab', c + ' · "Day hire"']];
+        const p = status === 'Pending' ? 0 : off < -20 ? .985 : off < 0 ? .8 : .4;
+        items = all.slice(0, pick([1, 2, 2, 3, 3, 4, 5, 6, 8])).map(([k, d]) => { const done = rnd() < p; return {k, d, done, w: done ? pick(['Done','Booked']) : ''}; });
+        items.forEach(x => { if(x.done) ev.push([t3, 'Arrangement done', 'Booking desk', x.k.toLowerCase() + ', ' + x.w]); });
+      }
+      const all = k => { const l = items.filter(x => k.test(x.k)); return l.length && l.every(x => x.done) ? 1 : 0; };
+      out.push({id, emp, dept, mine, dest, dep, ret, mode, budget, hotel, days, late: days < 7, submitted, status, l1, l2, purpose: pick(WHY), notes:'', toReq:'', items, bk:{f: all(/Ticket/), h: all(/stay|hotel/), c: all(/Cab/), ref:'', at:''}, ev});
+    }
+    return out;
+  };
+  const SAMPLE = sample(window.TRV_SAMPLE || 570);
+  const REQS = [...LIVE, ...SAMPLE];
+
+  /* ---- 2. Rules used by more than one page ---- */
+  const byId = new Map(), AZ = new Intl.Collator('en', {numeric: true});
+  const index = r => { byId.set(r.id, r); r._s = [r.id, r.emp, r.dept, r.dest, r.mode, r.status, r.purpose].join(' ').toLowerCase(); };
+  REQS.forEach(index);
+  const back = r => r.ret || r.dep;                                             /* last day away */
+  const queue = r => r.status === 'Approved' && (!r.items || r.items.length > 0);   /* the booking desk has something to do */
+  const done = r => !!r.items && r.items.every(i => i.done);
+  const away = r => r.status === 'Approved' && r.dep <= TODAY && back(r) >= TODAY;
+  const when = r => away(r) ? 'now' : r.dep > TODAY ? 'next' : 'past';
+  const byNext = (a, b) => (a.dep < TODAY) - (b.dep < TODAY) || (a.dep < TODAY ? b.dep.localeCompare(a.dep) : a.dep.localeCompare(b.dep)) || a.id.localeCompare(b.id);   /* upcoming first, then latest past */
+  const fmtD = s => { const [y, m, d] = s.split('-'); return d + ' ' + 'JanFebMarAprMayJunJulAugSepOctNovDec'.substr((m - 1) * 3, 3) + (y === TODAY.slice(0, 4) ? '' : ' ' + y); };
+  const span = r => back(r) === r.dep ? fmtD(r.dep) : fmtD(r.dep) + ' to ' + fmtD(r.ret);
+  const num = n => Number(n).toLocaleString('en-IN');
+  const money = n => n >= 1e7 ? '₹' + (n / 1e7).toFixed(2) + ' Cr' : inr(n);
+  const ic = n => '<svg class="i ic-s"><use href="#' + n + '"/></svg>';
+  const chip = s => `<span class="chip ${{Approved:'good', Pending:'watch', Rejected:'act'}[s] || 'na nodot'}">${esc(s)}</span>`;
+  const el = (t, c) => `<span class="trv-el${c ? ' ' + c : ''}" title="${esc(t)}">${esc(t)}</span>`;               /* one line, cut with dots */
+  const prog = r => !r.items ? '<span class="chip na nodot">Legacy request</span>' : !r.items.length ? '<span class="muted">Self-arranged</span>' : done(r) ? '<span class="chip good">All arranged</span>' : `<span class="chip watch">${r.items.filter(i => i.done).length} of ${r.items.length} done</span>`;
+  const set = (k, v) => document.querySelectorAll(`[data-tvk="${k}"]`).forEach(b => b.textContent = typeof v === 'number' ? num(v) : v);
+  const open = r => `<a class="btn-ghost sm" href="#tv-req-${r.id}" aria-label="Open ${r.id}">Open</a>`;
+
+  /* ---- 3. Pager and list: only the rows on the current page are ever drawn ---- */
+  const pager = (total, page, size, mini) => {
+    const last = Math.max(1, Math.ceil(total / size)); if(mini && last === 1) return '';
+    const b = (p, t, o = {}) => `<button type="button" data-pg="${p}"${o.on ? ' class="on" aria-current="page"' : ''}${o.off ? ' disabled' : ''}${o.l ? ` aria-label="${o.l}"` : ''}>${t}</button>`;
+    const nums = []; for(let p = 1; p <= last; p++) if(p === 1 || p === last || Math.abs(p - page) <= 1) nums.push(p);
+    const mid = mini ? '' : nums.map((p, i) => (i && p - nums[i - 1] > 1 ? '<i>…</i>' : '') + b(p, num(p), {on: p === page})).join('');
+    return `<span class="num">${total ? num((page - 1) * size + 1) + ' to ' + num(Math.min(total, page * size)) : '0'} of ${num(total)}</span>`
+      + (mini ? '' : `<label class="pgr-size"><span>Rows</span><select data-pgs>${[10, 25, 50].map(n => `<option${n === size ? ' selected' : ''}>${n}</option>`).join('')}</select></label>`)
+      + `<nav aria-label="Pages">${b(page - 1, '<svg class="i"><use href="#chev"/></svg>', {off: page === 1, l: 'Previous page'})}${mid}${b(page + 1, '<svg class="i"><use href="#chev"/></svg>', {off: page === last, l: 'Next page'})}</nav>`;
+  };
+  /* cfg: cols [[label, width %, sort key | fn, class]], rows() all rows for this list, row(r) cells, filters [{key, label, all, opts(), test(r, v)}], empty */
+  const list = (root, cfg) => {
+    root = $(root); const st = {q:'', page:1, size:10, sort:-1, dir:1, f:{}};
+    const opts = f => `<option value="">${f.all}</option>` + f.opts().map(o => { const [v, t] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(v)}">${esc(t)}</option>`; }).join('');
+    root.classList.add('trv-l');
+    root.innerHTML = `<div class="hlp-ctl trv-tools"><label class="fld grow"><span>Search</span><input type="search" maxlength="80" placeholder="${cfg.ph}"></label>${cfg.filters.map(f => `<label class="fld"><span>${f.label}</span><select data-f="${f.key}">${opts(f)}</select></label>`).join('')}<button class="btn-ghost" type="button" data-clr hidden>Clear</button></div>`
+      + `<div class="tbl-wrap"><table class="compact trv-t"><colgroup>${cfg.cols.map(c => `<col style="width:${c[1]}%">`).join('')}</colgroup><thead><tr></tr></thead><tbody></tbody></table></div><div class="mt-empty" hidden></div><div class="pgr"></div>`;
+    const body = $('tbody', root), head = $('thead tr', root), box = $('.tbl-wrap', root), emp = $('.mt-empty', root), pg = $('.pgr', root), clr = $('[data-clr]', root), q = $('input', root);
+    let rows = [];
+    const heads = () => head.innerHTML = cfg.cols.map((c, i) => `<th${c[3] ? ` class="${c[3]}"` : ''}${st.sort === i ? ` aria-sort="${st.dir > 0 ? 'ascending' : 'descending'}"` : ''}>${c[2] ? `<button type="button" data-s="${i}">${c[0]}<span class="arr">${st.sort === i ? (st.dir > 0 ? '▲' : '▼') : '▲▼'}</span></button>` : c[0]}</th>`).join('');
+    const draw = () => {
+      const last = Math.max(1, Math.ceil(rows.length / st.size)); st.page = Math.min(Math.max(1, st.page), last);
+      body.innerHTML = rows.slice((st.page - 1) * st.size, st.page * st.size).map(r => `<tr data-id="${r.id}">${cfg.row(r)}</tr>`).join('');
+      box.hidden = !rows.length; pg.hidden = !rows.length; emp.hidden = !!rows.length;
+      if(!rows.length) emp.innerHTML = st.q || Object.values(st.f).some(Boolean) ? 'Nothing matches. Try another search or clear the filters.' : cfg.empty;
+      pg.innerHTML = pager(rows.length, st.page, st.size); clr.hidden = !(st.q || Object.values(st.f).some(Boolean)); heads();
+    };
+    const load = () => {
+      const words = st.q.toLowerCase().split(/\s+/).filter(Boolean);
+      rows = cfg.rows().filter(r => words.every(w => r._s.includes(w)) && cfg.filters.every(f => !st.f[f.key] || f.test(r, st.f[f.key])));
+      const c = st.sort >= 0 && cfg.cols[st.sort][2], g = typeof c === 'function' ? c : r => r[c];
+      if(c) rows.sort((a, b) => { const x = g(a) ?? '', y = g(b) ?? ''; return (typeof x === 'number' && typeof y === 'number' ? x - y : AZ.compare(x, y)) * st.dir; });
+      draw(); if(cfg.after) cfg.after(rows);
+    };
+    const top = () => { const y = root.getBoundingClientRect().top; if(y < 0) root.scrollIntoView({block: 'start'}); };
+    let t; q.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => { st.q = q.value.trim(); st.page = 1; load(); }, 120); });
+    root.addEventListener('change', e => { const s = e.target; if(s.dataset.f){ st.f[s.dataset.f] = s.value; st.page = 1; load(); } else if('pgs' in s.dataset){ st.size = +s.value; st.page = 1; draw(); } });
+    root.addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return;
+      if(b.dataset.pg){ st.page = +b.dataset.pg; draw(); top(); }
+      else if(b.dataset.s){ const i = +b.dataset.s; if(st.sort === i) st.dir = -st.dir; else { st.sort = i; st.dir = 1; } st.page = 1; load(); }
+      else if(b === clr){ st.q = q.value = ''; st.f = {}; root.querySelectorAll('[data-f]').forEach(s => s.value = ''); st.page = 1; load(); q.focus(); } });
+    return {load, draw, st, rows: () => rows, filter: (k, v) => { st.f[k] = v; const s = $(`[data-f="${k}"]`, root); if(s) s.value = v; st.page = 1; load(); }, reset: () => clr.click()};
+  };
+  /* Short card list with its own small pager */
+  const mini = (root, size, row, empty) => { root = $(root); let rows = [], page = 1;
+    const draw = () => { page = Math.min(page, Math.max(1, Math.ceil(rows.length / size))); root.innerHTML = rows.length ? `<div class="tm-pg">${rows.slice((page - 1) * size, page * size).map(row).join('')}</div><div class="pgr mini">${pager(rows.length, page, size, true)}</div>` : `<div class="mt-empty">${empty}</div>`; };
+    root.addEventListener('click', e => { const b = e.target.closest('[data-pg]'); if(b){ page = +b.dataset.pg; draw(); } });
+    return r => { rows = r; draw(); }; };
+  const tripRow = (r, who) => `<a href="#tv-req-${r.id}"><span>${el((who ? r.emp + ' · ' : '') + r.dest, 'b')}<small class="trv-el">${esc(who ? r.dept + ' · ' : '')}${span(r)}</small></span><svg class="i"><use href="#chev"/></svg></a>`;
+
+  /* ---- 4. Overview ---- */
+  const nowList = mini('#tvo-now', 3, r => tripRow(r, 1), 'Nobody is travelling right now.');
+  const tally = l => { const m = new Map(); l.forEach(x => m.set(x, (m.get(x) || 0) + 1)); return [...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])); };
+  const overview = () => {
+    const qs = REQS.filter(queue), todo = qs.filter(r => !done(r)).sort(byNext), now = REQS.filter(away).sort((a, b) => back(a).localeCompare(back(b)));
+    set('all', REQS.length); set('trav', now.length); set('open', todo.length); set('done', qs.length - todo.length);
+    const spend = REQS.reduce((s, r) => s + (r.status === 'Approved' ? r.budget || 0 : 0), 0); set('spend', money(spend)); $('[data-tvk="spend"]').title = inr(spend);
+    $('#tvo-open').innerHTML = todo.slice(0, 8).map(r => `<tr><td>${el(r.emp, 'nm')}${el(r.dept, 'muted')}</td><td>${el(r.dest, 'nm')}${el(r.id, 'muted')}</td><td class="num">${span(r)}</td><td>${prog(r)}</td><td class="r">${open(r)}</td></tr>`).join('');
+    $('#tvo-open').closest('.tbl-wrap').hidden = !todo.length; $('#tvo-none').hidden = !!todo.length; nowList(now);
+    const bars = l => l.slice(0, 5).map(([n, c]) => `<div>${el(n)}<div class="hbar"><span style="width:${c / l[0][1] * 100}%"></span></div><b class="num">${num(c)}</b></div>`).join('');
+    $('#tvo-dep').innerHTML = bars(tally(REQS.map(r => r.dept)));
+    $('#tvo-dst').innerHTML = bars(tally(REQS.filter(r => r.status === 'Approved').flatMap(r => [...new Set(r.dest.split(/ [/&] /).map(s => s.replace(/\(.*\)| -$/g, '').trim().toLowerCase().replace(/^./, c => c.toUpperCase())))])));
+    const ms = []; for(let i = 5; i >= 0; i--){ const d = new Date(Date.UTC(+TODAY.slice(0, 4), +TODAY.slice(5, 7) - 1 - i, 1)); ms.push(iso(d).slice(0, 7)); }
+    const cnt = new Map(); REQS.forEach(r => { const k = r.submitted.slice(0, 7); cnt.set(k, (cnt.get(k) || 0) + 1); });
+    const max = Math.max(1, ...ms.map(m => cnt.get(m) || 0));
+    $('#tvo-mon').innerHTML = ms.map(m => `<div title="${num(cnt.get(m) || 0)} requests"><b class="num">${num(cnt.get(m) || 0)}</b><i style="height:${(cnt.get(m) || 0) / max * 110}px"></i><small>${fmtD(m + '-01').slice(3, 6)}</small></div>`).join('');
+  };
+
+  /* ---- 5. My requests, On travel, History ---- */
+  const mine = () => REQS.filter(r => r.mine), cur = r => back(r) >= TODAY;
+  const STAT = {key:'st', label:'Status', all:'All statuses', opts: () => ['Approved','Pending','Rejected','Cancelled'], test: (r, v) => r.status === v};
+  const cols = [['Request', 16, 'id'], ['Destination', 18, 'dest'], ['Dates', 18, 'dep'], ['Transport', 12, 'mode'], ['Budget', 10, r => r.budget ?? -1, 'r'], ['Status', 12, 'status'], ['', 14, null, 'r']];
+  const line = r => `<td><a class="link num" href="#tv-req-${r.id}">${r.id}</a><span class="muted trv-el">Sent ${fmtD(r.submitted)}</span></td><td>${el(r.dest, 'nm')}${el(r.purpose, 'muted')}</td><td class="num">${span(r)}</td><td>${el(r.mode || '-')}</td><td class="r num">${r.budget == null ? '-' : inr(r.budget)}</td><td>${chip(r.status)}</td>`;
+  const myL = list('#tvm-l', {ph:'Request, city or purpose', cols, filters:[STAT], rows: () => mine().filter(r => cur(r) || r.submitted === TODAY).sort((a, b) => b.submitted.localeCompare(a.submitted) || b.id.localeCompare(a.id, 'en', {numeric: true})),
+    row: r => line(r) + `<td class="r">${open(r)}</td>`, empty:'No travel requests yet. <a class="link" href="#tv-new">Raise your first' + ic('arrow') + '</a>'});
+  const histL = list('#tvh-l', {ph:'Request, city or purpose', cols, filters:[
+      {key:'per', label:'Period', all:'Last 6 months', opts: () => [['3','Last 3 months'],['12','Last 12 months']], test: () => true}, STAT],
+    rows: () => { const n = +(histL && histL.st.f.per || 6), from = iso(Date.UTC(+TODAY.slice(0, 4), +TODAY.slice(5, 7) - 1 - n, +TODAY.slice(8))); return mine().filter(r => r.dep <= TODAY && r.dep >= from).sort((a, b) => b.dep.localeCompare(a.dep)); },
+    row: r => line(r) + `<td class="r">${open(r)}</td>`, empty:'No trips in this period.',
+    after: rows => { const n = histL && histL.st.f.per || 6, ok = rows.filter(r => r.status === 'Approved'), top = tally(ok.map(r => r.dest))[0];
+      $('#tvh-tl').textContent = 'Trips · last ' + n + ' months'; set('h-n', rows.length); set('h-s', ok.length ? money(ok.reduce((s, r) => s + (r.budget || 0), 0)) : '-'); set('h-p', new Set(ok.map(r => r.emp)).size); set('h-v', top ? top[0] : '-');
+      $('#tvh-c').textContent = num(rows.length) + ' shown'; }});
+  const onNow = mini('#tvt-now', 5, r => tripRow(r), 'You are not travelling right now.'), onUp = mini('#tvt-up', 5, r => tripRow(r), 'No upcoming trips.'), onRet = mini('#tvt-ret', 5, r => tripRow(r), 'No one returned in the last 7 days.');
+  const myPages = () => {
+    const m = mine(), ok = m.filter(r => r.status === 'Approved'), n = ok.filter(away), up = ok.filter(r => r.dep > TODAY).sort(byNext), ret = ok.filter(r => back(r) < TODAY && back(r) >= addD(TODAY, -7)).sort((a, b) => back(b).localeCompare(back(a)));
+    set('active', m.filter(r => cur(r) && /Approved|Pending/.test(r.status)).length); set('await', m.filter(r => r.status === 'Pending').length); set('desk', ok.filter(r => cur(r) && queue(r) && !done(r)).length);
+    set('year', ok.filter(r => r.dep <= TODAY && r.dep.slice(0, 4) === TODAY.slice(0, 4)).length); set('now', n.length); set('soon', up.filter(r => r.dep <= addD(TODAY, 7)).length); set('ret', ret.length); set('up', up.length);
+    onNow(n); onUp(up); onRet(ret); myL.load(); histL.load();
+  };
+  /* Export: what the list shows, all pages. A leading = + - @ is made safe for Excel. */
+  $('#tvh-x').addEventListener('click', () => { const rows = histL.rows(); if(!rows.length){ say('No trips in this period.'); return; }
+    const cell = v => '"' + String(v ?? '').replace(/^[=+\-@]/, "'$&").replace(/"/g, '""') + '"';
+    const csv = '﻿' + [['Request','Destination','Departure','Return','Transport','Budget','Status','Purpose'], ...rows.map(r => [r.id, r.dest, r.dep, r.ret, r.mode, r.budget, r.status, r.purpose])].map(l => l.map(cell).join(',')).join('\r\n');
+    const a = document.createElement('a'), u = URL.createObjectURL(new Blob([csv], {type:'text/csv'})); a.href = u; a.download = 'travel-history.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000);
+    say(num(rows.length) + (rows.length === 1 ? ' trip' : ' trips') + ' exported.'); });
+
+  /* ---- 6. Admin: Booking queue ---- */
+  const more = new Set(), SHOW = 3;
+  const item = (it, k) => `<label class="pp-chk trv-it${it.done ? ' done' : ''}"><input type="checkbox" data-k="${k}"${it.done ? ' checked' : ''}><span title="${esc(it.d)}"><b>${esc(it.k)}</b> - ${esc(it.d)}<i>${it.w ? ' - ' + esc(it.w) : ''}</i></span></label>`;
+  const qRow = r => { const l = r.items, all = more.has(r.id);
+    return `<td>${el(r.emp, 'nm')}${el(r.dept, 'muted')}<span class="muted num trv-el">${r.id}</span></td><td>${el(r.dest, 'nm')}<span class="num trv-el">${span(r)}</span><span class="muted trv-el">${esc(r.mode || '-')}${r.budget == null ? '' : ' · ' + inr(r.budget)}</span></td>
+      <td><div class="trv-st"><span class="chip blue nodot">${r.dep <= TODAY ? 'Departed' : 'Upcoming'}</span>${r.late ? `<span class="chip act">Late (${r.days}d)</span>` : ''}</div></td>
+      <td class="wrap">${l ? (all ? l : l.slice(0, SHOW)).map((it, k) => item(it, k)).join('') + (l.length > SHOW ? `<button class="link" type="button" data-more aria-expanded="${all}">${all ? 'Show less' : 'Show ' + (l.length - SHOW) + ' more'}</button>` : '') : '<span class="muted">Legacy request - open it to tick flight / hotel / cab.</span>'}</td><td data-p>${l ? prog(r) : '<span class="muted">-</span>'}</td><td class="r">${open(r)}</td>`; };
+  const qL = list('#tva-l', {ph:'Employee, request, city or department', cols:[['Employee · request', 17, 'emp'], ['Trip', 17, 'dep'], ['Status', 11, null], ['Bookings', 33, null], ['Progress', 13, r => r.items ? r.items.filter(i => i.done).length / r.items.length : -1], ['', 9, null, 'r']],
+    filters:[{key:'bk', label:'Bookings', all:'All bookings', opts: () => [['open','Still to arrange'],['done','All arranged'],['legacy','Legacy requests']], test: (r, v) => v === 'legacy' ? !r.items : v === 'done' ? done(r) : !done(r)},
+      {key:'when', label:'Trip', all:'All trips', opts: () => [['now','Travelling now'],['next','Upcoming'],['past','Past']], test: (r, v) => when(r) === v},
+      {key:'dept', label:'Department', all:'All departments', opts: () => [...new Set(REQS.map(r => r.dept))].sort(), test: (r, v) => r.dept === v}],
+    rows: () => REQS.filter(queue).sort((a, b) => done(a) - done(b) || byNext(a, b)), row: qRow, empty:'No requests in the booking queue.'});
+  const counts = () => { const c = {all:0, legacy:0, prog:0, done:0}; REQS.forEach(r => { if(!queue(r)) return; c.all++; if(!r.items) c.legacy++; else if(done(r)) c.done++; else c.prog++; });
+    document.querySelectorAll('[data-tvq]').forEach(b => b.textContent = num(c[b.dataset.tvq])); };
+  const qRoot = $('#tva-l');
+  qRoot.addEventListener('change', e => { const c = e.target.closest('input[data-k]'); if(!c) return;
+    const tr = c.closest('tr'), r = byId.get(tr.dataset.id), it = r.items[+c.dataset.k]; it.done = c.checked; it.w = c.checked ? 'Done' : '';
+    const note = it.k + ': ' + it.d, n = new Date(), p = x => String(x).padStart(2, '0');
+    if(it.done) r.ev.push([dmy(TODAY) + ', ' + p(n.getHours()) + ':' + p(n.getMinutes()) + ':' + p(n.getSeconds()), 'Arrangement done', 'Booking desk', note]); else r.ev = r.ev.filter(x => x[3] !== note);
+    const k = c.dataset.k; c.closest('label').outerHTML = item(it, +k); $(`input[data-k="${k}"]`, tr).focus(); $('[data-p]', tr).innerHTML = prog(r);   /* the row stays where it is, so a list being worked through does not jump */
+    counts(); overview(); myPages(); say(it.k + (it.done ? ' marked done for ' : ' reopened for ') + r.id + '.'); });
+  qRoot.addEventListener('click', e => { const b = e.target.closest('[data-more]'); if(!b) return; const tr = b.closest('tr'), id = tr.dataset.id; more.has(id) ? more.delete(id) : more.add(id); tr.innerHTML = qRow(byId.get(id)); $('[data-more]', tr).focus(); });
+  $('#tvo-all').addEventListener('click', () => { qL.reset(); qL.filter('bk', 'open'); });
+
+  /* ---- 7. Request detail ---- */
+  let from = 'tv-admin', full = false;
+  const NAMES_P = {'tv-admin':'Booking queue', 'tv-overview':'Overview', 'tv-my':'My requests', 'tv-on':'On travel', 'tv-hist':'History'};
+  const long = t => { t = String(t || ''); return t.length > 300 ? `<span data-long hidden>${esc(t)}</span><span>${esc(t.slice(0, 260).replace(/\s+\S*$/, ''))}…</span> <button class="link" type="button" data-full>Show all</button>` : esc(t); };
   const rqOpen = () => {
     const id = (location.hash.match(/^#tv-req-(.+)$/) || [])[1]; if(!id) return;
-    const q = Q.find(x => x[2] === id), r = RQ[id]; if(!q || !r){ location.hash = 'tv-admin'; return; }
-    const [hotel, days, ap, rt, t1, t2, purp, notes, toReq, ev] = r, [dep, ret] = q[5].split(' - ');
-    const route = {F:'Requester is a department head reporting to the Founder → routed to Founder', H:'Requester heads their department/property → routed to ' + ap,
-      D:'Within department limit → routed to department head ' + ap, S:'Reporting manager is the department head → single approval',
-      L:'Above department limit (' + inr(q[7]) + ' > ₹5,000) → routed to ' + ap}[rt];
-    const upd = ev.filter(x => x[1][0] === '*').pop(), ic = n => '<svg class="i ic-s"><use href="#' + n + '"/></svg>';
-    const tl = [[t1, 'Create', q[0], route], [t2, 'L2 approve', ap, toReq], ...ev.map(x => x[1][0] === '*' ? [x[0], 'Book update', 'Booking desk', x[1].slice(1)] : [x[0], 'Arrangement done', 'Booking desk', x[1]])];
-    const kv = (k, v, w) => '<div' + (w ? ' class="w"' : '') + '><dt>' + k + '</dt><dd>' + (v === null || v === undefined || v === '' ? '-' : esc(v)) + '</dd></div>';
-    const appr = (n, t, st, at, note) => '<section class="card panel"><div class="mod-h"><div><small class="trv-bh">' + n + '</small><h3>' + t + '</h3><p>' + esc(ap) + ' · ••••@moustachescapes.com · decided ' + at + '</p></div><span class="chip ' + (st === 'Approved' ? 'good' : 'na nodot') + '">' + st + '</span></div>'
-      + (note ? '<p class="trv-rnote"><b>To requester:</b> ' + esc(note) + '</p>' : '') + '</section>';
-    const bk = (n, on) => '<span class="chip ' + (on ? 'good' : 'na') + ' nodot">' + (on ? ic('check') : '') + n + '</span>';
-    $('#tvr-t').textContent = id + ' · ' + q[4];
-    $('#tvr-b').innerHTML = '<section class="card panel trv-rst"><span class="chip good">Approved</span>' + (q[3] ? '<span class="chip act">Late (' + q[3] + ' notice)</span>' : '')
-      + '<span class="muted">' + esc(q[0]) + ' · ' + esc(q[1]) + ' · submitted ' + t1.slice(6, 10) + '-' + t1.slice(3, 5) + '-' + t1.slice(0, 2) + '</span></section>'
-      + '<div class="trv-main"><section class="card panel"><div class="mod-h"><h3>Trip details</h3></div><dl class="trv-kv">' + kv('Departure', dep) + kv('Return', ret) + kv('Transport', q[6]) + kv('Hotel', hotel ? 'Required' : '')
-      + kv('Estimated budget', q[7] === null ? '' : inr(q[7])) + kv('Days notice', days + 'd') + kv('Purpose', purp, 1) + (notes ? kv('Notes', notes, 1) : '') + '</dl></section>'
-      + appr('L1', 'HOD approval', 'Skipped', t1) + appr('L2', 'Founder approval', 'Approved', t2, toReq)
-      + '<section class="card panel"><div class="mod-h"><div><h3>Booking</h3><p>Booking status (read-only).</p></div></div><div class="trv-st">' + bk('Flight', upd) + bk('Hotel', upd) + bk('Cab', 0) + '</div><dl class="trv-kv">' + kv('Booking references', upd ? upd[1].slice(1) : '', 1) + '</dl>'
-      + (upd ? '<p class="mt-note">Last updated by Booking desk · ' + upd[0] + '</p>' : '') + '</section></div>'
-      + '<section class="card panel"><div class="mod-h"><h3>Timeline</h3></div><ol class="trv-tl">' + tl.map(x => '<li><b>' + x[1] + '</b><span>' + esc(x[2]) + ' · <span class="num">' + x[0] + '</span></span>' + (x[3] ? '<q>' + esc(x[3]) + '</q>' : '') + '</li>').join('') + '</ol></section>';
+    const r = byId.get(decodeURIComponent(id)), bx = $('#tvr-b'); $('#tvr-back').href = '#' + from; $('#tvr-back').textContent = 'Back to ' + NAMES_P[from];
+    if(!r){ $('#tvr-t').textContent = 'Request not found'; bx.innerHTML = '<section class="card panel trv-all"><div class="mt-empty">There is no travel request with this number.</div></section>'; return; }
+    const kv = (k, v, w) => `<div${w ? ' class="w"' : ''}><dt>${k}</dt><dd>${v === null || v === undefined || v === '' ? '-' : w ? long(v) : esc(v)}</dd></div>`;
+    const appr = (n, t, l, note) => `<section class="card panel"><div class="mod-h"><div><small class="trv-bh">${n}</small><h3>${t}</h3><p>${esc(l[1])} · ••••@moustachescapes.com${l[2] ? ' · decided ' + l[2] : ''}</p></div>${chip(l[0])}</div>${note ? `<p class="trv-rnote"><b>To requester:</b> ${long(note)}</p>` : ''}</section>`;
+    const bk = (n, on) => `<span class="chip ${on ? 'good' : 'na'} nodot">${on ? ic('check') : ''}${n}</span>`, b = r.bk || {}, T = 6, ev = full ? r.ev : r.ev.slice(0, T);
+    $('#tvr-t').textContent = r.id + ' · ' + r.dest;
+    bx.innerHTML = `<section class="card panel trv-rst">${chip(r.status)}${r.late ? `<span class="chip act">Late (${r.days}d notice)</span>` : ''}<span class="muted">${esc(r.emp)} · ${esc(r.dept)} · submitted ${r.submitted}</span></section>
+      <div class="trv-main"><section class="card panel"><div class="mod-h"><h3>Trip details</h3></div><dl class="trv-kv">${kv('Departure', r.dep)}${kv('Return', r.ret)}${kv('Transport', r.mode)}${kv('Hotel', r.hotel ? 'Required' : '')}${kv('Estimated budget', r.budget == null ? '' : inr(r.budget))}${kv('Days notice', r.days + 'd')}${kv('Purpose', r.purpose, 1)}${r.notes ? kv('Notes', r.notes, 1) : ''}</dl></section>
+      ${appr('L1', 'HOD approval', r.l1)}${appr('L2', 'Founder approval', r.l2, r.toReq)}
+      <section class="card panel"><div class="mod-h"><div><h3>Booking</h3><p>Booking status (read-only).</p></div></div><div class="trv-st">${bk('Flight', b.f)}${bk('Hotel', b.h)}${bk('Cab', b.c)}</div><dl class="trv-kv">${kv('Booking references', b.ref, 1)}</dl>${b.at ? `<p class="mt-note">Last updated by Booking desk · ${b.at}</p>` : ''}${r.mine && r.items && r.items.length ? `<ul class="trv-bl">${r.items.map(i => `<li>${el(i.k + ' - ' + i.d)}<span class="chip ${i.done ? 'good' : 'na nodot'}">${i.done ? esc(i.w || 'Done') : 'Not booked yet'}</span></li>`).join('')}</ul>` : ''}</section></div>
+      <section class="card panel"><div class="mod-h"><h3>Timeline</h3></div><ol class="trv-tl">${ev.map(x => `<li><b>${esc(x[1])}</b><span>${esc(x[2])} · <span class="num">${x[0]}</span></span>${x[3] ? `<q>${esc(x[3])}</q>` : ''}</li>`).join('')}</ol>${r.ev.length > T ? `<button class="link" type="button" data-tl>${full ? 'Show less' : 'Show all ' + r.ev.length}</button>` : ''}</section>`;
   };
-  addEventListener('hashchange', rqOpen); rqOpen();
+  $('#tvr-b').addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return;
+    if('tl' in b.dataset){ full = !full; rqOpen(); } else if('full' in b.dataset){ const s = b.previousElementSibling, l = s.previousElementSibling, o = l.hidden; l.hidden = !o; s.hidden = o; b.textContent = o ? 'Show less' : 'Show all'; } });
+  let prev = location.hash.slice(1);
+  addEventListener('hashchange', () => { const h = location.hash.slice(1); if(/^tv-req-/.test(h)){ if(NAMES_P[prev]) from = prev; else if(!/^tv-req-/.test(prev)) from = 'tv-admin'; full = false; } prev = h; rqOpen();
+    if(/^tv-req-/.test(h)) setTimeout(() => { const my = /^tv-(my|on|hist)$/.test(from), ad = $('.nav [data-fv="tv-admin"]'); ad.classList.toggle('on', !my); my ? ad.removeAttribute('aria-current') : ad.setAttribute('aria-current', 'page'); $('.nav [data-trvreq]').classList.toggle('pg-open', my); }, 0); });
+  rqOpen();
 
-  /* Buttons for pages that do not exist in this mockup */
-  document.querySelectorAll('[id^="view-tv-"]').forEach(v => v.addEventListener('click', e => {
-    const b = e.target.closest('[data-nd]'); if(!b) return; e.preventDefault(); say(`The ${b.dataset.nd} has not been designed yet.`); }));
-
-  /* History: period label, filters, export */
-  const per = $('#tvh-per');
-  per.addEventListener('change', () => { $('#tvh-tl').textContent = 'Trips · last ' + per.value + ' months'; });
-  $('#tvh-f').addEventListener('submit', e => e.preventDefault());
-  $('#tvh-x').addEventListener('click', () => say('No trips in this period.'));
-
-  /* New travel request: live summary, optional booking blocks, mock submit */
-  const f = $('#tvn-f'), mode = $('#tvn-mode');
+  /* ---- 8. New travel request ---- */
+  const f = $('#tvn-f'), mode = $('#tvn-mode'), MAXROWS = 10;
   const val = id => $('#' + id).value.trim();
   const setDD = (id, v) => { const d = $('#' + id); d.textContent = v || 'Not set'; d.classList.toggle('na', !v); };
   const NAMES = {tick:'Tickets', stay:'Stay', cab:'Cab', meal:'Meals / other'};
   const tasks = () => [...f.querySelectorAll('[data-tvo]:checked')].map(c => NAMES[c.dataset.tvo]);
+  [['tvn-dest', 80], ['tvn-purp', 500], ['tvn-note', 1000]].forEach(([id, n]) => $('#' + id).maxLength = n); f.querySelectorAll('.trv-row input[type=text]').forEach(i => i.maxLength = 120); $('#tvn-bud').max = 9999999;
+  f.querySelectorAll('.trv-row').forEach(r => r.insertAdjacentHTML('beforeend', '<button class="hr2-ico" type="button" data-tvdel aria-label="Remove this row" title="Remove"><svg class="i"><use href="#x"/></svg></button>'));
   const sync = () => {
-    $('#tvs-dept').textContent = val('tvn-dept');
-    setDD('tvs-dest', val('tvn-dest'));
+    $('#tvs-dept').textContent = val('tvn-dept'); setDD('tvs-dest', val('tvn-dest'));
     setDD('tvs-dates', val('tvn-dep') ? val('tvn-dep') + (val('tvn-ret') ? ' - ' + val('tvn-ret') : '') : '');
-    $('#tvs-mode').textContent = mode.querySelector('.on').textContent;
-    setDD('tvs-bud', val('tvn-bud') ? inr(val('tvn-bud')) : '');
-    const t = tasks(); $('#tvs-tasks').textContent = t.length ? t.join(', ') : 'None - self-arranged';
-    $('#tvs-last').textContent = t.length ? 'Booking desk' : 'Done - nothing to book';
+    $('#tvn-ret').min = val('tvn-dep'); $('#tvs-mode').textContent = mode.querySelector('.on').textContent; setDD('tvs-bud', val('tvn-bud') ? inr(val('tvn-bud')) : '');
+    const t = tasks(); $('#tvs-tasks').textContent = t.length ? t.join(', ') : 'None - self-arranged'; $('#tvs-last').textContent = t.length ? 'Booking desk' : 'Done - nothing to book';
+    f.querySelectorAll('.trv-rows').forEach(b => { const n = b.children.length; b.querySelectorAll('[data-tvdel]').forEach(x => x.hidden = n === 1); b.nextElementSibling && b.nextElementSibling.matches('[data-tvadd]') && (b.nextElementSibling.disabled = n >= MAXROWS); });
   };
-  f.addEventListener('input', sync); f.addEventListener('change', e => {
-    const o = e.target.closest('[data-tvo]');
-    if(o){ f.querySelector(`[data-tvb="${o.dataset.tvo}"]`).hidden = !o.checked; o.closest('.trv-opt').classList.toggle('on', o.checked); }
-    sync(); });
-  mode.addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return;
-    mode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); sync(); });
-  f.addEventListener('click', e => { const a = e.target.closest('[data-tvadd]'); if(!a) return;
-    const rows = a.previousElementSibling, row = rows.firstElementChild.cloneNode(true);
-    row.querySelectorAll('input').forEach(i => i.value = ''); rows.appendChild(row); row.querySelector('input').focus(); });
+  f.addEventListener('input', sync); f.addEventListener('change', e => { const o = e.target.closest('[data-tvo]');
+    if(o){ f.querySelector(`[data-tvb="${o.dataset.tvo}"]`).hidden = !o.checked; o.closest('.trv-opt').classList.toggle('on', o.checked); } sync(); });
+  mode.addEventListener('click', e => { const b = e.target.closest('button'); if(!b) return; mode.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); sync(); });
+  f.addEventListener('click', e => { const d = e.target.closest('[data-tvdel]'); if(d){ const rows = d.closest('.trv-rows'); d.closest('.trv-row').remove(); sync(); rows.querySelector('input').focus(); return; }
+    const a = e.target.closest('[data-tvadd]'); if(!a) return; const rows = a.previousElementSibling, row = rows.firstElementChild.cloneNode(true); row.querySelectorAll('input').forEach(i => i.value = ''); rows.appendChild(row); sync(); row.querySelector('input').focus(); });
   const reset = () => { f.reset(); mode.querySelectorAll('button').forEach((x, i) => x.classList.toggle('on', i === 0));
     f.querySelectorAll('[data-tvb]').forEach(b => { b.hidden = true; const rows = b.querySelector('.trv-rows'); while(rows.children.length > 1) rows.lastElementChild.remove(); });
     f.querySelectorAll('.trv-opt').forEach(o => o.classList.remove('on')); sync(); };
   $('#tvn-cancel').addEventListener('click', () => { reset(); location.hash = 'tv-my'; });
-
-  let active = 0;
+  const booked = () => { const out = [], KIND = {tick:'Ticket', stay:'Property stay', cab:'Cab', meal:'Other'};
+    f.querySelectorAll('[data-tvo]:checked').forEach(o => f.querySelectorAll(`[data-tvb="${o.dataset.tvo}"] .trv-row`).forEach(row => { const v = [...row.querySelectorAll('input')].map(i => i.value.trim()), t = o.dataset.tvo;
+      if(!v.some(Boolean)) return; const d = t === 'tick' ? [[v[0], v[1]].filter(Boolean).join(' → '), v[2], v[3] && '"' + v[3] + '"'] : t === 'stay' ? [v[0], [v[1], v[2]].filter(Boolean).join(' - '), v[3] && '"' + v[3] + '"'] : [v[0], v[1], v[2] && '"' + v[2] + '"'];
+      out.push({k: KIND[t], d: d.filter(Boolean).join(' · '), done: false, w: ''}); })); return out; };
   f.addEventListener('submit', e => { e.preventDefault();
+    const bad = (id, m) => { say(m); $('#' + id).focus(); };
     const miss = [['tvn-dest','Destination city'],['tvn-dep','Departure'],['tvn-purp','Purpose']].filter(([id]) => !val(id));
-    if(miss.length){ say('Required: ' + miss.map(m => m[1]).join(', ') + '.'); $('#' + miss[0][0]).focus(); return; }
-    const t = tasks();
-    $('#tvm-body').insertAdjacentHTML('afterbegin', `<tr><td>${esc(val('tvn-dept'))}</td><td>${esc(val('tvn-dest'))}</td><td class="num">${esc($('#tvs-dates').textContent)}</td><td>${esc($('#tvs-mode').textContent)}</td><td class="r num">${val('tvn-bud') ? inr(val('tvn-bud')) : '-'}</td><td>${esc(t.length ? t.join(', ') : 'None - self-arranged')}</td><td><span class="chip watch">Awaiting L1</span></td></tr>`);
-    $('#tvm-tw').hidden = false; $('#tvm-cols').hidden = false; $('#tvm-empty').hidden = true;
-    active++; document.querySelectorAll('[data-tvk]').forEach(b => b.textContent = active);
-    reset(); location.hash = 'tv-my'; say('Travel request sent to your reporting manager (mock only, nothing is saved).'); });
-  sync();
+    if(miss.length) return bad(miss[0][0], 'Required: ' + miss.map(m => m[1]).join(', ') + '.');
+    if(val('tvn-ret') && val('tvn-ret') < val('tvn-dep')) return bad('tvn-ret', 'Return cannot be before departure.');
+    if(val('tvn-bud') && !(+val('tvn-bud') >= 0 && +val('tvn-bud') <= 9999999)) return bad('tvn-bud', 'Enter a budget between 0 and 99,99,999.');
+    const t = tasks(), items = booked(); if(t.length && !items.length) return bad('tvn-dest', 'Fill in what Admin should book, or untick it.');
+    const ym = TODAY.slice(0, 7).replace('-', ''), last = REQS.reduce((m, r) => r.id.startsWith('TR-' + ym + '-') ? Math.max(m, +r.id.slice(10)) : m, 100), n = new Date(), p = x => String(x).padStart(2, '0');
+    const now = dmy(TODAY) + ', ' + p(n.getHours()) + ':' + p(n.getMinutes()) + ':' + p(n.getSeconds()), days = Math.round((Date.parse(val('tvn-dep')) - Date.parse(TODAY)) / DAY), bud = val('tvn-bud') ? +val('tvn-bud') : null;
+    const r = {id:'TR-' + ym + '-' + (last + 1), emp:'You', dept:val('tvn-dept'), mine:true, dest:val('tvn-dest'), dep:val('tvn-dep'), ret:val('tvn-ret'), mode:mode.querySelector('.on').textContent, budget:bud, hotel:items.some(i => i.k === 'Property stay'), days, late:days < 7, submitted:TODAY,
+      status:'Pending', l1:['Pending', 'Reporting manager', ''], l2:['Waiting for L1', 'Department head', ''], purpose:val('tvn-purp'), notes:val('tvn-note'), toReq:'', items, bk:{}, ev:[[now, 'Create', 'You', 'Sent to your reporting manager']]};
+    REQS.push(r); index(r); counts(); overview(); myPages(); myL.reset(); reset(); location.hash = 'tv-my'; say('Travel request ' + r.id + ' sent to your reporting manager (mock only, nothing is saved).'); });
+  sync(); counts(); overview(); myPages(); qL.load();
 })();
 
 /* ---------- Tasks & Projects pages (read from the live app, 30 Nov 2026; names replaced by Employee N, nothing is saved) ---------- */
