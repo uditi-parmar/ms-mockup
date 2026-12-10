@@ -184,6 +184,7 @@ Measured by `tools/ds-lint.js` on 3 Dec 2026:
 
 ## 9. Change log
 
+- **fix172 (10 Dec 2026):** Travel › New: Departure and Return use the shared date field (`.dp` + `.dp-btn`), so the calendar icon shows in both themes. No new styles.
 - **fix171 (10 Dec 2026):** Dark theme: `--check-off-bg` is now transparent and `--check-off-line` a light outline (45% of `--ink`), so an empty checkbox has no fill.
 - **fix170 (10 Dec 2026):** New tokens `--check-off-bg` and `--check-off-line` for an empty checkbox (light: transparent with `--border-strong`; dark: a soft lighter fill and outline mixed from `--ink`). Used by the Admin cards on Travel › New (`.trv-opt`).
 - **fix169 (10 Dec 2026):** Travel › New, the Admin cards (`.trv-opt`): new checkbox. Ticked is a solid `--accent` box with a white tick, not ticked is an empty outline.
