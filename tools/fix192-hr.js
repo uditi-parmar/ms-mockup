@@ -45,7 +45,12 @@ const code = [between(home, '/* ---------- Combo chart (bars + line', '/* Revenu
 const lit = n => { const m = home.slice(home.indexOf('Settings: holidays, leave formations')).match(new RegExp('const ' + n + ' = (\\[\\[[\\s\\S]*?\\]\\]);')); return m ? m[1] : die(n); };
 const sc = home.match(/fill\('#hrv-earn', (\[\[.*?\]\])\.map/)[1].slice(0, -1) + ',' + home.match(/fill\('#hrv-ded', (\[\[.*?\]\])\.map/)[1].slice(1);
 const P = src('pages.js').replace('/*HOL*/[]', () => lit('HOL')).replace('/*LF*/[]', () => lit('LF')).replace('/*SC*/[]', () => sc);
-rep(between(h, '/* ---------- Tasks & Projects ---------- */', '/* ---------- fix152 + fix153'), code + '\n' + src('engine.js') + P + src('rest.js') + '\nroute();\n\n');
+/* Incomplete profiles: names come from the employee list and open that person's record */
+let codeX = R(code, "  const drawIP = () => {", "  const drawIP = () => {\n    IP.forEach(r => { const p = HR.get('people', r[0]); if(p) r.splice(1, 5, p.name, p.des, p.prop, p.sub || p.dept, p.doj ? HR.fd(p.doj) : '-'); });");
+codeX = R(codeX, 'const rows = IP.filter(r => !ipF ||', "const rows = IP.filter(r => { const p = HR.get('people', r[0]); return p && p.st !== 'Exited' && HR.mine(p); }).filter(r => !ipF ||");
+codeX = R(codeX, '<tr data-go="hr-emp">${td(`<a class="hr2-a" href="#hr-emp">${r[1]}', '<tr data-go="hr-e-${r[0]}">${td(`<a class="hr2-a" href="#hr-e-${r[0]}">${r[1]}');
+codeX = R(codeX, "if($('#hro-ip')) drawIP();", 'MS.hrProfiles = drawIP;');
+rep(between(h, '/* ---------- Tasks & Projects ---------- */', '/* ---------- fix152 + fix153'), codeX + '\n' + src('engine.js') + P + src('rest.js') + '\nroute();\n\n');
 h = h.split(':is(#view-tk-overview,#view-tk-my,#view-tk-raised,#view-tk-itq,#view-tk-prop,#view-tk-all)').join(':is(.hrx,#hrx-none)').split('[id^="view-tk-"]').join('[id^="view-hr-"]');
 h = h.split('\n').filter(l => !/^\s*(@media[^{]*\{)?main#view-hr-onb /.test(l)).join('\n');
 rep('</style>\n\n<svg', src('style.css') + '</style>\n\n<svg');
