@@ -1,6 +1,7 @@
 /* ---------- fix192: HR file ---------- */
 .hlp-kpis.hrx-k{grid-template-columns:repeat(var(--n,4),minmax(0,1fr));margin-bottom:14px}
-.hlp-kpis.hrx-k,.hrx-k.tk-k>button{border-top-left-radius:0;border-top-right-radius:0}
+.hlp-kpis.hrx-k{overflow:hidden}
+.hrx-k.tk-k>button,.hrx-k.tk-k>button:last-child{border-radius:0;outline-offset:-2px}
 .hrx-k[hidden],.hrx [hidden]{display:none !important}
 .hrx-k .hr-w{color:var(--watch-fg)}
 .hrx-tabs{margin-bottom:14px}
