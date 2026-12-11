@@ -4785,8 +4785,10 @@ button.cal-t:hover,.cal-nv:hover{background:var(--pale)}
 #tvn-purp-n.max{color:var(--act-fg)}
 #tvn-mode{gap:4px}
 /* ---------- fix180: back button above the title of a form or detail page ---------- */
-.pg-back{display:flex;align-items:center;gap:6px;width:max-content;height:28px;margin-bottom:8px;padding:0 12px 0 10px;border:1px solid var(--border);border-radius:var(--r-pill);background:var(--surface);color:var(--accent-ink);font-size:var(--fs-12);font-weight:var(--fw-semibold);text-decoration:none}
+.pg-back{display:flex;align-items:center;gap:6px;width:max-content;height:28px;margin-bottom:4px;padding:0 12px 0 10px;line-height:1;border:1px solid var(--border);border-radius:var(--r-pill);background:var(--surface);color:var(--accent-ink);font-size:var(--fs-12);font-weight:var(--fw-semibold);text-decoration:none}
 .pg-back::before{content:"";width:6px;height:6px;margin-left:3px;border:solid currentColor;border-width:0 0 1.8px 1.8px;transform:rotate(45deg)}
+/* fix182: room between the tab strip and the button */
+.content:has(> .v2-top > .v2-tabs) .pg-back{margin-top:8px}
 .pg-back:hover{background:var(--pale);border-color:var(--icon-blue)}
 </style>
 
