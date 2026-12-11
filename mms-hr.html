@@ -7613,6 +7613,9 @@ MS.hr = {load: HR.load, all: HR.all};
   }, true);
   document.querySelectorAll('#view-hr-tds .hr-mid a, #view-hr-tds-classic .hr-mid a').forEach(a => a.remove());
 
+  /* ---- a page that has no tab of its own gets a way back to its parent; the Workforce pages under Exits have their own row of links ---- */
+  document.querySelectorAll('#hr-sub [data-tabof]').forEach(l => { const k = l.dataset.tabof, v = document.getElementById(HVIEWS[l.dataset.fv]), up = document.getElementById(HVIEWS[k]), h = v && v.querySelector('.f-head h1'); if(k === 'hr-ex-wf' || !h || !up || v.querySelector('.pg-back')) return; const b = document.createElement('a'); b.className = 'pg-back'; b.href = '#' + k; b.textContent = 'Back to ' + up.querySelector('h1').textContent; h.before(b); });
+
   /* ---- tables on the carried-over pages: ten rows at a time once they grow ---- */
   document.querySelectorAll('.main > main:not(.hrx) .tbl-wrap').forEach(w => { const tb = w.querySelector('tbody'); if(!tb || w.closest('#view-hr-overview')) return; let pg = 1, busy = false; const bar = document.createElement('div'); bar.className = 'pgr'; w.after(bar);
     const tot = r => /^total/i.test(r.cells[0] ? r.cells[0].textContent.trim() : ''), draw = () => { busy = true; const rows = [...tb.rows].filter(r => !r.hidden && !tot(r)), last = Math.max(1, Math.ceil(rows.length / 10)), small = rows.length <= 12; pg = Math.min(pg, last); rows.forEach((r, i) => r.classList.toggle('hrx-off', !small && (i < (pg - 1) * 10 || i >= pg * 10))); bar.hidden = small; bar.innerHTML = small ? '' : pager(rows.length, pg, 10); ob.takeRecords(); busy = false; };
