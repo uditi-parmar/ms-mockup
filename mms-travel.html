@@ -5130,10 +5130,10 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':
 
 /* ---------- Page routing ---------- */
 const VIEWS = ['tv-overview', 'tv-my', 'tv-on', 'tv-hist', 'tv-new', 'tv-admin', 'tv-req'];
-const pageOf = () => location.hash.slice(1).replace(/^tv-req-.+/, 'tv-req');
-if(!VIEWS.includes(pageOf())) history.replaceState(null, '', '#tv-overview');
+const pageOf = () => { const h = location.hash.slice(1).replace(/^tv-req-.+/, 'tv-req'); return VIEWS.includes(h) ? h : ''; };
+if(!pageOf()) location.hash = 'tv-overview';
 function route(){
-  const h = pageOf(); if(!VIEWS.includes(h)){ location.replace('#tv-overview'); return; }
+  const h = pageOf() || 'tv-overview';
   VIEWS.forEach(v => document.getElementById('view-' + v).hidden = v !== h);
   const l = $('.nav a[data-view="travel"]'); $('#travel-sub').hidden = false; l.setAttribute('aria-expanded', 'true'); l.querySelector('.caret use').setAttribute('href', '#chevd');
   const req = ['tv-my', 'tv-on', 'tv-hist', 'tv-new'].includes(h); $('#trvreq-sub').hidden = !req; $('[data-trvreq]').classList.toggle('pg-open', req);
@@ -5141,6 +5141,7 @@ function route(){
   window.scrollTo(0, 0);
 }
 window.addEventListener('hashchange', route);
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if(!a || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; e.preventDefault(); location.hash = a.getAttribute('href').slice(1); });
 
 /* ---------- Travel module pages (read from the live app, 30 Nov 2026; names replaced by Employee N, nothing is saved) ---------- */
 (() => {
