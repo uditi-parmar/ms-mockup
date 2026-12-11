@@ -185,6 +185,7 @@ Measured by `tools/ds-lint.js` on 3 Dec 2026:
 
 ## 9. Change log
 
+- **fix181 (11 Dec 2026):** Travel table headings: the plane icon is replaced by `#file` (request lists) and the new `#pin` icon (people on travel now). The plane stays on the Travel sidebar item.
 - **fix180 (10 Dec 2026):** New shared back button `.pg-back` above the title on 26 form and detail pages. It replaces the header back buttons on the travel request and property handover pages.
 - **fix179 (10 Dec 2026):** Travel › New: Travel by is now the first field of each ticket row. No style changes.
 - **fix178 (10 Dec 2026):** Travel › New: the "You have selected" list and its `.trv-sel` styles (fix176) are removed.
