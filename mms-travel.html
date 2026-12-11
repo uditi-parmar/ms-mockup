@@ -4846,6 +4846,7 @@ html{zoom:1}
 .mtv .trv-t tbody tr td.wrap{padding:0 !important}
 .mtv .trv-t tbody td.wrap::before{position:static;display:block;margin-bottom:4px}
 .trv-it.pp-chk{padding:6px 0}
+.mtv .trv-tools>.btn-ghost{height:var(--control-h);min-height:0}
 }
 /* phone */
 @media (max-width:720px){
@@ -4868,9 +4869,7 @@ html{zoom:1}
 .mtv .trv-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
 .mtv .trv-tools .fld.grow{grid-column:1/-1;min-width:0}
 .mtv .trv-tools .fld,.mtv .trv-tools .fld select,.mtv .trv-tools input[type=search]{min-width:0;width:100%;box-sizing:border-box}
-.mtv .trv-tools>.btn-ghost{justify-content:center;min-height:44px}
-/* 16px text stops iPhones zooming in when a field is tapped */
-.search input,.fld input,.fld select,.pp-form textarea,.trv-row input,.trv-row .fld select,.trv-any textarea,.pgr-size select{font-size:var(--fs-16)}
+.mtv .trv-tools>.btn-ghost{justify-content:center}
 .pp-form .fld,.trv-seg{min-width:0}
 .trv-seg{height:46px}
 .trv-new #tvn-purp{flex:none;height:auto;min-height:80px}
@@ -5779,6 +5778,7 @@ document.addEventListener('click', e => { const a = e.target.closest('a[href^="#
   document.addEventListener('keydown', e => { if(e.key === 'Escape' && app.classList.contains('nav-open')) set(false, true); });
   side.addEventListener('click', e => { if(!small.matches) return;
     if(e.target.closest('#side-tg')){ e.stopPropagation(); e.preventDefault(); set(false, true); } else if(e.target.closest('a[href^="#"]:not(.parent)')) setTimeout(() => set(false), 0); }, true);
+  if(/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) document.querySelector('meta[name=viewport]').content += ', maximum-scale=1';   /* iPhones zoom in on fields with small text; pinch zoom still works */
   const lab = () => { const b = document.getElementById('side-tg'); if(small.matches){ b.setAttribute('aria-label', 'Close menu'); b.title = 'Close menu'; } else { const t = app.classList.contains('rail') ? 'Expand sidebar' : 'Collapse sidebar'; b.setAttribute('aria-label', t); b.title = t; } };
   small.addEventListener('change', () => { set(false); lab(); }); setTimeout(lab, 0);
   document.querySelectorAll('.trv-t').forEach(t => { const body = t.tBodies[0], run = () => { const hs = [...t.tHead.rows[0].cells].map(c => (c.querySelector('button') ? c.querySelector('button').firstChild.textContent : c.textContent).trim());
