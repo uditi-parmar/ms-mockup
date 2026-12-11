@@ -185,6 +185,7 @@ Measured by `tools/ds-lint.js` on 3 Dec 2026:
 
 ## 9. Change log
 
+- **fix183 (11 Dec 2026):** New file `mms-travel.html`, the Travel module on its own. Travel changes go there. Adds Approve and Reject (`.trv-dec`), names with roles in the approval chain, and calendar limits (no dates outside `min` and `max` can be reached).
 - **fix182 (11 Dec 2026):** Back button spacing: 8px extra under the tab strip and 4px above the title, so it sits with its title.
 - **fix181 (11 Dec 2026):** Travel table headings: the plane icon is replaced by `#file` (request lists) and the new `#pin` icon (people on travel now). The plane stays on the Travel sidebar item.
 - **fix180 (10 Dec 2026):** New shared back button `.pg-back` above the title on 26 form and detail pages. It replaces the header back buttons on the travel request and property handover pages.
