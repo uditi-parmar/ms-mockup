@@ -4784,7 +4784,7 @@ button.cal-t:hover,.cal-nv:hover{background:var(--pale)}
 .trv-chain li b,.trv-chain li small{display:block}
 .trv-chain li b{font-weight:var(--fw-semibold)}
 .cal-nv:disabled{opacity:.35;cursor:default}
-.side > .nav{flex:1}
+.side a[data-off]{cursor:default}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -4915,6 +4915,14 @@ button.cal-t:hover,.cal-nv:hover{background:var(--pale)}
       </div>
     </div>
     <nav class="nav">
+      <a data-off class="recent big"><span><svg class="i"><use href="#clock"/></svg>Recent</span><svg class="i" style="width:15px"><use href="#chev"/></svg></a>
+      <a data-off class="big"><svg class="i"><use href="#home"/></svg>Home</a>
+      <a data-off class="big parent"><svg class="i"><use href="#user"/></svg>Founder<svg class="i caret"><use href="#chev"/></svg></a>
+      <a data-off class="big parent"><svg class="i"><use href="#grid"/></svg>Dashboards<svg class="i caret"><use href="#chev"/></svg></a>
+      <div class="lbl">PEOPLE</div>
+      <a data-off class="parent"><svg class="i"><use href="#user"/></svg>My Portal<svg class="i caret"><use href="#chev"/></svg></a>
+      <a data-off class="parent"><svg class="i"><use href="#users"/></svg>HR<svg class="i caret"><use href="#chev"/></svg></a>
+      <a data-off class="parent"><svg class="i"><use href="#brief"/></svg>Team<svg class="i caret"><use href="#chev"/></svg></a>
       <a href="#tv-overview" class="parent" data-view="travel" aria-expanded="false"><svg class="i"><use href="#plane"/></svg>Travel<svg class="i caret"><use href="#chev"/></svg></a>
       <div class="subnav" id="travel-sub" aria-label="Travel sections" hidden>
         <a href="#tv-overview" data-fv="tv-overview">Overview</a>
@@ -4927,7 +4935,40 @@ button.cal-t:hover,.cal-nv:hover{background:var(--pale)}
         </div>
         <a href="#tv-admin" data-fv="tv-admin">Admin</a>
       </div>
+      <a data-off class="parent"><svg class="i"><use href="#task"/></svg>Tasks &amp; Projects<svg class="i caret"><use href="#chev"/></svg></a>
+      <a data-off class="parent"><svg class="i"><use href="#play"/></svg>OKR<svg class="i caret"><use href="#chev"/></svg></a>
+      <div class="lbl">REVENUE &amp; SALES</div>
+      <a data-off class="parent"><svg class="i"><use href="#trend"/></svg>Revenue<svg class="i caret"><use href="#chev"/></svg></a>
+      <a data-off class="parent"><svg class="i"><use href="#radar"/></svg>BD Control Center<svg class="i caret"><use href="#chev"/></svg></a>
+      <a data-off class="parent"><svg class="i"><use href="#table"/></svg>B2B CRM<svg class="i caret"><use href="#chev"/></svg></a>
+      <a data-off class="parent"><svg class="i"><use href="#table2"/></svg>B2C CRM<svg class="i caret"><use href="#chev"/></svg></a>
+      <a data-off class="parent"><svg class="i"><use href="#building"/></svg>Broker Portal<svg class="i caret"><use href="#chev"/></svg></a>
+      <div class="lbl">OPERATIONS</div>
+      <a data-off class="parent"><svg class="i"><use href="#ops"/></svg>Operations<svg class="i caret"><use href="#chev"/></svg></a>
+      <a data-off class="parent"><svg class="i"><use href="#wrench"/></svg>Maintenance<svg class="i caret"><use href="#chev"/></svg></a>
+      <a data-off><svg class="i"><use href="#handover"/></svg>Property Handover</a>
+      <a data-off class="parent"><svg class="i"><use href="#audit"/></svg>Audit<svg class="i caret"><use href="#chev"/></svg></a>
+      <div class="lbl">FINANCE</div>
+      <a data-off class="parent"><svg class="i"><use href="#wallet"/></svg>Finance<svg class="i caret"><use href="#chev"/></svg></a>
+      <a data-off class="parent"><svg class="i"><use href="#chart"/></svg>Budget and P&amp;L<svg class="i caret"><use href="#chev"/></svg></a>
+      <a data-off><svg class="i"><use href="#building"/></svg>Transformation</a>
+      <a data-off class="parent"><svg class="i"><use href="#shield"/></svg>Business Control Team<svg class="i caret"><use href="#chev"/></svg></a>
+      <div class="lbl">ADMIN</div>
+      <a data-off class="parent"><svg class="i"><use href="#file"/></svg>Admin Billing<svg class="i caret"><use href="#chev"/></svg></a>
+      <div class="lbl">TECH &amp; CONTROL</div>
+      <a data-off class="parent"><svg class="i"><use href="#chip"/></svg>IT<svg class="i caret"><use href="#chev"/></svg></a>
+      <a data-off class="parent"><svg class="i"><use href="#cog"/></svg>Settings<svg class="i caret"><use href="#chev"/></svg></a>
+      <a data-off class="parent"><svg class="i"><use href="#building"/></svg>Properties<svg class="i caret"><use href="#chev"/></svg></a>
+      <div class="nav-end">
+        <a data-off class="big"><svg class="i"><use href="#zap"/></svg>What's new</a>
+        <a data-off class="big"><svg class="i"><use href="#logout"/></svg>Log Out</a>
+      </div>
     </nav>
+    <a class="upgrade" data-off>
+      <span class="app-ic"><svg class="i"><use href="#down"/></svg></span>
+      <div><b>Download the app</b><small>MS on your phone</small></div>
+      <svg class="i" style="width:14px"><use href="#chev"/></svg>
+    </a>
   </aside>
 
   <div class="main">
