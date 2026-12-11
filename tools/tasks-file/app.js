@@ -26,7 +26,7 @@
     subs: arr(x.subs).map(s => ({t: str(s.t, '-'), own: str(s.own, '-'), stage: str(s.stage), due: date(s.due), d: !!s.d})), blocks: arr(x.blocks).map(b => ({t: str(b.t, '-'), own: str(b.own, '-'), eta: date(b.eta), d: !!b.d})),
     cm: arr(x.cm).map(c => [when(c[0]), str(c[1], '-'), str(c[2])]), ev: arr(x.ev).map(e => [when(e[0]), str(e[1], '-'), str(e[2], '-'), str(e[3])])});
   let T = [], byId = new Map(), PEOPLE = [], ver = 0;
-  const KEY = 'ms-tasks-1', saved = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) { return {}; } };
+  const KEY = 'ms-tasks-2', saved = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch(e) { return {}; } };
   const store = t => { try { const s = saved(); s[t.id] = {...t, _s: undefined}; localStorage.setItem(KEY, JSON.stringify(s)); } catch(e) {} };   /* what you change stays after a refresh, in this browser */
   const text = t => t._s || (t._s = [t.title, t.id, t.desc, t.prop, t.dept, t.by, t.to.join(' '), t.cat].join(' ').toLowerCase());
   /* Real data goes in here:  MS.tasks.load([{id, title, pri, cat, prop, dept, by, to:[], due, st, at, desc, ...}]) */
@@ -71,13 +71,12 @@
     mix.forEach(([k, c]) => { for(let i = 0; i < c; i++) make(k); });
     for(let i = 0; i < 300; i++) make(pick(['hlp','audit','punch','it','gen']), {st: rnd() < .88 ? 'Done' : 'Cancelled'});
     for(let i = 0; i < 140; i++) make(pick(['punch','gen','gen']), {prop: MYPROP});
-    for(let i = 0; i < 26; i++) make(pick(['it','gen','gen']), {to: [ME], st: pick(['Open','Open','In Progress','In Review','Done'])});
-    for(let i = 0; i < 20; i++) make(pick(['it','gen']), {by: ME, st: pick(['Open','In Progress','In Review','In Review','Done'])});
+    /* Assigned to me, Raised by me and My projects are empty on live MS, so no dummy rows go in them */
     const pn = ['Goa Luxuria soft opening','Wi-Fi upgrade at all hostels','Licence renewal tracker','New PMS training','Pushkar Hostel repaint','Front desk SOP rollout','Solar water heaters','Guest feedback tablets','Laundry vendor change','Varanasi rooftop cafe','Fire safety audit fixes','Staff housing refresh'];
-    for(let i = 0; i < 36; i++){ const own = i % 3 === 0 ? ME : emp(), a = emp(), b = emp(), st = ['Open','In Progress','In Progress','In Review','Done'][i % 5], k = st === 'Done' || st === 'In Review' ? 1 : i % 2;
+    for(let i = 0; i < 36; i++){ const own = emp(), a = emp(), b = emp(), st = ['Open','In Progress','In Progress','In Review','Done'][i % 5], k = st === 'Done' || st === 'In Review' ? 1 : i % 2;
       const t = make('gen', {title: pn[i % 12] + (i > 11 ? ' - phase ' + (Math.floor(i / 12) + 1) : ''), proj: true, st, by: own, to: [a], dept: pick(['Operations','IT','Engineering','Marketing']), due: addD(TODAY, i % 4 === 1 && st !== 'Done' ? -int(2, 30) : int(5, 80)), cat: '', pri: pick(['Urgent','High','Normal']), archived: i % 10 === 9,
         rep: i % 12 === 2 ? 'Weekly' : ''});
-      Object.assign(t, {obj: 'Finish ' + t.title.toLowerCase() + ' on time and within budget.', people: [[own, 'Owner'], [a, 'Actioner'], [b, 'Observer']].concat(own !== ME && i % 3 !== 2 ? [[ME, 'Actioner']] : []),
+      Object.assign(t, {obj: 'Finish ' + t.title.toLowerCase() + ' on time and within budget.', people: [[own, 'Owner'], [a, 'Actioner'], [b, 'Observer']],
         crit: [{t: 'Every item on the checklist is complete', d: !!k}, {t: 'Photos shared with the property head', d: st === 'Done' || st === 'In Review'}], stages: [{t: 'Plan', own, from: t.at, to: addD(t.at.slice(0, 10), 7), d: true, note: 'Plan agreed'}, {t: 'Execute', own: a, from: addD(t.at.slice(0, 10), 8), to: t.due, d: st === 'Done'}],
         subs: [{t: 'Collect three quotes', own: a, stage: 'Plan', d: true}, {t: 'Order material', own: b, stage: 'Execute', due: t.due, d: st === 'Done'}], blocks: i % 7 === 3 && st !== 'Done' ? [{t: 'Waiting for vendor payment', own: b, eta: addD(TODAY, 4)}] : []}); }
     return out;
@@ -136,9 +135,7 @@
   const L = {}; Object.keys(SCOPE).forEach(k => L[k] = list(k));
 
   /* ---- 4. Overview ---- */
-  const overview = () => { const c = counts(); Object.keys(SCOPE).forEach(k => $(`[data-tko="${k}"]`).textContent = num(c[k].act));
-    $('#tko-body').innerHTML = Object.keys(SCOPE).map(k => `<tr data-k="${k}"><td><b>${NAMES[k]}</b></td>${[['late', 'bad'], ['today', ''], ['act', ''], ['done', 'ok']].map(([n, cl]) => `<td class="r"><button type="button" class="tk-n num ${c[k][n] ? cl : ''}" data-tile="${n}" aria-label="${NAMES[k]}, ${n === 'late' ? 'overdue' : n === 'today' ? 'due today' : n === 'act' ? 'open and active' : 'completed'}: ${num(c[k][n])}">${num(c[k][n])}</button></td>`).join('')}<td class="r"><a class="btn-ghost sm" href="#tk-${k}" aria-label="Open ${NAMES[k]}">Open</a></td></tr>`).join(''); };
-  $('#tko-body').addEventListener('click', e => { const b = e.target.closest('[data-tile]'); if(!b) return; const k = b.closest('tr').dataset.k; L[k].tile(b.dataset.tile); go('tk-' + k); });
+  const overview = () => { const c = counts(); Object.keys(SCOPE).forEach(k => $(`[data-tko="${k}"]`).textContent = num(c[k].act)); };
 
   /* ---- 5. Ticket and project page ---- */
   const shown = {}, STEP = 10;   /* long lists inside a ticket open a few rows at a time */
