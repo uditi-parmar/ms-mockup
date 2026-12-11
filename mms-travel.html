@@ -5252,8 +5252,8 @@ document.addEventListener('click', e => { const a = e.target.closest('a[href^="#
      status: Approved | Pending | Rejected | Cancelled.  l1 / l2: [state, who, when].  items: null = legacy request, [] = self-arranged,
      else [{ k: kind, d: detail, done, w: word shown after it }].  ev (timeline): [when, what, who, note].  Dates are YYYY-MM-DD. */
   const LIMIT = 5000;
-  /* Sample names until the login is connected: read these from the employee's account instead. */
-  const ACC = {dept:'IT', mgr:'Rohan Mehta', head:'Priya Nair', desk:'Arjun Singh'};
+  /* Until the login is connected: then read these from the employee's account instead. */
+  const ACC = {dept:'IT', mgr:'Devanshu Ojha', head:'Abhishek Khandelwal', desk:'Preeti'};
   const NOW = new Date(), TODAY = [NOW.getFullYear(), NOW.getMonth() + 1, NOW.getDate()].map(n => String(n).padStart(2, '0')).join('-');
   const LASTDAY = new Date(Date.UTC(NOW.getFullYear() + 1, NOW.getMonth(), NOW.getDate())).toISOString().slice(0, 10);   /* dates can be picked up to one year ahead */
   const DAY = 864e5, iso = t => new Date(t).toISOString().slice(0, 10), addD = (s, n) => iso(Date.parse(s) + n * DAY);
