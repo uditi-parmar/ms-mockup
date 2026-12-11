@@ -1,0 +1,70 @@
+/* ---------- fix192: HR file ---------- */
+.hlp-kpis.hrx-k{grid-template-columns:repeat(var(--n,4),minmax(0,1fr));margin-bottom:14px}
+.hrx-k[hidden],.hrx [hidden]{display:none !important}
+.hrx-k .hr-w{color:var(--watch-fg)}
+.hrx-tabs{margin-bottom:14px}
+.hrx-so{font:inherit;color:inherit;letter-spacing:inherit;text-transform:inherit;text-align:inherit;cursor:pointer}
+.hrx-so:hover{color:var(--ink);text-decoration:underline}
+th[aria-sort="ascending"] .hrx-so::after{content:" ↑"}
+th[aria-sort="descending"] .hrx-so::after{content:" ↓"}
+.hrx-t{table-layout:fixed;width:100%}
+.hrx-t td{overflow-wrap:anywhere}
+.hrx-t .trv-el{max-width:100%}
+.hrx-ok{color:var(--good-fg)}
+.hrx-sel{height:30px;max-width:100%;padding:0 8px;border:1px solid var(--border);border-radius:var(--r-8);background-color:var(--surface);color:var(--ink);font:var(--fw-medium) var(--fs-12) var(--font);cursor:pointer}
+.hrx-sh{width:100%;max-width:56px;padding:4px 2px;border:1px solid var(--border);border-radius:var(--r-6);font-size:var(--fs-12);font-weight:var(--fw-semibold);color:var(--ink);background:var(--surface)}
+.hrx-sh.s-x{color:var(--faint);font-weight:var(--fw-medium);border-style:dashed}
+.hrx-sh.s-M{background:var(--blue-bg)}.hrx-sh.s-E{background:var(--watch-bg)}.hrx-sh.s-N{background:var(--pale)}.hrx-sh.s-Off{background:var(--surface-2);color:var(--muted)}
+.hlp-ctl.hrx-wk{align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.hrx-d .w{grid-column:1/-1}
+.mtv .hrx-kv,.hrx-d .hrx-kv{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hrx-d .he-foot{flex-wrap:wrap}
+.hrx-d .he-sp{flex:1}
+.hrx-d .dp{display:block}
+.hrx-d .dp input{width:100%}
+.hrx-d [aria-invalid="true"]{border-color:var(--act-fg)}
+.hrx .cp-card .hrx-sel{width:100%}
+@media (max-width:900px){.hlp-kpis.hrx-k{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}}
+@media (max-width:720px){.hlp-kpis.hrx-k{grid-template-columns:repeat(2,minmax(0,1fr))}.hrx .cp-board{grid-template-columns:minmax(0,1fr)}}
+.hrx-off{display:none !important}
+.hr-recent{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#hrx-paper{display:none}
+@media print{.side,.top,.v2-tabs,.toast,.btn-ghost,.btn-solid,.pgr{display:none !important}.hrx-one body>*:not(#hrx-paper){display:none !important}.hrx-one #hrx-paper{display:block}}
+.hrx-t .chip,.hrx-d .chip{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.hrx-d dd{overflow-wrap:anywhere}
+.hrx .cp-card,.hrx .cp-card>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#view-tm-addemp select,#view-hr-overview td{max-width:100%;min-width:0}
+#view-tm-addemp .fld{min-width:0}
+#view-hr-overview td,#view-tm-addemp .tk-ul li{overflow-wrap:anywhere}
+@media (max-width:900px){
+.hrx-t thead th:nth-child(n+6){display:none}
+:is(.hrx,#hrx-none) .tbl-wrap table.trv-t.lv tbody tr td:last-child:last-child{padding:0 0 0 104px !important}
+.pp-form.tm-f4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hr2v:not(.hrx) .tbl-wrap{overflow-x:auto}
+.hr2v .hlp-ctl,.hro-ip-act,.hr2v .mod-h{flex-wrap:wrap}
+.hr2v input[type=file]{max-width:100%;min-width:0}
+.hr-dt,.hr2v .mt-g3,.hr2v .hr2-steps,.hr2v .hlp-kpis{min-width:0}
+.hr2v .hr-dt,.hr2v .hr2-steps{grid-template-columns:minmax(0,1fr)}
+.hr2v .hr-dt>*,.hr2v .hr2-steps>*{min-width:0}
+}
+@media (max-width:720px){
+.pp-form.tm-f4{grid-template-columns:minmax(0,1fr)}
+.hr2v:not(.hrx) .mt-g3,.hr2v:not(.hrx) .mt-g2{grid-template-columns:minmax(0,1fr)}
+.hr2v .seg,.mtv .ae-seg{display:flex;flex-wrap:wrap;height:auto;justify-content:flex-start;max-width:100%}
+.hr2v h3{overflow-wrap:anywhere}
+.tm-docs{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:900px){.mtv .trv-l .hrx-t tbody tr td{width:auto !important;max-width:none;align-self:stretch}}
+@media (max-width:720px){
+.mtv .hlp-kpis.hr-k6,.mtv .hlp-kpis.hr-k8{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hr2v:not(.hrx) .tbl-wrap{max-width:100%}
+.hr2v:not(.hrx) .panel{min-width:0}
+}
+.hrx .cp-card{overflow:hidden}
+.hrx .cp-n{white-space:normal;text-align:left}
+@media (max-width:720px){
+#view-hr-overview .f-head .hr-f{flex-wrap:wrap}
+#view-hr-overview .f-head .hr-f>*{flex:1 1 100%}
+#view-hr-lochr table.lh-sd{display:block;overflow-x:auto}
+.hr2v:not(.hrx) .panel{overflow:hidden}
+}
