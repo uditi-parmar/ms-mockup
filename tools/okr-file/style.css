@@ -1,0 +1,76 @@
+/* ---------- fix193: OKR file (Overview and Workspace) ---------- */
+.oko-k div{gap:1px}
+.oko-k div span{font-size:var(--fs-11-5);font-weight:var(--fw-medium);color:var(--muted)}
+.oko-k .oko-good{color:var(--good-fg)}
+.oko-k .oko-watch{color:var(--watch-fg)}
+.oko-k .oko-act{color:var(--act-fg)}
+.oko-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.oko-objs{display:flex;flex-direction:column;gap:10px}
+.oko-obj{display:flex;flex-direction:column;gap:8px;padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-12)}
+.oko-obj header{display:flex;align-items:center;gap:8px}
+.oko-obj header b{flex:1;min-width:0;font-size:var(--fs-13-5);font-weight:var(--fw-semibold);color:var(--ink);line-height:1.35}
+.oko-obj small{font-size:var(--fs-12);font-weight:var(--fw-medium);color:var(--muted)}
+.oko-pr{display:flex;align-items:center;gap:10px}
+.oko-pr>b{flex:none;min-width:36px;text-align:right;font-size:var(--fs-13);font-weight:var(--fw-semibold);color:var(--ink)}
+.oko-bar{position:relative;flex:1;min-width:60px;height:8px;border-radius:var(--r-pill);background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line)}
+.oko-bar s{position:absolute;inset:0 auto 0 0;border-radius:var(--r-pill);background:var(--good-fg)}
+.oko-bar.risk s{background:var(--watch-fg)}
+.oko-bar.behind s{background:var(--act-fg)}
+.oko-bar i{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;border-radius:var(--r-pill);background:var(--ink);opacity:.55}
+.oko-go{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 8px}
+@media (max-width:720px){.oko-go{grid-template-columns:minmax(0,1fr)}}
+.oko-due a b{font-weight:var(--fw-medium);line-height:1.35}
+.oko-t{table-layout:fixed;width:100%}
+.oko-t .oko-c1{width:38%}.oko-t .oko-c2{width:9%}.oko-t .oko-c3{width:11%}.oko-t .oko-c4{width:18%}.oko-t .oko-c5{width:11%}.oko-t .oko-c6{width:13%}
+.oko-t td{vertical-align:middle}
+.oko-t td.oko-kt{white-space:normal;line-height:1.35;color:var(--ink);font-weight:var(--fw-medium)}
+.oko-late{color:var(--watch-fg);font-weight:var(--fw-semibold)}
+.oko-dn{display:block;font-size:var(--fs-11);font-weight:var(--fw-medium);color:var(--muted)}
+#oko-tw[hidden],#oko-none[hidden]{display:none}
+.mtv .mod-h.okm-h .okm-pills{flex:none;flex-wrap:wrap;justify-content:flex-end}
+.okw-sub{margin:0}
+.okw-steps{align-items:stretch}
+.okw-steps>button{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border:1px solid var(--border);border-radius:var(--r-12);background:var(--surface);text-align:left;font:inherit;color:inherit;cursor:pointer}
+.okw-steps>button:hover{border-color:var(--icon-blue)}
+.okw-steps>button.on{border-color:var(--icon-blue);background:var(--pale)}
+.okw-steps>button:not(.on) i{background:var(--surface-2);color:var(--muted);box-shadow:inset 0 0 0 1px var(--border)}
+.okw-empty{display:flex;flex-direction:column;align-items:center;gap:6px}
+.okw-acts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:8px}
+.okw-tip{font-size:var(--fs-12);color:var(--muted)}
+.okw-mon{flex-direction:row;align-items:center;gap:8px}
+.okw-mon select{width:150px}
+@media (max-width:1100px){.oko-g{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){
+  .oko-t,.oko-t tbody,.oko-t tr,.oko-t td{display:block;width:auto;min-width:0}
+  .oko-t colgroup,.oko-t thead{display:none}
+  .mtv .oko-t tr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 12px;border-bottom:1px solid var(--line)}
+  .mtv .oko-t td{padding:0;border:0;background:none}
+  .mtv .oko-t td.oko-kt,.mtv .oko-t td:nth-child(4){flex:1 1 100%}
+  .mtv .oko-t td:nth-child(3){color:var(--muted)}
+  .mtv .oko-t td:last-child{margin-left:auto;text-align:right}
+  .oko-t td::before{content:none}
+  .mtv .mod-h.okm-h{flex-wrap:wrap}
+  .mtv .mod-h.okm-h .okm-pills{flex:1 1 100%;min-width:0;justify-content:flex-start}
+}
+@media (max-width:720px){
+  .okw-steps{grid-template-columns:minmax(0,1fr)}
+  .okm-pills{flex-wrap:wrap}
+  .oko-obj header{flex-wrap:wrap}
+}
+/* My team and Corporate team on phones: rows become cards, each value with its column name */
+@media (max-width:900px){
+  .mtv .mod-h.okm-h .okm-ctl{flex:1 1 100%;flex-wrap:wrap}
+  .mtv .okm-ctl .fld{flex:1 1 100%}
+  .mtv .okm-ctl .fld input{width:100%}
+  .okm-pills{flex-wrap:wrap}
+  .okm-ph,.okm-ph tbody,.okm-ph tr,.okm-ph td{display:block;width:auto;min-width:0}
+  .okm-ph thead{display:none}
+  .mtv .okm-ph tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 6px;padding:10px 12px;border-bottom:1px solid var(--line)}
+  .mtv .okm-ph td{padding:0;border:0;text-align:center;width:auto}
+  .mtv .okm-ph td:first-child{grid-column:1/-1;text-align:left}
+  .mtv .okm-ph td[data-l]::before{content:attr(data-l);display:block;margin-bottom:2px;font-size:var(--fs-10);font-weight:var(--fw-semibold);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .mtv .okm-ph.okc-t tr{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .mtv .okm-ph.okc-t td{text-align:left}
+  .mtv .okm-ph tr.okm-tot{background:var(--pale);border-radius:var(--r-12)}
+  .mtv .okm-ph tr.okm-tot td{background:none}
+}

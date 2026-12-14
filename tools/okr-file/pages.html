@@ -1,0 +1,62 @@
+    <main class="content view mtv" id="view-ok-overview" hidden>
+      <section class="f-head">
+        <div><h1>OKR overview</h1><p class="mt-note">How the company objectives and their key results are doing · FY 2026-27 · scores up to Nov 26</p></div>
+        <div class="hlp-ctl"><a class="btn-ghost" href="#ok-team"><svg class="i ic-s"><use href="#users"/></svg>My team</a><a class="btn-solid" href="#ok-ws"><svg class="i ic-s"><use href="#pen"/></svg>Open Workspace</a></div>
+      </section>
+      <div class="hlp-kpis card oko-k" id="oko-k"></div>
+      <div class="mt-g21 oko-g">
+        <div class="oko-side">
+        <section class="card panel" aria-labelledby="oko-obj-h">
+          <div class="mod-h okm-h"><div><h3 id="oko-obj-h"><svg class="i"><use href="#radar"/></svg>Objectives <span class="chip na nodot" id="oko-obj-n"></span></h3><p>Each bar is the average of the key results under that objective. The line marks where it should be by now.</p></div><span class="chip blue nodot">Founder-owned</span></div>
+          <div class="oko-objs" id="oko-objs"></div>
+        </section>
+        <section class="card panel" aria-labelledby="oko-pg-h">
+          <div class="mod-h"><h3 id="oko-pg-h"><svg class="i"><use href="#file"/></svg>Go to</h3></div>
+          <div class="tm-pg oko-go">
+            <a href="#ok-team"><span><b>My team</b><small>Monthly scores of the people who report to you</small></span><svg class="i"><use href="#chev"/></svg></a>
+            <a href="#ok-corp"><span><b>Corporate team</b><small>How each department under you is doing</small></span><svg class="i"><use href="#chev"/></svg></a>
+            <a href="#ok-loc"><span><b>Location team</b><small>OKRs for the property you head</small></span><svg class="i"><use href="#chev"/></svg></a>
+            <a href="#ok-ws"><span><b>Workspace</b><small>Write your own objectives, key results and monthly goals</small></span><svg class="i"><use href="#chev"/></svg></a>
+          </div>
+        </section>
+        </div>
+        <div class="oko-side">
+          <section class="card panel" aria-labelledby="oko-due-h">
+            <div class="mod-h"><h3 id="oko-due-h"><svg class="i"><use href="#clock"/></svg>Check-ins due <span class="chip watch nodot" id="oko-due-n"></span></h3></div>
+            <p class="mt-note">Scores still to be given for Nov 26.</p>
+            <div class="tm-pg oko-due" id="oko-due"></div>
+          </section>
+        </div>
+      </div>
+      <section class="card panel" aria-labelledby="oko-kr-h">
+        <div class="mod-h okm-h"><div><h3 id="oko-kr-h"><svg class="i"><use href="#table"/></svg>Key results <span class="chip na nodot" id="oko-kr-n"></span></h3><p>Every key result under the company objectives, with its owner and latest score.</p></div>
+          <div class="okm-pills" id="oko-pills" role="group" aria-label="Show"></div></div>
+        <div class="tbl-wrap" id="oko-tw"><table class="compact oko-t"><colgroup><col class="oko-c1"><col class="oko-c2"><col class="oko-c3"><col class="oko-c4"><col class="oko-c5"><col class="oko-c6"></colgroup>
+          <thead><tr><th>Key result</th><th>Objective</th><th>Owner</th><th>Progress</th><th>Status</th><th>Last check-in</th></tr></thead><tbody id="oko-body"></tbody></table></div>
+        <div class="mt-empty" id="oko-none" hidden>No key results in this group.</div>
+        <div class="pgr" id="oko-pgr"></div>
+        <p class="mt-note">On track: 60% or more. At risk: 40 to 59%. Behind: under 40%. Expected by Nov 26: 67% (8 of 12 months).</p>
+      </section>
+    </main>
+
+    <main class="content view mtv" id="view-ok-ws" hidden>
+      <section class="f-head">
+        <div><h1>Workspace</h1><p class="mt-note">Write your OKRs for the year: what you want to achieve, how you will measure it, and what you will do each month.</p><p class="mt-note">You · Associate · IT · FY 2026-27</p></div>
+        <div class="hlp-ctl"><label class="fld okw-mon"><span>Month</span><select id="okw-mon" disabled><option>All months</option></select></label><button class="btn-ghost" type="button" id="okw-done" title="Stop editing and view your OKRs">Done editing</button></div>
+      </section>
+      <section class="card panel" aria-labelledby="okw-how-h">
+        <div class="mod-h"><h3 id="okw-how-h"><svg class="i"><use href="#info"/></svg>How it works</h3><p class="mt-note okw-sub">Three levels, each under the one before. Pick one to see it below.</p></div>
+        <div class="mt-g3 okm-how okw-steps" id="okw-steps" role="group" aria-label="Level to show">
+          <button type="button" class="on" aria-pressed="true" data-st="0"><i>1</i><span><b>Objectives</b><small>What you want to achieve this year. Example: Better guest reviews.</small></span></button>
+          <button type="button" aria-pressed="false" data-st="1"><i>2</i><span><b>Key results</b><small>How you will measure each objective. Example: Rating above 4.5.</small></span></button>
+          <button type="button" aria-pressed="false" data-st="2"><i>3</i><span><b>Monthly goals</b><small>What you will do each month, scored at month end.</small></span></button>
+        </div>
+      </section>
+      <section class="card panel" aria-labelledby="okw-h">
+        <div class="mod-h"><h3 id="okw-h"><svg class="i"><use href="#radar"/></svg><span id="okw-t">Your objectives</span> <span class="chip na nodot">0</span></h3>
+          <div class="okm-leg" aria-label="Score colours"><b>Scores</b><span class="chip good">Achieved</span><span class="chip act">Missed</span><span class="chip na">In progress</span></div></div>
+        <div class="mt-empty pp-big okw-empty"><svg class="i"><use href="#radar"/></svg><b id="okw-et">You have no objectives yet</b><span id="okw-es">Start with one thing you want to achieve this year. You add key results and monthly goals under it next.</span>
+          <div class="okw-acts"><button class="btn-solid" type="button" id="okw-add"><svg class="i ic-s"><use href="#plus"/></svg><span id="okw-al">Add your first objective</span></button><button class="btn-ghost" type="button" data-okw-imp><svg class="i ic-s"><use href="#down"/></svg>Import from Excel</button></div>
+          <small class="okw-tip">Have them in a sheet already? Import adds objectives, key results, monthly goals and scores in one go.</small></div>
+      </section>
+    </main>
